@@ -1,4 +1,4 @@
-﻿NChildbirth = {
+NChildbirth = {
 	BASE_NR_OF_CHILDREN_PER_COUPLE = { 1 1 4 4 5 5 8 } # Based on tier of character or parents; whichever is higher Unlanded, Baron, Count, ..., Emperor
 #	FEMALE_FERTILITY_MULTIPLIER = { 0.1 0.25 0.4 0.6 0.8 1.0 } # Multiplier values based on age limits from FERTILITY_MULTIPLIER_LIMITS should have an extra value at the beginning for characters older than first limit
 #	MOTHER_FERTILITY_REDUCTION_PER_PREVIOUS_CHILD = 0.5
@@ -26,12 +26,10 @@ NCharacter = {
 	PERCENTAGE_ASEXUAL	= 5	
 	
 	MONTHLY_INFLUENCE_GAIN_ALLIED_TO_TOP_LIEGE = 0.5 # Monthly influence gained for admin rulers in admin realm if you are allied to your top liege
-	MONTHLY_INFLUENCE_GAIN_ALLIED_TO_HOUSE_HEAD = 0.25 # Monthly influence gained for admin rulers when are allied to admin ruler house head
-	MONTHLY_INFLUENCE_GAIN_BEING_GOVERNOR = 0.5 # Monthly influence gained in admin realm from being a governor	
+	MONTHLY_INFLUENCE_GAIN_ALLIED_TO_HOUSE_HEAD = 0.5 #DA_FIX8: Removed shadowed 0.25 duplicate; monthly influence gained for admin rulers when allied to admin ruler house head
+	MONTHLY_INFLUENCE_GAIN_BEING_GOVERNOR = 0.5 #DA_FIX8: Removed duplicate line below; monthly influence gained in admin realm from being a governor	
 	FOCUS_ADULT_COOLDOWN_MONTHS = 60
 	DESIRED_CONCUBINES_PER_TIER = { 0 1 2 2 3 3 3 }
-	MONTHLY_INFLUENCE_GAIN_ALLIED_TO_HOUSE_HEAD = 0.5 # Monthly influence gained for admin rulers when are allied to admin ruler house head
-	MONTHLY_INFLUENCE_GAIN_BEING_GOVERNOR = 0.5 # Monthly influence gained in admin realm from being a governor	
 	
 }
 
@@ -106,9 +104,7 @@ NDomain = {
 	ABOVE_LIMIT_LEVY_PENALTY = 0.33				# How much levies are reduced per holding over the limit (0.2)
 	ABOVE_LIMIT_MAX_TAX_INCOME_PENALTY = 1		# How much tax income from domain can be reduced at most
 	STEWARDSHIP_SKILL_FOR_DOMAIN_LIMIT_INCREASE = 200 # domain limit += floor( <stewardship skill> / STEWARDSHIP_SKILL_FOR_DOMAIN_LIMIT_INCREASE )
-	TAX_AT_ZERO_COUNTY_CONTROL = 0.33			# How much % tax do you get at 0 county control? Interpolated between this value and 100% when between 0 and 100 (0)
-	LEVIES_AT_MAX_COUNTY_DEVELOPMENT = 0.66		# How many % levies bonus do you get at 100 county development? Interpolated between this value and 0% when between 0 and 100	
-	TAX_AT_MAX_COUNTY_DEVELOPMENT = 0.25		# How much % tax bonus do you get at 100 county development? Interpolated between this value and 0% when between 0 and 100
+	#DA_FIX8: Removed obsolete 1.20 NDomain defines (superseded by zz_darkages_121_economy_defines.txt and 00_basic_modifiers.txt)
 }
 
 NArmy = {
@@ -156,9 +152,7 @@ NTravel = {
 	}	
 }
 
-NMercenary = {
-	LEVIES = { 300 600 900 }
-}
+#DA_FIX8: Merged split NMercenary block below
 
 NTitle = {
 	CREATE_TITLE_MIN_COST_FACTOR = 0.2 #Same as vanilla, placed here to counter More Interactive Vassals mod
@@ -174,7 +168,8 @@ NOldAge = {
 	
 }
 
-NMercenary = {
+NMercenary = { #DA_FIX8: Merged split NMercenary blocks
+	LEVIES = { 300 600 900 }
 	MIN_HIRE_MONTHS = 12 					# Minimum length of time mercenaries can be hired for in months
 	MAX_HIRE_MONTHS = 120 					# Maximum length of time mercenaries can be hired for in months
 	

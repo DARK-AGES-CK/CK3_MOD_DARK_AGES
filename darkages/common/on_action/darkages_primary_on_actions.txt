@@ -1,4 +1,4 @@
-﻿on_game_start_after_lobby = {
+on_game_start_after_lobby = {
 	on_actions = {
 		darkages_adm_maa
         darkages_startup
@@ -1617,14 +1617,77 @@ darkages_influence_medley = {
 darkages_vassal_taxes = {
 	trigger = {
 	
-		OR = {	# Poprawka: zdejmij modyfikator, gdy liczba wasali spadnie ponizej 10
+		OR = { #DA_FIX8: Clear bureaucracy modifier whenever vassal count drops below 10
 			any_vassal = {
 				count > 9
 			}
 			has_character_modifier = darkages_vassals_bureaucracy_1
 			has_character_modifier = darkages_vassals_bureaucracy_2
+			has_character_modifier = darkages_vassals_bureaucracy_3
+			has_character_modifier = darkages_vassals_bureaucracy_4
+			has_character_modifier = darkages_vassals_bureaucracy_5
+			has_character_modifier = darkages_vassals_bureaucracy_6
+			has_character_modifier = darkages_vassals_bureaucracy_7
+			has_character_modifier = darkages_vassals_bureaucracy_8
+			has_character_modifier = darkages_vassals_bureaucracy_9
+			has_character_modifier = darkages_vassals_bureaucracy_10
+			has_character_modifier = darkages_vassals_bureaucracy_11
+			has_character_modifier = darkages_vassals_bureaucracy_12
+			has_character_modifier = darkages_vassals_bureaucracy_13
+			has_character_modifier = darkages_vassals_bureaucracy_14
+			has_character_modifier = darkages_vassals_bureaucracy_15
+			has_character_modifier = darkages_vassals_bureaucracy_16
+			has_character_modifier = darkages_vassals_bureaucracy_17
+			has_character_modifier = darkages_vassals_bureaucracy_18
+			has_character_modifier = darkages_vassals_bureaucracy_19
 			has_character_modifier = darkages_vassals_bureaucracy_1_adm
 			has_character_modifier = darkages_vassals_bureaucracy_2_adm
+			has_character_modifier = darkages_vassals_bureaucracy_3_adm
+			has_character_modifier = darkages_vassals_bureaucracy_4_adm
+			has_character_modifier = darkages_vassals_bureaucracy_5_adm
+			has_character_modifier = darkages_vassals_bureaucracy_6_adm
+			has_character_modifier = darkages_vassals_bureaucracy_7_adm
+			has_character_modifier = darkages_vassals_bureaucracy_8_adm
+			has_character_modifier = darkages_vassals_bureaucracy_9_adm
+			has_character_modifier = darkages_vassals_bureaucracy_10_adm
+			has_character_modifier = darkages_vassals_bureaucracy_11_adm
+			has_character_modifier = darkages_vassals_bureaucracy_12_adm
+			has_character_modifier = darkages_vassals_bureaucracy_13_adm
+			has_character_modifier = darkages_vassals_bureaucracy_14_adm
+			has_character_modifier = darkages_vassals_bureaucracy_15_adm
+			has_character_modifier = darkages_vassals_bureaucracy_16_adm
+			has_character_modifier = darkages_vassals_bureaucracy_17_adm
+			has_character_modifier = darkages_vassals_bureaucracy_18_adm
+			has_character_modifier = darkages_vassals_bureaucracy_19_adm
+			has_character_modifier = darkages_vassals_bureaucracy_20_adm
+			has_character_modifier = darkages_vassals_bureaucracy_21_adm
+			has_character_modifier = darkages_vassals_bureaucracy_22_adm
+			has_character_modifier = darkages_vassals_bureaucracy_23_adm
+			has_character_modifier = darkages_vassals_bureaucracy_24_adm
+			has_character_modifier = darkages_vassals_bureaucracy_1_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_2_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_3_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_4_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_5_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_6_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_7_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_8_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_9_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_10_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_11_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_12_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_13_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_14_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_15_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_16_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_17_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_18_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_19_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_20_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_21_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_22_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_23_celestial
+			has_character_modifier = darkages_vassals_bureaucracy_24_celestial
 		}
 	
 		OR = {
@@ -1725,19 +1788,7 @@ darkages_dynasties_uplift = {
 	}
 }
 
-darkages_herd_complications = {	#NOMADS STUFF
-	trigger = {
-		government_has_flag = government_is_nomadic
-		has_game_rule = darkages_herd_control_enabled
-	}
-
-	random_events = {
-	
-		1000 = 0
-		300 = darkages_nomads.01
-	}	
-	
-}
+#DA_FIX8: Removed retired unhooked darkages_herd_complications (superseded by darkages_zud_complications)
 
 darkages_zud_complications = {	#NOMADS HERD CULLING
 	trigger = {

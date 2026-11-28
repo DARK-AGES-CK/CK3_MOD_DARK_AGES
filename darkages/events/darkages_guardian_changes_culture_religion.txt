@@ -1,4 +1,4 @@
-﻿namespace = darkages_guardian_changes_culture_religion
+namespace = darkages_guardian_changes_culture_religion
 
 darkages_guardian_changes_culture_religion.01 = {
 
@@ -200,7 +200,7 @@ darkages_guardian_changes_culture_religion.03 = {
 	
 }
 
-darkages_guardian_changes_culture_religion.4 = {
+darkages_guardian_changes_culture_religion.04 = { #DA_FIX8
 	type = character_event
 	title = darkages_guardian_changes_culture_religion.04.t
 	desc = darkages_guardian_changes_culture_religion.04.desc

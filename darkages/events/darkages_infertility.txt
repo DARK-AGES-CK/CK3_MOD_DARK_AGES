@@ -1,0 +1,274 @@
+﻿namespace = darkages_infertility
+
+darkages_infertility.01 = {
+	type = character_event
+	title = darkages_infertility.01.t
+	desc = darkages_infertility.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		# In on_action darkages_fertility_chance
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = darkages_barren_event
+
+	
+		random_list = {
+		
+			95 = {
+				modifier = {
+					has_character_flag = darkages_infertile_flag #set in darkages_genetic_traits.01
+					factor = 0
+				}			
+				add_character_modifier = darkages_barren2
+			}
+			
+			5 = {	#Can't have children!
+				modifier = {
+					has_character_flag = darkages_fecund_flag	#set in darkages_genetic_traits.01
+					factor = 0
+				}				
+				add_character_modifier = darkages_barren2 #Use this modifier to cheat the engine into letting one pick a nice spouse, otherwise the candidate is removed from the marrying list
+				add_character_flag = darkages_barren #Signal this character is barren once married and change the above modifier to darkages_barren1 in darkages_infertility.02 called from on action on_marriage
+			}
+		
+		}
+	}
+	
+}
+
+darkages_infertility.02 = {	#APPLY THE PROPER BARREN MODIFIER AFTER PICKING A SPOUSE (Called from on_action marriage_concubinage)
+	type = character_event
+	title = darkages_infertility.01.t
+	desc = darkages_infertility.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		has_character_flag = darkages_barren
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		remove_character_modifier = darkages_barren2
+		remove_character_flag = darkages_barren
+		add_character_modifier = darkages_barren1
+	}
+	
+}
+
+darkages_infertility.03 = {	#APPLY THE INFERTILE TRAIT TO BARREN CHARACTERS
+	type = character_event
+	title = darkages_infertility.03.t
+	desc = darkages_infertility.03.desc
+	#hidden = yes
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	
+	trigger = {
+		# IN ON_ACTION darkages_apply_infertile
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_trait = infertile
+	}
+	
+	option = {
+		name = darkages_infertility.03.opta
+	
+		if = {
+			limit = { is_ai = no }
+			
+			stress_impact = {
+				base = 20
+			}
+			
+		}
+	}
+	
+}
+
+
+### IMPOTENT ###
+
+darkages_infertility.04 = {	#APPLY THE IMPOTENT TRAIT (SETUP EVENT)
+	type = character_event
+	title = darkages_infertility.03.t
+	desc = darkages_infertility.03.desc
+	hidden = yes
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	
+	trigger = {
+		is_male = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random = {
+			chance = 2
+			
+			add_character_flag = darkages_early_impotency
+			
+			trigger_event = {
+				id = darkages_infertility.05
+				days = { 6000 9000 } #Early Impotency
+			}
+		}
+		
+		random = {
+			chance = 20
+			
+			trigger_event = {
+				id = darkages_infertility.05
+				days = { 18000 20000 } #Late Impotency
+			}
+		}		
+		
+	}
+	
+}
+
+### EVENT BREAKING THE NEWS OF IMPOTENCY (called from darkages_infertility.04)###
+
+darkages_infertility.05 = {	#APPLY THE INFERTILE TRAIT TO BARREN CHARACTERS
+	type = character_event
+	title = darkages_infertility.05.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_character_flag = darkages_early_impotency
+				}
+				desc = darkages_infertility.05.desc1
+			}
+
+			triggered_desc = {
+				trigger = {
+					NOT = { has_character_flag = darkages_early_impotency }
+				}
+				desc = darkages_infertility.05.desc2
+			}
+		}
+	}
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	
+	trigger = {
+		NOT = { has_trait = impotent }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_infertility.05.opta
+		trigger = {
+			has_character_flag = darkages_early_impotency
+		}
+		
+		add_trait = impotent
+		
+		if = {
+			limit = { is_ai = no }
+			
+			stress_impact = {
+				base = 20
+			}
+			
+		}
+	}
+	
+	option = {
+		name = darkages_infertility.05.optb
+		trigger = {
+			NOT = { has_character_flag = darkages_early_impotency }
+		}
+		
+		add_trait = impotent
+		
+		if = {
+			limit = { is_ai = no }
+			
+			stress_impact = {
+				base = 10
+			}
+			
+		}
+	}
+	
+}

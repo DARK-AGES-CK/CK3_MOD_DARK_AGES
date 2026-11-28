@@ -1,0 +1,121 @@
+﻿darkages_base_modifier_33 = {
+	icon = mask_positive
+	levy_size = 0.33
+	levy_maintenance = -0.2
+	
+	hide_effects = yes
+}
+
+darkages_base_modifier_50 = {
+	icon = mask_positive
+	levy_size = 0.5
+	levy_maintenance = -0.25
+	
+	hide_effects = yes
+}
+
+darkages_base_modifier_100 = {
+	icon = mask_positive
+	levy_size = 1.0
+	levy_maintenance = -0.33
+	
+	hide_effects = yes
+}
+
+darkages_gr_vassals_5 = {
+	icon = stewardship_positive
+	
+	vassal_limit = 5
+	
+}
+
+darkages_gr_vassals_10 = {
+	icon = stewardship_positive
+	
+	vassal_limit = 10
+	
+}
+
+darkages_gr_vassals_20 = {
+	icon = stewardship_positive
+	
+	vassal_limit = 20
+	
+}
+
+darkages_gr_lifestyle_50 = {
+	icon = learning_positive
+	
+	monthly_lifestyle_xp_gain_mult = 0.5
+
+}
+
+darkages_gr_lifestyle_100 = {
+	icon = learning_positive
+	
+	monthly_lifestyle_xp_gain_mult = 1.00
+
+}
+
+darkages_gr_lifestyle_150 = {
+	icon = learning_positive
+	
+	monthly_lifestyle_xp_gain_mult = 1.50
+
+}
+
+darkages_gr_lifestyle_200 = {
+	icon = learning_positive
+	
+	monthly_lifestyle_xp_gain_mult = 2.00
+
+}
+
+darkages_gr_lifestyle_250 = {
+	icon = learning_positive
+	
+	monthly_lifestyle_xp_gain_mult = 2.50
+
+}
+
+darkages_easy_mode = {
+	icon = health_positive
+	
+	domain_limit = 1
+	domain_tax_mult = 0.25
+	monthly_lifestyle_xp_gain_mult = 0.25
+	monthly_dynasty_prestige_mult = 0.25
+	levy_size = 0.25
+	knight_limit = 1
+}
+
+darkages_apocaliptic_mode_ai = {
+	icon = flame_positive
+
+	advantage = 10
+	army_siege_value_mult = 0.5
+	siege_phase_time = -0.25
+	domain_limit = 1
+	domain_tax_mult = 0.25
+	levy_size = 0.25
+	knight_limit = 2
+	supply_duration = 0.5
+	supply_limit_mult = 0.5	
+}
+
+darkages_apocaliptic_mode_player = {
+	icon = flame_negative
+	
+	general_opinion = -20
+	domain_limit = -1
+	men_at_arms_maintenance = 0.25
+	men_at_arms_recruitment_cost = 0.25
+	enemy_hostile_scheme_phase_duration_add = -10
+	enemy_hostile_scheme_success_chance_max_add = 10
+	enemy_hostile_scheme_success_chance_growth_add = 5	
+}
+
+darkages_basic_ai_income = {
+	domain_tax_mult = 0.15
+}
+

@@ -1,0 +1,692 @@
+﻿namespace = darkages_startup
+
+darkages_startup.01 = {
+	type = character_event
+	title = darkages_startup.01.t
+	desc = darkages_startup.01.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	########### INFO VARIABLE TO DETECT DARK AGES IS LOADED #######################
+	
+	set_global_variable = darkages_is_loaded
+	
+	#################################################################
+	#
+	#	INITIALIZE BYZANTIUM NERF
+	#
+	#################################################################	
+	
+	random_list = {
+
+		1 = {
+			set_global_variable  = { name = darkages_byz_nerf_control value = yes }	#NO NERF FROM THE BEGGINING
+		}		
+		10 = {
+			set_global_variable  = { name = darkages_byz_nerf_control value = yes years = 10 }
+		}
+		19 = {
+			set_global_variable  = { name = darkages_byz_nerf_control value = yes years = 40 }
+		}
+		70 = {
+			set_global_variable  = { name = darkages_byz_nerf_control value = yes years = 20 }
+		}
+		
+	}
+		
+	
+#################################################################
+#
+#	FIRST CHARACTER IS NEVER INFERTILE (EXCEPT IF HE HAS THE TRAIT)
+#
+#################################################################	
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_infertility_rule_default
+			}
+			
+			if = {
+				limit = {
+					NOT = { has_trait = infertile }
+				}
+				
+				add_character_flag = darkages_barren_event
+				add_character_modifier = darkages_barren2
+			}
+			else = {
+				add_character_flag = darkages_barren
+				add_character_modifier = darkages_barren2			
+			}
+		}
+
+	
+##############################################	
+
+		switch = {
+			trigger = has_game_rule
+			
+			darkages_levy_size_33 = {
+				add_character_modifier = {
+					modifier = darkages_base_modifier_33
+				}			
+			}
+			
+			darkages_levy_size_50 = {
+				add_character_modifier = {
+					modifier = darkages_base_modifier_50
+				}			
+			}
+
+			darkages_levy_size_100 = {
+				add_character_modifier = {
+					modifier = darkages_base_modifier_100
+				}			
+			}			
+			
+		}
+
+##############################################
+	
+		if = {
+			limit = {
+				has_game_rule = darkages_grace_period_rule_5
+			}
+			
+			set_global_variable = { name = darkages_startup_gp value = yes years = 5 }
+			
+		}
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_grace_period_rule_10
+			}
+			
+			set_global_variable = { name = darkages_startup_gp value = yes years = 10 }
+			
+		}
+
+		if = {
+			limit = {
+				has_game_rule = darkages_grace_period_rule_15
+			}
+			
+			set_global_variable = { name = darkages_startup_gp value = yes years = 15 }
+			
+		}
+
+		if = {
+			limit = {
+				has_game_rule = darkages_grace_period_rule_20
+			}
+			
+			set_global_variable = { name = darkages_startup_gp value = yes years = 20 }
+			
+		}
+
+		if = {
+			limit = {
+				has_game_rule = darkages_grace_period_rule_25
+			}
+			
+			set_global_variable = { name = darkages_startup_gp value = yes years = 25 }
+			
+		}
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_grace_period_rule_forever
+			}
+			
+			set_global_variable = { name = darkages_startup_gp value = yes }
+			
+		}	
+
+
+##############################################
+		
+		set_variable = {
+			name = darkages_disinherited_counter
+			value = 0
+		}		
+
+##############################################
+
+		if = {
+			limit = {
+				has_government = landless_adventurer_government
+				has_game_rule = darkages_starting_followers_yes
+			}
+			
+			create_character = {
+				template = darkages_chargen_starting_follower
+				save_scope_as  = follower_1
+			}
+			
+			create_character = {
+				template = darkages_chargen_starting_follower
+				save_scope_as  = follower_2
+			}
+
+			create_character = {
+				template = darkages_chargen_starting_follower
+				save_scope_as  = follower_3
+			}
+
+			random = {
+				chance = 75
+
+				create_character = {
+					template = darkages_chargen_starting_follower
+					
+					save_scope_as  = follower_4
+					
+				}				
+				
+			}
+			
+			random = {
+				chance = 50
+
+				create_character = {
+					template = darkages_chargen_starting_follower
+					
+					save_scope_as  = follower_5
+				}				
+				
+			}
+
+			random = {
+				chance = 33
+
+				create_character = {
+					template = darkages_chargen_starting_follower
+					
+					save_scope_as  = follower_6
+				}				
+				
+			}
+
+			random = {
+				chance = 25
+
+				create_character = {
+					template = darkages_chargen_starting_follower
+					
+					save_scope_as  = follower_7
+				}				
+				
+			}			
+			
+		}
+
+
+##############################################
+		
+		if = {
+			limit = { 
+				is_ai = no
+				NOT = { has_government = landless_adventurer_government }
+				has_game_rule = darkages_talented_courtiers_yes
+			}
+
+			#DIPLOMAT COURTIER
+
+			create_character = {
+				template = darkages_chargen_diplomacy
+				dynasty = generate
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				
+				after_creation = {
+				
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_long_time_companion
+					}
+				}
+
+				save_scope_as = candidate_1
+			}
+			
+			#MARTIAL COURTIER
+			
+			create_character = {
+				template = darkages_chargen_martial
+				dynasty = generate
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				
+				after_creation = {
+				
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_long_time_companion
+					}
+				}				
+
+				save_scope_as = candidate_2
+			}
+
+			#STEWARDSHIP COURTIER
+
+			create_character = {
+				template = darkages_chargen_stewardship
+				dynasty = generate
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				
+				after_creation = {
+				
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_long_time_companion
+					}
+				}				
+
+				save_scope_as = candidate_3
+			}
+
+			#INTRIGUE COURTIER
+
+			create_character = {
+				template = darkages_chargen_intrigue
+				dynasty = generate
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				
+				after_creation = {
+				
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_long_time_companion
+					}
+				}				
+
+				save_scope_as = candidate_4
+			}
+			
+			#LEARNING COURTIER
+
+			create_character = {
+				template = darkages_chargen_learning
+				dynasty = generate
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				
+				after_creation = {
+				
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_long_time_companion
+					}
+				}				
+
+				save_scope_as = candidate_5
+			}			
+			
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_startup.01.opta
+		custom_tooltip = darkages_startup.01.tt1
+		
+		add_prestige = 1
+		add_piety = 1
+		add_gold = 1
+		dynasty = { add_dynasty_prestige = 1 }
+		
+		hidden_effect = {
+			trigger_event = darkages_startup.06
+
+			trigger_event = {
+				id = darkages_startup.05
+				days = 3
+			}
+
+			trigger_event = {
+				id = darkages_stress_reduction_player.02
+				days = 7
+			}
+			
+			trigger_event = {
+				id = darkages_startup.08
+				days = 9
+			}			
+			
+			if = {
+				limit = {
+					NOT = { has_government = landless_adventurer_government }
+				}
+				trigger_event = {
+					id = darkages_check_development.05	
+					days = 12
+				}
+			}
+
+			trigger_event = {
+				id = darkages_startup.02
+				days = 15
+			}			
+			
+			trigger_event = {
+				id = darkages_startup.03
+				days = 19
+			}
+			
+			if = {
+				limit = { has_government = landless_adventurer_government }
+				
+				trigger_event = {
+					id = darkages_startup.07
+					days = 22
+				}
+			}
+			
+			trigger_event = {
+				id = darkages_startup.04
+				days = 25
+			}
+			
+			if = {
+				limit = { has_government = landless_adventurer_government }
+				
+				add_courtier = scope:follower_1
+				add_courtier = scope:follower_2
+				add_courtier = scope:follower_3
+				add_courtier = scope:follower_4
+				add_courtier = scope:follower_5
+				add_courtier = scope:follower_6	
+				add_courtier = scope:follower_7				
+				
+			}
+			else = {
+				add_courtier = scope:candidate_1
+				add_courtier = scope:candidate_2
+				add_courtier = scope:candidate_3
+				add_courtier = scope:candidate_4
+				add_courtier = scope:candidate_5
+			}
+			
+		}
+	}
+
+	option = {
+		name = darkages_startup.01.optb
+	
+		add_prestige = 1
+		add_piety = 1
+		add_gold = 1
+		dynasty = { add_dynasty_prestige = 1 }
+		
+		hidden_effect = {
+		
+			if = {
+				limit = { has_government = landless_adventurer_government }
+				
+				add_courtier = scope:follower_1
+				add_courtier = scope:follower_2
+				add_courtier = scope:follower_3
+				add_courtier = scope:follower_4
+				add_courtier = scope:follower_5
+				add_courtier = scope:follower_6
+				add_courtier = scope:follower_7
+				
+			}
+			else = {
+				add_courtier = scope:candidate_1
+				add_courtier = scope:candidate_2
+				add_courtier = scope:candidate_3
+				add_courtier = scope:candidate_4
+				add_courtier = scope:candidate_5
+			}
+			
+		}
+	}	
+	
+}
+
+
+darkages_startup.02 = {
+	type = character_event
+	title = darkages_startup.02.t
+	desc = darkages_startup.02.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_startup.02.opta
+	
+	}	
+	
+}
+
+darkages_startup.03 = {
+	type = character_event
+	title = darkages_startup.03.t
+	desc = darkages_startup.03.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_startup.03.opta
+
+	}	
+	
+}
+
+darkages_startup.04 = {
+	type = character_event
+	title = darkages_startup.04.t
+	desc = darkages_startup.04.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_startup.04.opta
+
+	}	
+	
+}
+
+darkages_startup.05 = {
+	type = character_event
+	title = darkages_startup.05.t
+	desc = darkages_startup.05.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_startup.05.opta
+		
+	}	
+	
+}
+
+darkages_startup.06 = {
+	type = character_event
+	title = darkages_startup.06.t
+	desc = darkages_startup.06.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_startup.06.opta
+
+	}	
+	
+}
+
+darkages_startup.07 = {
+	type = character_event
+	title = darkages_startup.07.t
+	desc = darkages_startup.07.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_startup.07.opta
+
+	}	
+	
+}
+
+darkages_startup.08 = {
+	type = character_event
+	title = darkages_startup.08.t
+	desc = darkages_startup.08.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_startup.08.opta
+
+	}	
+	
+}
+
+
+
+

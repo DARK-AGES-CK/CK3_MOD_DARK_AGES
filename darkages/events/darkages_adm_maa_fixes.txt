@@ -1,0 +1,392 @@
+namespace = darkages_adm_maa_fixes
+
+###########################################################
+#
+#	FOR SOME UNKNOWN REASON AT START ADM REALMS DON'T GENERATE TROOPS AT START. THIS FIXES IT
+#
+###########################################################
+
+darkages_adm_maa_fixes.01 = {
+	type = character_event
+	title = darkages_fixes.01.t
+	desc = darkages_fixes.01.desc
+	
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+		has_title = title:e_byzantium
+		number_of_maa_regiments < 2
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		random_list = {
+		
+			1 = {
+				create_maa_regiment = {
+					type = skoutatoi
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = ayrudzi
+					check_can_recruit = no
+					size = 2
+				}					
+			}	
+			1 = {
+				create_maa_regiment = {
+					type = conrois
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = akritai
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = ballistrai
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+		
+		}
+		
+		random_list = {
+		
+			1 = {
+				create_maa_regiment = {
+					type = skoutatoi
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = skoutatoi
+					check_can_recruit = no
+					size = 3
+				}					
+			}			
+			1 = {
+				create_maa_regiment = {
+					type = ayrudzi
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = ayrudzi
+					check_can_recruit = no
+					size = 1
+				}					
+			}			
+			1 = {
+				create_maa_regiment = {
+					type = conrois
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = conrois
+					check_can_recruit = no
+					size = 1
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = akritai
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = akritai
+					check_can_recruit = no
+					size = 3
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = bowmen
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = bowmen
+					check_can_recruit = no
+					size = 3
+				}					
+			}			
+			
+		}
+		random_list = {
+		
+			1 = {
+				create_maa_regiment = {
+					type = skoutatoi
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = skoutatoi
+					check_can_recruit = no
+					size = 3
+				}					
+			}			
+			1 = {
+				create_maa_regiment = {
+					type = ayrudzi
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = ayrudzi
+					check_can_recruit = no
+					size = 1
+				}					
+			}			
+			1 = {
+				create_maa_regiment = {
+					type = conrois
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = conrois
+					check_can_recruit = no
+					size = 1
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = akritai
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = akritai
+					check_can_recruit = no
+					size = 3
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = bowmen
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = bowmen
+					check_can_recruit = no
+					size = 3
+				}					
+			}
+			5 = {
+			}
+			
+		}
+		random_list = {
+		
+			1 = {
+				create_maa_regiment = {
+					type = skoutatoi
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = skoutatoi
+					check_can_recruit = no
+					size = 3
+				}					
+			}			
+			1 = {
+				create_maa_regiment = {
+					type = ayrudzi
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = ayrudzi
+					check_can_recruit = no
+					size = 1
+				}					
+			}			
+			1 = {
+				create_maa_regiment = {
+					type = conrois
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = conrois
+					check_can_recruit = no
+					size = 1
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = akritai
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = akritai
+					check_can_recruit = no
+					size = 3
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = bowmen
+					check_can_recruit = no
+					size = 2
+				}					
+			}
+			1 = {
+				create_maa_regiment = {
+					type = bowmen
+					check_can_recruit = no
+					size = 3
+				}					
+			}
+			20 = {
+			}
+			
+		}		
+		
+		every_vassal = {
+			limit = { government_has_flag = government_is_administrative }
+			
+			random_list = {
+			
+				1 = {
+					create_maa_regiment = {
+						type = skoutatoi
+						check_can_recruit = no
+						size = 2
+					}					
+				}
+				1 = {
+					create_maa_regiment = {
+						type = ayrudzi
+						check_can_recruit = no
+						size = 2
+					}					
+				}	
+				1 = {
+					create_maa_regiment = {
+						type = conrois
+						check_can_recruit = no
+						size = 2
+					}					
+				}
+				1 = {
+					create_maa_regiment = {
+						type = akritai
+						check_can_recruit = no
+						size = 2
+					}					
+				}
+				1 = {
+					create_maa_regiment = {
+						type = bowmen
+						check_can_recruit = no
+						size = 2
+					}					
+				}				
+				
+			}
+			
+			random_list = {
+			
+				1 = {
+					create_maa_regiment = {
+						type = skoutatoi
+						check_can_recruit = no
+						size = 2
+					}					
+				}
+				1 = {
+					create_maa_regiment = {
+						type = ayrudzi
+						check_can_recruit = no
+						size = 2
+					}					
+				}	
+				1 = {
+					create_maa_regiment = {
+						type = conrois
+						check_can_recruit = no
+						size = 2
+					}					
+				}
+				1 = {
+					create_maa_regiment = {
+						type = akritai
+						check_can_recruit = no
+						size = 2
+					}					
+				}
+				1 = {
+					create_maa_regiment = {
+						type = bowmen
+						check_can_recruit = no
+						size = 2
+					}					
+				}
+
+				20 = {
+				}
+				
+			}
+			
+		}		
+	
+	}
+	
+	
+}

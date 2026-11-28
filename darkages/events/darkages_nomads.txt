@@ -1,0 +1,1292 @@
+﻿namespace = darkages_nomads
+
+##################################################
+#
+# HARSH WEATHER CAUSES A DISASTER TO THE PLAYER'S HERD
+#
+##################################################
+
+
+darkages_nomads.01 = {
+	type = character_event
+	title = darkages_nomads.01.t
+	desc = darkages_nomads.01.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+		capital_county = {
+			has_bad_season_nomadic_capital_root_trigger = yes
+		}
+		
+	}
+
+	weight_multiplier = {
+		base = 100
+		
+		modifier = {
+			domicile = { herd < major_herd_value }
+			factor = 0.5
+		}
+		modifier = {
+			domicile = { herd < minor_herd_value }
+			factor = 0.5
+		}
+		modifier = {
+			domicile = { herd < miniscule_herd_value }
+			factor = 0.5
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_nomads_zud
+			years = 20
+		}	
+	
+		random_list = {
+			3 = { add_character_flag = darkages_1 }
+			3 = { add_character_flag = darkages_2 }
+			4 = { add_character_flag = darkages_3 }
+			4 = { add_character_flag = darkages_4 }
+			3 = { add_character_flag = darkages_5 }
+			2 = { add_character_flag = darkages_6 }
+		}
+		
+	}
+	
+	option = {
+		name = darkages_nomads.01.opta
+		trigger = {
+			has_character_flag = darkages_1
+		}
+		ai_chance = {
+			base = 30
+		}
+
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.5
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.opta
+		trigger = {
+			has_character_flag = darkages_2
+		}
+		ai_chance = {
+			base = 30
+		}
+		
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.45
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.opta
+		trigger = {
+			has_character_flag = darkages_3
+		}
+		ai_chance = {
+			base = 30
+		}
+		
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.4
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.opta
+		trigger = {
+			has_character_flag = darkages_4
+		}
+		ai_chance = {
+			base = 30
+		}
+		
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.35
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.opta
+		trigger = {
+			has_character_flag = darkages_5
+		}
+		ai_chance = {
+			base = 30
+		}
+		
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.30
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.opta
+		trigger = {
+			has_character_flag = darkages_6
+		}
+		ai_chance = {
+			base = 30
+		}
+		
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.25
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.optb
+		trigger = {
+			has_character_flag = darkages_1
+			short_term_gold >= 150
+		}
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				short_term_gold >= 400
+				add = 100
+			}
+			modifier = {
+				short_term_gold < 250
+				factor = 0
+			}			
+		}		
+		custom_tooltip = darkages_nomads.01.tt1
+		
+		remove_short_term_gold = 300
+
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.3
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.optb
+		trigger = {
+			has_character_flag = darkages_2
+			short_term_gold >= 125
+		}
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				short_term_gold >= 300
+				add = 100
+			}
+			modifier = {
+				short_term_gold < 200
+				factor = 0
+			}			
+		}
+		
+		custom_tooltip = darkages_nomads.01.tt1
+		
+		remove_short_term_gold = 250		
+
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.27
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.optb
+		trigger = {
+			has_character_flag = darkages_3
+			short_term_gold >= 100
+		}
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				short_term_gold >= 250
+				add = 100
+			}
+			modifier = {
+				short_term_gold < 150
+				factor = 0
+			}			
+		}
+		custom_tooltip = darkages_nomads.01.tt1
+
+		remove_short_term_gold = 200
+
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.24
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.optb
+		trigger = {
+			has_character_flag = darkages_4
+			short_term_gold >= 85
+		}
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				short_term_gold >= 200
+				add = 100
+			}
+			modifier = {
+				short_term_gold < 125
+				factor = 0
+			}			
+		}
+		
+		custom_tooltip = darkages_nomads.01.tt1
+
+		remove_short_term_gold = 170
+
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.21
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.optb
+		trigger = {
+			has_character_flag = darkages_5
+			short_term_gold >= 70
+		}
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				short_term_gold >= 175
+				add = 100
+			}
+			modifier = {
+				short_term_gold < 90
+				factor = 0
+			}			
+		}
+		
+		custom_tooltip = darkages_nomads.01.tt1
+
+		remove_short_term_gold = 140
+
+		domicile = {
+		
+			change_herd = {
+				value = herd
+
+				multiply = {
+					value = -0.18
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.optb
+		trigger = {
+			has_character_flag = darkages_6
+			short_term_gold >= 50
+		}
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				short_term_gold >= 150
+				add = 100
+			}
+			
+		}
+		
+		custom_tooltip = darkages_nomads.01.tt1
+
+		remove_short_term_gold = 100
+
+		domicile = {
+		
+			change_herd = {
+				value = herd
+			
+				multiply = {
+					value = -0.15
+				}
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_nomads.01.optc
+		trigger = {
+			OR = {
+				learning >= 12
+				has_trait = lifestyle_seasoned_pastor
+			}				
+		}
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				learning >= 18
+				add = 30
+			}
+			modifier = {
+				learning >= 21
+				add = 50
+			}	
+			modifier = {
+				learning < 12
+				factor = 0.5
+			}
+			modifier = {
+				learning < 8
+				factor = 0
+			}
+			modifier = {
+				has_trait = calm
+				add = 10
+			}			
+			modifier = {
+				has_trait = patient
+				add = 10
+			}	
+			modifier = {
+				has_trait = temperate
+				add = 10
+			}			
+			modifier = {
+				has_trait = lifestyle_seasoned_pastor
+				add = 75
+			}
+			modifier = {
+				has_trait = shrewd
+				add = 50
+			}
+			modifier = {
+				has_trait = dull
+				add = -25
+			}			
+		}		
+		custom_tooltip = darkages_nomads.01.tt2
+
+		
+		hidden_effect = {
+		
+			random_list = {
+				350 = {	#SUCCESS
+					modifier = {
+						learning >= 18
+						add = 350
+					}
+					modifier = {
+						learning >= 21
+						add = 500
+					}
+					modifier = {
+						has_trait = lifestyle_seasoned_pastor
+						add = 500
+					}
+					modifier = {
+						has_trait = shrewd
+						add = 350
+					}					
+					modifier = {
+						has_trait = temperate	
+						add = 100
+					}
+					modifier = {
+						has_trait = patient
+						add = 100
+					}
+					modifier = {
+						has_trait = calm
+						add = 100
+					}
+					
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_nomads.01.toast1
+					}
+
+					domicile = {
+					
+						change_herd = {
+							value = herd
+						
+							multiply = {
+								value = -0.05
+							}
+						}
+
+					}
+					
+					
+				}
+				650 = {
+					modifier = {
+						has_trait = dull
+						add = 350
+					}				
+					modifier = {
+						learning < 2
+						
+						add = 400
+					}			
+					modifier = {
+						learning < 4
+						
+						add = 400
+					}					
+					modifier = {
+						learning < 6
+						
+						add = 400
+					}
+					modifier = {
+						learning < 8
+						
+						add = 300
+					}				
+					modifier = {
+						learning < 12
+						
+						add = 200
+					}				
+					modifier = {
+						learning >= 12
+						learning < 15
+						
+						add = 150
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_nomads.01.toast2
+					}
+					
+					if = {
+						limit = {
+							has_character_flag = darkages_1
+						}
+					
+						domicile = {
+						
+							change_herd = {
+								value = herd
+							
+								multiply = {
+									value = -0.65
+								}
+							}
+
+						}
+					}
+					
+					if = {
+						limit = {
+							has_character_flag = darkages_2
+						}
+					
+						domicile = {
+						
+							change_herd = {
+								value = herd
+							
+								multiply = {
+									value = -0.60
+								}
+							}
+
+						}
+					}
+
+					if = {
+						limit = {
+							has_character_flag = darkages_3
+						}
+					
+						domicile = {
+						
+							change_herd = {
+								value = herd
+							
+								multiply = {
+									value = -0.55
+								}
+							}
+
+						}
+					}
+
+					if = {
+						limit = {
+							has_character_flag = darkages_4
+						}
+					
+						domicile = {
+						
+							change_herd = {
+								value = herd
+							
+								multiply = {
+									value = -0.50
+								}
+							}
+
+						}
+					}
+
+					if = {
+						limit = {
+							has_character_flag = darkages_5
+						}
+					
+						domicile = {
+						
+							change_herd = {
+								value = herd
+							
+								multiply = {
+									value = -0.45
+								}
+							}
+
+						}
+					}
+
+					if = {
+						limit = {
+							has_character_flag = darkages_6
+						}
+					
+						domicile = {
+						
+							change_herd = {
+								value = herd
+							
+								multiply = {
+									value = -0.40
+								}
+							}
+
+						}
+					}					
+					
+				}
+				
+			}
+		
+		}
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_1
+		remove_character_flag = darkages_2
+		remove_character_flag = darkages_3
+		remove_character_flag = darkages_4
+		remove_character_flag = darkages_5
+		remove_character_flag = darkages_6
+	}
+	
+}
+
+##################################################
+#
+# THIEFS STEAL A LARGE AMOUNT OF HERD
+#
+##################################################
+
+darkages_nomads.02 = {
+	type = character_event
+	title = darkages_nomads.02.t
+	desc = darkages_nomads.02.desc
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}	
+	
+	trigger = {
+		NOT = { has_character_flag = darkages_nomads_bad_thiefs }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_nomads_bad_thiefs
+			years = 10
+		}	
+	
+		random_list = {
+			1 = { add_character_flag = darkages_1 }
+			1 = { add_character_flag = darkages_2 }
+			1 = { add_character_flag = darkages_3 }
+			1 = { add_character_flag = darkages_4 }
+			1 = { add_character_flag = darkages_5 }
+			1 = { add_character_flag = darkages_6 }
+		}		
+	}
+	
+	option = {
+		name = darkages_nomads.02.opta	#ACCEPT YOUR FATE
+		custom_tooltip = darkages_nomads.02.tt0
+		
+		switch = {
+			trigger = has_character_flag
+			
+			darkages_1 = {
+				domicile = {
+				
+					change_herd = {
+						value = herd
+					
+						multiply = {
+							value = -0.08
+						}
+					}
+
+				}			
+			}
+			
+			darkages_2 = {
+				domicile = {
+				
+					change_herd = {
+						value = herd
+					
+						multiply = {
+							value = -0.11
+						}
+					}
+
+				}			
+			}
+
+			darkages_3 = {
+				domicile = {
+				
+					change_herd = {
+						value = herd
+					
+						multiply = {
+							value = -0.14
+						}
+					}
+
+				}			
+			}
+
+			darkages_4 = {
+				domicile = {
+				
+					change_herd = {
+						value = herd
+					
+						multiply = {
+							value = -0.17
+						}
+					}
+
+				}			
+			}
+
+			darkages_5 = {
+				domicile = {
+				
+					change_herd = {
+						value = herd
+					
+						multiply = {
+							value = -0.21
+						}
+					}
+
+				}			
+			}
+
+			darkages_6 = {
+				domicile = {
+				
+					change_herd = {
+						value = herd
+					
+						multiply = {
+							value = -0.26
+						}
+					}
+
+				}			
+			}			
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_nomads.02.optb	#PURSUE THE THIEVES
+		trigger = {
+			OR = {
+				martial >= 12
+				has_trait = overseer
+				has_trait = brave
+				has_trait = vengeful
+				has_trait = stubborn
+			}
+		}
+		custom_tooltip = darkages_nomads.02.tt1
+		
+		
+		hidden_effect = {
+		
+			random_list = {
+				400 = {	#SUCCESS
+					modifier = {
+						martial >= 15
+						add = 200
+					}
+					modifier = {
+						martial >= 18
+						add = 250
+					}
+					modifier = {
+						learning >= 21
+						add = 400
+					}
+					modifier = {
+						has_trait = overseer
+						add = 400
+					}
+					modifier = {
+						has_trait = brave
+						add = 200
+					}					
+					modifier = {
+						has_trait = vengeful	
+						add = 300
+					}
+					modifier = {
+						has_trait = stubborn
+						add = 200
+					}
+					modifier = {
+						has_trait = wrathful
+						add = 200
+					}
+					modifier = {
+						has_trait = impatient
+						add = 200
+					}					
+					
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_nomads.02.toast1
+					}
+
+				}
+				600 = {	#FAILURE
+					modifier = {
+						has_trait = patient
+						add = 200
+					}
+					modifier = {
+						has_trait = calm
+						add = 200
+					}
+					modifier = {
+						has_trait = forgiving
+						add = 200
+					}
+					modifier = {
+						has_trait = craven
+						add = 200
+					}
+					modifier = {
+						has_trait = lazy
+						add = 200
+					}					
+					modifier = {
+						martial < 2
+						
+						add = 200
+					}			
+					modifier = {
+						martial < 4
+						
+						add = 200
+					}					
+					modifier = {
+						martial < 6
+						
+						add = 200
+					}
+					modifier = {
+						martial < 8
+						
+						add = 200
+					}				
+					modifier = {
+						martial < 12
+						
+						add = 200
+					}				
+
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_nomads.02.toast2
+					}
+					
+					add_prestige = -150
+					
+					switch = {
+						trigger = has_character_flag
+						
+						darkages_1 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.08
+									}
+								}
+
+							}			
+						}
+						
+						darkages_2 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.11
+									}
+								}
+
+							}			
+						}
+
+						darkages_3 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.14
+									}
+								}
+
+							}			
+						}
+
+						darkages_4 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.17
+									}
+								}
+
+							}			
+						}
+
+						darkages_5 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.21
+									}
+								}
+
+							}			
+						}
+
+						darkages_6 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.26
+									}
+								}
+
+							}			
+						}			
+						
+					}
+					
+				}
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_nomads.02.optc	#SET UP A TRAP FOR THE THIEVES
+		trigger = {
+			OR = {
+				intrigue >= 12
+				has_trait = torturer
+				has_trait = deceitful
+				has_trait = eccentric
+				has_trait = disloyal
+			}
+		}
+		custom_tooltip = darkages_nomads.02.tt2
+		
+		
+		hidden_effect = {
+		
+			random_list = {
+				400 = {	#SUCCESS
+					modifier = {
+						intrigue >= 15
+						add = 200
+					}
+					modifier = {
+						intrigue >= 18
+						add = 250
+					}
+					modifier = {
+						intrigue >= 21
+						add = 400
+					}
+					modifier = {
+						has_trait = torturer
+						add = 400
+					}
+					modifier = {
+						has_trait = deceitful
+						add = 200
+					}					
+					modifier = {
+						has_trait = eccentric	
+						add = 300
+					}
+					modifier = {
+						has_trait = disloyal
+						add = 200
+					}
+					modifier = {
+						has_trait = calm
+						add = 200
+					}
+					modifier = {
+						has_trait = patient
+						add = 200
+					}					
+					
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_nomads.02.toast3
+					}
+
+				}
+				600 = {	#FAILURE
+					modifier = {
+						has_trait = impatient
+						add = 200
+					}
+					modifier = {
+						has_trait = wrathful
+						add = 200
+					}
+					modifier = {
+						has_trait = honest
+						add = 200
+					}
+					modifier = {
+						has_trait = loyal
+						add = 200
+					}
+					modifier = {
+						has_trait = fickle
+						add = 200
+					}					
+					modifier = {
+						intrigue < 2
+						
+						add = 200
+					}			
+					modifier = {
+						intrigue < 4
+						
+						add = 200
+					}					
+					modifier = {
+						intrigue < 6
+						
+						add = 200
+					}
+					modifier = {
+						intrigue < 8
+						
+						add = 200
+					}				
+					modifier = {
+						intrigue < 12
+						
+						add = 200
+					}				
+
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_nomads.02.toast4
+					}
+					
+					add_prestige = -150
+					
+					switch = {
+						trigger = has_character_flag
+						
+						darkages_1 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.08
+									}
+								}
+
+							}			
+						}
+						
+						darkages_2 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.11
+									}
+								}
+
+							}			
+						}
+
+						darkages_3 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.14
+									}
+								}
+
+							}			
+						}
+
+						darkages_4 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.17
+									}
+								}
+
+							}			
+						}
+
+						darkages_5 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.21
+									}
+								}
+
+							}			
+						}
+
+						darkages_6 = {
+							domicile = {
+							
+								change_herd = {
+									value = herd
+								
+									multiply = {
+										value = -0.26
+									}
+								}
+
+							}			
+						}			
+						
+					}				
+					
+				}
+				
+			}
+		
+		}		
+		
+		
+		
+	}
+
+	after = {
+		remove_character_flag = darkages_1
+		remove_character_flag = darkages_2
+		remove_character_flag = darkages_3
+		remove_character_flag = darkages_4
+		remove_character_flag = darkages_5
+		remove_character_flag = darkages_6
+	}	
+	
+}

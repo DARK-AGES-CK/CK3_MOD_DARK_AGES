@@ -1,0 +1,327 @@
+﻿namespace = darkages_border_raids
+
+#FAILURE
+
+darkages_border_raids.01 = {	# FAILURE - CALLED FROM DECISION
+	type = character_event
+	title = darkages_border_raids.01.t
+	desc = darkages_border_raids.01.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	
+	trigger = {
+	
+
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		root = { save_scope_as = raider }
+
+	}
+	
+	option = {
+		name = darkages_border_raids.01.opta
+
+		add_prestige = { -25 -50 }
+		add_piety = { -10 -35 }
+		
+		random_neighboring_top_liege_realm_owner = {
+			limit = {
+				NOR = { 
+					is_allied_to = root 
+					is_vassal_of = root 
+				}
+
+				NOT = { has_character_flag = darkages_br_grace }
+			}
+			
+			if = {
+				limit = { is_ai = no }
+				
+				add_character_flag = {
+					flag = darkages_br_grace
+					years = 10
+				}
+			}
+			
+			hidden_effect = {
+				trigger_event = darkages_border_raids.03
+			}
+
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_irritated
+			}
+			
+		}
+		
+	}	
+	
+}
+
+darkages_border_raids.02 = {	#SUCCESS - CALLED FROM DECISION
+	type = character_event
+	title = darkages_border_raids.02.t
+	desc = darkages_border_raids.02.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		root = { save_scope_as = raider }
+
+	}
+	
+	option = {
+		name = darkages_border_raids.02.opta
+		
+		add_gold = { 15 40 }
+		add_prestige = { 25 50 }
+		add_piety = { -10 -35 }
+		
+		random_neighboring_top_liege_realm_owner = {
+			limit = {
+				NOR = { 
+					is_allied_to = root 
+					is_vassal_of = root 
+				}
+
+				NOT = { has_character_flag = darkages_br_grace }
+				
+			}
+
+			if = {
+				limit = { is_ai = no }
+				
+				add_character_flag = {
+					flag = darkages_br_grace
+					years = 10
+				}
+			}
+			
+			hidden_effect = {
+				trigger_event = darkages_border_raids.04
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_irritated
+			}
+			
+		}
+		
+	}	
+	
+}
+
+#WARNING OF FAILED RAID
+
+darkages_border_raids.03 = {	
+	type = character_event
+	title = darkages_border_raids.03.t
+	desc = darkages_border_raids.03.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+
+	}
+	
+	option = {
+		name = darkages_border_raids.03.opta
+
+		add_prestige = { 10 25 }
+	}	
+	
+}
+
+
+#WARNING OF SUCCESSFUL RAID
+
+darkages_border_raids.04 = {	
+	type = character_event
+	title = darkages_border_raids.04.t
+	desc = darkages_border_raids.04.desc
+	
+	theme = martial_strategy_focus
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	
+	trigger = {
+	
+
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+
+	}
+	
+	option = {
+		name = darkages_border_raids.04.opta
+
+		add_prestige = { -10 -25 }
+	}	
+	
+}
+
+
+###############################################
+#
+#	MARSHAL WARNS PLAYER HE CAN PLAN BORDER RAIDS
+#
+###############################################
+
+
+darkages_border_raids.05 = {	
+	type = character_event
+	title = darkages_border_raids.05.t
+	desc = darkages_border_raids.05.desc
+	
+	theme = martial_strategy_focus
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:darkages_mars
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes		
+	
+		NOR = {	
+			has_character_flag = darkages_border_raids_warning_1
+			has_global_variable = darkages_border_raids_warnings_dismissed
+		}
+		
+		root.culture = { 
+			NOT = { has_cultural_era_or_later = culture_era_early_medieval } 
+		}
+		
+		highest_held_title_tier = tier_county
+		
+		any_neighboring_top_liege_realm_owner = {
+			NOR = { 
+				is_allied_to = root 
+				is_vassal_of = root 
+			}
+			count > 0
+		}
+
+		exists = cp:councillor_marshal
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_marshal = {
+			save_scope_as = darkages_mars
+		}		
+		
+		add_character_flag = {
+			flag = darkages_border_raids_warning_1
+			days = 3650
+		}
+
+	}
+	
+	option = {
+		name = darkages_border_raids.05.opta
+		custom_tooltip = darkages_border_raids.05.tt1
+
+		
+	}	
+	
+	option = {
+		name = darkages_border_raids.05.optb
+		custom_tooltip = darkages_border_raids.05.tt2
+		
+		set_global_variable = { name = darkages_border_raids_warnings_dismissed value = yes }
+	}	
+	
+}

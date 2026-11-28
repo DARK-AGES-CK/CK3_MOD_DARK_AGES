@@ -1,0 +1,83 @@
+namespace = darkages_benefits
+
+#################################
+#
+#	GIVE GOLD TO VASSALS OF SPECIAL GOVS
+#
+#################################
+
+darkages_benefits.01 = {
+	type = character_event
+	title = darkages_benefits.01.t
+	desc = darkages_benefits.01.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:darkages_topliege
+		animation = personality_honorable
+	}
+	
+	trigger = {
+	
+		is_landed = yes
+	
+		OR = {
+			has_government = celestial_government
+			has_government = administrative_government
+			has_government = meritocratic_government
+			has_government = mandala_government
+		}
+		
+		is_independent_ruler = no
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		top_liege = {
+			save_scope_as = darkages_topliege
+		}		
+	}
+
+	option = {
+		name = darkages_benefits.01.opta
+		if = {
+			limit = {
+				has_government = celestial_government
+			}
+			custom_tooltip = darkages_benefits.01.tt1
+		}
+		else_if = {
+			limit = {
+				has_government = administrative_government
+			}
+			custom_tooltip = darkages_benefits.01.tt2
+		}
+		else_if = {
+			limit = {
+				has_government = meritocratic_government
+			}
+			custom_tooltip = darkages_benefits.01.tt3
+		}
+		else = {
+			custom_tooltip = darkages_benefits.01.tt4
+		}
+		
+		
+		add_gold = { 60 90 }
+		
+	}	
+
+}

@@ -1,0 +1,4764 @@
+﻿darkages_train_knights_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_decision_train_knights.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 21
+	
+	desc = train_knights_decision_desc
+	selection_tooltip = train_knights_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 48
+		duchy = 48
+		kingdom = 48
+		empire = 48
+		hegemony = 48
+	}	
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_landed_or_landless_administrative = yes		
+	}
+
+	cooldown = { days = 3650 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		gold >= 250
+	}
+
+	effect = {
+		
+		remove_short_term_gold = 250
+		
+		trigger_event = {
+			id = darkages_train_knights.01
+			days = { 270 455 }
+		}
+		custom_tooltip = train_knights_decision_tt
+
+	}
+	
+	ai_potential = {
+		highest_held_title_tier > tier_barony
+		is_landed = yes
+		gold > 400
+		is_at_war = no
+	}
+
+	ai_will_do = {
+		base = 50
+	}
+}
+
+
+darkages_train_combat_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_decision_duel.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 9
+
+	desc = darkages_train_combat_decision_desc
+	selection_tooltip = darkages_train_combat_decision_tooltip
+	
+	#decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 36
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}	
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		NOT = { has_character_flag = da_trained_combat }
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		prowess < 15		
+		age >= 6
+		age < 40
+		gold >= 75
+	}
+
+	effect = {
+
+		custom_tooltip = darkages_train_combat_decision_tt
+		
+		remove_short_term_gold = 75
+		add_character_flag = da_trained_combat
+		
+		trigger_event = {
+			id = darkages_train_combat.01
+			days = { 700 760 }
+		}
+
+		if = {
+			limit = {
+				has_trait = lifestyle_blademaster
+			}
+			
+			random = {
+				chance = 25
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 10
+				}
+			}			
+		
+		}
+
+
+		if = {
+			limit = {
+				prowess >= 12
+				NOT = { has_trait = lifestyle_blademaster }
+			}
+			
+			random = {
+				chance = 25
+				add_trait = lifestyle_blademaster
+			}
+			
+		}
+
+	}
+	
+	ai_potential = {
+		is_landed = yes
+		gold > 399
+		is_at_war = no
+	}
+
+	ai_will_do = {
+		base = 30
+		
+		modifier = {
+			martial >= 12
+			add = 20
+		}
+		modifier = {
+			martial >= 21
+			add = 30
+		}		
+	}
+	
+}
+
+
+darkages_forge_heir_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}	
+	
+	decision_group_type = darkages
+	sort_order = 85
+
+	desc = darkages_forge_heir_decision_desc
+	selection_tooltip = darkages_forge_heir_decision_tooltip
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}	
+
+	is_shown = {
+		
+		highest_held_title_tier > tier_barony
+		
+		any_child = {
+			is_male = yes
+			is_alive = yes
+			count < 1
+		}
+		
+		NOT = { has_character_flag = darkages_forge_heir_active }
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes		
+
+	}
+
+	is_valid_showing_failures_only = {
+
+		custom_description = {
+
+			text = darkages_decision_forgeheir_1
+		
+			OR = {
+				age > 39
+				has_trait = infertile
+			}
+		}
+
+		custom_description = {
+
+			text = darkages_decision_forgeheir_2
+		
+			OR = {
+				AND = {
+					highest_held_title_tier = tier_county
+					gold >= 75
+				}
+				AND = {
+					highest_held_title_tier = tier_duchy
+					gold >= 125
+				}
+				AND = {
+					highest_held_title_tier = tier_kingdom
+					gold >= 250
+				}
+				AND = {
+					highest_held_title_tier >= tier_empire
+					gold >= 500
+				}
+			}
+		}
+		
+	}
+
+	effect = {
+		
+		custom_tooltip = darkages_forge_heir_decision_tt		
+		
+		if = {
+			limit = { is_ai = no }
+			
+			if = {
+				limit = { highest_held_title_tier = tier_county }
+				remove_short_term_gold = 75
+			}
+			if = {
+				limit = { highest_held_title_tier = tier_duchy }
+				remove_short_term_gold = 125
+			}
+			if = {
+				limit = { highest_held_title_tier = tier_kingdom }
+				remove_short_term_gold = 250
+			}			
+			if = {
+				limit = { highest_held_title_tier >= tier_empire }
+				remove_short_term_gold = 500
+			}			
+		}
+		
+		
+		if = {
+			limit = {
+				NOT = { has_trait = honest }
+			}
+
+			if = {
+				limit = { 
+					NOR = {
+						has_trait = deceitful
+						has_trait = sadistic
+						has_trait = vengeful
+						has_trait = callous
+						has_trait = schemer
+					}
+				}
+				add_stress = 25
+			}
+		}
+		else = {
+			add_stress = 75
+		}
+
+		add_character_flag = darkages_forge_heir_active
+		
+		trigger_event = {
+			id = darkages_forge_heir.01
+		}
+		
+
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 10
+		
+		modifier = {
+			add = -75
+			has_trait = content
+		}
+		
+		modifier = {
+			factor = 0.05
+			has_trait = honest
+		}
+		
+		modifier = {
+			add = -50
+			has_trait = lazy
+		}		
+
+		modifier = {
+			add = -25
+			has_trait = humble
+		}
+		
+		modifier = {
+			add = -25
+			has_trait = forgiving
+		}	
+
+		modifier = {
+			add = -25
+			has_trait = just
+		}		
+		
+		modifier = {
+			add = 75
+			has_trait = deceitful
+		}		
+		
+		modifier = {
+			add = 25
+			has_trait = ambitious
+		}	
+
+		modifier = {
+			add = 25
+			has_trait = callous
+		}	
+
+		modifier = {
+			add = 25
+			has_trait = diligent
+		}
+
+		modifier = {
+			add = 25
+			has_trait = arbitrary
+		}		
+		
+	}
+	
+}
+
+
+
+darkages_enforce_a_purge_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_decision_purge.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 49
+
+	desc = darkages_enforce_a_purge_decision_desc
+	selection_tooltip = darkages_enforce_a_purge_decision_tooltip
+	
+	#decision_group_type = major
+
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}	
+	
+	cooldown = { days = 3650 }
+
+	is_shown = {
+		
+		is_landed_or_landless_administrative = yes
+		
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		highest_held_title_tier > tier_barony
+	}
+
+	is_valid_showing_failures_only = {
+	
+		NOR = {
+			has_trait = just
+			has_trait = generous
+			has_trait = compassionate
+			has_trait = forgiving
+		}
+	
+		gold >= 50
+	}
+
+	effect = {
+		
+		custom_tooltip = darkages_enforce_a_purge_decision_tt		
+		
+		if = {
+			limit = { is_ai = no }
+			remove_short_term_gold = 50
+		}
+		
+		add_dread = 50
+		
+		random = {
+			chance = 20
+			add_trait = lunatic_1
+		}
+		
+		if = {
+			limit = { 
+				NOR = {
+					has_trait = sadistic
+					has_trait = vengeful
+					has_trait = callous
+					has_trait = torturer
+					has_trait = wrathful
+					has_lifestyle = intrigue_lifestyle
+				}
+			}
+			add_stress = 50
+		}	
+		
+		hidden_effect = {
+		
+			random_list = {
+				50 = {
+					modifier = {
+						add = -10
+						has_trait = sadistic
+					}
+					modifier = {
+						add = -10
+						has_trait = callous
+					}					
+					modifier = {
+						add = -10
+						has_trait = wrathful
+					}					
+					modifier = {
+						add = -10
+						has_trait = vengeful
+					}
+					modifier = {
+						add = -10
+						has_trait = torturer
+					}
+
+					add_character_flag = {
+						flag = darkages_purge_saveroll
+						days = 1095					
+					}
+				}
+				50 = {
+					modifier = {
+						add = -10
+						has_trait = sadistic
+					}
+					modifier = {
+						add = -10
+						has_trait = callous
+					}					
+					modifier = {
+						add = -10
+						has_trait = wrathful
+					}					
+					modifier = {
+						add = -10
+						has_trait = vengeful
+					}
+					modifier = {
+						add = -10
+						has_trait = torturer
+					}
+					
+					add_character_flag = {
+						flag = darkages_purge_saveroll
+						days = 1460
+					}
+				}
+				50 = {
+					modifier = {
+						add = -10
+						has_trait = sadistic
+					}
+					modifier = {
+						add = -10
+						has_trait = callous
+					}					
+					modifier = {
+						add = -10
+						has_trait = wrathful
+					}					
+					modifier = {
+						add = -10
+						has_trait = vengeful
+					}
+					modifier = {
+						add = -10
+						has_trait = torturer
+					}
+					
+					add_character_flag = {
+						flag = darkages_purge_saveroll
+						days = 1825
+					}
+				}
+				40 = {
+					add_character_flag = {
+						flag = darkages_purge_saveroll
+						days = 2190
+					}
+				}
+				40 = {
+					add_character_flag = {
+						flag = darkages_purge_saveroll
+						days = 2555
+					}
+				}
+				40 = {
+					add_character_flag = {
+						flag = darkages_purge_saveroll
+						days = 2920
+					}
+				}
+				30 = {
+					modifier = {
+						add = 10
+						has_trait = sadistic
+					}
+					modifier = {
+						add = 10
+						has_trait = callous
+					}					
+					modifier = {
+						add = 10
+						has_trait = wrathful
+					}					
+					modifier = {
+						add = 10
+						has_trait = vengeful
+					}
+					modifier = {
+						add = 10
+						has_trait = torturer
+					}
+
+					add_character_flag = {
+						flag = darkages_purge_saveroll
+						days = 3285
+					}
+				}
+				30 = {
+					modifier = {
+						add = 10
+						has_trait = sadistic
+					}
+					modifier = {
+						add = 10
+						has_trait = callous
+					}					
+					modifier = {
+						add = 10
+						has_trait = wrathful
+					}					
+					modifier = {
+						add = 10
+						has_trait = vengeful
+					}
+					modifier = {
+						add = 10
+						has_trait = torturer
+					}
+					
+					add_character_flag = {
+						flag = darkages_purge_saveroll
+						days = 3650
+					}
+				}
+				
+			}
+		
+		
+			random_list = {
+				1 = {
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}				
+					
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}					
+				
+				}
+				
+				1 = {
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}				
+					
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}	
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}					
+				
+				}
+
+				1 = {
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}				
+					
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}	
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}	
+
+					trigger_event = {
+						id = darkages_purge.01
+						days = { 7 120 }
+					}					
+				
+				}				
+			
+			
+			}
+		
+		}
+
+		hidden_effect = {
+			every_courtier_or_guest = {
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_terrified
+				}
+			
+			}
+		}
+
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				NOT = {
+					has_county_modifier = darkages_opinion_county_purge
+				}
+			}
+			
+			change_county_control = 25
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_purge
+				years = 10
+			}			
+			
+		}		
+		
+		hidden_effect = {
+			random = {
+				chance = 30
+				modifier = {
+					has_trait = torturer
+					add = -5
+				}
+				modifier = {
+					dread >= 90
+					add = -5
+				}			
+				modifier = {
+					has_trait = trusting
+					add = 20
+				}			
+				modifier = {
+					has_trait = craven
+					add = 15
+				}
+				modifier = {
+					intrigue < 8
+					add = 5
+				}				
+				modifier = {
+					intrigue < 6
+					add = 5
+				}
+				modifier = {
+					intrigue < 4
+					add = 5
+				}				
+				modifier = {
+					intrigue < 2
+					add = 5
+				}			
+				
+				trigger_event = {
+					id = darkages_purge.02
+					days = { 121 225 }
+				}
+				
+			}
+		}
+		
+
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = -40
+		modifier = {
+			has_trait = paranoid
+			add = 70
+		}
+		modifier = {
+			has_trait = sadistic
+			add = 45
+		}
+		modifier = {
+			has_trait = vengeful
+			add = 45
+		}		
+		modifier = {
+			has_trait = callous
+			add = 45
+		}
+		modifier = {
+			has_trait = wrathful
+			add = 45
+		}
+		modifier = {
+			OR = {
+				has_trait = compassionate
+				has_trait = just
+				has_trait = temperate
+				has_trait = forgiving
+				has_trait = generous
+			}
+			factor = 0
+		}		
+		modifier = {
+			dread < 30
+			add = -55
+		}		
+		
+	}
+	
+}
+
+darkages_apply_harsh_rule_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_decision_harsh_rule.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 59
+
+	desc = darkages_apply_harsh_rule_decision_desc
+	selection_tooltip = darkages_apply_harsh_rule_decision_tooltip
+	
+	#decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}	
+	
+	cooldown = { years = 15 }	
+	
+	is_shown = {
+	
+		is_landed_or_landless_administrative = yes
+	
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		highest_held_title_tier > tier_barony
+		
+		NOT = { has_character_flag = darkages_harsh_rule_enacted }
+		
+	}
+
+	is_valid_showing_failures_only = {
+		gold >= 50
+	}
+
+	effect = {
+		
+		custom_tooltip = darkages_apply_harsh_rule_decision_tt		
+		
+		if = {
+			limit = { is_ai = no }
+			remove_short_term_gold = 50
+		}
+		
+		add_dread = 20
+		add_character_flag = darkages_harsh_rule_enacted
+		
+		add_character_flag = {
+			flag = darkages_harsh_rule_timer
+			days = 1825
+		}
+		
+		
+		stress_impact = {
+			generous = 20
+			forgiving = 15
+			compassionate = 25
+			temperate = 15
+		}
+		
+
+		hidden_effect = {
+			every_courtier_or_guest = {
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_wary
+				}
+			
+			}
+		}
+
+		every_held_county = {
+			
+			change_county_control = 5
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_harsh_rule
+			}			
+			
+		}		
+		
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 10
+		
+		modifier = {
+			has_trait = paranoid
+			add = 15
+		}
+		modifier = {
+			has_trait = sadistic
+			add = 20
+		}
+		modifier = {
+			has_trait = vengeful
+			add = 15
+		}		
+		modifier = {
+			has_trait = callous
+			add = 25
+		}
+		modifier = {
+			has_trait = wrathful
+			add = 10
+		}		
+		modifier = {
+			has_trait = just
+			add = -25
+		}	
+		modifier = {
+			has_trait = temperate
+			add = -15
+		}
+		modifier = {
+			has_trait = forgiving
+			add = -20
+		}		
+		modifier = {
+			has_trait = compassionate
+			add = -35
+		}
+		
+	}
+	
+}
+
+darkages_revoke_harsh_rule_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_decision_revoke_harsh_rule.dds"
+	}	
+	
+	decision_group_type = darkages
+	sort_order = 59
+
+	desc = darkages_revoke_harsh_rule_decision_desc
+	selection_tooltip = darkages_revoke_harsh_rule_decision_tooltip
+	
+	#decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}	
+	
+	cooldown = { years = 15 }	
+	
+	is_shown = {
+	
+		is_landed_or_landless_administrative = yes
+	
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		highest_held_title_tier > tier_barony
+		
+		has_character_flag = darkages_harsh_rule_enacted
+			
+		NOT = { has_character_flag = darkages_harsh_rule_timer }
+		
+	}
+
+	is_valid_showing_failures_only = {
+
+	}
+
+	effect = {
+		
+		custom_tooltip = darkages_revoke_harsh_rule_decision_tt		
+		
+		add_dread = -20
+		remove_character_flag = darkages_harsh_rule_enacted
+		
+		hidden_effect = {
+			every_courtier_or_guest = {
+				
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_wary
+				}
+			
+			}
+		}
+
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				has_county_modifier = darkages_opinion_county_harsh_rule
+			}
+			
+			change_county_control = -10
+			remove_county_modifier = darkages_opinion_county_harsh_rule
+		}		
+		
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 0
+		
+		modifier = {
+			has_trait = paranoid
+			add = -25
+		}
+		modifier = {
+			has_trait = sadistic
+			add = -30
+		}
+		modifier = {
+			has_trait = vengeful
+			add = -30
+		}		
+		modifier = {
+			has_trait = callous
+			add = -25
+		}
+		modifier = {
+			has_trait = wrathful
+			add = -30
+		}
+		modifier = {
+			has_trait = arbitrary
+			add = -25
+		}		
+		modifier = {
+			has_trait = just
+			add = 60
+		}	
+		modifier = {
+			has_trait = temperate
+			add = 25
+		}
+		modifier = {
+			has_trait = forgiving
+			add = 35
+		}		
+		modifier = {
+			has_trait = compassionate
+			add = 80
+		}
+		modifier = {
+			has_trait = calm
+			add = 20
+		}		
+		modifier = {
+			has_trait = patient
+			add = 20
+		}	
+
+	}
+	
+}
+
+darkages_establish_trade_route_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_decision_trade_route.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 59
+
+	desc = darkages_establish_trade_route_decision_desc
+	selection_tooltip = darkages_establish_trade_route_decision_tooltip
+	
+	#decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 96
+		duchy = 96
+		kingdom = 96
+		empire = 96
+		hegemony = 96
+	}
+	
+	cooldown = { years = 10 }	
+	
+	is_shown = {
+	
+		is_landed_or_landless_administrative = yes
+	
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		highest_held_title_tier > tier_barony
+		
+		NOR = { 
+			has_character_modifier = darkages_modifier_trade_route_1
+			has_character_modifier = darkages_modifier_trade_route_2
+			has_character_modifier = darkages_modifier_trade_route_3
+			has_character_modifier = darkages_modifier_trade_route_4
+			has_character_modifier = darkages_modifier_trade_route_5			
+		}
+		
+	}
+
+	is_valid_showing_failures_only = {
+		gold >= 125
+	}
+
+	effect = {
+		remove_short_term_gold = 125
+		
+		hidden_effect = {
+			
+			random_list = {
+			
+				50 = {
+					modifier = {
+						add = 20
+						stewardship < 8
+					}
+					modifier = {
+						add = 20
+						stewardship < 6
+					}
+					modifier = {
+						add = 20
+						stewardship < 4
+					}					
+					modifier = {
+						add = 20
+						stewardship < 2
+					}					
+					
+					trigger_event = {
+						id = darkages_establish_trade_route.01
+						days = { 80 225 }
+					}
+				
+				}
+				
+				30 = {
+					modifier = {
+						add = 20
+						has_education_stewardship_trigger = yes
+					}
+					
+					modifier = {
+						add = 30
+						stewardship >= 15
+					}
+					modifier = {
+						add = 50
+						stewardship >= 18
+					}			
+					modifier = {
+						add = 70
+						stewardship >= 21
+					}					
+
+
+					random_list = {
+					
+						1 = {
+							modifier = {
+								add = 4
+								stewardship < 12
+							}
+
+							trigger_event = {
+								id = darkages_establish_trade_route.02
+								days = { 80 225 }
+							}
+							
+						}
+
+						1 = {
+							modifier = {
+								add = 4
+								stewardship >= 12
+								stewardship < 15
+							}
+							
+							trigger_event = {
+								id = darkages_establish_trade_route.03
+								days = { 80 225 }
+							}
+						
+						}					
+					
+						1 = {
+							modifier = {
+								add = 4
+								stewardship >= 15
+								stewardship < 18
+							}
+							
+							trigger_event = {
+								id = darkages_establish_trade_route.04
+								days = { 80 225 }
+							}
+						
+						}					
+					
+					
+						1 = {
+							modifier = {
+								add = 4
+								stewardship >= 18
+								stewardship < 21
+							}
+							
+							trigger_event = {
+								id = darkages_establish_trade_route.05
+								days = { 80 225 }
+							}
+						
+						}					
+						
+						1 = {
+							modifier = {
+								add = 4
+								stewardship >= 21
+							}
+							
+							trigger_event = {
+								id = darkages_establish_trade_route.06
+								days = { 80 225 }
+							}
+						
+						}						
+					}
+					
+				}
+			
+			
+			}
+			
+		}
+
+		
+		
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 35
+		
+		modifier = {
+			has_trait = administrator
+			add = 50
+		}
+		modifier = {
+			gold > 749
+			add = 40
+		}		
+		modifier = {
+			has_education_stewardship_trigger = yes
+			add = 20
+		}
+		modifier = {
+			has_lifestyle = stewardship_lifestyle
+			add = 20
+		}		
+		modifier = {
+			stewardship >= 15
+			add = 25
+		}
+		modifier = {
+			stewardship >= 18
+			add = 25
+		}		
+		modifier = {
+			stewardship >= 21
+			add = 25
+		}		
+		modifier = {
+			stewardship < 8
+			factor = 0
+		}
+		modifier = {
+			is_at_war = yes
+			factor = 0
+		}
+		modifier = {
+			gold < 350
+			factor = 0
+		}		
+		
+	}
+	
+}
+
+darkages_increase_county_patrols_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_riders.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 20
+
+	desc = increase_county_patrols_decision_desc
+	selection_tooltip = increase_county_patrols_decision_tooltip
+	
+	#decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	is_shown = {
+		
+		any_held_title = {
+			count >= 2
+			tier = tier_county
+			county_control < 75
+			NOT = {
+				has_county_modifier = darkages_opinion_county_improve_control
+			}
+		}
+		
+		is_landed_or_landless_administrative = yes
+	}
+
+	cooldown = { days = 3650 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		
+		gold >= 50
+		
+	}
+
+	effect = {
+
+		custom_tooltip = increase_county_patrols_decision_tt
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = 25
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = 40
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = 75
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = 125
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = 175
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = 250
+		}		
+		
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				
+				NOT = { has_county_modifier = darkages_opinion_county_improve_control }
+			}
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_improve_control
+				years = 10
+			}
+		}
+		
+	}
+	
+	ai_potential = {
+		is_ai = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+
+darkages_finance_pirates_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_pirates.dds"
+	}	
+	
+	decision_group_type = darkages
+	sort_order = 21
+
+	desc = darkages_finance_pirates_decision_desc
+	selection_tooltip = darkages_finance_pirates_decision_tooltip
+	
+	#decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 96
+		duchy = 96
+		kingdom = 96
+		empire = 96
+		hegemony = 96
+	}	
+
+	is_shown = {
+	
+		is_landed_or_landless_administrative = yes
+	
+		highest_held_title_tier > tier_barony
+		
+		NOT = {
+			has_character_modifier = darkages_sanction_piracy
+		}
+		
+		any_held_county = {
+			any_county_province = {
+				 has_building_or_higher = common_tradeport_01		
+			}					
+		}
+	}
+
+	cooldown = { days = 3650 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		any_held_county = {
+			any_county_province = {
+				 has_building_or_higher = common_tradeport_01		
+			}					
+		}
+		
+		NOR = {
+			has_trait = just
+			has_trait = compassionate
+			has_trait = honest
+		}
+	
+		gold > 150
+	}
+
+	effect = {
+		custom_tooltip = darkages_finance_pirates_decision_tt1
+		
+		remove_short_term_gold = 150
+		
+		if = {
+			limit = {
+				NOR = {
+					has_trait = callous
+					has_trait = vengeful
+					has_trait = sadistic
+					has_trait = arbitrary
+				}
+			}
+			
+			add_stress = 20
+		}
+		
+		add_dread = 25
+		add_character_modifier = darkages_sanction_piracy
+		
+		hidden_effect = {
+		
+			every_vassal = {
+				limit = {
+					is_adult = yes
+					OR = {
+						has_trait = honest
+						has_trait = compassionate
+						has_trait = just
+					}
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_incensed
+				}					
+
+			}
+			
+			every_courtier_or_guest = {
+				limit = {
+					is_adult = yes
+					OR = {
+						has_trait = honest
+						has_trait = compassionate
+						has_trait = just
+					}
+				}	
+
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_incensed
+				}					
+				
+			}			
+			
+			add_character_flag = {
+				flag = darkages_piracy_sanctioned
+				days = 1095
+			}
+			
+		}
+		
+		add_character_flag = {
+			flag = darkages_piracy_nickname
+			days = 3650
+		}
+
+	}
+	
+	ai_potential = {
+		highest_held_title_tier > tier_barony
+		gold > 249
+		is_at_war = no
+	}
+
+	ai_will_do = {
+		base = 10
+		
+		modifier = {
+			add = 33
+			has_trait = greedy
+		}
+		
+		modifier = {
+			add = 33
+			has_trait = callous
+		}
+		
+		modifier = {
+			add = 25
+			has_trait = sadistic
+		}
+
+		modifier = {
+			add = 25
+			has_trait = arbitrary
+		}
+
+		modifier = {
+			add = -25
+			has_trait = content
+		}		
+		
+	}
+	
+}
+
+darkages_stop_finance_pirates_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_big_port.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 21
+
+	desc = darkages_stop_finance_pirates_decision_desc
+	selection_tooltip = darkages_stop_finance_pirates_decision_tooltip
+	
+	#decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 96
+		duchy = 96
+		kingdom = 96
+		empire = 96
+		hegemony = 96
+	}	
+
+	is_shown = {
+		has_character_modifier = darkages_sanction_piracy
+		is_landed_or_landless_administrative = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	}
+
+	effect = {
+		
+		remove_character_modifier = darkages_sanction_piracy
+
+
+		add_gold = 75
+		
+		hidden_effect = {
+		
+			every_held_title = {
+				limit = {
+					tier = tier_county
+				}
+				
+				remove_county_modifier = darkages_opinion_county_pressed
+			}		
+		}		
+
+	}
+	
+	ai_potential = {
+		is_at_war = no
+	}
+
+	ai_will_do = {
+		base = 10
+		
+		modifier = {
+			add = 25
+			has_trait = content
+		}
+		
+		modifier = {
+			add = 10
+			has_trait = generous
+		}
+
+		modifier = {
+			add = -5
+			gold < 200
+		}
+		
+		modifier = {
+			add = -4
+			gold < 300
+		}
+		modifier = {
+			add = 100
+			is_ruler = no
+		}
+		
+	}
+	
+}
+
+darkages_tax_break = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_taxes.dds"
+	}	
+	
+	decision_group_type = darkages
+	sort_order = 21
+
+	desc = tax_break_desc
+	selection_tooltip = tax_break_decision_tooltip
+	
+	#decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}	
+
+	is_shown = {
+	
+		is_landed_or_landless_administrative = yes
+	
+		highest_held_title_tier > tier_barony
+		
+		any_held_county = {
+			county_opinion < -15
+		}
+	}
+
+	cooldown = { years = 5 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	}
+
+	effect = {
+	
+		add_dread = -15
+	
+		root = { save_scope_as = owner }
+		
+		stress_impact = {
+			greedy = 30
+			arrogant = 15
+			callous = 15
+		}
+	
+		every_held_county = {
+			limit = {
+				county_opinion < -15
+			}
+			
+			add_county_modifier = {
+				modifier = darkages_county_tax_cut
+				years = 5
+			}
+
+			hidden_effect = {
+				scope:owner = {
+					if = {
+						limit = {
+							is_ai = yes
+						}
+						
+						add_gold = 50
+						
+					}
+				}
+			}
+			
+		}
+		
+	}
+	
+	ai_potential = {
+		is_landed = yes
+		is_at_war = no
+	}
+
+	ai_will_do = {
+		base = 10
+		
+		modifier = {
+			add = 25
+			has_trait = generous
+		}
+		modifier = {
+			add = 15
+			has_trait = compassionate
+		}		
+		modifier = {
+			factor = 0
+			has_trait = greedy
+		}		
+		
+		
+	}
+}
+
+darkages_assemble_estates = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_council.dds"
+	}	
+	
+	decision_group_type = darkages
+	sort_order = 100
+
+	desc = darkages_assemble_estates_desc
+	selection_tooltip = darkages_assemble_estates_decision_tooltip
+	
+	#decision_group_type = major
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}	
+
+	is_shown = {
+
+		highest_held_title_tier >= tier_duchy
+		any_held_county = {
+			count >= 1
+		}
+		NOT = { has_character_flag = darkages_recent_estates_turn_off_decision }
+
+	}
+
+	cooldown = { years = 10 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	}
+
+	effect = {
+	
+		if = {
+			limit = {
+				is_ai = no
+			}
+	
+			if = {
+				limit = {
+					primary_title.tier = tier_duchy
+				}
+				remove_short_term_gold = 125
+			}
+			
+			if = {
+				limit = {
+					primary_title.tier = tier_kingdom
+				}
+				remove_short_term_gold = 250
+			}
+			
+			if = {
+				limit = {
+					primary_title.tier >= tier_empire
+				}
+				remove_short_term_gold = 500
+			}	
+		}
+		
+		add_prestige = 50
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = 25
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = 50
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = 100
+					
+		}		
+
+		hidden_effect = {
+		
+			add_character_flag = {
+				flag = darkages_recent_estates
+				years = 10
+			}
+			
+			every_held_county = {
+				remove_county_modifier = darkages_county_despondent
+			}			
+		
+			random_list = {
+				130 = {	#SUCCESS
+					modifier = {
+						add = 35
+						diplomacy >= 12
+					}
+					modifier = {
+						add = 35
+						diplomacy >= 15
+					}
+					modifier = {
+						add = 35
+						diplomacy >= 18
+					}
+					modifier = {
+						add = 35
+						diplomacy >= 21
+					}
+					
+					modifier = {
+						add = 35
+						martial >= 12
+					}
+					modifier = {
+						add = 35
+						martial >= 15
+					}
+					modifier = {
+						add = 35
+						martial >= 18
+					}
+					modifier = {
+						add = 35
+						martial >= 21
+					}
+
+					modifier = {
+						add = 35
+						stewardship >= 12
+					}
+					modifier = {
+						add = 35
+						stewardship >= 15
+					}
+					modifier = {
+						add = 35
+						stewardship >= 18
+					}
+					modifier = {
+						add = 35
+						stewardship >= 21
+					}
+
+					modifier = {
+						add = 35
+						intrigue >= 12
+					}
+					modifier = {
+						add = 35
+						intrigue >= 15
+					}
+					modifier = {
+						add = 35
+						intrigue >= 18
+					}
+					modifier = {
+						add = 35
+						intrigue >= 21
+					}
+					
+					modifier = {
+						add = 35
+						learning >= 12
+					}
+					modifier = {
+						add = 35
+						learning >= 15
+					}
+					modifier = {
+						add = 35
+						learning >= 18
+					}
+					modifier = {
+						add = 35
+						learning >= 21
+					}	
+
+					trigger_event = {
+						id = darkages_estates_of_the_realm.02
+						days = { 90 120 }
+					}
+					
+				}
+				
+				200 = {	#DRAW
+					modifier = {
+						add = 35
+
+						diplomacy >= 8
+						diplomacy < 12
+					}
+					modifier = {
+						add = 35
+
+						martial >= 8
+						martial < 12
+					}	
+					modifier = {
+						add = 35
+
+						stewardship >= 8
+						stewardship < 12
+					}
+					modifier = {
+						add = 35
+
+						intrigue >= 8
+						intrigue < 12
+					}
+					modifier = {
+						add = 35
+
+						learning >= 8
+						learning < 12
+					}
+
+					trigger_event = {
+						id = darkages_estates_of_the_realm.03
+						days = { 90 120 }
+					}
+					
+				}
+				
+				100 = {	#FAILURE
+				
+					modifier = {
+						add = 25
+						diplomacy < 8
+					}
+					modifier = {
+						add = 25
+						diplomacy < 6
+					}
+					modifier = {
+						add = 25
+						diplomacy < 4
+					}
+					modifier = {
+						add = 25
+						diplomacy < 2
+					}
+					
+					modifier = {
+						add = 25
+						martial < 8
+					}
+					modifier = {
+						add = 25
+						martial < 6
+					}
+					modifier = {
+						add = 25
+						martial < 4
+					}
+					modifier = {
+						add = 25
+						martial < 2
+					}
+
+					modifier = {
+						add = 25
+						stewardship < 8
+					}
+					modifier = {
+						add = 25
+						stewardship < 6
+					}
+					modifier = {
+						add = 25
+						stewardship < 4
+					}
+					modifier = {
+						add = 25
+						stewardship < 2
+					}
+
+					modifier = {
+						add = 25
+						intrigue < 8
+					}
+					modifier = {
+						add = 25
+						intrigue < 6
+					}
+					modifier = {
+						add = 25
+						intrigue < 4
+					}
+					modifier = {
+						add = 25
+						intrigue < 2
+					}
+					
+					modifier = {
+						add = 25
+						learning < 8
+					}
+					modifier = {
+						add = 25
+						learning < 6
+					}
+					modifier = {
+						add = 25
+						learning < 4
+					}
+					modifier = {
+						add = 25
+						learning < 2
+					}	
+
+					trigger_event = {
+						id = darkages_estates_of_the_realm.04
+						days = { 90 120 }
+					}					
+				
+				}
+
+			}
+		}
+		
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 50
+		
+		modifier = {
+			add = 15
+			has_trait = just
+		}
+		modifier = {
+			add = 15
+			has_trait = diligent
+		}
+		modifier = {
+			add = 15
+			has_trait = gregarious
+		}
+		modifier = {
+			add = 15
+			has_trait = humble
+		}
+		
+		modifier = {
+			add = -15
+			has_trait = arbitrary
+		}		
+		modifier = {
+			add = -15
+			has_trait = lazy
+		}		
+		modifier = {
+			add = -15
+			has_trait = shy
+		}
+		modifier = {
+			add = -15
+			has_trait = arrogant
+		}		
+		
+	}
+}
+
+darkages_hire_character = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_recruit_character.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 65
+
+	desc = hire_character_desc
+	selection_tooltip = hire_character_decision_tooltip
+	
+	#decision_group_type = major
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}		
+
+	is_shown = {
+		is_ai = no
+		is_landed_or_landless_administrative = yes
+	}
+
+	cooldown = { days = 1095 }
+	
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	}
+
+	effect = {
+	
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			remove_short_term_gold = 10
+			add_prestige = -25
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			remove_short_term_gold = 25
+			add_prestige = -50
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			remove_short_term_gold = 50
+			add_prestige = -100
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			remove_short_term_gold = 100
+			add_prestige = -200
+					
+		}
+		
+		
+		hidden_effect = {
+			trigger_event = darkages_recruit_character.01
+		}
+	
+	}
+	
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+	
+}
+
+
+#########################################################################
+#
+#	REQUEST LOAN
+#
+#########################################################################
+
+
+darkages_loan_dec = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_taxes.dds"
+	}	
+	
+	decision_group_type = darkages
+	desc = darkages_loan_dec_desc
+	selection_tooltip = darkages_loan_dec_tt
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}		
+	
+	sort_order = 25
+	
+	cooldown = { days = 40 }
+	
+	is_shown = {
+	
+		is_landed_or_landless_administrative = yes
+	
+		is_ai = no
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		highest_held_title_tier >= tier_county
+		
+		NOR = {
+			has_character_modifier = darkages_loan_count
+			has_character_modifier = darkages_loan_duke
+			has_character_modifier = darkages_loan_king
+			has_character_modifier = darkages_loan_emperor
+		}
+
+
+	}
+
+	is_valid_showing_failures_only = {
+		stewardship >= 8		
+	}
+
+	effect = {
+		custom_tooltip = darkages_loan_dec_tt2
+
+		hidden_effect = {	
+			if = {
+				limit = {
+					highest_held_title_tier = tier_county
+				}
+				
+				trigger_event = {
+					id = darkages_loans.01
+					days = { 18 37 }
+				}
+				
+			}
+			
+			if = {
+				limit = {
+					highest_held_title_tier = tier_duchy
+				}
+				
+				trigger_event = {
+					id = darkages_loans.02
+					days = { 18 37 }
+				}
+				
+			}
+
+			if = {
+				limit = {
+					highest_held_title_tier = tier_kingdom
+				}
+				
+				trigger_event = {
+					id = darkages_loans.03
+					days = { 18 37 }
+				}
+				
+			}
+
+			if = {
+				limit = {
+					highest_held_title_tier >= tier_empire
+				}
+				
+				trigger_event = {
+					id = darkages_loans.04
+					days = { 18 37 }
+				}
+				
+			}			
+			
+		}
+			
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+
+darkages_repay_loan_dec = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_taxes.dds"
+	}
+
+	decision_group_type = darkages
+    desc = darkages_repay_loan_dec_desc
+	selection_tooltip = darkages_repay_loan_dec_tt
+	
+	#decision_group_type = major
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}		
+	
+	sort_order = 99
+
+    is_shown = {
+		is_ai = no
+		
+		OR = {
+			has_character_flag = darkages_loan_value_100
+			has_character_flag = darkages_loan_value_250
+			has_character_flag = darkages_loan_value_500
+			has_character_flag = darkages_loan_value_1000
+		}
+		
+	}
+
+	is_valid_showing_failures_only = {
+
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+	
+		OR = {
+			AND = {
+				has_character_flag = darkages_loan_value_100
+				gold > 124
+			}			
+			AND = {
+				has_character_flag = darkages_loan_value_250
+				gold > 311
+			}	
+			AND = {
+				has_character_flag = darkages_loan_value_500
+				gold > 649
+			}	
+			AND = {
+				has_character_flag = darkages_loan_value_1000
+				gold > 1249
+			}			
+		}		
+	}
+
+	effect = {
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_loan_value_100
+			}
+
+			remove_short_term_gold = 125
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_loan_value_250
+			}
+			
+			remove_short_term_gold = 312
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_loan_value_500
+			}
+			
+			remove_short_term_gold = 650
+			
+		}		
+
+		if = {
+			limit = {
+				has_character_flag = darkages_loan_value_1000
+			}
+			
+			remove_short_term_gold = 1250
+			
+		}
+		
+		hidden_effect = {
+			remove_character_modifier = darkages_loan_count
+			remove_character_modifier = darkages_loan_duke
+			remove_character_modifier = darkages_loan_king
+			remove_character_modifier = darkages_loan_emperor
+			
+			remove_character_flag = darkages_loan_value_1000
+			remove_character_flag = darkages_loan_value_500
+			remove_character_flag = darkages_loan_value_250
+			remove_character_flag = darkages_loan_value_100
+		}
+	
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+	
+}
+
+darkages_plan_border_raid = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_gloomy_village.dds"
+	}	
+
+	decision_group_type = darkages
+    desc = darkages_plan_border_raid_desc
+	selection_tooltip = darkages_plan_border_raid_tt
+	
+	#decision_group_type = major
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 10
+		duchy = 10
+		kingdom = 10
+		empire = 10
+		hegemony = 10
+	}		
+	
+	sort_order = 25
+
+	cooldown = { years = 5 }
+
+    is_shown = {
+	
+		is_landed_or_landless_administrative = yes
+	
+		root.culture = { 
+			NOT = { has_cultural_era_or_later = culture_era_early_medieval } 
+		}
+		
+		highest_held_title_tier = tier_county
+		
+		any_neighboring_top_liege_realm_owner = {
+			NOR = { 
+				is_allied_to = root 
+				is_vassal_of = root 
+			}
+			NOT = { has_character_flag = darkages_br_grace }
+			
+			count > 0
+		}
+		
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+
+		
+	}
+	
+	is_valid_showing_failures_only = {
+
+		
+		
+	}
+
+	effect = {
+
+		custom_tooltip = darkages_plan_border_raid_decision_tt
+		
+		add_legitimacy = -25
+		
+		hidden_effect = {
+		
+			random_list = {
+				50 = {	#FAILURE
+					modifier = {
+						add = 25
+						NOT = { martial = 8 }
+					}
+					modifier = {
+						add = 25
+						NOT = { martial = 6 }
+					}					
+					modifier = {
+						add = 25
+						NOT = { martial = 4 }
+					}					
+					modifier = {
+						add = 25
+						NOT = { martial = 2 }
+					}
+
+					trigger_event = {
+						id = darkages_border_raids.01
+						days = { 45 70 }
+					}
+					
+				}
+				
+				50 = {	#SUCCESS
+					modifier = {
+						add = 25
+						NOT = { martial = 12 }
+					}
+					modifier = {
+						add = 25
+						NOT = { martial = 15 }
+					}					
+					modifier = {
+						add = 25
+						NOT = { martial = 18 }
+					}					
+					modifier = {
+						add = 25
+						NOT = { martial = 21 }
+					}
+					modifier = {
+						add = 15
+						NOT = { intrigue = 12 }
+					}
+					modifier = {
+						add = 15
+						NOT = { intrigue = 15 }
+					}
+					modifier = {
+						add = 15
+						NOT = { intrigue = 15 }
+					}
+					modifier = {
+						add = 15
+						NOT = { intrigue = 15 }
+					}
+					modifier = {
+						add = 50
+						has_trait = reaver
+					}					
+					
+					trigger_event = {
+						id = darkages_border_raids.02
+						days = { 45 70 }
+					}
+					
+				}				
+				
+			}
+		
+		}
+	
+	}
+
+	ai_potential = {
+		OR = {
+			has_trait = reaver
+			has_trait = callous
+			has_trait = sadistic
+			has_trait = greedy
+		}
+			
+	}
+
+	ai_will_do = {
+		base = 30
+	}
+	
+}
+
+
+darkages_landless_upkeep_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_letter_and_book.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 99
+	
+	desc = landless_upkeep_decision_desc
+	selection_tooltip = landless_upkeep_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}		
+
+	is_shown = {
+		is_ai = no
+		is_landless_adventurer = yes
+		NOT = { has_game_rule = darkages_rule_landless_provisions_none }
+	}
+
+	#cooldown = { days = 3650 }
+
+	is_valid_showing_failures_only = {
+
+	}
+
+	effect = {
+		
+		trigger_event = darkages_landless_upkeep.06
+		
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+
+darkages_improve_education_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_study.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 35
+	
+	desc = improve_education_decision_desc
+	selection_tooltip = improve_education_decision_tooltip
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}		
+
+	is_shown = {
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		
+		highest_held_title_tier > tier_barony
+	
+		NOR = {
+			has_trait = education_diplomacy_5
+			has_trait = education_martial_5
+			has_trait = education_stewardship_5
+			has_trait = education_intrigue_5
+			has_trait = education_learning_5
+		}	
+
+		NOT = { has_character_flag = darkages_education_attempt }
+
+	}
+
+	cooldown = { years = 10 }
+
+	is_valid_showing_failures_only = {
+	
+		custom_description = {
+		
+			text = darkages_decision_higher_education_1
+		
+			OR = {
+				AND = {
+					OR = {
+						has_trait = education_diplomacy_1
+						has_trait = education_martial_1
+						has_trait = education_stewardship_1
+						has_trait = education_intrigue_1
+						has_trait = education_learning_1
+					}
+					gold >= 50
+				}
+				AND = {
+					OR = {
+						has_trait = education_diplomacy_2
+						has_trait = education_martial_2
+						has_trait = education_stewardship_2
+						has_trait = education_intrigue_2
+						has_trait = education_learning_2
+					}				
+					gold >= 100
+				}
+				AND = {
+					OR = {
+						has_trait = education_diplomacy_3
+						has_trait = education_martial_3
+						has_trait = education_stewardship_3
+						has_trait = education_intrigue_3
+						has_trait = education_learning_3
+					}				
+					gold >= 150
+				}
+				AND = {
+					OR = {
+						has_trait = education_diplomacy_4
+						has_trait = education_martial_4
+						has_trait = education_stewardship_4
+						has_trait = education_intrigue_4
+						has_trait = education_learning_4
+					}				
+					gold >= 200
+				}			
+				
+			}
+		}
+	}
+
+	effect = {
+
+		add_character_flag = darkages_education_attempt
+		
+		if = {
+			limit = { is_ai = no }
+			
+			stress_impact = {
+				lazy = 40
+				content = 25
+			}
+		}
+		
+		if = {
+			limit = {
+				OR = {
+					has_trait = education_diplomacy_1
+					has_trait = education_martial_1
+					has_trait = education_stewardship_1
+					has_trait = education_intrigue_1
+					has_trait = education_learning_1
+				}				
+			}
+			
+			remove_short_term_gold = 50
+			
+		}
+		
+		if = {
+			limit = {
+				OR = {
+					has_trait = education_diplomacy_2
+					has_trait = education_martial_2
+					has_trait = education_stewardship_2
+					has_trait = education_intrigue_2
+					has_trait = education_learning_2
+				}				
+			}
+			
+			remove_short_term_gold = 100
+			
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_trait = education_diplomacy_3
+					has_trait = education_martial_3
+					has_trait = education_stewardship_3
+					has_trait = education_intrigue_3
+					has_trait = education_learning_3
+				}				
+			}
+			
+			remove_short_term_gold = 150
+			
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_trait = education_diplomacy_4
+					has_trait = education_martial_4
+					has_trait = education_stewardship_4
+					has_trait = education_intrigue_4
+					has_trait = education_learning_4
+				}				
+			}
+			
+			remove_short_term_gold = 200
+			
+		}
+
+		hidden_effect = {
+		
+			random_list = {
+				1 = { 
+					trigger_event = { 
+						id = darkages_higher_education.01 
+						days = { 30 50 }
+					}
+					add_character_flag = darkages_a
+				}
+				1 = { 
+					trigger_event = { 
+						id = darkages_higher_education.02
+						days = { 60 80 }
+					}
+					add_character_flag = darkages_b
+				}
+				1 = { 
+					trigger_event = { 
+						id = darkages_higher_education.03
+						days = { 90 110 }
+					}
+					add_character_flag = darkages_c
+				}
+				1 = { 
+					trigger_event = { 
+						id = darkages_higher_education.04
+						days = { 120 140 }
+					}
+					add_character_flag = darkages_d
+				}
+				1 = { 
+					trigger_event = { 
+						id = darkages_higher_education.05
+						days = { 150 170 }
+					}
+					add_character_flag = darkages_e
+				}
+				6 = {
+				}
+			}
+			
+			random_list = {
+				1 = { 
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_a
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.01 
+						days = { 30 50 }
+					}
+					add_character_flag = darkages_a
+				}
+				1 = { 
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_b
+					}				
+				
+					trigger_event = { 
+						id = darkages_higher_education.02
+						days = { 60 80 }
+					}
+					add_character_flag = darkages_b
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_c
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.03
+						days = { 90 110 }
+					}
+					add_character_flag = darkages_c
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_d
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.04
+						days = { 120 140 }
+					}
+					add_character_flag = darkages_d
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_e
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.05
+						days = { 150 170 }
+					}
+					add_character_flag = darkages_e
+				}
+				6 = {
+				}
+			}
+
+			random_list = {
+				1 = { 
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_a
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.01 
+						days = { 30 50 }
+					}
+					add_character_flag = darkages_a
+				}
+				1 = { 
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_b
+					}				
+				
+					trigger_event = { 
+						id = darkages_higher_education.02
+						days = { 60 80 }
+					}
+					add_character_flag = darkages_b
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_c
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.03
+						days = { 90 110 }
+					}
+					add_character_flag = darkages_c
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_d
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.04
+						days = { 120 140 }
+					}
+					add_character_flag = darkages_d
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_e
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.05
+						days = { 150 170 }
+					}
+					add_character_flag = darkages_e
+				}
+				6 = {
+				}
+			}
+
+			random_list = {
+				1 = { 
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_a
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.01 
+						days = { 30 50 }
+					}
+					add_character_flag = darkages_a
+				}
+				1 = { 
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_b
+					}				
+				
+					trigger_event = { 
+						id = darkages_higher_education.02
+						days = { 60 80 }
+					}
+					add_character_flag = darkages_b
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_c
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.03
+						days = { 90 110 }
+					}
+					add_character_flag = darkages_c
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_d
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.04
+						days = { 120 140 }
+					}
+					add_character_flag = darkages_d
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_e
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.05
+						days = { 150 170 }
+					}
+					add_character_flag = darkages_e
+				}
+				6 = {
+				}
+			}
+
+			random_list = {
+				1 = { 
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_a
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.01 
+						days = { 30 50 }
+					}
+					add_character_flag = darkages_a
+				}
+				1 = { 
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_b
+					}				
+				
+					trigger_event = { 
+						id = darkages_higher_education.02
+						days = { 60 80 }
+					}
+					add_character_flag = darkages_b
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_c
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.03
+						days = { 90 110 }
+					}
+					add_character_flag = darkages_c
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_d
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.04
+						days = { 120 140 }
+					}
+					add_character_flag = darkages_d
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_character_flag = darkages_e
+					}
+					
+					trigger_event = { 
+						id = darkages_higher_education.05
+						days = { 150 170 }
+					}
+					add_character_flag = darkages_e
+				}
+				6 = {
+				}
+			}			
+
+			trigger_event = { 
+				id = darkages_higher_education.06
+				days = { 200 240 }
+			}
+		
+		}
+		
+		remove_character_flag = darkages_a
+		remove_character_flag = darkages_b
+		remove_character_flag = darkages_c
+		remove_character_flag = darkages_d
+		remove_character_flag = darkages_e
+		
+	}
+	
+	ai_potential = {
+		NOR = {
+			has_trait = lazy
+			has_trait = content
+		}
+		
+	}
+
+	ai_will_do = {
+		base = 5
+		
+		modifier = {
+			add = 15
+			has_trait = diligent
+		}
+		modifier = {
+			add = 15
+			has_trait = ambitious
+		}		
+		modifier = {
+			add = 5
+			has_trait = arrogant
+		}
+		modifier = {
+			add = 10
+			has_trait = eccentric
+		}
+		modifier = {
+			add = 15
+			has_trait = shrewd
+		}
+		
+	}
+	
+}
+
+darkages_increase_taxes_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_gloomy_village.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 66
+	
+	desc = darkages_increase_taxes_decision_desc
+	selection_tooltip = darkages_increase_taxes_decision_tooltip
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}	
+
+	is_shown = {
+		highest_held_title_tier < tier_kingdom
+		is_landless_adventurer = no
+		NOT = { has_character_flag = darkages_taxes_normal }
+		NOT = { has_character_modifier = darkages_raise_taxes }
+	}
+
+	cooldown = { days = 3650 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	}
+
+	effect = {
+		
+		add_character_modifier = {
+			modifier = darkages_raise_taxes
+		}
+		
+		add_dread = 20
+
+		stress_impact = {
+			generous = 25
+			temperate = 10
+			content = 5
+			honest = 10
+			compassionate = 25	
+		}
+
+		add_character_flag = {
+			flag = darkages_taxes_increased
+			years = 3
+		}
+
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 5
+		
+		modifier = {
+			add = 30
+			has_trait = greedy
+		}
+		modifier = {
+			add = 10
+			has_trait = sadistic
+		}
+		modifier = {
+			add = 10
+			has_trait = callous
+		}		
+		modifier = {
+			add = 5
+			has_trait = ambitious
+		}
+		modifier = {
+			add = 15
+			has_trait = arbitrary
+		}
+		modifier = {
+			add = -25
+			has_trait = compassionate
+		}
+		modifier = {
+			add = -25
+			has_trait = generous
+		}
+		modifier = {
+			add = -15
+			has_trait = just
+		}
+		modifier = {
+			add = -5
+			has_trait = content
+		}
+		modifier = {
+			add = -10
+			has_trait = temperate
+		}		
+		modifier = {
+			add = -5
+			has_trait = honest
+		}		
+	}
+	
+}
+
+darkages_normal_taxes_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_decision_revoke_harsh_rule.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 66
+	
+	desc = darkages_normal_taxes_decision_desc
+	selection_tooltip = darkages_normal_taxes_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	is_shown = {
+		has_character_modifier = darkages_raise_taxes
+		highest_held_title_tier < tier_kingdom
+		highest_held_title_tier > tier_barony
+		is_landless_adventurer = no
+		NOT = { has_character_flag = darkages_taxes_increased }
+	}
+
+	cooldown = { days = 3650 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	}
+
+	effect = {
+		
+		remove_character_modifier = darkages_raise_taxes
+		
+		add_dread = -10
+
+		stress_impact = {
+			greedy = 20
+			ambitious = 10
+			callous = 10
+		}
+
+		add_character_flag = {
+			flag = darkages_taxes_normal
+			years = 3
+		}
+
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 20
+		
+		modifier = {
+			add = 25
+			has_trait = compassionate
+		}
+		modifier = {
+			add = 25
+			has_trait = generous
+		}
+		modifier = {
+			add = 15
+			has_trait = just
+		}
+		
+	}
+	
+}
+
+darkages_corruption_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_corruption.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 60
+	
+	desc = darkages_corruption_decision_desc
+	selection_tooltip = darkages_corruption_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}	
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_landless_adventurer = no
+	}
+
+	cooldown = { days = 1825 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	}
+
+	effect = {
+		
+		stress_impact = {
+			just = 50
+			honest = 50
+			generous = 10
+			content = 10
+		}
+
+		hidden_effect = {
+		
+			every_vassal = {
+				limit = {
+					OR = {
+						has_trait = just
+						has_trait = honest
+					}
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_contempt
+				}
+				
+				add_character_flag = darkages_filter
+				
+			}
+			
+			every_vassal = {
+				limit = {
+					NOT = { has_character_flag = darkages_filter }
+					OR = {
+						has_trait = generous
+						has_trait = content
+					}
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_unimpressed
+				}
+				
+			}	
+
+			every_vassal = {
+				limit = {
+					has_character_flag = darkages_filter
+				}
+				
+				remove_character_flag = darkages_filter
+				
+			}			
+		
+			trigger_event = darkages_corruption.01 #multiplexer to all effects
+		}
+
+	}
+	
+	ai_potential = {
+	
+		NOR = {
+			has_trait = just
+			has_trait = honest
+		}
+
+	}
+
+	ai_will_do = {
+		base = 10
+		
+		modifier = {
+			factor = 0.25
+			has_trait = generous
+		}
+		modifier = {
+			factor = 0.25
+			has_trait = content
+		}
+		modifier = {
+			add = 10
+			has_trait = ambitious
+		}
+		modifier = {
+			add = 5
+			has_trait = callous
+		}
+		modifier = {
+			add = 15
+			has_trait = greedy
+		}
+		modifier = {
+			add = 10
+			has_trait = arbitrary
+		}
+		modifier = {
+			add = 5
+			has_trait = cynical
+		}
+		modifier = {
+			add = 20
+			has_trait = deceitful
+		}	
+		
+	}
+	
+}
+
+
+darkages_seize_land_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_seize_land.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 25
+	
+	desc = darkages_seize_land_decision_desc
+	selection_tooltip = darkages_seize_land_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_landless_adventurer = no
+	}
+
+	cooldown = { days = 3650 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		
+		piety > 0
+	}
+
+	effect = {
+		
+		if = {
+			limit = { highest_held_title_tier = tier_county }
+			add_gold = { 50 100 }
+		}
+		if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			add_gold = { 75 125 }
+		}
+		if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			add_gold = { 100 150 }
+		}
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			add_gold = { 125 175 }
+		}
+
+		if = {
+			limit = { 
+				is_ai = no 
+			}
+
+			stress_impact = {
+				zealous = 50
+				just = 30
+				honest = 25
+				generous = 20
+			}
+			
+			add_piety = { -250 -500 }
+			
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_land_seized
+			years = 10
+		}
+
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 10
+		
+		modifier = {
+			add = 20
+			has_trait = deceitful
+		}
+		modifier = {
+			add = 15
+			has_trait = arbitrary
+		}
+		modifier = {
+			add = 15
+			has_trait = cynical
+		}
+		modifier = {
+			add = 10
+			has_trait = greedy
+		}		
+		modifier = {
+			add = -25
+			has_trait = zealous
+		}
+		modifier = {
+			add = -15
+			has_trait = just
+		}		
+		modifier = {
+			add = -10
+			has_trait = honest
+		}		
+		modifier = {
+			add = -10
+			has_trait = generous
+		}		
+		
+		
+	}
+	
+}
+
+
+darkages_special_contribution_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_taxes.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 50
+	
+	desc = darkages_special_contribution_decision_desc
+	selection_tooltip = darkages_special_contribution_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_landless_adventurer = no
+	}
+
+	cooldown = { years = 10 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+
+		prestige >= 250
+
+	}
+
+	effect = {
+		
+		add_prestige = -200
+		
+		hidden_effect = {
+			trigger_event = {
+				id = darkages_special_contribution.01
+				days = { 15 60 }
+			}
+		}
+
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 20
+		
+		modifier = {
+			add = 20
+			has_trait = arbitrary
+		}
+		modifier = {
+			add = 10
+			has_trait = callous
+		}		
+		modifier = {
+			add = -15
+			has_trait = compassionate
+		}		
+		modifier = {
+			add = 10
+			has_trait = cynical
+		}
+		modifier = {
+			add = 35
+			has_trait = greedy
+		}		
+		modifier = {
+			add = -15
+			has_trait = just
+		}		
+		modifier = {
+			add = -20
+			has_trait = generous
+		}		
+		
+		
+	}
+	
+}
+
+
+darkages_improve_life_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_decision_revoke_harsh_rule.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 60
+	
+	desc = darkages_improve_life_decision_desc
+	selection_tooltip = darkages_improve_life_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_landless_adventurer = no
+	}
+
+	cooldown = { days = 1825 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		
+		custom_description = {
+
+			text = darkages_decision_cd_noharsh_nopurge
+		
+			NOT = {
+				any_held_county = {
+					
+					OR = {
+						has_county_modifier = darkages_opinion_county_harsh_rule
+						has_county_modifier = darkages_opinion_county_purge
+					}
+					
+				}
+			}
+		}
+
+		custom_description = {
+
+			text = darkages_decision_cd_nogold_1
+			
+			OR = {
+				AND = {
+					highest_held_title_tier = tier_county
+					gold >= 50
+				}
+				AND = {
+					highest_held_title_tier = tier_duchy
+					gold >= 100
+				}
+				AND = {
+					highest_held_title_tier = tier_kingdom
+					gold >= 200
+				}
+				AND = {
+					highest_held_title_tier >= tier_empire
+					gold >= 300
+				}			
+			}
+		}
+
+	}
+
+	effect = {
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_county
+			}
+			
+			remove_short_term_gold = 50
+		}
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+			}
+			
+			remove_short_term_gold = 100
+		}
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+			}
+			
+			remove_short_term_gold = 200
+		}
+		
+		if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+			}
+			
+			remove_short_term_gold = 300
+		}
+
+		add_prestige = -100
+		add_piety = 50
+		
+		add_dread = -20
+		
+		stress_impact = {
+			callous = 25
+			sadistic = 25
+			vengeful = 15
+			greedy = 15
+			arrogant = 20
+		}
+		
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = callous
+					has_trait = sadistic
+					has_trait = arrogant
+				}
+				
+				NOR = {
+					has_trait = compassionate
+					has_trait = just
+					has_trait = zealous
+				}				
+				
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+			
+		}
+		
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = compassionate
+					has_trait = just
+					has_trait = zealous
+				}
+				
+				NOR = {
+					has_trait = callous
+					has_trait = sadistic
+					has_trait = arrogant
+				}
+				
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_impressed
+			}
+			
+		}		
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_improve_life
+				years = 5
+			}
+		}
+
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 5
+		
+		modifier = {
+			add = 25
+			has_trait = compassionate
+		}
+		
+		modifier = {
+			add = 15
+			has_trait = zealous
+		}
+
+		modifier = {
+			add = 10
+			has_trait = just
+		}		
+		
+		modifier = {
+			add = -25
+			has_trait = callous
+		}
+		
+		modifier = {
+			add = -15
+			has_trait = sadistic
+		}
+
+		modifier = {
+			add = -10
+			has_trait = vengeful
+		}	
+		
+	}
+	
+}
+
+
+
+darkages_improve_commander_traits_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_decision_train_knights.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 75
+	
+	desc = darkages_improve_commander_traits_decision_desc
+	selection_tooltip = darkages_improve_commander_traits_decision_tooltip
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 84
+		duchy = 84
+		kingdom = 84
+		empire = 84
+		hegemony = 84
+	}	
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_landless_adventurer = no
+	}
+
+	cooldown = { years = 7 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+
+		custom_description = {
+
+			text = darkages_decision_commander_traits_cost
+
+			OR = {
+				AND = {
+					highest_held_title_tier = tier_county
+					is_ai = no
+					gold >= 75
+				}
+				AND = {
+					highest_held_title_tier = tier_duchy
+					is_ai = no
+					gold >= 125
+				}
+				AND = {
+					highest_held_title_tier = tier_kingdom
+					is_ai = no
+					gold >= 200
+				}
+				AND = {
+					highest_held_title_tier >= tier_empire
+					is_ai = no
+					gold >= 300
+				}
+				AND = {
+					highest_held_title_tier = tier_county
+					is_ai = yes
+					gold >= 25
+				}
+				AND = {
+					highest_held_title_tier = tier_duchy
+					is_ai = yes
+					gold >= 75
+				}
+				AND = {
+					highest_held_title_tier = tier_kingdom
+					is_ai = yes
+					gold >= 125
+				}
+				AND = {
+					highest_held_title_tier >= tier_empire
+					is_ai = yes
+					gold >= 175
+				}			
+			}
+		}
+
+	}
+
+	effect = {
+		
+		if = {
+			limit = { is_ai = no }
+		
+			if = {
+				limit = {
+					highest_held_title_tier = tier_county
+				}
+				
+				remove_short_term_gold = 75
+			}
+			
+			if = {
+				limit = {
+					highest_held_title_tier = tier_duchy
+				}
+				
+				remove_short_term_gold = 125
+			}
+			
+			if = {
+				limit = {
+					highest_held_title_tier = tier_kingdom
+				}
+				
+				remove_short_term_gold = 200
+			}
+			
+			if = {
+				limit = {
+					highest_held_title_tier >= tier_empire
+				}
+				
+				remove_short_term_gold = 300
+			}
+		
+		}
+		
+
+		
+		hidden_effect = {
+		
+			if = {
+				limit = {
+					number_of_commander_traits > 0
+				}
+				
+				random_list = {
+					500 = { #Success
+						modifier = {
+							add = 200
+							has_education_martial_trigger = yes
+						}
+						modifier = {
+							add = 150
+							learning >= 12
+						}
+						modifier = {
+							add = 150
+							learning >= 15
+						}				
+						modifier = {
+							add = 200
+							learning >= 18
+						}
+						modifier = {
+							add = 250
+							learning >= 21
+						}
+
+						trigger_event = {
+							id = darkages_commander_traits_xp.01
+							days = 90
+						}
+					
+					}
+					500 = { #Failure
+						modifier = {
+							add = 100
+							learning < 8
+						}
+						modifier = {
+							add = 150
+							learning < 6
+						}				
+						modifier = {
+							add = 200
+							learning < 4
+						}
+						modifier = {
+							add = 250
+							learning < 2
+						}
+
+						trigger_event = {
+							id = darkages_commander_traits_xp.02
+							days = 90
+						}
+						
+					}					
+				}
+			}	
+
+				
+			every_courtier = {
+
+				if = {
+					limit = {
+						number_of_commander_traits > 0
+					}
+					
+					random_list = {
+						500 = { #Success
+							modifier = {
+								add = 200
+								has_education_martial_trigger = yes
+							}
+							modifier = {
+								add = 150
+								learning >= 12
+							}
+							modifier = {
+								add = 150
+								learning >= 15
+							}				
+							modifier = {
+								add = 200
+								learning >= 18
+							}
+							modifier = {
+								add = 250
+								learning >= 21
+							}
+							
+							add_character_flag = darkages_v_filter
+
+							trigger_event = {
+								id = darkages_commander_traits_xp.01
+								days = 90
+							}
+						
+						}
+						500 = { #Failure
+							modifier = {
+								add = 100
+								learning < 8
+							}
+							modifier = {
+								add = 150
+								learning < 6
+							}				
+							modifier = {
+								add = 200
+								learning < 4
+							}
+							modifier = {
+								add = 250
+								learning < 2
+							}
+
+							add_character_flag = darkages_v_filter
+
+							trigger_event = {
+								id = darkages_commander_traits_xp.02
+								days = 90
+							}
+							
+						}					
+					}				
+				}
+			
+			}
+
+
+			every_vassal = {
+
+				if = {
+					limit = {
+						number_of_commander_traits > 0
+					}
+					
+					random_list = {
+						500 = { #Success
+							modifier = {
+								add = 200
+								has_education_martial_trigger = yes
+							}
+							modifier = {
+								add = 150
+								learning >= 12
+							}
+							modifier = {
+								add = 150
+								learning >= 15
+							}				
+							modifier = {
+								add = 200
+								learning >= 18
+							}
+							modifier = {
+								add = 250
+								learning >= 21
+							}
+							
+							add_character_flag = darkages_v_filter
+							
+							trigger_event = {
+								id = darkages_commander_traits_xp.01
+								days = 90
+							}
+						
+						}
+						500 = { #Failure
+							modifier = {
+								add = 100
+								learning < 8
+							}
+							modifier = {
+								add = 150
+								learning < 6
+							}				
+							modifier = {
+								add = 200
+								learning < 4
+							}
+							modifier = {
+								add = 250
+								learning < 2
+							}
+
+							add_character_flag = darkages_v_filter
+
+							trigger_event = {
+								id = darkages_commander_traits_xp.02
+								days = 90
+							}
+							
+						}					
+					}				
+				}
+			
+			}			
+			
+			
+		}	
+	
+
+	}
+	
+	ai_potential = {
+	
+	}
+
+	ai_will_do = {
+		base = 10
+		
+		modifier = {
+			add = 20
+			has_trait = brave
+		}
+		
+		modifier = {
+			add = 30
+			has_trait = ambitious
+		}
+
+		modifier = {
+			add = 40
+			has_trait = diligent
+		}		
+		
+		modifier = {
+			add = 50
+			has_education_martial_trigger = yes
+		}
+		
+		modifier = {
+			add = -25
+			has_trait = lazy
+			NOR = {
+				has_education_martial_trigger = yes
+				has_trait = diligent
+				has_trait = ambitious
+				has_trait = brave
+			}
+			
+		}
+		
+		modifier = {
+			add = -5
+			has_trait = lazy
+			OR = {
+				has_education_martial_trigger = yes
+				has_trait = diligent
+				has_trait = ambitious
+				has_trait = brave
+			}
+			
+		}
+
+		modifier = {
+			add = -20
+			has_trait = content
+			NOR = {
+				has_education_martial_trigger = yes
+				has_trait = diligent
+				has_trait = ambitious
+				has_trait = brave
+			}
+			
+		}
+		
+		modifier = {
+			add = -5
+			has_trait = content
+			OR = {
+				has_education_martial_trigger = yes
+				has_trait = diligent
+				has_trait = ambitious
+				has_trait = brave
+			}
+			
+		}
+
+		modifier = {
+			add = -15
+			has_trait = craven
+			NOR = {
+				has_education_martial_trigger = yes
+				has_trait = diligent
+				has_trait = ambitious
+				has_trait = brave
+			}
+			
+		}
+		
+		modifier = {
+			add = -5
+			has_trait = craven
+			OR = {
+				has_education_martial_trigger = yes
+				has_trait = diligent
+				has_trait = ambitious
+				has_trait = brave
+			}
+			
+		}		
+
+	}
+	
+}
+
+mod_inspire_mass_convert_subjects_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/music_player/ce2_mood_soundtrack_list.dds"
+	 }
+	 
+	desc = mod_inspire_mass_convert_subjects_decision_desc
+	decision_group_type = darkages
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}	
+	
+    is_shown = { 
+        OR = {
+            any_vassal = {
+                NOT = { vassal_contract_has_flag = religiously_protected }
+                root = {
+                    is_character_interaction_potentially_accepted = {
+                        recipient = prev
+                        interaction = inspire_conversion_interaction
+                    }
+                }
+            }
+            any_vassal_or_below = {
+                NOT = { vassal_contract_has_flag = religiously_protected }
+                exists = liege
+                NOT = {
+                    liege = root # filter for indirect vassals, so ones we are not the liege of
+                }
+                root = {
+                    is_character_interaction_potentially_accepted = {
+                        recipient = prev
+                        interaction = inspire_conversion_interaction
+                    }
+                }
+            }
+            any_courtier = {
+                root = {
+                    is_character_interaction_potentially_accepted = {
+                        recipient = prev
+                        interaction = inspire_conversion_interaction
+                    }
+                }
+            }
+            AND = {
+                exists = house
+                house = {
+                    any_house_member = {
+                        root = {
+                            is_character_interaction_potentially_accepted = {
+                                recipient = prev
+                                interaction = inspire_conversion_interaction
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+ 
+  widget = {
+		gui = "decision_view_widget_decision_option_list_controller"
+		controller = decision_option_list_controller
+ 
+		item = {
+			value = mod_inspire_convert_direct_vassals
+			localization = mod_inspire_convert_direct_vassals_loc
+			ai_chance = { value = 0 } # unused
+		}
+		item = {
+			value = mod_inspire_convert_indirect_vassals
+			localization = mod_inspire_convert_indirect_vassals_loc
+			ai_chance = { value = 0 } # unused
+		}
+		item = {
+			value = mod_inspire_convert_courtiers
+			localization = mod_inspire_convert_courtiers_loc
+			ai_chance = { value = 0 } # unused
+		}
+        item = {
+			value = mod_inspire_convert_house
+			localization = mod_inspire_convert_house_loc
+			ai_chance = { value = 0 } # unused
+		}
+ 
+	}
+ 
+ 
+	effect = {
+ 
+        if = {
+			limit = { scope:mod_inspire_convert_direct_vassals = yes }
+			every_vassal = { # direct vassals
+                limit = { NOT = { vassal_contract_has_flag = religiously_protected } }
+                if = {
+                    limit = {
+                        root = {
+                            is_character_interaction_potentially_accepted = {
+                                recipient = prev
+                                interaction = inspire_conversion_interaction
+                            }
+                        }
+                    }
+                    run_interaction = {
+                        interaction = inspire_conversion_interaction
+                        actor = root
+                        recipient = this
+                        # execute_threshold = decline # does what is written in on_accept, so everyone would accept this way
+                        send_threshold = decline # send the request and then AI will decide like normal 
+                    }
+                }
+            }
+		}
+		else_if = {
+			limit = { scope:mod_inspire_convert_indirect_vassals = yes }
+			every_vassal_or_below = { # all vassals
+                limit = { NOT = { vassal_contract_has_flag = religiously_protected } }
+                if = {
+                    limit = {
+                        exists = liege
+                        NOT = {
+                            liege = root # filter for indirect vassals, so ones we are not the liege of
+                        }
+                        root = {
+                            is_character_interaction_potentially_accepted = {
+                                recipient = prev
+                                interaction = inspire_conversion_interaction
+                            }
+                        }
+                    }
+                    run_interaction = {
+                        interaction = inspire_conversion_interaction
+                        actor = root
+                        recipient = this
+                        send_threshold = decline # send the request and then AI will decide like normal 
+                    }
+                }
+            }
+		}
+		else_if = {
+			limit = { scope:mod_inspire_convert_courtiers = yes }
+			every_courtier = {
+                if = {
+                    limit = {
+                        root = {
+                            is_character_interaction_potentially_accepted = {
+                                recipient = prev
+                                interaction = inspire_conversion_interaction
+                            }
+                        }
+                    }
+                    run_interaction = {
+                        interaction = inspire_conversion_interaction
+                        actor = root
+                        recipient = this
+                        send_threshold = decline # send the request and then AI will decide like normal 
+                    }
+                }
+            }
+		}
+        else_if = {
+			limit = { scope:mod_inspire_convert_house = yes }
+			if = {
+                limit = {
+                    exists = house
+                }
+                house = {
+                    every_house_member = {
+                        if = {
+                            limit = {
+                                root = {
+                                    is_character_interaction_potentially_accepted = {
+                                        recipient = prev
+                                        interaction = inspire_conversion_interaction
+                                    }
+                                }
+                            }
+                            run_interaction = {
+                                interaction = inspire_conversion_interaction
+                                actor = root
+                                recipient = this
+                                send_threshold = decline # send the request and then AI will decide like normal 
+                            }
+                        }
+                    }
+                }
+            }
+		}
+ 
+ 
+ 
+    }
+ 
+ 
+	ai_will_do = {
+		base = 0 #The AI should never do this!
+	}
+
+}
+
+darkages_seek_secondary_spouse_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/da_love.dds"
+	}
+	
+	decision_group_type = darkages
+	sort_order = 50
+	
+	desc = darkages_seek_secondary_spouse_decision_desc
+	selection_tooltip = darkages_seek_secondary_spouse_decision_tooltip
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}	
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_landless_adventurer = no
+		is_ai = no
+		
+		any_spouse = {
+			count > 0
+		}
+		
+		any_spouse = {
+			count < 4
+		}		
+
+		OR = {
+			culture = { has_cultural_tradition = tradition_polygamous }
+			faith = { has_doctrine = doctrine_polygamy }
+			allowed_concubines = yes
+		}		
+		
+	}
+
+	cooldown = { years = 5 }
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		
+		prestige >= 250
+
+	}
+
+	effect = {
+		
+		add_prestige = -100
+		
+		if = {
+			limit = { highest_held_title_tier = tier_county }
+			
+			remove_short_term_gold = 30
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			
+			remove_short_term_gold = 60		
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			
+			remove_short_term_gold = 100		
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			
+			remove_short_term_gold = 150
+		}
+		else = {
+			remove_short_term_gold = 200
+		}
+		
+		if = {
+			limit = {
+				is_male = yes
+			}
+		
+			hidden_effect = {
+				trigger_event = darkages_seek_secondary_spouse.01
+			}
+		}
+		else = {
+			hidden_effect = {
+				trigger_event = darkages_seek_secondary_spouse.02
+			}
+		}
+
+	}
+	
+	ai_potential = {
+
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+	
+}
+

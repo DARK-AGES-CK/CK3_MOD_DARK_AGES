@@ -1,0 +1,912 @@
+﻿namespace = darkages_higher_education
+
+###########################################
+#
+#	INVEST MONEY IN EXTRA RESOURCES
+#
+###########################################
+
+darkages_higher_education.01 = {
+	type = character_event
+	title = darkages_higher_education.01.t
+	desc = darkages_higher_education.01.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_higher_education.01.opta
+		ai_chance = {
+			base = 50
+		}
+		
+		
+		add_character_flag = darkages_education_1
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_county
+				is_ai = no
+			}
+			
+			remove_short_term_gold = 25
+		}
+		if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+				is_ai = no
+			}
+			
+			remove_short_term_gold = 75
+		}
+		if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+				is_ai = no
+			}
+			
+			remove_short_term_gold = 150
+		}		
+		if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+				is_ai = no
+			}
+			
+			remove_short_term_gold = 300
+		}		
+		
+	}	
+	
+	option = {
+		name = darkages_higher_education.01.optb
+		ai_chance = {
+			base = 50
+		}
+		
+		if = {
+			limit = { is_ai = no }
+
+			stress_impact = {
+				base = 10
+				
+				ambitious = 10
+				diligent = 5
+			}
+		
+		}
+		
+	}	
+	
+}
+
+
+
+###########################################
+#
+#	VASSALS FEELING NEGLECTED
+#
+###########################################
+
+darkages_higher_education.02 = {
+	type = character_event
+	title = darkages_higher_education.02.t
+	desc = darkages_higher_education.02.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_higher_education.02.opta
+		ai_chance = {
+			base = 50
+		}		
+		custom_tooltip = darkages_higher_education.02.tt1
+		
+		hidden_effect = {
+			every_vassal = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_irritated
+				}
+			}
+		}
+		
+		add_character_flag = darkages_education_2
+
+	}	
+	
+	option = {
+		name = darkages_higher_education.02.optb
+		ai_chance = {
+			base = 50
+		}		
+		custom_tooltip = darkages_higher_education.02.tt2
+		
+		if = {
+			limit = { is_ai = no }
+
+			stress_impact = {
+				base = 10
+				
+				ambitious = 10
+				diligent = 5
+			}
+		
+		}
+
+	}	
+	
+}
+
+###########################################
+#
+#	DOMAIN SUFFERS DUE TO RULER LACK OF FOCUS
+#
+###########################################
+
+
+darkages_higher_education.03 = {
+	type = character_event
+	title = darkages_higher_education.03.t
+	desc = darkages_higher_education.03.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_higher_education.03.opta
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_higher_education.03.tt1
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_neglect
+				years = 5
+			}
+			
+			change_county_control = -20
+		}
+		
+		add_character_flag = darkages_education_3
+		
+	}
+
+	option = {
+		name = darkages_higher_education.03.optb
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_higher_education.03.tt2
+
+		if = {
+			limit = { is_ai = no }
+
+			stress_impact = {
+				base = 10
+				
+				ambitious = 10
+				diligent = 5
+			}
+		
+		}		
+		
+	}	
+	
+}
+
+
+
+
+###########################################
+#
+#	SPOUSE MIGHT GIVE AN HELPING HAND
+#
+###########################################
+
+
+darkages_higher_education.04 = {
+	type = character_event
+	title = darkages_higher_education.04.t
+	desc = darkages_higher_education.04.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:darkages_spouse_he
+		animation = happiness
+	}	
+	
+	trigger = {
+		is_married = yes
+		
+		OR = {
+			primary_spouse = {
+				opinion = {
+					target = root
+					value > 49
+				}
+			}
+			
+			primary_spouse = {
+				has_relation_lover = root
+			}
+			
+			primary_spouse = {
+				has_relation_soulmate = root
+			}
+			
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		primary_spouse = {
+			save_scope_as = darkages_spouse_he
+		}
+		
+	}
+	
+	option = {
+		name = darkages_higher_education.04.opta
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_higher_education.04.tt1
+		
+		hidden_effect = {
+			every_councillor = {
+				limit = {
+					NOT = { has_council_position = councillor_spouse }
+				}
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_despirited
+				}
+			}
+		}
+		
+		add_character_flag = darkages_education_4
+		
+	}
+
+	option = {
+		name = darkages_higher_education.04.optb
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_higher_education.04.tt2
+
+		if = {
+			limit = { is_ai = no }
+
+			stress_impact = {
+				base = 10
+				
+				ambitious = 10
+				diligent = 5
+			}
+		
+		}		
+		
+	}	
+	
+}
+
+
+###########################################
+#
+#	FRIEND MIGHT GIVE AN HELPING HAND
+#
+###########################################
+
+
+darkages_higher_education.05 = {
+	type = character_event
+	title = darkages_higher_education.05.t
+	desc = darkages_higher_education.05.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:darkages_friend_he
+		animation = happiness
+	}	
+	
+	trigger = {
+		
+		OR = {
+			any_relation = {
+				type = friend
+				is_adult = yes
+				count > 0
+			}
+			
+			any_relation = {
+				type = best_friend
+				is_adult = yes
+				count > 0
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		if = {
+			limit = {
+				any_relation = {
+					type = best_friend
+					is_adult = yes
+					count > 0
+				}
+			}
+			
+			random_relation = {
+				type = best_friend
+				limit = {
+					is_adult = yes
+				}
+				
+				save_scope_as = darkages_friend_he
+			}
+		}
+		else = {
+			random_relation = {
+				type = friend
+				limit = {
+					is_adult = yes
+				}
+				
+				save_scope_as = darkages_friend_he
+			}		
+		}
+	
+	}
+	
+	option = {
+		name = darkages_higher_education.05.opta
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_higher_education.05.tt1
+		
+		random = {
+			chance = 35
+			
+			modifier = {
+				add = 10
+				has_trait = callous
+			}
+			modifier = {
+				add = 5
+				has_trait = sadistic
+			}			
+			modifier = {
+				add = 10
+				has_trait = wrathful
+			}			
+			modifier = {
+				add = 15
+				has_trait = vengeful
+			}			
+			modifier = {
+				add = 5
+				has_trait = arbitrary
+			}			
+			modifier = {
+				add = 5
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 5
+				has_trait = impatient
+			}
+			modifier = {
+				add = -5
+				has_trait = calm
+			}
+			modifier = {
+				add = -5
+				has_trait = patient
+			}
+			modifier = {
+				add = -5
+				has_trait = temperate
+			}			
+			modifier = {
+				add = -10
+				has_trait = compassionate
+			}
+			modifier = {
+				add = -5
+				has_trait = humble
+			}			
+
+			if = {
+				limit = {
+					any_relation = {
+						type = best_friend
+						is_adult = yes
+						count > 0
+					}
+				}
+				
+				remove_relation_best_friend = scope:darkages_friend_he
+			}
+			else = {
+				remove_relation_friend = scope:darkages_friend_he
+			}
+
+			add_prestige = { -25 -125 }
+			
+		}
+		
+		add_character_flag = darkages_education_5
+		
+	}
+
+	option = {
+		name = darkages_higher_education.05.optb
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_higher_education.05.tt2
+
+		if = {
+			limit = { is_ai = no }
+
+			stress_impact = {
+				base = 10
+				
+				ambitious = 10
+				diligent = 5
+			}
+		
+		}		
+		
+	}	
+	
+}
+
+
+###################################################
+#
+# EVENT THAT DECIDES EVERYTHING (AS THE PREVIOUS ONES CALLED FROM THE DECISION)
+#
+###################################################
+
+darkages_higher_education.06 = {
+	type = character_event
+	title = darkages_higher_education.06.t
+	desc = darkages_higher_education.06.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			1 = { add_character_flag = darkages_roll_1 }
+			1 = { add_character_flag = darkages_roll_2 }
+			1 = { add_character_flag = darkages_roll_3 }
+			1 = { add_character_flag = darkages_roll_4 }
+			1 = { add_character_flag = darkages_roll_5 }
+			1 = { add_character_flag = darkages_roll_6 }
+			1 = { add_character_flag = darkages_roll_7 }
+			1 = { add_character_flag = darkages_roll_8 }
+			1 = { add_character_flag = darkages_roll_9 }
+			1 = { add_character_flag = darkages_roll_10 }
+		}
+		
+	}
+	
+	option = {
+		name = darkages_higher_education.06.opta
+		custom_tooltip = darkages_higher_education.06.tt1
+		
+		random_list = {
+			
+			20 = {	#Success!
+				modifier = {
+					add = 1
+					has_character_flag = darkages_roll_1
+				}
+				modifier = {
+					add = 2
+					has_character_flag = darkages_roll_2
+				}
+				modifier = {
+					add = 3
+					has_character_flag = darkages_roll_3
+				}
+				modifier = {
+					add = 4
+					has_character_flag = darkages_roll_4
+				}
+				modifier = {
+					add = 5
+					has_character_flag = darkages_roll_5
+				}
+				modifier = {
+					add = 6
+					has_character_flag = darkages_roll_6
+				}
+				modifier = {
+					add = 7
+					has_character_flag = darkages_roll_7
+				}
+				modifier = {
+					add = 8
+					has_character_flag = darkages_roll_8
+				}
+				modifier = {
+					add = 9
+					has_character_flag = darkages_roll_9
+				}
+				modifier = {
+					add = 10
+					has_character_flag = darkages_roll_10
+				}					
+				modifier = {
+					add = 10
+					has_character_flag = darkages_education_1
+				}
+				modifier = {
+					add = 10
+					has_character_flag = darkages_education_2
+				}
+				modifier = {
+					add = 10
+					has_character_flag = darkages_education_3
+				}
+				modifier = {
+					add = 15
+					has_character_flag = darkages_education_4
+				}
+				modifier = {
+					add = 15
+					has_character_flag = darkages_education_5
+				}
+				modifier = {
+					add = 5
+					
+					OR = {
+						has_trait = shrewd
+						has_trait = diligent
+						has_trait = ambitious
+					}
+				}
+				modifier = {
+					add = -5
+					
+					OR = {
+						has_trait = dull
+						has_trait = lazy
+						has_trait = content
+					}					
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_higher_education_toast.06.toast1
+					}
+				}
+
+				switch = {
+					trigger = has_trait
+
+					education_diplomacy_1 = {
+						remove_trait = education_diplomacy_1
+						add_trait = education_diplomacy_2
+					}
+					education_diplomacy_2 = {
+						remove_trait = education_diplomacy_2
+						add_trait = education_diplomacy_3
+					}
+					education_diplomacy_3 = {
+						remove_trait = education_diplomacy_3
+						add_trait = education_diplomacy_4
+					}
+					education_diplomacy_4 = {
+						remove_trait = education_diplomacy_4
+						add_trait = education_diplomacy_5
+					}	
+
+					education_martial_1 = {
+						remove_trait = education_martial_1
+						add_trait = education_martial_2
+					}
+					education_martial_2 = {
+						remove_trait = education_martial_2
+						add_trait = education_martial_3
+					}
+					education_martial_3 = {
+						remove_trait = education_martial_3
+						add_trait = education_martial_4
+					}
+					education_martial_4 = {
+						remove_trait = education_martial_4
+						add_trait = education_martial_5
+					}
+					
+					education_stewardship_1 = {
+						remove_trait = education_stewardship_1
+						add_trait = education_stewardship_2
+					}
+					education_stewardship_2 = {
+						remove_trait = education_stewardship_2
+						add_trait = education_stewardship_3
+					}
+					education_stewardship_3 = {
+						remove_trait = education_stewardship_3
+						add_trait = education_stewardship_4
+					}
+					education_stewardship_4 = {
+						remove_trait = education_stewardship_4
+						add_trait = education_stewardship_5
+					}
+
+					education_intrigue_1 = {
+						remove_trait = education_intrigue_1
+						add_trait = education_intrigue_2
+					}
+					education_intrigue_2 = {
+						remove_trait = education_intrigue_2
+						add_trait = education_intrigue_3
+					}
+					education_intrigue_3 = {
+						remove_trait = education_intrigue_3
+						add_trait = education_intrigue_4
+					}
+					education_intrigue_4 = {
+						remove_trait = education_intrigue_4
+						add_trait = education_intrigue_5
+					}
+
+					education_learning_1 = {
+						remove_trait = education_learning_1
+						add_trait = education_learning_2
+					}
+					education_learning_2 = {
+						remove_trait = education_learning_2
+						add_trait = education_learning_3
+					}
+					education_learning_3 = {
+						remove_trait = education_learning_3
+						add_trait = education_learning_4
+					}
+					education_learning_4 = {
+						remove_trait = education_learning_4
+						add_trait = education_learning_5
+					}	
+
+				}
+
+			}
+			80 = {	#FAILURE...
+				modifier = {
+					add = -1
+					has_character_flag = darkages_roll_1
+				}
+				modifier = {
+					add = -2
+					has_character_flag = darkages_roll_2
+				}
+				modifier = {
+					add = -3
+					has_character_flag = darkages_roll_3
+				}
+				modifier = {
+					add = -4
+					has_character_flag = darkages_roll_4
+				}
+				modifier = {
+					add = -5
+					has_character_flag = darkages_roll_5
+				}
+				modifier = {
+					add = -6
+					has_character_flag = darkages_roll_6
+				}
+				modifier = {
+					add = -7
+					has_character_flag = darkages_roll_7
+				}
+				modifier = {
+					add = -8
+					has_character_flag = darkages_roll_8
+				}
+				modifier = {
+					add = -9
+					has_character_flag = darkages_roll_9
+				}
+				modifier = {
+					add = -10
+					has_character_flag = darkages_roll_10
+				}				
+				modifier = {
+					add = -10
+					has_character_flag = darkages_education_1
+				}
+				modifier = {
+					add = -10
+					has_character_flag = darkages_education_2
+				}
+				modifier = {
+					add = -10
+					has_character_flag = darkages_education_3
+				}
+				modifier = {
+					add = -15
+					has_character_flag = darkages_education_4
+				}
+				modifier = {
+					add = -15
+					has_character_flag = darkages_education_5
+				}
+				modifier = {
+					add = -5
+					
+					OR = {
+						has_trait = shrewd
+						has_trait = diligent
+						has_trait = ambitious
+					}
+				}
+				modifier = {
+					add = 5
+					
+					OR = {
+						has_trait = dull
+						has_trait = lazy
+						has_trait = content
+					}					
+				}
+				
+				custom_tooltip = darkages_higher_education.06.tt2
+				
+				hidden_effect = {
+				
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_higher_education_toast.06.toast2
+					}
+					
+				}
+									
+			}
+			
+		}
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_roll_1
+		remove_character_flag = darkages_roll_2
+		remove_character_flag = darkages_roll_3
+		remove_character_flag = darkages_roll_4
+		remove_character_flag = darkages_roll_5
+		remove_character_flag = darkages_roll_6
+		remove_character_flag = darkages_roll_7
+		remove_character_flag = darkages_roll_8
+		remove_character_flag = darkages_roll_9
+		remove_character_flag = darkages_roll_10
+		
+		remove_character_flag = darkages_education_1
+		remove_character_flag = darkages_education_2
+		remove_character_flag = darkages_education_3
+		remove_character_flag = darkages_education_4
+		remove_character_flag = darkages_education_5
+	}
+	
+}

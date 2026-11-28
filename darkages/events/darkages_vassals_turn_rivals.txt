@@ -1,0 +1,187 @@
+﻿namespace = darkages_vassals_turn_rivals
+
+darkages_vassals_turn_rivals.01 = {
+	type = character_event
+	title = darkages_vassals_turn_rivals.01.t
+	desc = darkages_vassals_turn_rivals.01.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:vassal
+		animation = anger
+	}	
+
+	
+	trigger = {
+	
+		is_ai = no
+		is_adult = yes
+		
+		NOT = { has_character_flag = darkages_vassal_rival_disabled }
+
+		any_vassal = {
+			NOR = { 
+				has_relation_rival = root
+				has_relation_nemesis = root	
+				has_character_flag = darkages_vassal_already_rival_before
+			}
+			opinion = {
+				target = root
+				value < -74		
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			any_vassal = {
+				NOT = { has_relation_rival = root }					
+				opinion = {
+					target = root
+					value < -99	
+				}
+			}
+		}
+		modifier = {
+			add = 1
+			has_trait = wrathful
+		}
+		modifier = {
+			add = 1
+			has_trait = callous
+		}
+		modifier = {
+			add = 1
+			has_trait = sadistic
+		}
+		modifier = {
+			add = 1
+			has_trait = disloyal
+		}		
+		modifier = {
+			add = 0.75
+			tyranny >= 10
+		}
+		modifier = {
+			add = 0.75
+			tyranny >= 25
+		}
+		modifier = {
+			add = 0.75
+			tyranny >= 40
+		}
+		modifier = {
+			add = 0.75
+			tyranny >= 60
+		}
+		modifier = {
+			add = 0.75
+			tyranny >= 80
+		}		
+		modifier = {
+			add = 1.5
+			tyranny >= 99
+		}
+		modifier = {
+			factor = 0.8
+			diplomacy >= 12
+		}
+		modifier = {
+			factor = 0.8
+			diplomacy >= 15
+		}
+		modifier = {
+			factor = 0.8
+			diplomacy >= 18
+		}
+		modifier = {
+			factor = 0.8
+			diplomacy >= 21
+		}
+		modifier = {
+			factor = 0.8
+			has_trait = diplomat
+		}
+		modifier = {
+			factor = 0.8
+			has_trait = content
+		}
+		modifier = {
+			factor = 0.8
+			has_trait = generous
+		}
+		modifier = {
+			factor = 0.8
+			has_trait = temperate
+		}
+		modifier = {
+			factor = 0.8
+			has_trait = compassionate
+		}
+		modifier = {
+			factor = 0.8
+			has_trait = forgiving
+		}	
+		modifier = {
+			factor = 0.8
+			has_trait = loyal
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		add_character_flag = {
+			flag = darkages_vassal_rival_disabled
+			years = 5
+		}
+		
+		random_vassal = {
+			limit = {
+				opinion = {
+					target = root
+					value < -74		
+				}
+				is_ai = yes
+				
+				NOR = { 
+					has_relation_rival = root
+					has_relation_nemesis = root
+					has_character_flag = darkages_vassal_already_rival_before
+				}
+				
+			}
+			add_character_flag = darkages_vassal_already_rival_before
+			save_scope_as = vassal
+			
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_vassals_turn_rivals.01.opta
+		custom_tooltip = darkages_vassals_turn_rivals.01.tt1
+		
+		scope:vassal = {
+			set_relation_rival = {
+				target = root
+				reason = rival_poor_opinion
+			}
+		}
+	
+	}
+	
+}

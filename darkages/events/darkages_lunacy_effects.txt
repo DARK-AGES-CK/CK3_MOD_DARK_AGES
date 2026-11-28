@@ -1,0 +1,504 @@
+﻿namespace = darkages_lunacy_effects
+
+darkages_lunacy_effects.01 = {
+	type = character_event
+	title = darkages_lunacy.01.t
+	desc = darkages_lunacy.01.desc
+	
+	theme = mental_health
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	right_portrait = {
+		character = scope:target_receiver
+		animation = ecstasy
+	}
+	
+	trigger = {
+		is_ai = no
+		domain_size > 1
+		OR = { 
+			has_trait = lunatic_1 
+			has_trait = lunatic_genetic
+		}
+	}
+
+	weight_multiplier = {
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		capital_province = { save_scope_as = capital }
+		
+		random_directly_owned_province = {
+			limit = { NOT = { this = scope:capital } }
+			
+			county = { save_scope_as = target_county }
+		}
+		
+		random_list = {
+			
+			25 = {
+				trigger = {
+					any_courtier_or_guest = {
+						count >= 1
+					}
+				}			
+				random_courtier_or_guest = {
+					limit = { is_adult = yes }
+					
+					save_scope_as = target_receiver
+				}
+			}
+			
+			75 = {
+				trigger = {
+					any_vassal = {
+						count >= 1
+					}
+				}
+				
+				random_vassal = {
+					limit = { is_adult = yes }
+					
+					save_scope_as = target_receiver				
+				}
+			}
+		}
+	}
+
+	# 
+	option = {
+		name = darkages_lunacy.01.opta
+
+
+		scope:target_receiver = {
+			get_title = scope:target_county
+		}
+		
+		add_stress = -10
+
+	}
+	
+	option = {
+		name = darkages_lunacy.01.optb
+		custom_tooltip = darkages_lunacy.01.tt1
+
+
+		add_stress = 175
+
+	}	
+
+	after = {
+
+	}
+}
+
+
+darkages_lunacy_effects.02 = {
+	type = character_event
+	title = darkages_lunacy.02.t
+	desc = darkages_lunacy.02.desc
+	
+	theme = mental_health
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+
+	right_portrait = {
+		character = scope:target_robbed
+		animation = rage
+	}
+	
+	trigger = {
+		is_ai = no
+		
+		any_vassal = {
+			count >= 1
+			is_adult = yes
+		}
+
+		OR = { 
+			has_trait = lunatic_1 
+			has_trait = lunatic_genetic
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 3
+			has_trait = greedy
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_vassal = {
+			limit = { is_adult = yes }
+			save_scope_as = target_robbed
+		}
+		
+		random_list = {
+			4 = { add_character_flag = darkages_a_lunatic2 }
+			3 = { add_character_flag = darkages_b_lunatic2 }
+			3 = { add_character_flag = darkages_c_lunatic2 }
+			2 = { add_character_flag = darkages_d_lunatic2 }
+		}		
+	}
+
+	# 
+	option = {
+		name = darkages_lunacy.02.opta
+		trigger = { 
+			has_character_flag = darkages_a_lunatic2
+		}
+
+		scope:target_robbed = {
+			add_opinion = {
+				target = root
+				opinion = -30
+				modifier = angry_opinion
+			}
+			remove_short_term_gold = 50
+		}
+		
+		add_gold = 50
+		add_stress = -10
+		add_tyranny = 15
+
+	}
+	
+	option = {
+		name = darkages_lunacy.02.opta
+		trigger = { 
+			has_character_flag = darkages_b_lunatic2
+		}
+
+		scope:target_robbed = {
+			add_opinion = {
+				target = root
+				opinion = -40
+				modifier = angry_opinion
+			}
+			remove_short_term_gold = 75
+		}
+		
+		add_gold = 75
+		add_stress = -10
+		add_tyranny = 20
+
+	}	
+	
+	option = {
+		name = darkages_lunacy.02.opta
+		trigger = { 
+			has_character_flag = darkages_c_lunatic2
+		}
+
+		scope:target_robbed = {
+			set_relation_rival = {
+				target = root
+				reason = darkages_rival_robbed
+			}
+			
+			remove_short_term_gold = 100
+		}
+		
+		add_gold = 100
+		add_stress = -10
+		add_tyranny = 25
+
+	}	
+	
+	option = {
+		name = darkages_lunacy.02.opta
+		trigger = { 
+			has_character_flag = darkages_d_lunatic2
+		}
+
+		scope:target_robbed = {
+			set_relation_rival = root
+			remove_short_term_gold = 125
+		}
+
+		add_gold = 125
+		add_stress = -10
+		add_tyranny = 30
+
+	}	
+	
+	option = {
+		name = darkages_lunacy.02.optb
+		custom_tooltip = darkages_lunacy.02.tt1
+
+
+		add_stress = 175
+
+	}	
+
+	after = {
+		remove_character_flag = darkages_a_lunatic2
+		remove_character_flag = darkages_b_lunatic2		
+		remove_character_flag = darkages_c_lunatic2
+		remove_character_flag = darkages_d_lunatic2
+	}
+	
+}
+
+darkages_lunacy_effects.03 = {
+	type = character_event
+	title = darkages_lunacy.03.t
+	desc = darkages_lunacy.03.desc
+	
+	theme = mental_health
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	right_portrait = {
+		character = scope:target_spouse
+		animation = anger
+	}
+	
+	trigger = {
+		is_ai = no
+
+		OR = { 
+			has_trait = lunatic_1 
+			has_trait = lunatic_genetic
+		}
+		NOT = { has_character_flag = darkages_celibate }		
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 3
+			has_trait = chaste
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_spouse = {
+			limit = { is_consort_of = root }
+		
+			save_scope_as = target_spouse
+		}
+		
+	}
+
+
+	option = {
+		name = darkages_lunacy.03.opta
+
+		add_trait = celibate
+		add_character_flag = { flag = darkages_celibate }
+
+	}
+	
+	option = {
+		name = darkages_lunacy.03.optb
+		custom_tooltip = darkages_lunacy.03.tt1
+
+
+		add_stress = 100
+
+	}	
+
+	after = {
+
+	}
+}
+
+darkages_lunacy_effects.04 = {
+	type = character_event
+	title = darkages_lunacy.04.t
+	desc = darkages_lunacy.04.desc
+	
+	theme = mental_health
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+
+	
+	trigger = {
+		is_ai = no
+
+		OR = { 
+			has_trait = lunatic_1 
+			has_trait = lunatic_genetic
+		}
+		NOT = { has_character_flag = darkages_vassals_reaction }		
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 4
+			has_trait = possessed_1
+		}
+		
+		modifier = {
+			add = 4
+			has_trait = possessed_genetic
+		}		
+		
+		modifier = {
+			add = 1
+			has_trait = arbitrary
+		}
+
+		modifier = {
+			add = 1
+			has_trait = fickle
+		}
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_character_flag = { flag = darkages_vassals_reaction }
+	}
+
+
+	option = {
+		name = darkages_lunacy.04.opta
+
+		every_vassal_or_below = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_contempt
+			}
+		}
+	}
+	
+	after = {
+
+	}
+}
+
+
+darkages_lunacy_effects.05 = {
+	type = character_event
+	title = darkages_lunacy.05.t
+	desc = darkages_lunacy.05.desc
+	
+	theme = mental_health
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+		is_ai = no
+
+		OR = { 
+			has_trait = lunatic_1 
+			has_trait = lunatic_genetic
+		}
+		NOT = { has_trait = weak }
+		NOT = { has_character_flag = darkages_madness_weak }		
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_character_flag = { flag = darkages_madness_weak }
+	}
+
+
+	option = {
+		name = darkages_lunacy.05.opta
+
+		remove_trait = strong
+		add_trait = weak
+		
+	}
+	
+	after = {
+
+	}
+}
+
+darkages_lunacy_effects.06 = {
+	type = character_event
+	title = darkages_lunacy.06.t
+	desc = darkages_lunacy.06.desc
+	
+	theme = mental_health
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+		is_ai = no
+
+		OR = { 
+			has_trait = lunatic_1 
+			has_trait = lunatic_genetic
+		}
+		has_character_flag = darkages_madness_weak		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+
+
+	option = {
+		name = darkages_lunacy.06.opta
+
+		add_character_modifier = {
+			modifier = extreme_malnourishment
+		}
+		
+	}
+	
+	after = {
+
+	}
+}

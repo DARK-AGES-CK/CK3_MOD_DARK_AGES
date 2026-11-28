@@ -1,0 +1,1659 @@
+﻿namespace = darkages_recruit_character
+
+
+##############################################
+#
+#	EVENT CALLED FROM DECISION ALLOWING THE PLAYER TO PICK WHICH AREA OF EXPERTISE HE/SHE WANTS
+#
+#############################################
+
+darkages_recruit_character.01 = {
+	type = character_event
+	title = darkages_recruit_character.01.t
+	desc = darkages_recruit_character.01.desc
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		#CALLED FROM DECISION, MULTIPLEXES TO THE DIFFERENT SKILLS SOUGHT
+	
+	}
+
+	weight_multiplier = {
+		base = 1	
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+
+	}
+	
+	option = {
+		name = darkages_recruit_character.01.opta
+		custom_tooltip = darkages_recruit_character.01.tt1
+		
+		hidden_effect = {
+
+			random_list = {
+			
+				600 = {	#SUCCESS
+					modifier = {
+						add = 150
+						prestige >= 250
+					}
+					modifier = {
+						add = 150
+						prestige >= 500
+					}					
+					modifier = {
+						add = 200
+						prestige >= 750
+					}				
+					modifier = {
+						add = 200
+						prestige >= 1000
+					}					
+					modifier = {
+						add = 250
+						prestige >= 1500
+					}				
+					modifier = {
+						add = 250
+						prestige >= 2000
+					}
+					
+					modifier = {
+						add = 75
+						piety >= 175
+					}
+					modifier = {
+						add = 75
+						piety >= 325
+					}				
+					modifier = {
+						add = 150
+						piety >= 500
+					}
+					modifier = {
+						add = 150
+						piety >= 500
+					}				
+					modifier = {
+						add = 200
+						piety >= 1000
+					}				
+					modifier = {
+						add = 200
+						piety >= 1500
+					}
+
+					trigger_event = {
+						id = darkages_recruit_character.02
+						days = { 25 80 }
+					}
+					
+				}
+				400 = {	#FAILURE
+					trigger_event = {
+						id = darkages_recruit_character.07
+						days = { 25 80 }
+					}
+				}				
+			
+			}
+			
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_recruit_character.01.optb
+		custom_tooltip = darkages_recruit_character.01.tt1
+
+		hidden_effect = {
+
+			random_list = {
+			
+				600 = {	#SUCCESS
+					modifier = {
+						add = 150
+						prestige >= 250
+					}
+					modifier = {
+						add = 150
+						prestige >= 500
+					}					
+					modifier = {
+						add = 200
+						prestige >= 750
+					}				
+					modifier = {
+						add = 200
+						prestige >= 1000
+					}					
+					modifier = {
+						add = 250
+						prestige >= 1500
+					}				
+					modifier = {
+						add = 250
+						prestige >= 2000
+					}
+					
+					modifier = {
+						add = 75
+						piety >= 175
+					}
+					modifier = {
+						add = 75
+						piety >= 325
+					}				
+					modifier = {
+						add = 150
+						piety >= 500
+					}
+					modifier = {
+						add = 150
+						piety >= 500
+					}				
+					modifier = {
+						add = 200
+						piety >= 1000
+					}				
+					modifier = {
+						add = 200
+						piety >= 1500
+					}
+
+					trigger_event = {
+						id = darkages_recruit_character.03
+						days = { 25 80 }
+					}
+					
+				}
+				400 = {	#FAILURE
+					trigger_event = {
+						id = darkages_recruit_character.07
+						days = { 25 80 }
+					}
+				}				
+			
+			}
+			
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_recruit_character.01.optc
+		custom_tooltip = darkages_recruit_character.01.tt1
+		
+		hidden_effect = {
+
+			random_list = {
+			
+				600 = {	#SUCCESS
+					modifier = {
+						add = 150
+						prestige >= 250
+					}
+					modifier = {
+						add = 150
+						prestige >= 500
+					}					
+					modifier = {
+						add = 200
+						prestige >= 750
+					}				
+					modifier = {
+						add = 200
+						prestige >= 1000
+					}					
+					modifier = {
+						add = 250
+						prestige >= 1500
+					}				
+					modifier = {
+						add = 250
+						prestige >= 2000
+					}
+					
+					modifier = {
+						add = 75
+						piety >= 175
+					}
+					modifier = {
+						add = 75
+						piety >= 325
+					}				
+					modifier = {
+						add = 150
+						piety >= 500
+					}
+					modifier = {
+						add = 150
+						piety >= 500
+					}				
+					modifier = {
+						add = 200
+						piety >= 1000
+					}				
+					modifier = {
+						add = 200
+						piety >= 1500
+					}
+
+					trigger_event = {
+						id = darkages_recruit_character.04
+						days = { 25 80 }
+					}
+					
+				}
+				400 = {	#FAILURE
+					trigger_event = {
+						id = darkages_recruit_character.07
+						days = { 25 80 }
+					}
+				}				
+			
+			}
+			
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_recruit_character.01.optd
+		custom_tooltip = darkages_recruit_character.01.tt1
+		
+		hidden_effect = {
+
+			random_list = {
+			
+				600 = {	#SUCCESS
+					modifier = {
+						add = 150
+						prestige >= 250
+					}
+					modifier = {
+						add = 150
+						prestige >= 500
+					}					
+					modifier = {
+						add = 200
+						prestige >= 750
+					}				
+					modifier = {
+						add = 200
+						prestige >= 1000
+					}					
+					modifier = {
+						add = 250
+						prestige >= 1500
+					}				
+					modifier = {
+						add = 250
+						prestige >= 2000
+					}
+					
+					modifier = {
+						add = 75
+						piety >= 175
+					}
+					modifier = {
+						add = 75
+						piety >= 325
+					}				
+					modifier = {
+						add = 150
+						piety >= 500
+					}
+					modifier = {
+						add = 150
+						piety >= 500
+					}				
+					modifier = {
+						add = 200
+						piety >= 1000
+					}				
+					modifier = {
+						add = 200
+						piety >= 1500
+					}
+
+					trigger_event = {
+						id = darkages_recruit_character.05
+						days = { 25 80 }
+					}
+					
+				}
+				400 = {	#FAILURE
+					trigger_event = {
+						id = darkages_recruit_character.07
+						days = { 25 80 }
+					}
+				}				
+			
+			}
+			
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_recruit_character.01.opte
+		custom_tooltip = darkages_recruit_character.01.tt1
+
+		hidden_effect = {
+
+			random_list = {
+			
+				600 = {	#SUCCESS
+					modifier = {
+						add = 150
+						prestige >= 250
+					}
+					modifier = {
+						add = 150
+						prestige >= 500
+					}					
+					modifier = {
+						add = 200
+						prestige >= 750
+					}				
+					modifier = {
+						add = 200
+						prestige >= 1000
+					}					
+					modifier = {
+						add = 250
+						prestige >= 1500
+					}				
+					modifier = {
+						add = 250
+						prestige >= 2000
+					}
+					
+					modifier = {
+						add = 75
+						piety >= 175
+					}
+					modifier = {
+						add = 75
+						piety >= 325
+					}				
+					modifier = {
+						add = 150
+						piety >= 500
+					}
+					modifier = {
+						add = 150
+						piety >= 500
+					}				
+					modifier = {
+						add = 200
+						piety >= 1000
+					}				
+					modifier = {
+						add = 200
+						piety >= 1500
+					}
+
+					trigger_event = {
+						id = darkages_recruit_character.06
+						days = { 25 80 }
+					}
+					
+				}
+				400 = {	#FAILURE
+					trigger_event = {
+						id = darkages_recruit_character.07
+						days = { 25 80 }
+					}
+				}				
+			
+			}
+			
+		}		
+		
+	}
+	
+}
+
+##############################################
+#
+#	EVENT FOR DIPLOMAT
+#
+#############################################
+
+
+darkages_recruit_character.02 = {
+	type = character_event
+	title = darkages_recruit_character.02.t
+	desc = darkages_recruit_character.02.desc
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:specialist
+		animation = scheme
+	}
+	
+	trigger = {
+	
+	
+	}
+
+	weight_multiplier = {
+		base = 1	
+	
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		create_character = {
+			age = { 26 58 }
+			random_traits = yes
+
+			gender = male
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 175 400 }
+				add_piety = { -100 250 }
+				
+				add_diplomacy_skill = { 2 5 }
+
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4				
+				
+				
+				random_list = {
+					95 = {
+						add_character_modifier = darkages_barren2
+					}
+					5 = {
+						add_character_modifier = darkages_barren2
+						add_character_flag = darkages_barren
+					}
+				}
+				
+				random_list = {
+					60 = {
+						add_trait = education_diplomacy_3
+					}
+					30 = {
+						add_trait = education_diplomacy_4
+					}
+					10 = {
+						add_trait = education_diplomacy_5
+					}					
+				}
+
+				random_list = {
+					70 = {
+
+					}
+					15 = {
+						add_trait = intellect_good_1
+					}
+					10 = {
+						add_trait = intellect_good_2
+					}
+					5 = {
+						add_trait = intellect_good_3
+					}					
+										
+				}	
+
+				random_list = {
+					80 = {
+
+					}
+					20 = {
+						add_trait = shrewd
+					}
+				}
+
+				random_list = {
+					67 = {
+					}
+					11 = {
+						add_trait = diplomat
+					}
+					11 = {
+						add_trait = lifestyle_reveler
+					}	
+					11 = {
+						add_trait = august
+					}					
+				}
+		
+				
+			}
+			
+			save_scope_as = specialist
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.opta
+
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			remove_short_term_gold = { 10 20 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			remove_short_term_gold = { 25 75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			remove_short_term_gold = { 75 125 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			remove_short_term_gold = { 125 200 }
+					
+		}		
+		
+				
+		stress_impact = {
+			shy = 10
+			arrogant = 25
+			greedy = 15
+		}
+		
+		add_courtier = scope:specialist
+		
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = greedy
+					has_trait = callous
+					has_trait = ambitious
+					has_trait = paranoid
+					has_trait = disloyal
+				}
+			}
+				
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_envious
+			}					
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.optb
+
+		hidden_effect = {
+			scope:specialist = {
+				death = { death_reason = death_vanished }
+			}
+		}
+	}
+	
+}
+
+##############################################
+#
+#	EVENT FOR COMMANDER
+#
+#############################################
+
+
+darkages_recruit_character.03 = {
+	type = character_event
+	title = darkages_recruit_character.02.t
+	desc = darkages_recruit_character.02.desc
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:specialist
+		animation = scheme
+	}
+	
+	trigger = {
+	
+	
+	}
+
+	weight_multiplier = {
+		base = 1	
+	
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		create_character = {
+			age = { 26 58 }
+			random_traits = yes
+
+			gender = male
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 225 550 }
+				add_piety = { -100 400 }
+				
+				add_martial_skill = { 2 5 }
+
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4				
+				
+				
+				random_list = {
+					95 = {
+						add_character_modifier = darkages_barren2
+					}
+					5 = {
+						add_character_modifier = darkages_barren2
+						add_character_flag = darkages_barren
+					}
+				}
+				
+				random_list = {
+					60 = {
+						add_trait = education_martial_3
+					}
+					30 = {
+						add_trait = education_martial_4
+					}
+					10 = {
+						add_trait = education_martial_5
+					}					
+				}
+
+				random_list = {
+					70 = {
+
+					}
+					15 = {
+						add_trait = intellect_good_1
+					}
+					10 = {
+						add_trait = intellect_good_2
+					}
+					5 = {
+						add_trait = intellect_good_3
+					}					
+										
+				}	
+
+				random_list = {
+					80 = {
+
+					}
+					20 = {
+						add_trait = shrewd
+					}
+				}
+
+				random_list = {
+					67 = {
+					}
+					11 = {
+						add_trait = strategist
+					}
+					11 = {
+						add_trait = overseer
+					}	
+					11 = {
+						add_trait = gallant
+					}					
+				}
+		
+				
+			}
+			
+			save_scope_as = specialist
+			
+		}		
+		
+
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.opta
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			remove_short_term_gold = { 10 20 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			remove_short_term_gold = { 25 75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			remove_short_term_gold = { 75 125 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			remove_short_term_gold = { 125 200 }
+					
+		}
+		
+		stress_impact = {
+			shy = 10
+			arrogant = 25
+			greedy = 15
+		}
+		
+		add_courtier = scope:specialist
+		
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = greedy
+					has_trait = callous
+					has_trait = ambitious
+					has_trait = paranoid
+					has_trait = disloyal
+				}
+			}
+				
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_envious
+			}					
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.optb
+
+		hidden_effect = {
+			scope:specialist = {
+				death = { death_reason = death_vanished }
+			}
+		}
+	}
+	
+}
+
+
+
+
+##############################################
+#
+#	EVENT FOR STEWARD
+#
+#############################################
+
+
+darkages_recruit_character.04 = {
+	type = character_event
+	title = darkages_recruit_character.02.t
+	desc = darkages_recruit_character.02.desc
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:specialist
+		animation = scheme
+	}
+	
+	trigger = {
+	
+	
+	}
+
+	weight_multiplier = {
+		base = 1	
+	
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		create_character = {
+			age = { 26 58 }
+			random_traits = yes
+
+			gender = male
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 225 550 }
+				add_piety = { 0 250 }
+				
+				add_stewardship_skill = { 2 5 }
+
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4				
+				
+				
+				random_list = {
+					95 = {
+						add_character_modifier = darkages_barren2
+					}
+					5 = {
+						add_character_modifier = darkages_barren2
+						add_character_flag = darkages_barren
+					}
+				}
+				
+				random_list = {
+					60 = {
+						add_trait = education_stewardship_3
+					}
+					30 = {
+						add_trait = education_stewardship_4
+					}
+					10 = {
+						add_trait = education_stewardship_5
+					}					
+				}
+
+				random_list = {
+					70 = {
+
+					}
+					15 = {
+						add_trait = intellect_good_1
+					}
+					10 = {
+						add_trait = intellect_good_2
+					}
+					5 = {
+						add_trait = intellect_good_3
+					}					
+										
+				}	
+
+				random_list = {
+					80 = {
+
+					}
+					20 = {
+						add_trait = shrewd
+					}
+				}
+
+				random_list = {
+					67 = {
+					}
+					11 = {
+						add_trait = architect
+					}
+					11 = {
+						add_trait = administrator
+					}	
+					11 = {
+						add_trait = avaricious
+					}					
+				}
+		
+				
+			}
+			
+			save_scope_as = specialist
+			
+		}		
+		
+
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.opta
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			remove_short_term_gold = { 10 20 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			remove_short_term_gold = { 25 75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			remove_short_term_gold = { 75 125 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			remove_short_term_gold = { 125 200 }
+					
+		}
+		
+		stress_impact = {
+			shy = 10
+			arrogant = 25
+			greedy = 15
+		}
+		
+		add_courtier = scope:specialist
+		
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = greedy
+					has_trait = callous
+					has_trait = ambitious
+					has_trait = paranoid
+					has_trait = disloyal
+				}
+			}
+				
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_envious
+			}					
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.optb
+
+		hidden_effect = {
+			scope:specialist = {
+				death = { death_reason = death_vanished }
+			}
+		}
+	}
+	
+}
+
+
+
+
+##############################################
+#
+#	EVENT FOR SPYMASTER
+#
+#############################################
+
+
+darkages_recruit_character.05 = {
+	type = character_event
+	title = darkages_recruit_character.02.t
+	desc = darkages_recruit_character.02.desc
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:specialist
+		animation = scheme
+	}
+	
+	trigger = {
+	
+	
+	}
+
+	weight_multiplier = {
+		base = 1	
+	
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		create_character = {
+			age = { 26 58 }
+			random_traits = yes
+
+			gender = male
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { -350 200 }
+				add_piety = { -350 50 }
+				
+				add_intrigue_skill = { 2 5 }
+
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4				
+				
+				
+				random_list = {
+					95 = {
+						add_character_modifier = darkages_barren2
+					}
+					5 = {
+						add_character_modifier = darkages_barren2
+						add_character_flag = darkages_barren
+					}
+				}
+				
+				random_list = {
+					60 = {
+						add_trait = education_intrigue_3
+					}
+					30 = {
+						add_trait = education_intrigue_4
+					}
+					10 = {
+						add_trait = education_intrigue_5
+					}					
+				}
+
+				random_list = {
+					70 = {
+
+					}
+					15 = {
+						add_trait = intellect_good_1
+					}
+					10 = {
+						add_trait = intellect_good_2
+					}
+					5 = {
+						add_trait = intellect_good_3
+					}					
+										
+				}	
+
+				random_list = {
+					80 = {
+
+					}
+					20 = {
+						add_trait = shrewd
+					}
+				}
+
+				random_list = {
+					67 = {
+					}
+					11 = {
+						add_trait = schemer
+					}
+					11 = {
+						add_trait = seducer
+					}	
+					11 = {
+						add_trait = torturer
+					}					
+				}
+		
+				
+			}
+			
+			save_scope_as = specialist
+			
+		}		
+		
+
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.opta
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			remove_short_term_gold = { 10 20 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			remove_short_term_gold = { 25 75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			remove_short_term_gold = { 75 125 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			remove_short_term_gold = { 125 200 }
+					
+		}
+		
+		stress_impact = {
+			shy = 10
+			arrogant = 25
+			greedy = 15
+		}
+		
+		add_courtier = scope:specialist
+		
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = greedy
+					has_trait = callous
+					has_trait = ambitious
+					has_trait = paranoid
+					has_trait = disloyal
+				}
+			}
+				
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_envious
+			}					
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.optb
+
+		hidden_effect = {
+			scope:specialist = {
+				death = { death_reason = death_vanished }
+			}
+		}
+	}
+	
+}
+
+
+
+##############################################
+#
+#	EVENT FOR RELIGIOUS DIGNITARY
+#
+#############################################
+
+
+darkages_recruit_character.06 = {
+	type = character_event
+	title = darkages_recruit_character.02.t
+	desc = darkages_recruit_character.02.desc
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:specialist
+		animation = scheme
+	}
+	
+	trigger = {
+	
+	
+	}
+
+	weight_multiplier = {
+		base = 1	
+	
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		create_character = {
+			age = { 26 58 }
+			random_traits = yes
+
+			gender = male
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 0 250 }
+				add_piety = { 0 700 }
+				
+				add_learning_skill = { 2 5 }
+
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4				
+				
+				
+				random_list = {
+					95 = {
+						add_character_modifier = darkages_barren2
+					}
+					5 = {
+						add_character_modifier = darkages_barren2
+						add_character_flag = darkages_barren
+					}
+				}
+				
+				random_list = {
+					60 = {
+						add_trait = education_learning_3
+					}
+					30 = {
+						add_trait = education_learning_4
+					}
+					10 = {
+						add_trait = education_learning_5
+					}					
+				}
+
+				random_list = {
+					70 = {
+
+					}
+					15 = {
+						add_trait = intellect_good_1
+					}
+					10 = {
+						add_trait = intellect_good_2
+					}
+					5 = {
+						add_trait = intellect_good_3
+					}					
+										
+				}	
+
+				random_list = {
+					80 = {
+
+					}
+					20 = {
+						add_trait = shrewd
+					}
+				}
+
+				random_list = {
+					67 = {
+					}
+					11 = {
+						add_trait = lifestyle_scholar
+					}
+					11 = {
+						add_trait = theologian
+					}	
+					11 = {
+						add_trait = whole_of_body
+					}					
+				}
+		
+				
+			}
+			
+			save_scope_as = specialist
+			
+		}		
+		
+
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.opta
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			remove_short_term_gold = { 10 20 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			remove_short_term_gold = { 25 75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			remove_short_term_gold = { 75 125 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			remove_short_term_gold = { 125 200 }
+					
+		}
+		
+		stress_impact = {
+			shy = 10
+			arrogant = 25
+			greedy = 15
+		}
+		
+		add_courtier = scope:specialist
+		
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = greedy
+					has_trait = callous
+					has_trait = ambitious
+					has_trait = paranoid
+					has_trait = disloyal
+				}
+			}
+				
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_envious
+			}					
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_recruit_character.02.optb
+
+		hidden_effect = {
+			scope:specialist = {
+				death = { death_reason = death_vanished }
+			}
+		}
+	}
+	
+}
+
+
+
+
+
+
+##############################################
+#
+#	CALLED TO SEND A TOAST WITH DELAY WHEN THE RECRUITMENT IS UNSUCCESSFUL
+#
+#############################################
+
+darkages_recruit_character.07 = {
+	type = character_event
+	title = darkages_add_gold.01.t
+	desc = darkages_add_gold.01.desc
+	hidden = yes
+	
+	
+	trigger = {
+	
+	
+	}
+
+	weight_multiplier = {
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = darkages_recruit_character_toast_failure.t
+			left_icon = root
+			custom_tooltip = darkages_recruit_character_toast_failure.tt
+		}		
+
+	}
+	
+
+	
+}
+

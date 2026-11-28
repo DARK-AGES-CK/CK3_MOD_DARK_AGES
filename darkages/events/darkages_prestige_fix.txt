@@ -1,0 +1,118 @@
+﻿namespace = darkages_prestige_fix
+
+darkages_prestige_fix.01 = {
+	type = character_event
+	title = darkages_prestige_fix.01.t
+	desc = darkages_prestige_fix.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+
+		#There are a few triggers that are included in on_action darkages_prestige_fix_ai
+
+		
+		OR = {
+			AND = {
+				primary_title.tier = tier_county
+				prestige < 250
+			}
+			AND = {
+				primary_title.tier = tier_duchy
+				prestige < 500
+			}
+			AND = {
+				primary_title.tier = tier_kingdom
+				prestige < 1000
+			}
+			AND = {
+				primary_title.tier >= tier_empire
+				prestige < 2000
+			}			
+		}
+		
+		NOR = {
+			has_trait = intellect_bad_1
+			has_trait = intellect_bad_2
+			has_trait = intellect_bad_3
+			has_trait = dull
+			has_trait = education_intrigue_1
+			has_trait = education_learning_1
+			has_trait = education_diplomacy_1
+			has_trait = education_martial_1
+			has_trait = education_stewardship_1
+		}
+		
+		is_ai = yes		
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random = {
+			chance = 20
+			
+			add_character_flag = darkages_prestige_fix_nullified
+		}
+		
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+				NOT = { has_character_flag = darkages_prestige_fix_nullified }
+			}
+			
+			add_prestige = { 150 500 }
+			
+		}
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+				NOT = { has_character_flag = darkages_prestige_fix_nullified }
+			}
+			
+			add_prestige = { 350 700 }
+			
+		}		
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+				NOT = { has_character_flag = darkages_prestige_fix_nullified }
+			}
+			
+			add_prestige = { 750 1600 }
+			
+		}		
+		
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+				NOT = { has_character_flag = darkages_prestige_fix_nullified }
+			}
+			
+			add_prestige = { 1600 2800 }
+			
+		}		
+		
+		
+	}
+	
+	
+}

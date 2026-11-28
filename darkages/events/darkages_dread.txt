@@ -1,0 +1,3637 @@
+﻿namespace = darkages_dread
+
+
+############################################
+#
+#	Domain provinces reduce their control due to upheavals in their markets and fairs
+#
+############################################
+
+darkages_dread.01 = {
+	type = character_event
+	title = darkages_dread.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					NOT = { exists = scope:rolled_bonus_for }
+				}
+				desc = darkages_dread.01.desc4
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:rolled_bonus_for = flag:diplomacy
+				}
+				desc = darkages_dread.01.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					scope:rolled_bonus_for = flag:stewardship
+				}
+				desc = darkages_dread.01.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:rolled_bonus_for = flag:intrigue
+				}
+				desc = darkages_dread.01.desc3
+			}			
+			
+		}
+		
+	}
+	
+	theme = dread
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_dread_01 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_spymaster = {
+			save_scope_as = da_dread_spymaster
+		}
+		cp:councillor_chancellor = {
+			save_scope_as = da_dread_chancellor
+		}
+		cp:councillor_steward = {
+			save_scope_as = da_dread_steward
+		}
+		
+		add_character_flag = {
+			flag = darkages_dread_01
+			days = 3650
+		}		
+
+		hidden_effect = {
+			every_held_county = {
+				
+				change_county_control = -15
+			
+			}
+		}
+		
+		random_list = {
+			2 = {
+			
+			}
+			1 = {
+				save_scope_value_as = {
+					name = rolled_bonus_for
+					value = flag:diplomacy
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = rolled_bonus_for
+					value = flag:stewardship
+				}
+			}			
+			1 = {
+				save_scope_value_as = {
+					name = rolled_bonus_for
+					value = flag:intrigue
+				}
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_dread.01.opta	#Send the militia
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 25
+				NOT = { exists = scope:rolled_bonus_for }
+			}
+		}
+	
+		add_dread = 10
+		
+		every_held_county = {
+			custom = custom.every_held_county
+			add_county_modifier = {
+				modifier = darkages_county_uninspired_approach
+				years = 5				
+			}
+			
+			change_county_control = 5
+		}
+	}
+	
+	option = {
+		name = darkages_dread.01.optb #Placate the population
+		ai_chance = {
+			base = 16
+			
+			modifier = {
+				add = 20
+				scope:rolled_bonus_for ?= flag:diplomacy
+			}
+			#I would love to simplify this scaling but i dont think there's a good way to do that 
+			modifier = {
+				add = 10
+				diplomacy >= 12
+			}
+			modifier = {
+				add = 15
+				diplomacy >= 15
+			}			
+			modifier = {
+				add = 20
+				diplomacy >= 18
+			}			
+			modifier = {
+				add = 25
+				diplomacy >= 21
+			}
+			modifier = {
+				factor = 0.5
+				diplomacy < 8
+			}			
+			modifier = {
+				add = 10
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 10
+				has_trait = calm
+			}
+			modifier = {
+				add = 10
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 10
+				has_trait = forgiving
+			}
+			modifier = {
+				add = -10
+				has_trait = wrathful
+			}
+			modifier = {
+				add = -10
+				has_trait = vengeful
+			}
+			modifier = {
+				add = -10
+				has_trait = callous
+			}
+			modifier = {
+				add = -10
+				has_trait = arbitrary
+			}			
+			modifier = {
+				add = 20
+				has_trait = diplomat
+			}			
+		}		
+		custom_tooltip = darkages_dread.01.tt1
+
+		add_dread = -10
+	
+		random_list = {
+			20 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 30
+					scope:rolled_bonus_for ?= flag:diplomacy
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = diplomacy
+						divide = 3
+						floor = yes
+						add = 2
+						max = 5
+						multiply = 10
+					}
+					diplomacy >= 12
+				}
+				#This was more complex but euhhhh
+				modifier = {
+					add = {
+						value = 7
+						subtract = diplomacy
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = -4.5
+					}
+					diplomacy < 8
+				}
+				modifier = {
+					add = 25
+					has_trait = gregarious
+				}
+				modifier = {
+					add = 15
+					has_trait = calm
+				}
+				modifier = {
+					add = 15
+					has_trait = compassionate
+				}
+				modifier = {
+					add = 15
+					has_trait = forgiving
+				}			
+				modifier = {
+					add = 30
+					has_trait = diplomat
+				}
+				modifier = {
+					add = 10
+					cp:councillor_chancellor = {
+						diplomacy >= 18
+					}
+				}
+				modifier = {
+					add = 10
+					cp:councillor_chancellor = {
+						diplomacy >= 21
+					}
+				}				
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_dread_toast.01.tt1
+					}				
+				}
+				
+				every_held_county = {
+					custom = custom.every_held_county
+					add_county_modifier = {
+						modifier = darkages_county_cooperative
+						years = 5				
+					}				
+				
+					change_county_control = 5
+				}
+			}
+			
+			80 = {
+				desc = darkages_rl_failure
+				show_chance = no
+							
+				#This adds -21 at 12 diplo which is NOT -20 that was added before i did this
+				#But i think that's neglegable.
+				modifier = {
+					add = {
+						value = -12
+						add = diplomacy
+						divide = 3
+						floor = yes
+						add = 3
+						max = 6
+						multiply = -7
+					}
+					diplomacy >= 12
+				}
+				modifier = {
+					add = {
+						value = 7
+						subtract = diplomacy
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 5
+					}
+					diplomacy < 8
+				}
+
+				modifier = {
+					add = 15
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 10
+					has_trait = vengeful
+				}
+				modifier = {
+					add = 10
+					has_trait = callous
+				}
+				modifier = {
+					add = 10
+					has_trait = arbitrary
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_dread_toast.01.tt2
+					}				
+				}
+
+				every_held_county = {
+					custom = custom.every_held_county
+					add_county_modifier = {
+						modifier = darkages_county_rage
+						years = 10
+					}
+				}
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_dread.01.optc #Develop the counties
+		ai_chance = {
+			base = 16
+			
+			modifier = {
+				add = 20
+				scope:rolled_bonus_for ?= flag:stewardship
+			}
+			modifier = {
+				add = 10
+				stewardship >= 12
+			}
+			modifier = {
+				add = 15
+				stewardship >= 15
+			}			
+			modifier = {
+				add = 20
+				stewardship >= 18
+			}			
+			modifier = {
+				add = 25
+				stewardship >= 21
+			}
+			modifier = {
+				factor = 0.5
+				stewardship < 8
+			}			
+			modifier = {
+				add = 10
+				has_trait = diligent
+			}
+			modifier = {
+				add = 10
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 10
+				has_trait = eccentric
+			}
+			modifier = {
+				add = 10
+				has_trait = generous
+			}
+			modifier = {
+				add = -10
+				has_trait = lazy
+			}
+			modifier = {
+				add = -10
+				has_trait = fickle
+			}
+			modifier = {
+				add = -10
+				has_trait = content
+			}
+			modifier = {
+				add = -10
+				has_trait = paranoid
+			}			
+			modifier = {
+				add = 20
+				has_trait = architect
+			}			
+		}		
+		custom_tooltip = darkages_dread.01.tt2
+		
+		add_dread = -10
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 5 15 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 15 35 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 35 85 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 85 120 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 120 175 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 175 250 }
+		}		
+	
+		random_list = {
+			#Shouldn't this have higher chance of success since you're paying for stuff???
+			20 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 30
+					scope:rolled_bonus_for ?= flag:stewardship
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = stewardship
+						divide = 3
+						floor = yes
+						add = 2
+						max = 5
+						multiply = 10
+					}
+					stewardship >= 12
+				}
+				#This was more complex but euhhhh
+				modifier = {
+					add = {
+						value = 7
+						subtract = stewardship
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = -4.5
+					}
+					stewardship < 8
+				}
+				modifier = {
+					add = 25
+					has_trait = diligent
+				}
+				modifier = {
+					add = 15
+					has_trait = ambitious
+				}
+				modifier = {
+					add = 15
+					has_trait = eccentric
+				}
+				modifier = {
+					add = 15
+					has_trait = generous
+				}			
+				modifier = {
+					add = 30
+					has_trait = architect
+				}
+				modifier = {
+					add = 10
+					cp:councillor_steward = {
+						stewardship >= 18
+					}
+				}
+				modifier = {
+					add = 10
+					cp:councillor_steward = {
+						stewardship >= 21
+					}
+				}				
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_dread_toast.01.tt3
+					}				
+				}
+				
+				every_held_county = {
+					custom = custom.every_held_county
+					add_county_modifier = {
+						modifier = darkages_county_purposeful
+						years = 5				
+					}				
+				
+					change_county_control = 3
+				}			
+				
+				
+			}
+			
+			80 = {
+				desc = darkages_rl_failure
+				show_chance = no
+				
+				modifier = {
+					add = {
+						value = -12
+						add = stewardship
+						divide = 3
+						floor = yes
+						add = 3
+						max = 6
+						multiply = -7
+					}
+					stewardship >= 12
+				}
+				modifier = {
+					add = {
+						value = 7
+						subtract = stewardship
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 5
+					}
+					stewardship < 8
+				}
+				modifier = {
+					add = 15
+					has_trait = lazy
+				}
+				modifier = {
+					add = 10
+					has_trait = fickle
+				}
+				modifier = {
+					add = 10
+					has_trait = content
+				}
+				modifier = {
+					add = 10
+					has_trait = paranoid
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_dread_toast.01.tt4
+					}				
+				}
+
+				every_held_county = {
+					custom = custom.every_held_county
+					add_county_modifier = {
+						modifier = darkages_county_rage
+						years = 10
+					}				
+					
+					change_county_control = -5
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_dread.01.optd #Inspire fear
+		ai_chance = {
+			base = 16
+			
+			modifier = {
+				add = 20
+				scope:rolled_bonus_for ?= flag:intrigue
+			}
+			modifier = {
+				add = 10
+				intrigue >= 12
+			}
+			modifier = {
+				add = 15
+				intrigue >= 15
+			}			
+			modifier = {
+				add = 20
+				intrigue >= 18
+			}			
+			modifier = {
+				add = 25
+				intrigue >= 21
+			}
+			modifier = {
+				factor = 0.5
+				intrigue < 8
+			}			
+			modifier = {
+				add = 10
+				has_trait = callous
+			}
+			modifier = {
+				add = 10
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 10
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 10
+				has_trait = sadistic
+			}
+			modifier = {
+				add = -10
+				has_trait = honest
+			}
+			modifier = {
+				add = -10
+				has_trait = just
+			}
+			modifier = {
+				add = -10
+				has_trait = compassionate
+			}
+			modifier = {
+				add = -10
+				has_trait = forgiving
+			}			
+			modifier = {
+				add = 20
+				has_trait = torturer
+			}			
+		}		
+		custom_tooltip = darkages_dread.01.tt3
+
+		add_dread = 25
+	
+		random_list = {
+			
+			20 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 30
+					scope:rolled_bonus_for ?= flag:intrigue
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = intrigue
+						divide = 3
+						floor = yes
+						add = 2
+						max = 5
+						multiply = 10
+					}
+					intrigue >= 12
+				}
+				#This was more complex but euhhhh
+				modifier = {
+					add = {
+						value = 7
+						subtract = intrigue
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = -4.5
+					}
+					intrigue < 8
+				}
+				modifier = {
+					add = 25
+					has_trait = callous
+				}
+				modifier = {
+					add = 15
+					has_trait = deceitful
+				}
+				modifier = {
+					add = 15
+					has_trait = vengeful
+				}
+				modifier = {
+					add = 15
+					has_trait = sadistic
+				}			
+				modifier = {
+					add = 30
+					has_trait = torturer
+				}
+				modifier = {
+					add = 10
+					cp:councillor_spymaster = {
+						intrigue >= 18
+					}
+				}
+				modifier = {
+					add = 10
+					cp:councillor_spymaster = {
+						intrigue >= 21
+					}
+				}				
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_dread_toast.01.tt5
+					}				
+				}
+				
+				every_held_county = {
+					custom = custom.every_held_county
+					change_county_control = 15
+				}			
+				
+				
+			}
+			
+			80 = {
+				desc = darkages_rl_failure
+				show_chance = no
+							
+				modifier = {
+					add = {
+						value = -12
+						add = intrigue
+						divide = 3
+						floor = yes
+						add = 3
+						max = 6
+						multiply = -7
+					}
+					intrigue >= 12
+				}
+				modifier = {
+					add = {
+						value = 7
+						subtract = intrigue
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 5
+					}
+					intrigue < 8
+				}
+
+				modifier = {
+					add = 15
+					has_trait = honest
+				}
+				modifier = {
+					add = 10
+					has_trait = compassionate
+				}
+				modifier = {
+					add = 10
+					has_trait = just
+				}
+				modifier = {
+					add = 10
+					has_trait = forgiving
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_dread_toast.01.tt6
+					}				
+				}
+
+				every_held_county = {
+					custom = custom.every_held_county
+					add_county_modifier = {
+						modifier = darkages_county_rage
+						years = 15
+					}				
+					
+					change_county_control = -10
+					
+				}
+			}
+		}
+	}
+}
+
+############################################
+#
+#	Councillor steps over Liege's authority and Liege risks losing Prestige
+#
+############################################
+
+
+darkages_dread.02 = {
+	type = character_event
+	title = darkages_dread.02.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					NOR = {
+						exists = scope:diplomacy_roll_bonus
+						exists = scope:dread_roll_bonus
+					}
+				}
+				desc = darkages_dread.02.desc1
+			}		
+			triggered_desc = {
+				trigger = {
+					exists = scope:dread_roll_bonus 
+					scope:dread_roll_bonus = 20
+				}
+				desc = darkages_dread.02.desc2
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:dread_roll_bonus 
+					scope:dread_roll_bonus = 30
+				}
+				desc = darkages_dread.02.desc3
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:diplomacy_roll_bonus 
+					scope:dread_roll_bonus = 20
+				}
+				desc = darkages_dread.02.desc4
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:diplomacy_roll_bonus 
+					scope:dread_roll_bonus = 30
+				}
+				desc = darkages_dread.02.desc5
+			}
+		}
+	}
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = personality_callous
+	}
+	
+	right_portrait = {
+		character = scope:darkages_dread_councillor
+		animation = personality_callous
+	}	
+
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_dread_02 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_dread_02
+			days = 3650
+		}
+
+		random_councillor = {
+			save_scope_as = darkages_dread_councillor
+		}
+		
+		random_list = {
+			2 = {
+				save_scope_value_as = {
+					name = diplomacy_roll_bonus
+					value = 20
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = dread_roll_bonus
+					value = 20
+				}
+			}			
+			1 = {
+				save_scope_value_as = {
+					name = diplomacy_roll_bonus
+					value = 30
+				}
+			}			
+			1 = {
+				save_scope_value_as = {
+					name = dread_roll_bonus
+					value = 30
+				}
+			}
+			3 = {
+				
+			}						
+		}
+	}
+	
+	option = {
+		name = darkages_dread.02.opta #Instill fear
+		ai_chance = {
+			base = 38
+			
+			modifier = {
+				add = { value = scope:dread_roll_bonus }
+				exists = scope:dread_roll_bonus
+			}
+			modifier = {
+				add = 30
+				has_trait = callous
+			}
+			modifier = {
+				add = 20
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 20
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 15
+				has_trait = sadistic
+			}			
+			modifier = {
+				add = 15
+				has_trait = arrogant
+			}			
+			modifier = {
+				add = 15
+				has_trait = deceitful
+			}
+			modifier = {
+				add = {
+					value = -12
+					add = intrigue
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 15
+				}
+				intrigue >= 12
+			}
+			modifier = {
+				factor = 0.8
+				has_trait = compassionate
+			}
+			modifier = {
+				factor = 0.85
+				has_trait = temperate
+			}
+			modifier = {
+				factor = 0.85
+				has_trait = forgiving
+			}
+			modifier = {
+				factor = 0.9
+				has_trait = just
+			}			
+			modifier = {
+				factor = 0.9
+				has_trait = humble
+			}			
+			modifier = {
+				factor = 0.9
+				has_trait = honest
+			}
+			#This is harder to compress so i just wont think about it
+			modifier = {
+				factor = 0.85
+				intrigue < 8
+			}
+			modifier = {
+				factor = 0.85
+				intrigue < 6
+			}				
+			modifier = {
+				factor = 0.85
+				intrigue < 4
+			}				
+			modifier = {
+				factor = 0.85
+				intrigue < 2
+			}
+			
+			#same with this
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { intrigue >= 12 }
+			}
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { intrigue >= 15 }
+			}				
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { intrigue >= 18 }
+			}				
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { intrigue >= 21 }
+			}			
+
+		}
+		custom_tooltip = darkages_dread.02.tt1
+	
+		add_dread = 15
+		
+		stress_impact = {
+			compassionate = 15
+			forgiving = 15
+			temperate = 10
+			lazy = 10
+			shy = 10
+			content = 10
+		}
+		
+		random_list = {
+			50 = {
+			
+				desc = darkages_rl_success
+				show_chance = no			
+			
+				modifier = {
+					add = { value = scope:dread_roll_bonus }
+					exists = scope:dread_roll_bonus
+				}	
+				modifier = {
+					add = 30
+					has_trait = callous
+				}
+				modifier = {
+					add = 20
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 20
+					has_trait = vengeful
+				}
+				modifier = {
+					add = 15
+					has_trait = sadistic
+				}			
+				modifier = {
+					add = 15
+					has_trait = arrogant
+				}			
+				modifier = {
+					add = 15
+					has_trait = deceitful
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = intrigue
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 15
+					}
+					intrigue >= 12
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_dread_councillor
+						custom_tooltip = darkages_dread_toast.02.tt1
+					}				
+				}
+
+				add_prestige = { 50 125 }
+				
+				every_councillor = {
+
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_impressed
+					}
+
+				}
+			
+			}
+			
+			50 = {
+			
+				desc = darkages_rl_failure
+				show_chance = no			
+			
+				modifier = {
+					add = 30
+					has_trait = compassionate
+				}
+				modifier = {
+					add = 20
+					has_trait = temperate
+				}
+				modifier = {
+					add = 20
+					has_trait = forgiving
+				}
+				modifier = {
+					add = 15
+					has_trait = just
+				}			
+				modifier = {
+					add = 15
+					has_trait = humble
+				}			
+				modifier = {
+					add = 15
+					has_trait = honest
+				}
+				modifier = {
+					add = {
+						value = 7
+						subtract = intrigue
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 20
+					}
+					intrigue < 8
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = scope:darkages_dread_councillor.intrigue
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 15
+					}
+					scope:darkages_dread_councillor.intrigue >= 12
+				}		
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_dread_councillor
+						custom_tooltip = darkages_dread_toast.02.tt2
+					}				
+				}
+
+				add_prestige = { -50 -125 }
+				
+				every_councillor = {
+
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_enraged
+					}
+
+				}				
+				
+				
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_dread.02.optb #Attempt a diplomatic route
+		ai_chance = {
+			base = 38
+			
+			modifier = {
+				add = { value = scope:diplomacy_roll_bonus }
+				exists = scope:diplomacy_roll_bonus
+			}		
+			modifier = {
+				add = 30
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 20
+				has_trait = trusting
+			}
+			modifier = {
+				add = 20
+				has_trait = patient
+			}
+			modifier = {
+				add = 15
+				has_trait = calm
+			}			
+			modifier = {
+				add = 15
+				has_trait = just
+			}			
+			modifier = {
+				add = 15
+				has_trait = honest
+			}
+			modifier = {
+				add = {
+					value = -12
+					add = diplomacy
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 15
+				}
+				diplomacy >= 12
+			}
+			modifier = {
+				factor = 0.8
+				has_trait = callous
+			}
+			modifier = {
+				factor = 0.85
+				has_trait = sadistic
+			}
+			modifier = {
+				factor = 0.85
+				has_trait = vengeful
+			}
+			modifier = {
+				factor = 0.9
+				has_trait = wrathful
+			}			
+			modifier = {
+				factor = 0.9
+				has_trait = ambitious
+			}			
+			modifier = {
+				factor = 0.9
+				has_trait = deceitful
+			}
+			modifier = {
+				factor = 0.85
+				diplomacy < 8
+			}
+			modifier = {
+				factor = 0.85
+				diplomacy < 6
+			}				
+			modifier = {
+				factor = 0.85
+				diplomacy < 4
+			}				
+			modifier = {
+				factor = 0.85
+				diplomacy < 2
+			}
+				
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { diplomacy >= 12 }
+			}
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { diplomacy >= 15 }
+			}				
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { diplomacy >= 18 }
+			}				
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { diplomacy >= 21 }
+			}				
+			
+			
+		}
+		custom_tooltip = darkages_dread.02.tt2
+
+		add_dread = -15
+		
+		stress_impact = {
+			callous = 15
+			wrathful = 15
+			impatient = 10
+			sadistic = 10
+			vengeful = 10
+			paranoid = 10
+		}
+		
+		random_list = {
+			50 = {
+			
+				desc = darkages_rl_success
+				show_chance = no
+			
+				modifier = {
+					add = { value = scope:diplomacy_roll_bonus }
+					exists = scope:diplomacy_roll_bonus
+				}
+				modifier = {
+					add = 30
+					has_trait = gregarious
+				}
+				modifier = {
+					add = 20
+					has_trait = trusting
+				}
+				modifier = {
+					add = 20
+					has_trait = patient
+				}
+				modifier = {
+					add = 15
+					has_trait = calm
+				}			
+				modifier = {
+					add = 15
+					has_trait = just
+				}			
+				modifier = {
+					add = 15
+					has_trait = honest
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = diplomacy
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 15
+					}
+					diplomacy >= 12
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_dread_councillor
+						custom_tooltip = darkages_dread_toast.02.tt3
+					}				
+				}
+
+				add_prestige = { 50 125 }
+				
+				every_councillor = {
+
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_impressed
+					}
+
+				}
+			
+			}
+			
+			50 = {
+			
+				desc = darkages_rl_failure
+				show_chance = no			
+			
+				modifier = {
+					add = 30
+					has_trait = callous
+				}
+				modifier = {
+					add = 20
+					has_trait = sadistic
+				}
+				modifier = {
+					add = 20
+					has_trait = vengeful
+				}
+				modifier = {
+					add = 15
+					has_trait = wrathful
+				}			
+				modifier = {
+					add = 15
+					has_trait = ambitious
+				}			
+				modifier = {
+					add = 15
+					has_trait = deceitful
+				}
+				modifier = {
+					add = {
+						value = 7
+						subtract = diplomacy
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 20
+					}
+					diplomacy < 8
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = scope:darkages_dread_councillor.diplomacy
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 15
+					}
+					scope:darkages_dread_councillor.diplomacy >= 12
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_dread_councillor
+						custom_tooltip = darkages_dread_toast.02.tt4
+					}				
+				}
+
+				add_prestige = { -50 -125 }
+				
+				every_councillor = {
+
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_disgusted
+					}
+
+				}				
+				
+				
+			}
+		}	
+	
+	}	
+	
+	option = {
+		name = darkages_dread.02.optc	#Come up with an original argument
+		ai_chance = {
+			base = 25
+
+			modifier = {
+				add = 40
+				has_trait = eccentric
+			}
+			modifier = {
+				add = 30
+				has_trait = shrewd
+			}
+			modifier = {
+				add = 30
+				has_trait = darkages_experienced_politician
+			}
+			modifier = {
+				add = {
+					value = -12
+					add = learning
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 20
+				}
+				learning >= 12
+			}
+
+			modifier = {
+				factor = 0.8
+				has_trait = stubborn
+			}
+			modifier = {
+				factor = 0.85
+				has_trait = dull
+			}
+			modifier = {
+				factor = 0.85
+				has_trait = impatient
+			}
+			modifier = {
+				factor = 0.9
+				learning < 8
+			}
+			modifier = {
+				factor = 0.9
+				learning < 6
+			}				
+			modifier = {
+				factor = 0.9
+				learning < 4
+			}				
+			modifier = {
+				factor = 0.9
+				learning < 2
+			}
+				
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { learning >= 12 }
+			}
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { learning >= 15 }
+			}				
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { learning >= 18 }
+			}				
+			modifier = {
+				factor = 0.9
+				scope:darkages_dread_councillor = { learning >= 21 }
+			}				
+			
+		}
+		custom_tooltip = darkages_dread.02.tt3
+		
+		add_dread = 5
+		
+		random_list = {
+		
+			50 = {
+			
+				desc = darkages_rl_success
+				show_chance = no			
+			
+				modifier = {
+					add = 30
+					has_trait = eccentric
+				}
+				modifier = {
+					add = 20
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 20
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = learning
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 15
+					}
+					learning >= 12
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_dread_councillor
+						custom_tooltip = darkages_dread_toast.02.tt5
+					}				
+				}
+
+				every_councillor = {
+
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_impressed
+					}
+
+				}
+			
+			}
+			
+			50 = {
+			
+				desc = darkages_rl_failure
+				show_chance = no			
+			
+				modifier = {
+					add = 30
+					has_trait = stubborn
+				}
+				modifier = {
+					add = 20
+					has_trait = dull
+				}
+				modifier = {
+					add = 20
+					has_trait = impatient
+				}
+				modifier = {
+					add = {
+						value = 7
+						subtract = learning
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 20
+					}
+					learning < 8
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = scope:darkages_dread_councillor.learning
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 20
+					}
+					scope:darkages_dread_councillor.learning >= 12
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_dread_councillor
+						custom_tooltip = darkages_dread_toast.02.tt6
+					}				
+				}
+
+				add_prestige = { -75 -150 }
+				
+				every_councillor = {
+
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_unimpressed
+					}
+
+				}	
+
+				add_character_modifier = {
+					modifier = darkages_dilettante
+					years = 5
+				}	
+			}	
+		}
+	}
+}
+
+
+############################################
+#
+#	Powerful vassal asserts his/her political position
+#
+############################################
+
+
+darkages_dread.03 = {
+	type = character_event
+	title = darkages_dread.03.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_dread_vassal = { is_female = no }
+				}
+				desc = darkages_dread.03.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_dread_vassal = { is_female = yes }
+				}
+				desc = darkages_dread.03.desc2
+			}
+			
+		}
+		
+	}	
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}	
+	
+	right_portrait = {
+		character = scope:darkages_dread_vassal
+		animation = anger
+	}	
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_dread_03 }
+		
+		any_vassal = {
+			is_powerful_vassal = yes
+			is_imprisoned = no
+			is_incapable = no
+			is_adult = yes
+		}
+		#Are you sure this shouldnt have any additional triggers? Like... at least opinion? And ai_boldness?
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_dread_03
+			years = 10
+		}
+		
+		random_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				is_imprisoned = no
+				is_incapable = no
+				is_adult = yes				
+			}
+			save_scope_as = darkages_dread_vassal
+		}
+		
+	}
+	
+	option = {
+		name = darkages_dread.03.opta	#Humiliate the vassal in front of everyone
+		ai_chance = {
+			base = 37
+			
+			modifier ={
+				add = 15
+				has_trait = callous
+			}
+			modifier ={
+				add = 20
+				has_trait = vengeful
+			}
+			modifier ={
+				add = 15
+				has_trait = sadistic
+			}			
+			modifier ={
+				add = 20
+				has_trait = arrogant
+			}			
+		}
+		
+		add_dread = 10
+		add_prestige = { 75 175 }
+
+
+		if = {
+			limit = { is_ai = no }			
+			
+			stress_impact = {
+				humble = 15
+				calm = 10
+				content = 15
+				patient = 10
+				forgiving = 15
+			}
+		}
+		
+		stress_impact = {
+			arrogant = -15
+			callous = -10
+			wrathful = -15
+			impatient = -10
+			vengeful = -15
+		}		
+		
+		scope:darkages_dread_vassal = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_livid
+			}
+			
+			random = {
+				chance = 35
+				
+				modifier = {
+					add = 25
+					has_trait = vengeful
+				}
+				modifier = {
+					add = 25
+					has_trait = arrogant
+				}
+				modifier = {
+					add = 25
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 15
+					has_trait = callous
+				}
+				modifier = {
+					add = 10
+					has_trait = impatient
+				}
+				modifier = {
+					add = 25
+					has_trait = paranoid
+				}
+				modifier = {
+					add = 35
+					has_trait = disloyal
+				}
+				modifier = {
+					add = -10
+					has_trait = loyal
+				}
+				modifier = {
+					add = -20
+					has_trait = humble
+				}
+				modifier = {
+					add = -10
+					has_trait = compassionate
+				}				
+				modifier = {
+					add = -5
+					has_trait = content
+				}
+				modifier = {
+					add = -20
+					has_trait = temperate
+				}
+				modifier = {
+					add = {
+						value = -12
+						add = diplomacy
+						divide = 3
+						floor = yes
+						add = 2
+						max = 5
+						multiply = -5
+					}
+					diplomacy >= 12
+				}			
+				
+				set_relation_rival = {
+					target = root
+					reason = darkages_rival_humiliated
+				}
+			}
+		}
+
+		custom_tooltip = darkages_dread.03.tt8
+		hidden_effect = {		
+			every_vassal = {
+				limit = {
+					NOT = { this = scope:darkages_dread_vassal }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_wary
+				}			
+				
+			}
+		}
+
+	}	
+	
+	#This option seems to be just worse than the one above... why?
+	option = {
+		name = darkages_dread.03.optb	#Adopt a conciliatory tone
+		ai_chance = {
+			base = 38
+			
+			modifier ={
+				add = 20
+				has_trait = humble
+			}
+			modifier ={
+				add = 15
+				has_trait = forgiving
+			}
+			modifier ={
+				add = 15
+				has_trait = compassionate
+			}			
+			modifier ={
+				add = 20
+				has_trait = content
+			}			
+		}
+		custom_tooltip = darkages_dread.03.tt1
+		
+		add_dread = -15
+		add_prestige = { -50 -100 }
+
+		if = {
+			limit = { is_ai = no }			
+			
+			stress_impact = {
+				arrogant = 15
+				callous = 10
+				wrathful = 15
+				impatient = 10
+				vengeful = 15
+			}
+		}
+		
+		stress_impact = {
+			humble = -15
+			calm = -10
+			content = -15
+			patient = -10
+			forgiving = -15
+		}
+		
+		custom_tooltip = darkages_dread.03.tt7
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					NOT = { this = scope:darkages_dread_vassal }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_despirited
+				}			
+				
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_dread.03.optc	#Manipulate everyone into cornering the vassal
+		trigger = {
+			OR = {
+				intrigue >= 12
+				has_trait = deceitful
+				has_trait = schemer
+				has_trait = darkages_experienced_politician
+			}
+		}
+		skill = intrigue
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 20
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 20
+				has_trait = schemer
+			}			
+			modifier = {
+				add = 20
+				has_trait = darkages_experienced_politician
+			}
+			modifier = {
+				add = 7
+				has_trait = torturer
+			}			
+			modifier = {
+				add = 7
+				has_trait = calm
+			}					
+			modifier = {
+				add = 7
+				has_trait = eccentric
+			}					
+			modifier = {
+				add = 7
+				has_trait = callous
+			}
+			modifier = {
+				add = 7
+				has_trait = patient
+			}
+			modifier = {
+				add = 25
+				intrigue >= 15
+			}			
+			modifier = {
+				add = 20
+				intrigue >= 18
+			}			
+			modifier = {
+				add = 15
+				intrigue >= 21
+			}
+			modifier = {
+				add = 15
+				stress >= 75
+			}			
+			
+		}
+		custom_tooltip = darkages_dread.03.tt2
+		
+		add_dread = 5
+		add_stress = -10
+				
+		random_list = {
+			40 = {	#WIN
+			
+				desc = darkages_rl_success
+				show_chance = no			
+			
+				modifier = {
+					add = 25
+					intrigue >= 15
+				}
+				modifier = {
+					add = 20
+					intrigue >= 18
+				}
+				modifier = {
+					add = 15
+					intrigue >= 21
+				}
+				modifier = {
+					add = 15
+					has_trait = deceitful
+				}	
+				modifier = {
+					add = 15
+					has_trait = schemer
+				}				
+				modifier = {
+					add = 10
+					has_trait = torturer
+				}			
+				modifier = {
+					add = 10
+					has_trait = eccentric
+				}	
+				modifier = {
+					add = 10
+					has_trait = callous
+				}				
+				modifier = {
+					add = 15
+					has_trait = darkages_experienced_politician
+				}	
+				modifier = {
+					add = 10
+					has_trait = calm
+				}			
+				modifier = {
+					add = 10
+					has_trait = patient
+				}	
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_dread_vassal
+						custom_tooltip = darkages_dread_toast.03.tt1
+					}				
+				}
+
+				add_prestige = { 75 150 }
+				
+				scope:darkages_dread_vassal = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_crestfallen
+					}							
+				}
+				
+				custom_tooltip = darkages_dread.03.tt6
+				hidden_effect = {
+					every_vassal = {
+						limit = {
+							NOT = { this = scope:darkages_dread_vassal }
+						}						
+
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed
+						}			
+						
+					}
+				}
+				
+			}
+			60 = {	#LOSE
+			
+				desc = darkages_rl_failure
+				show_chance = no			
+
+				modifier = {
+					add = 10
+					intrigue < 8
+				}
+				modifier = {
+					add = 15
+					intrigue < 6
+				}
+				modifier = {
+					add = 20
+					intrigue < 4
+				}
+				modifier = {
+					add = 25
+					intrigue < 2
+				}				
+				modifier = {
+					add = 10
+					has_trait = wrathful
+				}			
+				modifier = {
+					add = 10
+					has_trait = impatient
+				}
+				modifier = {
+					add = 25
+					has_trait = dull
+				}				
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_dread_vassal
+						custom_tooltip = darkages_dread_toast.03.tt2
+					}				
+				}
+
+				add_prestige = { -100 -200 }
+				
+				custom_tooltip = darkages_dread.03.tt5
+				hidden_effect = {
+					every_vassal = {
+
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_livid
+						}			
+						
+					}
+				}	
+			}
+		}
+	}
+
+	option = {
+		name = darkages_dread.03.optd	#Order the vassal killed - Vassal is not the spymaster
+		trigger = {
+			OR = {
+				has_trait = vengeful
+				has_trait = callous
+				has_trait = wrathful
+				has_trait = sadistic
+			}
+			exists = cp:councillor_spymaster
+			scope:darkages_dread_vassal = {
+				NOT = { has_council_position = councillor_spymaster }
+			}
+		}
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				add = -30
+				OR = {
+					has_trait = compassionate
+					has_trait = forgiving
+					has_trait = just
+					has_trait = generous
+				}
+			}
+			modifier = {
+				add = 15
+				has_trait = callous
+			}
+			modifier = {
+				add = 15
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 10
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 15
+				has_trait = sadistic
+			}
+			#Why is dread here? It doesnt influence the outcome?..
+			modifier = {
+				add = 10
+				dread >= 25
+			}
+			modifier = {
+				add = 15
+				dread >= 35
+			}
+			modifier = {
+				add = 20
+				dread >= 50
+			}
+			modifier = {
+				add = 25
+				dread >= 75
+			}
+			#moved those factors here because they dont do much appearing that early...
+			modifier = {
+				factor = 0.33
+				intrigue < 15
+			}
+			modifier = {
+				factor = 0.33
+				scope:darkages_dread_vassal = { intrigue >= 15 }
+			}
+			
+			
+		}		
+		custom_tooltip = darkages_dread.03.tt3
+		
+		add_dread = -5
+		
+		if = {
+			limit = { is_ai = no }
+		
+			stress_impact = {
+				compassionate = 35
+				forgiving = 25
+				just = 20
+				generous = 10
+			}
+		}
+		
+		hidden_effect = {
+			random_list = {
+				50 = {	#WIN
+					modifier = {
+						add = 10
+						cp:councillor_spymaster = { intrigue >= 15 }
+					}
+					modifier = {
+						add = 20
+						cp:councillor_spymaster = { intrigue >= 18 }
+					}					
+					modifier = {
+						add = 30
+						cp:councillor_spymaster = { intrigue >= 21 }
+					}
+
+					trigger_event = {
+						id = darkages_dread.04
+						days = { 7 15 }
+					}
+					
+				}
+				
+				50 = {	#LOSE
+					modifier = {
+						add = 10
+						intrigue < 8
+					}
+					modifier = {
+						add = 15
+						intrigue < 6
+					}			
+					modifier = {
+						add = 20
+						intrigue < 4
+					}			
+					modifier = {
+						add = 25
+						intrigue < 2
+					}
+
+					trigger_event = {
+						id = darkages_dread.05
+						days = { 7 15 }
+					}	
+				}
+			}
+		}
+	}
+
+	option = {
+		name = darkages_dread.03.optd	#Order the vassal killed - Vassal is the spymaster
+		trigger = {
+			OR = {
+				has_trait = vengeful
+				has_trait = callous
+				has_trait = wrathful
+				has_trait = sadistic
+			}
+			
+			scope:darkages_dread_vassal = {
+				has_council_position = councillor_spymaster
+			}
+			
+		}
+		ai_chance = {
+			base = 20
+			
+			modifier = {
+				add = -15
+				OR = {
+					has_trait = compassionate
+					has_trait = forgiving
+					has_trait = just
+					has_trait = generous
+				}
+			}
+			modifier = {
+				add = 15
+				has_trait = callous
+			}
+			modifier = {
+				add = 15
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 10
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 15
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 10
+				dread >= 25
+			}
+			modifier = {
+				add = 15
+				dread >= 35
+			}
+			modifier = {
+				add = 20
+				dread >= 50
+			}
+			modifier = {
+				add = 25
+				dread >= 75
+			}
+			modifier = {
+				factor = 0.33
+				intrigue < 15
+			}
+			modifier = {
+				factor = 0.33
+				scope:darkages_dread_vassal = { intrigue >= 15 }
+			}
+			
+			
+		}
+		custom_tooltip = darkages_dread.03.tt4
+		
+		add_dread = -5
+		
+		if = {
+			limit = { is_ai = no }
+		
+			stress_impact = {
+				compassionate = 35
+				forgiving = 25
+				just = 20
+				generous = 10
+			}
+		}
+		
+		hidden_effect = {
+			random_list = {
+				30 = {	#WIN
+					modifier = {
+						add = 10
+						intrigue >= 12
+					}
+					modifier = {
+						add = 20
+						intrigue >= 15
+					}					
+					modifier = {
+						add = 30
+						intrigue >= 18
+					}
+					modifier = {
+						add = 40
+						intrigue >= 21
+					}
+					
+					trigger_event = {
+						id = darkages_dread.04
+						days = { 7 15 }
+					}
+					
+				}
+				
+				70 = {	#LOSE
+					modifier = {
+						add = 10
+						scope:darkages_dread_vassal = { intrigue >= 12 }
+					}
+					modifier = {
+						add = 20
+						scope:darkages_dread_vassal = { intrigue >= 15 }
+					}			
+					modifier = {
+						add = 30
+						scope:darkages_dread_vassal = { intrigue >= 18 }
+					}			
+					modifier = {
+						add = 40
+						scope:darkages_dread_vassal = { intrigue >= 21 }
+					}
+
+					trigger_event = {
+						id = darkages_dread.05
+						days = { 7 15 }
+					}
+				}
+			}
+		}
+	}
+}
+
+
+##########################
+#
+#	SUCCESSFUL MURDER!
+#
+##########################
+
+darkages_dread.04 = {
+	type = character_event
+	title = darkages_dread.04.t
+	desc = darkages_dread.04.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		scope:darkages_dread_vassal = { 
+			death = { 
+				death_reason = death_murder 
+				killer = root
+			}		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_dread.04.opta
+		
+		add_dread = 25
+		
+		custom_tooltip = darkages_dread.04.tt1
+		hidden_effect = {		#this is bizzare.
+			every_vassal = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_impressed
+				}
+			}
+		}
+
+	}	
+	
+}
+
+
+##########################
+#
+#	FAILED MURDER...
+#
+##########################
+
+darkages_dread.05 = {
+	type = character_event
+	title = darkages_dread.05.t
+	desc = darkages_dread.05.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}	
+	
+	right_portrait = {
+		character = scope:darkages_dread_vassal
+		animation = personality_callous
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_dread.05.opta
+	
+		if = {
+			limit = { 
+				NOR = {
+					has_relation_rival = scope:darkages_dread_vassal 
+					has_relation_nemesis = scope:darkages_dread_vassal 
+				}
+			}
+
+			scope:darkages_dread_vassal = { 
+			
+				set_relation_rival = {
+					target = root
+					reason = darkages_rival_attempted_murder
+				}
+			
+			}
+		}
+		else_if = {
+			limit = {
+				has_relation_rival = scope:darkages_dread_vassal 
+			}
+			
+			scope:darkages_dread_vassal = { 
+			
+				set_relation_nemesis = {
+					target = root
+					reason = darkages_rival_attempted_murder
+				}
+			
+			}			
+			
+		}
+		else = {
+			add_prestige = -150
+		}
+			
+		
+		add_dread = 15
+		
+		custom_tooltip = darkages_dread.05.tt1
+		hidden_effect = {
+			every_vassal = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_contempt
+				}
+			}
+		}
+	}
+}
+
+##########################
+#
+#	BUNCH OF BANDITS TERRORIZING PROVINCE
+#
+##########################
+
+darkages_dread.06 = {
+	type = character_event
+
+	title = {
+		first_valid = {
+			#You should probably learn about customizable_localization 
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:band_of_brothers
+				}
+				desc = darkages_dread.06.t1
+			}		
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:evil_swords
+				}
+				desc = darkages_dread.06.t2
+			}	
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:bloody_avengers
+				}
+				desc = darkages_dread.06.t3
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:wild_bunch
+				}
+				desc = darkages_dread.06.t4
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:red_hands
+				}
+				desc = darkages_dread.06.t5
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:black_marks
+				}
+				desc = darkages_dread.06.t6
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:marked_souls
+				}
+				desc = darkages_dread.06.t7
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:glorious_raiders
+				}
+				desc = darkages_dread.06.t8
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:silver_pikes
+				}
+				desc = darkages_dread.06.t9
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:deadly_mortals
+				}
+				desc = darkages_dread.06.t10
+			}			
+		}
+	}
+	
+	desc = {
+		first_valid = {
+			#You should really learn about customizable_localization 
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:band_of_brothers
+				}
+				desc = darkages_dread.06.desc1
+			}		
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:evil_swords
+				}
+				desc = darkages_dread.06.desc2
+			}	
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:bloody_avengers
+				}
+				desc = darkages_dread.06.desc3
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:wild_bunch
+				}
+				desc = darkages_dread.06.desc4
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:red_hands
+				}
+				desc = darkages_dread.06.desc5
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:black_marks
+				}
+				desc = darkages_dread.06.desc6
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:marked_souls
+				}
+				desc = darkages_dread.06.desc7
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:glorious_raiders
+				}
+				desc = darkages_dread.06.desc8
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:silver_pikes
+				}
+				desc = darkages_dread.06.desc9
+			}
+			triggered_desc = {
+				trigger = {
+					scope:band_name ?= flag:deadly_mortals
+				}
+				desc = darkages_dread.06.desc10
+			}			
+		}
+	}
+	
+	theme = realm
+	override_background = { reference = terrain }
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_dread_04 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_dread_04
+			days = 3650
+		}
+		
+		random_held_county = {
+			#Uncomment the lines below so that the event selects counties with less control more often.
+			#weight = {
+			#	base = 1
+			#	modifier = { 
+			#		always = yes
+			#		factor = { 
+			#			value = 100
+			#			subtract = county_control 
+			#			min = 1
+			#		}
+			#	}
+			#}
+			save_scope_as = darkages_dread_county
+		}
+		
+		random_list = {
+			1 = {
+				save_scope_value_as = { name = control_bonus value = 5 }
+			}
+			1 = {
+				save_scope_value_as = { name = control_bonus value = 9 }
+			}
+			1 = {
+				save_scope_value_as = { name = control_bonus value = 14 }
+			}
+			1 = {
+				save_scope_value_as = { name = control_bonus value = 18 }
+			}			
+		}
+		
+		random_list = {
+			1 = { save_scope_value_as = { name = band_name value = flag:band_of_brothers } }
+			1 = { save_scope_value_as = { name = band_name value = flag:evil_swords } }
+			1 = { save_scope_value_as = { name = band_name value = flag:bloody_avengers } }
+			1 = { save_scope_value_as = { name = band_name value = flag:wild_bunch } }
+			1 = { save_scope_value_as = { name = band_name value = flag:red_hands } }
+			1 = { save_scope_value_as = { name = band_name value = flag:black_marks } }
+			1 = { save_scope_value_as = { name = band_name value = flag:marked_souls } }
+			1 = { save_scope_value_as = { name = band_name value = flag:glorious_raiders } }
+			1 = { save_scope_value_as = { name = band_name value = flag:silver_pikes } }
+			1 = { save_scope_value_as = { name = band_name value = flag:deadly_mortals } }
+		}
+		
+		every_councillor = {
+			#Are you sure this shouldnt have any kind of additional weighting or anything?...
+			random_list = {
+				1 = { 
+					add_to_list = councillors_for_arrest
+				}
+				1 = { 
+					add_to_list = councillors_against_arrest
+				}
+			}
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_dread.06.opta	#Torture and hang them all
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = 30
+				has_trait = greedy
+			}
+			modifier = {
+				add = 50
+				has_trait = sadistic
+			}			
+			modifier = {
+				add = 30
+				has_trait = callous
+			}			
+			modifier = {
+				add = 30
+				has_trait = vengeful
+			}			
+		}
+		custom_tooltip = darkages_dread.06.tt1
+
+		add_dread = 15
+		
+		if = {
+			limit = { is_ai = no }
+			
+			stress_impact = {
+				compassionate = 35
+				forgiving = 30
+				generous = 25
+				content = 25
+				temperate = 20
+				calm = 20
+				patient = 20
+				humble = 20
+			}
+		}
+		
+		add_gold = { 15 75 }
+		
+		scope:darkages_dread_county = {
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_justice_served
+				years = 5				
+			}
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_dread.06.optb	#Pardon them
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = 40
+				has_trait = forgiving
+			}
+			modifier = {
+				add = 60
+				has_trait = compassionate
+			}			
+			modifier = {
+				add = 40
+				has_trait = generous
+			}			
+
+		}
+		
+		custom_tooltip = darkages_dread.06.tt2
+		
+		add_dread = -15
+		add_piety = { 35 80 }
+
+		if = {
+			limit = { is_ai = no }		
+
+			stress_impact = {
+				compassionate = -15
+				forgiving = -20
+			}
+			
+			stress_impact = {
+				sadistic = 10
+				callous =  10
+				wrathful = 5
+			}
+		}
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 5 10 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 10 25 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 25 40 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 40 65 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 65 85 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 85 110 }
+		}		
+		
+		scope:darkages_dread_county = {
+			add_county_modifier = {
+				modifier = darkages_county_economic_boon
+				years = 5				
+			}
+		}
+	}		
+	
+	option = {
+		name = darkages_dread.06.optc	#Use them to control the Domain
+		trigger = {
+			OR = {
+				intrigue >= 12
+				martial >= 12
+			}
+		}
+		add_internal_flag = special		#highlight because it requires skills
+		ai_chance = {
+			base = 90
+			
+			modifier = {
+				add = 100
+				has_trait = schemer
+			}
+			modifier = {
+				add = 100
+				has_trait = overseer
+			}			
+			modifier = {
+				add = 50
+				has_trait = arbitrary
+			}			
+
+		}
+		
+		custom_tooltip = darkages_dread.06.tt3
+
+		add_dread = 10
+
+		if = {
+			limit = { is_ai = no }	
+			
+			stress_impact = {
+				cynical = -15
+				ambitious = -10
+			}
+			
+			stress_impact = {
+				just = 15
+				honest = 10
+			}
+		}
+		
+		every_held_county = {
+			custom = custom.every_held_county
+			change_county_control = scope:control_bonus
+		}		
+	}
+	
+	option = {
+		name = darkages_dread.06.optd	#Arrest the criminals
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = 100
+				has_trait = just
+			}
+			modifier = {
+				add = 100
+				has_trait = honest
+			}			
+			modifier = {
+				add = 50
+				has_trait = diligent
+			}			
+
+		}		
+		custom_tooltip = darkages_dread.06.tt4
+		
+		add_prestige = { -75 -150 }
+		
+		
+		every_councillor = {
+			if = {
+				limit = { is_in_list = councillors_for_arrest }
+				add_opinion = {
+					modifier = darkages_opinion_impressed
+					target = root				
+					years = 5
+				}
+			}
+			else_if = {
+				limit = { is_in_list = councillors_against_arrest }
+				add_opinion = {
+					modifier = darkages_opinion_unimpressed
+					target = root				
+					years = 5
+				}
+			}
+		}
+		
+		stress_impact = {
+			just = -20
+			honest = -10
+			compassionate = -15
+			forgiving = -25
+		}
+		
+	}
+}
+
+##########################################
+#
+#	SPYMASTER UNCOVERS A POSSIBLE TRAITOR IN THE COURT
+#
+##########################################
+
+darkages_dread.07 = {
+	type = character_event
+	title = darkages_dread.07.t
+	desc = darkages_dread.07.desc
+	
+	theme = intrigue_intimidation_focus
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}	
+
+	right_portrait = {
+		character = scope:darkages_dread_spymaster
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_dread_05 }
+
+		exists = cp:councillor_spymaster
+
+		any_courtier = {
+			is_imprisoned = no
+			is_incapable = no
+			is_adult = yes		
+			NOT = { has_council_position = councillor_spymaster }
+			NOT = { has_relation_soulmate = root }
+			NOT = { has_relation_friend = root }
+			NOT = { has_relation_best_friend = root }
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_dread_05
+			days = 3650
+		}
+
+		cp:councillor_spymaster = {
+			save_scope_as = darkages_dread_spymaster
+		}
+		
+		random_courtier = {
+			limit = {
+				is_imprisoned = no
+				is_incapable = no
+				is_adult = yes		
+				NOT = { has_council_position = councillor_spymaster }
+				NOT = { has_relation_soulmate = root }
+				NOT = { has_relation_friend = root }
+				NOT = { has_relation_best_friend = root }
+			}
+			
+			save_scope_as = darkages_dread_traitor
+			
+		}
+
+		random_list = {
+			0 = {	#GUILTY
+				modifier = {
+					add = {
+						value = "opinion(liege)"
+						multiply = -0.04			#also brings it into a positives
+						floor = yes
+						max = 4
+						add = 1
+						multiply = 20
+					}
+					scope:darkages_dread_traitor = {
+						opinion = {
+							target = root
+							value < 0
+						}
+					}
+				}
+				modifier = {
+					add = 20
+				
+					scope:darkages_dread_traitor = {
+						has_trait = callous
+					}
+				}
+				modifier = {
+					add = 20
+				
+					scope:darkages_dread_traitor = {
+						has_trait = deceitful
+					}
+				}
+				modifier = {
+					add = 20
+				
+					scope:darkages_dread_traitor = {
+						has_trait = vengeful
+					}
+				}				
+				modifier = {
+					add = 50
+				
+					scope:darkages_dread_traitor = {
+						has_trait = schemer
+					}
+				}
+				modifier = {
+					add = 100
+				
+					scope:darkages_dread_traitor = {
+						has_relation_rival = root
+					}
+				}	
+				modifier = {
+					add = 200
+				
+					scope:darkages_dread_traitor = {
+						has_relation_nemesis = root
+					}
+				}				
+				
+				save_scope_value_as = {
+					name = guilty
+					value = flag:yes
+				}
+			}
+			100 = { #INNOCENT
+				save_scope_value_as = {
+					name = guilty
+					value = flag:no
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_dread.07.opta	#Arrest and Execute Courtier
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 25
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 25
+				has_trait = callous
+			}			
+			modifier = {
+				add = 25
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 25
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 25
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 100
+				has_trait = paranoid
+			}
+			modifier = {
+				add = 20
+				scope:guilty ?= flag:yes
+			}
+
+		}		
+		custom_tooltip = darkages_dread.07.tt1
+		
+		add_dread = 20
+		add_prestige = { 50 100 }
+		
+		if = {
+			limit = { is_ai = no }
+			
+			stress_impact = {
+				compassionate = 20
+				forgiving = 20
+				temperate = 10
+			}
+			
+		}
+
+		scope:darkages_dread_traitor = { 
+			death = { 
+				death_reason = death_execution 
+				killer = root
+			}
+		}
+
+		hidden_effect = {
+			every_courtier = {
+
+				add_opinion = {
+					modifier = darkages_opinion_terrified
+					target = root
+					years = 5
+				}				
+				
+			}		
+		}
+		
+	}
+
+	option = {
+		name = darkages_dread.07.optb	#banish him forever
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 25
+				has_trait = diligent
+			}
+			modifier = {
+				add = 40
+				scope:guilty ?= flag:yes
+			}			
+
+		}		
+		custom_tooltip = darkages_dread.07.tt2
+		
+		add_dread = 10
+		
+		scope:darkages_dread_traitor = { 
+			banish = yes
+			
+			add_opinion = {
+				modifier = banished_me
+				target = root
+			}			
+		}
+
+		hidden_effect = {
+			every_courtier = {
+				limit = {
+					NOT = { this = scope:darkages_dread_traitor }
+				}
+				add_opinion = {
+					modifier = darkages_opinion_disgusted
+					target = root
+					years = 5
+				}				
+				
+			}
+			if = {
+				limit = { scope:guilty ?= flag:yes }
+				random = {
+					chance = 50
+					
+					trigger_event = {
+						id = darkages_dread.08
+						days = { 25 45 }
+					}
+				}
+			}
+		}
+	}	
+
+	option = {
+		name = darkages_dread.07.optc	#Believe in his innocence
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 25
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 25
+				has_trait = forgiving
+			}			
+			modifier = {
+				add = 25
+				has_trait = honest
+			}
+			modifier = {
+				add = 100
+				has_trait = trusting
+			}
+			modifier = {
+				add = 15
+				scope:guilty ?= flag:no
+			}			
+
+		}		
+		custom_tooltip = darkages_dread.07.tt3
+
+		add_dread = -15
+		add_piety = { 35 80 }		
+
+		if = {
+			limit = { is_ai = no }
+			
+			stress_impact = {
+				callous = 20
+				vengeful = 20
+				paranoid = 35
+			}
+			
+		}
+		
+		hidden_effect = {
+		
+			every_courtier = {
+				limit = {
+					NOT = { this = scope:darkages_dread_traitor }
+				}
+
+				add_opinion = {
+					modifier = darkages_opinion_grateful
+					target = root
+				}				
+				
+			}
+		
+			if = {
+				limit = { scope:guilty ?= flag:no }
+
+				scope:darkages_dread_traitor = { 
+					add_opinion = {
+						modifier = darkages_opinion_grateful
+						target = root
+						years = 25
+					}			
+				}
+			}
+			else_if = {
+				limit = { scope:guilty ?= flag:yes}
+
+				trigger_event = {
+					id = darkages_dread.08
+					days = { 25 45 }
+				}
+			}
+		}
+	}
+}
+
+
+darkages_dread.08 = {
+	type = character_event
+	title = darkages_dread.08.t
+	desc = darkages_dread.08.desc
+	
+	theme = intrigue_intimidation_focus
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		#Im pretty sure this should have this trigger otherwise it will error out if he dies in those 20-40 days somehow
+		scope:darkages_dread_traitor ?= {
+			is_alive = yes
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			1 = { save_scope_value_as = { name = roll_bonus value = -13 } }
+			1 = { save_scope_value_as = { name = roll_bonus value = -6 } }
+			1 = { save_scope_value_as = { name = roll_bonus value = 11 } }
+			1 = { save_scope_value_as = { name = roll_bonus value = 19 } }
+			1 = {}
+		}
+	}
+	
+	option = {
+		name = darkages_dread.08.opta
+		
+		random_list = {
+			41 = {	#DEATH
+				modifier = {
+					add = { value = scope:roll_bonus }
+					exists = scope:roll_bonus
+				}
+				modifier = {
+					add = 10
+					prowess < 6
+				}
+				modifier = {
+					add = 4
+					intrigue < 8
+				}
+				modifier = {
+					add = 6
+					intrigue < 6
+				}
+				modifier = {
+					add = 7
+					intrigue < 4
+				}			
+				modifier = {
+					add = 3
+					intrigue < 2
+				}
+				
+				custom_tooltip = darkages_death_warning
+				
+				hidden_effect = {
+					death = { 
+						death_reason = death_murder
+						killer = scope:darkages_dread_traitor
+					}
+					scope:darkages_dread_traitor = { 
+						banish = yes
+						add_secret = {
+							type = secret_murder
+							target = root
+						}
+						add_opinion = {
+							modifier = darkages_opinion_hate
+							target = root
+						}			
+					}				
+				}
+				
+			}
+			59 = {	#SURVIVE
+				modifier = {
+					add = 7
+					prowess >= 15
+				}
+				modifier = {
+					add = 9
+					prowess >= 20
+				}				
+				modifier = {
+					add = 5
+					intrigue >= 12
+				}
+				modifier = {
+					add = 3
+					intrigue >= 15
+				}
+				modifier = {
+					add = 8
+					intrigue >= 18
+				}			
+				modifier = {
+					add = 7
+					intrigue >= 21
+				}
+				
+				custom_tooltip = darkages_dread.08.tt1
+				
+				hidden_effect = {
+					scope:darkages_dread_traitor = { 
+						banish = yes
+						add_opinion = {
+							modifier = darkages_opinion_hate
+							target = root
+						}			
+					}
+				}
+			}	
+		}
+	}
+}

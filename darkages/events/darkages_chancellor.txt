@@ -1,0 +1,2651 @@
+﻿namespace = darkages_chancellor
+
+#####################################################################
+#
+#	CHANCELLOR OFFERS HIS UTTER EFFORTS TO INCREASE YOUR STANDING AMONG PEERS AND POPULACE FOR ABSOILUTE INFLUENCE ON THE COUNCIL
+#
+#####################################################################
+
+
+darkages_chancellor.01 = {
+	type = character_event
+	title = darkages_chancellor.01.t
+	desc = darkages_chancellor.01.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_chancellor
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_chancellor
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_diplomacy_01 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_diplomacy_01
+			days = 7300
+		}
+		
+		cp:councillor_chancellor = {
+			save_scope_as = chancellor
+		}
+	}
+	
+	option = {
+		name = darkages_chancellor.01.opta
+		
+		add_prestige = { 100 150 }
+		dynasty = { add_dynasty_prestige = 50 }
+		
+		
+		every_held_county = {
+			custom = custom.every_held_county
+			add_county_modifier = {
+				modifier = darkages_opinion_county_propaganda
+				years = 5
+			}
+			
+			change_county_control = 15
+			
+		}		
+
+		cp:councillor_chancellor = {
+		
+			add_hook = {
+				type = favor_hook
+				target = root
+			}				
+		
+		}
+		
+		cp:councillor_court_chaplain = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_livid
+				target = root
+			}				
+		
+		}
+		
+		cp:councillor_steward = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_livid
+				target = root
+			}
+
+		
+		}
+
+		cp:councillor_marshal = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_livid
+				target = root
+			}
+
+		}
+
+		cp:councillor_spymaster = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_livid
+				target = root
+			}
+		
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.01.optb
+
+		cp:councillor_chancellor = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_contempt
+				target = root
+			}				
+		
+		}
+
+		cp:councillor_court_chaplain = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_approval
+				target = root
+			}				
+		
+		}
+		
+		cp:councillor_steward = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_approval
+				target = root
+			}
+
+		
+		}
+
+		cp:councillor_marshal = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_approval
+				target = root
+			}
+
+		}
+
+		cp:councillor_spymaster = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_approval
+				target = root
+			}
+		
+		}	
+	
+	}
+
+	option = {
+		name = darkages_chancellor.01.optc
+		trigger = {
+				has_lifestyle = diplomacy_lifestyle
+		}
+		custom_tooltip = darkages_chancellor.01.tt1
+		
+	
+		
+		cp:councillor_chancellor = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_disappointed
+				target = root
+			}				
+		
+		}		
+		
+	}	
+	
+}
+
+#####################################################################
+#
+#	AFTER A PARTICULAR BAD AGRICULTURAL SEASON THAT THREATENS TO RAISE THE DISSATISFACTION OF THE POPULACE WITH YOUR RULE, 
+#	YOU CAN SEND THE CHANCELLOR TO AVOID ITS BAD EFFECTS, YOU CAN IGNORE THE CHANCELLOR'S WARNING AND SUFFER THE PROVINCE PENALTIES
+#	(LESS CONTROL AND LESS POPULAR OPINION) OR YOU CAN DIRECTLY ASSIST THE PROVINCES GIVING A VARIABLE AMOUNT OF GOLD
+#
+#####################################################################
+
+darkages_chancellor.02 = {
+	type = character_event
+	title = darkages_chancellor.02.t
+	desc = darkages_chancellor.02.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_chancellor
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		exists = cp:councillor_chancellor
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_diplomacy_02 }
+		
+		any_held_county = {
+			county_control > 49
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_diplomacy_02
+			days = 7300
+		}
+		
+		cp:councillor_chancellor = {
+			save_scope_as = chancellor
+		}
+		
+		random_held_county = {
+			limit = { county_control > 49 }
+			save_scope_as = target_county_z
+		}
+		
+		random_list = {
+			20 = {
+				modifier = {
+					add = 20
+					scope:chancellor = {
+						diplomacy < 12
+					}
+				}
+				modifier = {
+					add = 10
+					scope:chancellor = {
+						has_education_diplomacy_trigger = no
+					}
+				}
+				modifier = {
+					add = 10
+					scope:chancellor = {
+						dread < 1
+					}
+				}
+				modifier = {
+					add = 30
+					scope:chancellor = {
+						has_trait = dull
+					}
+				}				
+
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:loss
+				}
+				
+			}
+			40 = {
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:draw
+				}
+			}
+			40 = {
+				modifier = {
+					add = 10
+					scope:chancellor = {
+						diplomacy >= 12
+					}
+				}
+				modifier = {
+					add = 15
+					scope:chancellor = {
+						diplomacy >= 15
+					}
+				}				
+				modifier = {
+					add = 20
+					scope:chancellor = {
+						diplomacy >= 18
+					}
+				}				
+				modifier = {
+					add = 20
+					scope:chancellor = {
+						diplomacy >= 21
+					}
+				}
+				modifier = {
+					add = 30
+					scope:chancellor = {
+						has_trait = shrewd
+					}
+				}	
+				
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:win
+				}
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.02.opta	#Send the Chancellor on a errand (might be killed, fail with Prestige penalties or successful)
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_chancellor.02.tt1	
+		
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:roll_result = flag:win
+				}
+				trigger_event = {
+					id = darkages_chancellor.03
+					days = { 45 90 }
+				}
+			}	
+			else_if = {
+				limit = {
+					scope:roll_result = flag:loss
+				}
+				trigger_event = {
+					id = darkages_chancellor.05
+					days = { 45 90 }
+				}
+			}
+			else_if = {
+				limit = {
+					scope:roll_result = flag:draw
+				}
+				trigger_event = {
+					id = darkages_chancellor.05
+					days = { 45 90 }
+				}
+			}
+			else = {
+				#FALLBACK to draw (and draw naturally falls into this too)
+				#Except I added draw up there to silence the error log
+				trigger_event = {
+					id = darkages_chancellor.04
+					days = { 45 90 }
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_chancellor.02.optb	#Ignore the issue
+		ai_chance = {
+			base = 50
+		}
+
+		scope:target_county_z = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_bad_harvest
+				years = 3
+			}
+			
+			change_county_control = -50
+		}		
+	}
+
+	option = {
+		name = darkages_chancellor.02.optc	#Pay the gold to avoid the bad effects - Done!
+		ai_chance = {
+			base = 20
+
+			modifier = {
+				add = -20
+				gold < { value = monthly_character_income multiply = 18 max = 400 }	#A bit better of en estimation than just 250
+			}
+			
+			modifier = {
+				add = 50
+				has_trait = generous
+			}
+			modifier = {
+				add = 35
+				has_trait = compassionate
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 8 20 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 25 50 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 40 90 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 110 160 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 150 240 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 250 400 }
+		}		
+		
+		add_piety = { 19 61 }
+		
+	}
+	
+}
+
+#########################
+#
+#	SUCCESS!
+#
+#########################
+
+darkages_chancellor.03 = {
+	type = character_event
+	title = darkages_chancellor.03.t
+	desc = darkages_chancellor.03.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = happiness
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.03.opta
+	
+		add_prestige = { 45 55 }
+	
+	}
+	
+}
+
+#########################
+#
+#	DRAW
+#
+#########################
+
+darkages_chancellor.04 = {
+	type = character_event
+	title = darkages_chancellor.04.t
+	desc = darkages_chancellor.04.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = scheme
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.04.opta
+	
+		scope:target_county_z = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_bad_harvest
+				years = 2
+			}
+			
+			change_county_control = -35
+		}
+	
+	}
+	
+}
+
+
+#########################
+#
+#	LOSE (CHANCELLOR KILLED)
+#
+#########################
+
+darkages_chancellor.05 = {
+	type = character_event
+	title = darkages_chancellor.05.t
+	desc = darkages_chancellor.05.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.05.opta
+		
+		add_prestige = { -85 -115 }
+		
+		scope:chancellor = {
+		
+			death = { 
+				death_reason = death_attacked
+			}		
+		
+		}
+		
+		scope:target_county_z = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_bad_harvest
+				years = 5
+			}
+			
+			change_county_control = -75
+		}
+	
+	}
+	
+}
+
+
+#####################################################################
+#
+#	AFTER A MAJOR DIPLOMATIC BLUNDER THAT CAN LEAD TO A RULER TO BECOME RIVAL OF PLAYER
+#   CHANCELLOR OFFERS HIS EFFORTS TO PERSONALLY SOLVE THE SITUATION
+#
+#####################################################################
+
+
+darkages_chancellor.06 = {
+	type = character_event
+	title = darkages_chancellor.06.t
+	desc = darkages_chancellor.06.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_chancellor
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_chancellor
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_diplomacy_03 }
+		 
+		any_neighboring_and_across_water_top_liege_realm_owner = {	#any ruler is hella expensive... and it also makes little sense
+			is_landed_or_landless_administrative = yes
+			in_diplomatic_range = root
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			is_ai = yes
+			NOR = { 
+				has_relation_rival = root
+				has_relation_friend = root
+				has_relation_lover = root
+				has_relation_nemesis = root		#im pretty sure this one is counted in has_relation_rival too
+				has_relation_soulmate = root 	#same with this and has_relation_lover
+			}			
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_diplomacy_03
+			days = 7300
+		}
+		
+		cp:councillor_chancellor = {
+			save_scope_as = chancellor
+		}
+		
+		random_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				is_landed_or_landless_administrative = yes
+				in_diplomatic_range = root
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no
+				is_ai = yes
+				NOR = { 
+					has_relation_rival = root
+					has_relation_friend = root
+					has_relation_lover = root
+					has_relation_nemesis = root		#im pretty sure this one is counted in has_relation_rival too
+					has_relation_soulmate = root 	#same with this and has_relation_lover
+				}					
+			}
+			
+			save_scope_as = ruler
+		}
+		
+
+		random_list = {
+			40 = {
+				modifier = {
+					add = 20
+					scope:chancellor = {
+						diplomacy < 12
+					}
+				}
+				modifier = {
+					add = 10
+					scope:chancellor = {
+						has_education_diplomacy_trigger = no
+					}
+				}
+				modifier = {
+					add = 10
+					scope:chancellor = {
+						dread < 1
+					}
+				}
+				modifier = {
+					add = 30
+					scope:chancellor = {
+						has_trait = dull
+					}
+				}				
+				
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:loss
+				}
+				
+			}
+			60 = {
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:draw
+				}
+			}
+			40 = {
+				modifier = {
+					add = 10
+					scope:chancellor = {
+						diplomacy >= 12
+					}
+				}
+				modifier = {
+					add = 15
+					scope:chancellor = {
+						diplomacy >= 15
+					}
+				}				
+				modifier = {
+					add = 20
+					scope:chancellor = {
+						diplomacy >= 18
+					}
+				}				
+				modifier = {
+					add = 20
+					scope:chancellor = {
+						diplomacy >= 21
+					}
+				}
+				modifier = {
+					add = 30
+					scope:chancellor = {
+						has_trait = shrewd
+					}
+				}	
+				modifier = {
+					add = 60
+					scope:chancellor = {
+						has_trait = diplomat
+					}
+				}				
+			
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:win
+				}
+			}			
+		}
+
+		#I would advice - use smth like medium_gold_value (see 01_dynamic_values.txt in common/script_values) and multiply it by random amount
+		#Example - save_scope_value_as = { name = gold_to_pay value = { add = medium_gold_value multiply = { 0.2 2 } } }
+		#And then you just do gold = scope:gold_to_pay in pay_short_term_gold
+		#I cleaned this up about as much as I could without dirupting the numbers which means i had to keep this BS random_list :P
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				save_scope_value_as = {
+					name = gold_demand_value
+					value = 14
+				}
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				save_scope_value_as = {
+					name = gold_demand_value
+					value = 39
+				}
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				save_scope_value_as = {
+					name = gold_demand_value
+					value = 58
+				}
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				save_scope_value_as = {
+					name = gold_demand_value
+					value = 90
+				}
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				save_scope_value_as = {
+					name = gold_demand_value
+					value = 123
+				}
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}
+				save_scope_value_as = {
+					name = gold_demand_value
+					value = 164
+				}
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}
+				save_scope_value_as = {
+					name = gold_demand_value
+					value = 199
+				}
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}
+				save_scope_value_as = {
+					name = gold_demand_value
+					value = 246
+				}
+			}			
+		
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.06.opta	#Send the Chancellor on an errand
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				scope:chancellor = {
+					diplomacy >= 15
+				}
+				add = 50
+			}
+			modifier = {
+				scope:chancellor = {
+					diplomacy >= 18
+				}
+				add = 50
+			}			
+			modifier = {
+				scope:chancellor = {
+					diplomacy >= 21
+				}
+				add = 50
+			}
+			modifier = {
+				scope:chancellor = {
+					has_education_diplomacy_trigger = yes
+				}
+				add = 25
+			}			
+		}
+		
+		custom_tooltip = darkages_chancellor.06.tt1
+		
+		hidden_effect = {
+		
+			if = {
+				limit = {
+					scope:roll_result = flag:win
+				}
+			
+				trigger_event = {
+					id = darkages_chancellor.07
+					days = { 45 90 }				
+				}
+			}	
+			else_if = {
+				limit = {
+					scope:roll_result = flag:loss
+				}
+			
+				trigger_event = {
+					id = darkages_chancellor.09
+					days = { 45 90 }				
+				}
+			
+			}	
+			else = {
+				#FALLBACK + for rolled draws
+				trigger_event = {
+					id = darkages_chancellor.08
+					days = { 45 90 }				
+				}
+			
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.06.optb	#offer monetary compensation
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				gold >= 500
+				add = 50
+			}
+			modifier = {
+				gold >= 750
+				add = 50
+			}			
+			modifier = {
+				gold >= 1000
+				add = 50
+			}
+			modifier = {
+				gold >= 1250
+				add = 50
+			}			
+			modifier = {
+				scope:gold_demand_value >= 123	#i hate this.
+				add = -50
+			}			
+			
+		}
+
+		pay_short_term_gold = {
+			target = scope:ruler
+			gold = scope:gold_demand_value
+		}
+	
+	}
+
+	option = {
+		name = darkages_chancellor.06.optc	#Disregard the issue getting a new rival
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				scope:chancellor = {
+					diplomacy < 12
+				}
+				add = 50
+			}
+			
+		}		
+		scope:ruler = {
+			set_relation_rival = {
+				target = root
+				reason = darkages_rival_diplomatic_blunder
+			}		
+		}
+	}		
+}
+
+#############################
+#CHANCELLOR SOLVES THE ISSUE
+#############################
+darkages_chancellor.07 = {
+	type = character_event
+	title = darkages_chancellor.07.t
+	desc = darkages_chancellor.07.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.07.opta
+	
+
+	}
+	
+}
+
+#############################
+#CHANCELLOR PARTLY SOLVES THE ISSUE
+#############################
+darkages_chancellor.08 = {
+	type = character_event
+	title = darkages_chancellor.08.t
+	desc = darkages_chancellor.08.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.08.opta
+
+		add_prestige = { -85 -115 }
+		
+		scope:ruler = {
+			add_opinion = {
+				modifier = darkages_opinion_contempt
+				target = root
+			}
+		}
+	}
+	
+}
+
+##############################
+#	CHANCELLOR FAILS THE MISSION	
+##############################
+
+darkages_chancellor.09 = {
+	type = character_event
+	title = darkages_chancellor.09.t
+	desc = darkages_chancellor.09.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = schadenfreude
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.09.opta
+	
+		add_prestige = { -220 -280 }
+	
+		scope:ruler = {
+			set_relation_nemesis = {
+				target = root
+				reason = darkages_rival_diplomatic_blunder
+			}		
+		}
+
+	}
+	
+}
+
+################################################
+#
+#	CHANCELLOR PLANS A REGIONAL MEETING WITH FOREIGN RULERS
+#
+################################################
+
+darkages_chancellor.10 = {
+	type = character_event
+	title = darkages_chancellor.10.t
+	desc = darkages_chancellor.10.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_chancellor
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_chancellor
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_diplomacy_04 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_diplomacy_04
+			days = 7300
+		}
+		
+		cp:councillor_chancellor = {
+			save_scope_as = chancellor
+		}
+
+		random_list = {
+			30 = {
+				modifier = {
+					add = 20
+					scope:chancellor = {
+						diplomacy < 12
+					}
+				}
+				modifier = {
+					add = 10
+					scope:chancellor = {
+						has_education_diplomacy_trigger = no
+					}
+				}
+				modifier = {
+					add = 30
+					scope:chancellor = {
+						has_trait = dull
+					}
+				}
+				
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:loss
+				}
+				
+			}
+
+			30 = {
+				modifier = {
+					add = 10
+					scope:chancellor = {
+						diplomacy >= 12
+					}
+				}
+				modifier = {
+					add = 15
+					scope:chancellor = {
+						diplomacy >= 15
+					}
+				}				
+				modifier = {
+					add = 20
+					scope:chancellor = {
+						diplomacy >= 18
+					}
+				}				
+				modifier = {
+					add = 20
+					scope:chancellor = {
+						diplomacy >= 21
+					}
+				}
+				modifier = {
+					add = 30
+					scope:chancellor = {
+						has_trait = shrewd
+					}
+				}				
+				
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:win
+				}
+			}
+			
+		}
+
+		random_list = {
+			30 = {
+				#You can replace diplo modifiers below with this one
+				#modifier = {
+				#	add = {
+				#		value = 7
+				#		subtract = diplomacy
+				#		divide = 2
+				#		floor = yes
+				#		add = 2
+				#		max = 5
+				#		multiply = -10
+				#	}
+				#	diplomacy < 8
+				#}
+				modifier = {
+					add = 20
+					diplomacy < 8
+				}
+				modifier = {
+					add = 10
+					diplomacy < 6
+				}			
+				modifier = {
+					add = 10
+					diplomacy < 4
+				}			
+				modifier = {
+					add = 10
+					diplomacy < 2
+				}				
+				modifier = {
+					add = 10
+					has_education_diplomacy_trigger = no
+				}
+				modifier = {
+					add = 30
+					has_trait = dull
+
+				}				
+				modifier = {
+					add = 15
+					NOT = { has_lifestyle = diplomacy_lifestyle }
+				}
+				
+				save_scope_value_as = {
+					name = own_roll_result
+					value = flag:loss
+				}
+				
+			}
+
+			30 = {
+				#You can replace diplo modifiers below with this one
+				#modifier = {
+				#	add = {
+				#		value = diplomacy
+				#		subtract = 12
+				#		divide = 3
+				#		floor = yes
+				#		add = 2
+				#		max = 5
+				#		multiply = 10
+				#	}
+				#	diplomacy >= 12
+				#}
+				modifier = {
+					add = 20
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 10
+					diplomacy >= 15
+				}				
+				modifier = {
+					add = 10
+					diplomacy >= 18
+				}				
+				modifier = {
+					add = 10
+					diplomacy >= 21
+				}
+				modifier = {
+					add = 30
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 15
+					has_lifestyle = diplomacy_lifestyle
+				}				
+				
+				save_scope_value_as = {
+					name = own_roll_result
+					value = flag:win
+				}
+			}
+			
+		}
+		
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.10.opta	#send the chancellor
+		custom_tooltip = darkages_chancellor.10.tt1
+
+		#I hate this and it's also inconsistent in minimal values
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 8 20 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 25 50 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 40 75 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 70 101 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 110 150 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 140 190 }
+		}		
+
+
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:roll_result = flag:win
+				}
+				trigger_event = {
+					id = darkages_chancellor.11
+					days = { 45 90 }
+				}
+			}
+			else_if = {
+				limit = {
+					scope:roll_result = flag:loss
+				}
+				trigger_event = {
+					id = darkages_chancellor.12
+					days = { 45 90 }
+				}
+			}			
+			
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.10.optb	#Get personally involved
+
+		custom_tooltip = darkages_chancellor.10.tt2
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 8 20 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 25 50 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 40 75 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 70 101 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 110 150 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 140 190 }
+		}
+
+
+		stress_impact = {
+			shy = 30
+			content = 15
+			lazy = 20
+		}
+
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:own_roll_result = flag:win
+				}
+				trigger_event = {
+					id = darkages_chancellor.13
+					days = { 45 90 }
+				}
+			}
+			
+			if = {
+				limit = {
+					scope:own_roll_result = flag:loss
+				}
+				trigger_event = {
+					id = darkages_chancellor.14
+					days = { 45 90 }
+				}
+			}			
+			
+		}		
+	
+		
+	}	
+
+	option = {
+		name = darkages_chancellor.10.optc	#Don't organize the meeting
+		custom_tooltip = darkages_chancellor.10.tt3
+
+		add_prestige = { -75 -125 }
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+			add_legitimacy = { -90 -120 }		#should this scale more harshly while being less painful to counts?
+			
+		}
+		else_if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+			add_legitimacy = { -110 -150 }
+			
+		}
+		else_if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+			add_legitimacy = { -130 -220 }
+		}
+		else_if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+			add_legitimacy = { -150 -240 }
+		}		
+		
+		scope:chancellor = {
+			add_opinion = {
+				modifier = darkages_opinion_disappointed
+				target = root
+			}
+		}
+		
+		stress_impact = {
+			diligent = 15
+			ambitious = 15
+			gregarious = 15
+		}
+		
+	}	
+}
+
+#########################
+#	CHANCELLOR WINS
+#########################
+
+darkages_chancellor.11 = {
+	type = character_event
+	title = darkages_chancellor.11.t
+	desc = darkages_chancellor.11.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.11.opta
+		custom_tooltip = darkages_chancellor.11.tt1
+	
+		add_prestige = { 125 175 }
+		
+		add_character_modifier = {
+			modifier = darkages_regional_meeting
+			years = 5		
+		}
+		
+		hidden_effect = {
+			every_neighboring_top_liege_realm_owner = {
+				add_opinion = {
+					modifier = darkages_opinion_impressed
+					target = root
+				}
+			}
+			
+		}
+
+	}
+	
+}
+
+
+#########################
+#	CHANCELLOR LOSES
+#########################
+
+darkages_chancellor.12 = {
+	type = character_event
+	title = darkages_chancellor.12.t
+	desc = darkages_chancellor.12.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = schadenfreude
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.12.opta
+	
+		add_prestige = { -125 -175 }
+		
+	}
+	
+}
+
+
+#########################
+#	PLAYER WINS
+#########################
+
+darkages_chancellor.13 = {
+	type = character_event
+	title = darkages_chancellor.13.t
+	desc = darkages_chancellor.13.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.13.opta
+		custom_tooltip = darkages_chancellor.11.tt1
+	
+		add_prestige = { 220 280 }
+		
+		add_character_modifier = {
+			modifier = darkages_regional_meeting
+			years = 10		
+		}
+		
+		hidden_effect = {
+			
+			every_neighboring_top_liege_realm_owner = {
+				add_opinion = {
+					modifier = darkages_opinion_impressed
+					target = root
+				}
+			}
+			
+		}
+
+	}
+	
+}
+
+
+#########################
+#	PLAYER LOSES
+#########################
+
+darkages_chancellor.14 = {
+	type = character_event
+	title = darkages_chancellor.14.t
+	desc = darkages_chancellor.14.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = schadenfreude
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.14.opta
+
+		add_prestige = { -220 -280 }
+		
+	}
+	
+}
+
+################################################
+#
+#	CHANCELLOR OFFERS HIMSELF TO IMPROVE THE OPINION OF PLAYER VASSALS
+#
+################################################
+
+darkages_chancellor.15 = {
+	type = character_event
+	title = darkages_chancellor.15.t
+	desc = darkages_chancellor.15.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = scheme
+	}	
+	
+	trigger = {
+
+		exists = cp:councillor_chancellor
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_diplomacy_05 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_diplomacy_05
+			days = 7300
+		}
+		
+		cp:councillor_chancellor = {
+			save_scope_as = chancellor
+		}
+		
+		save_scope_value_as = {
+			name = prestige_loss_tier_value
+			value = {
+				integer_range = {
+					min = 1
+					max = 8
+				}
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.15.opta
+		custom_tooltip = darkages_chancellor.15.tt1
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = -25
+				scope:chancellor = {
+					diplomacy < 12
+				}
+			}
+			modifier = {
+				add = -10
+				scope:chancellor = {
+					has_education_diplomacy_trigger = no
+				}
+			}
+			modifier = {
+				add = -20
+				scope:chancellor = {
+					has_trait = dull
+				}
+			}
+			modifier = {
+				add = 20
+				scope:chancellor = {
+					diplomacy >= 18
+				}
+			}
+			modifier = {
+				add = 20
+				scope:chancellor = {
+					diplomacy >= 21
+				}
+			}
+			modifier = {
+				add = 25
+				scope:chancellor = {
+					has_trait = shrewd
+				}
+			}			
+			
+		}
+		
+		switch = {
+			trigger = scope:prestige_loss_tier_value
+			1 = { add_prestige = { -80 -84 } }
+			2 = { add_prestige = { -91 -95 } }
+			3 = { add_prestige = { -103 -107 } }
+			4 = { add_prestige = { -113 -117 } }
+			5 = { add_prestige = { -124 -128 } }
+			6 = { add_prestige = { -135 -139 } }
+			7 = { add_prestige = { -146 -150 } }
+			8 = { add_prestige = { -157 -161 } }
+			fallback = { add_prestige = { -80 -84 } }	#just in case
+		}
+		
+		hidden_effect = {
+		
+			random_list = {
+				30 = {
+					modifier = {
+						add = 20
+						scope:chancellor = {
+							diplomacy < 12
+						}
+					}
+					modifier = {
+						add = 10
+						scope:chancellor = {
+							has_education_diplomacy_trigger = no
+						}
+					}
+					modifier = {
+						add = 30
+						scope:chancellor = {
+							has_trait = dull
+						}
+					}
+
+					modifier = {
+						add = 10
+						diplomacy < 8
+					}				
+					modifier = {
+						add = 10
+						diplomacy < 6
+					}
+					modifier = {
+						add = 10
+						diplomacy < 4
+					}
+					modifier = {
+						add = 10
+						diplomacy < 2
+					}				
+					modifier = {
+						add = 10
+						dread < 1
+					}				
+					
+					trigger_event = {	#lose
+						id = darkages_chancellor.17
+						days = { 45 90 }
+					}
+					
+				}
+
+				30 = {
+					modifier = {
+						add = 10
+						scope:chancellor = {
+							diplomacy >= 12
+						}
+					}
+					modifier = {
+						add = 15
+						scope:chancellor = {
+							diplomacy >= 15
+						}
+					}				
+					modifier = {
+						add = 20
+						scope:chancellor = {
+							diplomacy >= 18
+						}
+					}				
+					modifier = {
+						add = 20
+						scope:chancellor = {
+							diplomacy >= 21
+						}
+					}
+					modifier = {
+						add = 30
+						scope:chancellor = {
+							has_trait = shrewd
+						}
+					}
+					modifier = {
+						add = 10
+						diplomacy >= 12
+					}				
+					modifier = {
+						add = 10
+						diplomacy >= 15
+					}
+					modifier = {
+						add = 10
+						diplomacy >= 18
+					}
+					modifier = {
+						add = 10
+						diplomacy >= 21
+					}				
+					modifier = {
+						add = 10
+						dread > 19
+					}	
+					
+					trigger_event = {	#win
+						id = darkages_chancellor.16
+						days = { 45 90 }
+					}
+				}
+				
+			}		
+		}
+
+		
+	}
+
+	option = {
+		name = darkages_chancellor.15.optb
+		custom_tooltip = darkages_chancellor.15.tt2
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = -25
+				scope:chancellor = {
+					diplomacy < 12
+				}
+			}
+			modifier = {
+				add = -10
+				scope:chancellor = {
+					has_education_diplomacy_trigger = no
+				}
+			}
+			modifier = {
+				add = -20
+				scope:chancellor = {
+					has_trait = dull
+				}
+			}
+			modifier = {
+				add = -10
+				dread < 1
+			}			
+			modifier = {
+				add = 20
+				scope:chancellor = {
+					diplomacy >= 18
+				}
+			}
+			modifier = {
+				add = 20
+				scope:chancellor = {
+					diplomacy >= 21
+				}
+			}
+			modifier = {
+				add = 25
+				scope:chancellor = {
+					has_trait = shrewd
+				}
+			}
+			modifier = {
+				add = 10
+				dread >= 25
+			}			
+			
+		}		
+		add_character_flag = darkages_c_manipulation
+		
+		#Tbh.. does this slight variation even need to be here?
+		switch = {
+			trigger = scope:prestige_loss_tier_value
+			1 = { add_prestige = { -80 -84 } }
+			2 = { add_prestige = { -91 -95 } }
+			3 = { add_prestige = { -103 -107 } }
+			4 = { add_prestige = { -113 -117 } }
+			5 = { add_prestige = { -124 -128 } }
+			6 = { add_prestige = { -135 -139 } }
+			7 = { add_prestige = { -146 -150 } }
+			8 = { add_prestige = { -157 -161 } }
+			fallback = { add_prestige = { -80 -84 } }	#just in case
+		}
+		
+		hidden_effect = {
+		
+			random_list = {
+				30 = {
+					modifier = {
+						add = 20
+						scope:chancellor = {
+							diplomacy < 12
+						}
+					}
+					modifier = {
+						add = 10
+						scope:chancellor = {
+							has_education_diplomacy_trigger = no
+						}
+					}
+					modifier = {
+						add = 30
+						scope:chancellor = {
+							has_trait = dull
+						}
+					}
+
+					modifier = {
+						add = 10
+						diplomacy < 8
+					}				
+					modifier = {
+						add = 10
+						diplomacy < 6
+					}
+					modifier = {
+						add = 10
+						diplomacy < 4
+					}
+					modifier = {
+						add = 10
+						diplomacy < 2
+					}				
+					modifier = {
+						add = 10
+						dread < 1
+					}				
+					
+					trigger_event = {	#lose
+						id = darkages_chancellor.17
+						days = { 45 90 }
+					}
+					
+				}
+
+				45 = {
+					modifier = {
+						add = 10
+						scope:chancellor = {
+							diplomacy >= 12
+						}
+					}
+					modifier = {
+						add = 15
+						scope:chancellor = {
+							diplomacy >= 15
+						}
+					}				
+					modifier = {
+						add = 20
+						scope:chancellor = {
+							diplomacy >= 18
+						}
+					}				
+					modifier = {
+						add = 20
+						scope:chancellor = {
+							diplomacy >= 21
+						}
+					}
+					modifier = {
+						add = 30
+						scope:chancellor = {
+							has_trait = shrewd
+						}
+					}
+					modifier = {
+						add = 10
+						diplomacy >= 12
+					}				
+					modifier = {
+						add = 10
+						diplomacy >= 15
+					}
+					modifier = {
+						add = 10
+						diplomacy >= 18
+					}
+					modifier = {
+						add = 10
+						diplomacy >= 21
+					}				
+					modifier = {
+						add = 10
+						dread > 19
+					}	
+					
+					trigger_event = {	#win
+						id = darkages_chancellor.16
+						days = { 45 90 }
+					}
+				}
+				
+			}		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.15.optc
+		custom_tooltip = darkages_chancellor.15.tt3
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = -25
+				
+				OR = {
+					has_trait = gregarious
+					has_trait = diligent
+					has_trait = shrewd
+					has_trait = diplomat
+					has_trait = deceitful
+					has_trait = schemer
+					has_lifestyle = diplomacy_lifestyle
+				}
+				stress >= 70
+			}
+		}
+		
+		if = {
+			limit = {
+				OR = {
+					has_trait = gregarious
+					has_trait = diligent
+					has_trait = shrewd
+					has_trait = diplomat
+					has_trait = deceitful
+					has_trait = schemer
+					has_lifestyle = diplomacy_lifestyle
+				}
+			}
+			
+			add_stress = 20
+		}
+		
+		scope:chancellor = {
+			add_opinion = {
+				modifier = darkages_opinion_disappointed
+				target = root
+			}
+		}
+	}
+}
+
+#########################
+#	PLAYER WINS
+#########################
+
+darkages_chancellor.16 = {
+	type = character_event
+	title = darkages_chancellor.16.t
+	desc = darkages_chancellor.16.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.16.opta
+	
+		add_prestige = { 150 200 }
+		
+		every_vassal = {
+			add_opinion = {
+				modifier = darkages_opinion_impressed
+				target = root
+			}
+		}
+		
+	}
+	
+	after = {
+		remove_character_flag = darkages_c_manipulation
+	}
+	
+}
+
+#########################
+#	PLAYER LOSES
+#########################
+
+darkages_chancellor.17 = {
+	type = character_event
+	title = darkages_chancellor.17.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					NOT = { has_character_flag = darkages_c_manipulation }
+				}
+				desc = darkages_chancellor.17.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_c_manipulation
+				}
+				desc = darkages_chancellor.17.desc2
+			}
+		}
+	}
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.17.opta
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_c_manipulation
+			}
+			
+			add_prestige = { -175 -225 }
+
+			every_vassal = {
+				add_opinion = {
+					modifier = darkages_opinion_enraged
+					target = root
+				}
+			}
+		
+		}
+		else = {
+		
+			add_prestige = { -80 -120 }
+
+			every_vassal = {
+				add_opinion = {
+					modifier = darkages_opinion_disgusted
+					target = root
+				}
+			}
+
+		}		
+	}
+	
+	after = {
+		remove_character_flag = darkages_c_manipulation
+	}
+	
+}
+
+
+
+#########################
+#	CHANCELLOR INTRODUCES COMPETENT RELIGIOUS MAN
+#########################
+
+darkages_chancellor.18 = {
+	type = character_event
+	title = darkages_chancellor.18.t
+	desc = darkages_chancellor.18.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:chancellor
+		animation = scheme
+	}
+
+	lower_left_portrait = scope:candidate
+	
+	trigger = {
+
+		exists = cp:councillor_chancellor
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_diplomacy_06 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_diplomacy_06
+			days = 7300
+		}
+		
+		cp:councillor_chancellor = {
+			save_scope_as = chancellor
+		}
+		
+		#Im not sure if this "religious man" is supposed to be clergy-gendered or not
+		#But if it IS - uncomment line below and replace male in gender with scope:dummy_clergy_gender
+		#random_dummy_gender_clergy_effect = yes
+		
+		create_character = {
+			age = { 23 52 }
+			random_traits = yes
+
+			gender = male		#replace with scope:dummy_clergy_gender?
+			dynasty = generate
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 100 250 }
+				add_piety = { 500 1000 }
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+				remove_trait = education_intrigue_5
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				remove_trait = education_martial_5
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+				remove_trait = education_diplomacy_5
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+				remove_trait = education_stewardship_5
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4
+				remove_trait = education_learning_5
+				
+				
+				add_trait = education_learning_4
+				
+				random_list = {
+					1 = {
+						add_trait = whole_of_body
+					}
+					1 = {
+						add_trait = lifestyle_scholar
+					}
+					1 = {
+						add_trait = theologian
+					}
+				}
+				
+				random_list = {
+					1 = {
+						add_learning_skill = 1
+					}
+					1 = {
+						add_learning_skill = 2
+					}
+					1 = {
+						add_learning_skill = 3
+					}
+					1 = {
+						add_learning_skill = 4
+					}
+					1 = {
+						add_learning_skill = 5
+					}
+					1 = {
+						add_learning_skill = 6
+					}					
+				}				
+				
+			
+				save_scope_as = candidate
+				
+			}
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_chancellor.18.opta
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 5 15 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 15 30 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 25 60 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 50 100 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 75 120 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+
+
+		scope:chancellor = {
+			add_hook = {
+				target = root
+				type = favor_hook
+			}		
+		}
+
+		add_courtier = scope:candidate
+		
+		hidden_effect = {
+			scope:chancellor = {
+				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
+			}
+		}
+	
+	
+	}
+	
+	option = {
+		name = darkages_chancellor.18.optb
+		
+		scope:chancellor = {
+			add_opinion = {
+				modifier = darkages_opinion_irritated
+				target = root
+			}
+		}		
+	
+		hidden_effect = {
+		
+			scope:candidate = {
+				death = { death_reason = death_vanished }
+			}
+		
+		}
+	}	
+}
+

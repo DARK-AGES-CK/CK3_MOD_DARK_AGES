@@ -1,0 +1,1285 @@
+﻿darkages_manipulated_by_clerics = {
+	icon = compass_mixed
+	
+	diplomacy = -5
+	martial = -5
+	stewardship = -5
+	intrigue = -5
+	learning = -5
+
+	monthly_piety_gain_mult = 0.25
+}
+
+darkages_modifier_trade_route_1 = {
+	icon = economy_positive
+	
+	monthly_income_mult = 0.075
+}
+
+darkages_modifier_trade_route_2 = {
+	icon = economy_positive
+	
+	monthly_income_mult = 0.125
+}
+
+darkages_modifier_trade_route_3 = {
+	icon = economy_positive
+	
+	monthly_income_mult = 0.175
+}
+
+darkages_modifier_trade_route_4 = {
+	icon = economy_positive
+	
+	monthly_income_mult = 0.2
+}
+
+darkages_modifier_trade_route_5 = {
+	icon = economy_positive
+	
+	monthly_income_mult = 0.25
+}
+
+darkages_dynasty_slandered = {
+	icon = diplomacy_negative
+	
+	monthly_dynasty_prestige = -0.5
+}
+
+darkages_indepth_leadership = {
+	icon = martial_positive
+	
+	advantage = 10
+	martial = 3
+}
+
+darkages_attacker_advantage = {
+	icon = martial_positive
+	
+	attacker_advantage = 10
+}
+
+darkages_defender_advantage = {
+	icon = martial_positive
+	
+	defender_advantage = 10
+}
+
+strong_blood = {	#From vanilla - Balance issues
+	icon = health_positive
+	health = 0.25
+	positive_inactive_inheritance_chance = 0.1
+	positive_random_genetic_chance = 0.5 
+}
+
+darkages_sanction_piracy = {
+	icon = compass_negative
+	
+	monthly_piety = -3
+}
+
+darkages_raided = {
+	icon = economy_negative
+	
+	monthly_income_mult = -0.175
+}
+
+darkages_fleet_involved = {
+	icon = compass_positive
+	
+	advantage = 10
+}
+
+darkages_fleet_convert = {
+	icon = compass_positive
+	
+	embarkation_cost_mult = -0.5	
+}
+
+darkages_regional_meeting = {
+	icon = diplomacy_positive
+	
+	monthly_income_mult = 0.125
+	diplomacy = 2
+	martial = 2	
+}
+
+darkages_powerful_spy_network_defeated = {
+	icon = intrigue_positive
+	
+	enemy_hostile_scheme_success_chance_add = -25
+}
+
+darkages_failed_interrogation = {
+	icon = intrigue_negative
+	
+	diplomacy = -2
+	intrigue = -3
+}
+
+darkages_framed = {
+	icon = intrigue_negative
+	
+	diplomacy = -10
+	intrigue = -10
+}
+
+darkages_internal_security = {
+	icon = intrigue_positive
+	
+	intrigue = 3
+	enemy_hostile_scheme_success_chance_add = -15	
+}
+
+
+darkages_marshal_guerrilla = {
+	icon = martial_positive
+	
+	martial = 2
+	
+	supply_duration = 0.5
+	movement_speed = 0.20
+	
+	hills_advantage = 5
+	mountains_advantage = 5
+	desert_mountains_advantage = 5
+	forest_advantage = 5
+	
+}
+
+darkages_marshal_levies = {
+	icon = martial_positive
+
+	levy_size = 0.25
+}
+
+darkages_marshal_martial_focus = {
+	icon = martial_mixed
+	
+	martial = 3
+	diplomacy = -1
+	stewardship = -1
+	intrigue = -1
+	learning = -1
+}
+
+darkages_lack_of_cohesive_strength = {
+	icon = martial_negative
+	
+	advantage = -10
+}
+
+darkages_tax_plan1 = {
+	icon = stewardship_positive
+	
+	tax_mult = 0.1
+}
+
+darkages_tax_plan2 = {
+	icon = stewardship_positive
+	
+	tax_mult = 0.15
+}
+
+darkages_tax_plan3 = {
+	icon = stewardship_positive
+	
+	tax_mult = 0.2
+}
+
+darkages_tax_plan4 = {
+	icon = stewardship_positive
+	
+	tax_mult = 0.23
+}
+
+darkages_tax_plan5 = {
+	icon = stewardship_positive
+	
+	tax_mult = 0.25
+}
+
+darkages_spiritual_retreat_positive = {
+	icon = piety_positive
+
+	monthly_piety_gain_mult = 0.25
+
+	martial = 2
+	diplomacy = 2
+	stewardship = 2
+	intrigue = 2
+	learning = 2
+}
+
+darkages_spiritual_retreat_negative = {
+	icon = piety_negative
+
+	monthly_piety_gain_mult = -0.25
+
+	martial = -2
+	diplomacy = -2
+	stewardship = -2
+	intrigue = -2
+	learning = -2
+}
+
+darkages_spouse_angry = {
+	icon = social_negative
+	
+	martial = -4
+	diplomacy = -4
+	stewardship = -4
+	intrigue = -4
+	learning = -4
+	
+}
+
+darkages_spouse_embassy = {
+	icon = social_positive
+	
+	monthly_dynasty_prestige_mult = 0.1
+}
+
+darkages_estates_realm_lost = {
+	icon = social_negative
+	
+	martial = -3
+	diplomacy = -3
+	stewardship = -3
+	intrigue = -3
+	learning = -3
+	
+}
+
+darkages_loan_count = {
+	icon = economy_negative
+
+	monthly_dynasty_prestige = -0.25
+	monthly_prestige = -0.5
+}
+
+darkages_loan_duke = {
+	icon = economy_negative
+
+	monthly_dynasty_prestige = -0.5
+	monthly_prestige = -1
+}
+
+darkages_loan_king = {
+	icon = economy_negative
+
+	monthly_dynasty_prestige = -1
+	monthly_prestige = -3
+}
+
+darkages_loan_emperor = {
+	icon = economy_negative
+
+	monthly_dynasty_prestige = -2
+	monthly_prestige = -5
+}
+
+darkages_resting = {
+	icon = stress_mixed
+	
+	stress_gain_mult = -0.50
+	stress_loss_mult = 0.50
+	
+	martial = -10
+	diplomacy = -10
+	stewardship = -10
+	intrigue = -10
+	learning = -10
+	
+}
+
+darkages_bungabunga = {
+	icon = bed_positive
+	
+	stress_gain_mult = -0.20
+	stress_loss_mult = 0.25	
+	
+	fertility = 0.25
+}
+
+darkages_council_diplomacy = {
+	icon = diplomacy_positive
+
+	diplomacy = 3
+}
+
+darkages_council_martial = {
+	icon = martial_positive
+
+	martial = 3
+}
+
+darkages_council_stewardship = {
+	icon = stewardship_positive
+
+	stewardship = 3
+}
+
+darkages_council_intrigue = {
+	icon = intrigue_positive
+
+	intrigue = 3
+}
+
+darkages_council_learning = {
+	icon = learning_positive
+
+	learning = 3
+}
+
+darkages_dilettante = {
+	icon = social_negative
+	
+	diplomacy = -2
+	martial = -2
+	stewardship = -2
+	intrigue = -2
+	learning = -2
+	
+}
+
+darkages_focus_prestige1 = {
+	icon = prestige_positive
+	
+	monthly_prestige = 2
+	
+	direct_vassal_opinion = 10
+	courtier_and_guest_opinion = 10
+	
+}
+
+darkages_focus_prestige2 = {
+	icon = prestige_positive
+	
+	monthly_prestige = 3
+	
+	direct_vassal_opinion = 10
+	courtier_and_guest_opinion = 10
+	
+}
+
+darkages_focus_prestige3 = {
+	icon = prestige_positive
+	
+	monthly_prestige = 4
+	
+	direct_vassal_opinion = 10
+	courtier_and_guest_opinion = 10
+	
+}
+
+darkages_focus_piety1 = {
+	icon = piety_positive
+	
+	monthly_piety = 2
+	same_faith_opinion = 10
+	clergy_opinion = 5
+	religious_head_opinion = 10
+	
+}
+
+darkages_focus_piety2 = {
+	icon = piety_positive
+	
+	monthly_piety = 3
+	same_faith_opinion = 10
+	clergy_opinion = 5
+	religious_head_opinion = 10
+	
+}
+
+darkages_focus_piety3 = {
+	icon = piety_positive
+	
+	monthly_piety = 4
+	same_faith_opinion = 10
+	clergy_opinion = 5
+	religious_head_opinion = 10
+	
+}
+
+darkages_focus_lifestyle1 = {
+	icon = wit_positive
+	
+	monthly_lifestyle_xp_gain_mult = 0.25
+	court_grandeur_baseline_add = 1
+	legitimacy_gain_mult = 0.05
+	vassal_limit = 5
+}
+
+darkages_focus_lifestyle2 = {
+	icon = wit_positive
+	
+	monthly_lifestyle_xp_gain_mult = 0.35
+	court_grandeur_baseline_add = 2
+	legitimacy_gain_mult = 0.10
+	vassal_limit = 5
+}
+
+darkages_focus_lifestyle3 = {
+	icon = wit_positive
+	
+	monthly_lifestyle_xp_gain_mult = 0.45
+	court_grandeur_baseline_add = 2
+	legitimacy_gain_mult = 0.15
+	vassal_limit = 5
+}
+
+darkages_focus_lifestyle4 = {
+	icon = wit_positive
+	
+	monthly_lifestyle_xp_gain_mult = 0.55
+	court_grandeur_baseline_add = 3
+	legitimacy_gain_mult = 0.20
+	vassal_limit = 5
+}
+
+darkages_poor_bargain = {
+	icon = economy_negative
+	
+	domain_limit = -1
+	monthly_income_mult = -0.125
+}
+
+darkages_political_maneuvering = {
+	icon = economy_negative
+	
+	monthly_income_mult = -0.075
+}
+
+darkages_levies_curtailed = {
+	icon = martial_negative
+	
+	vassal_levy_contribution_mult = -0.5
+}
+
+darkages_low_dip = {
+	icon = diplomacy_negative
+	
+	martial = -3
+	stewardship = -3
+	intrigue = -3
+	learning = -3
+	
+}
+
+darkages_low_mar = {
+	icon = martial_negative
+	
+	diplomacy = -3
+	stewardship = -3
+	intrigue = -3
+	learning = -3
+}
+
+darkages_low_ste = {
+	icon = stewardship_negative
+	
+	diplomacy = -3
+	martial = -3
+	intrigue = -3
+	learning = -3
+}
+
+darkages_low_int = {
+	icon = intrigue_negative
+	
+	diplomacy = -3
+	martial = -3
+	stewardship = -3
+	learning = -3
+}
+
+darkages_low_lea = {
+	icon = learning_negative
+	
+	diplomacy = -3
+	martial = -3
+	stewardship = -3
+	intrigue = -3
+}
+
+darkages_stressed = {
+	icon = stress_negative
+	
+	stress_gain_mult = 0.33
+	stress_loss_mult = -0.33
+	
+}
+
+darkages_unhappy_servants = {
+	icon = wit_negative
+	
+	diplomacy = -2
+	martial = -2
+	stewardship = -2
+	intrigue = -2
+	learning = -2
+}
+
+darkages_vassal_chamber1 = {
+	icon = compass_mixed
+
+	vassal_levy_contribution_mult = -0.33
+	vassal_tax_contribution_mult = -0.25
+	direct_vassal_opinion = 10
+	
+	diplomacy = -2
+	martial = -2
+	stewardship = -2
+	intrigue = -2
+	learning = -2
+
+}
+
+darkages_vassal_chamber2 = {
+	icon = compass_mixed
+
+	vassal_levy_contribution_mult = -0.15
+	vassal_tax_contribution_mult = -0.15
+	direct_vassal_opinion = 10
+	
+	diplomacy = -1
+	martial = -1
+	stewardship = -1
+	intrigue = -1
+	learning = -1
+
+}
+
+darkages_vassals_levy_improvements1 = {
+	icon = martial_positive
+
+	vassal_levy_contribution_mult = 0.60	
+}
+
+darkages_vassals_levy_improvements2 = {
+	icon = martial_positive
+
+	vassal_levy_contribution_mult = 0.40	
+}
+
+darkages_vassals_bureaucracy_1 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.05
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_2 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.10
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_3 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.15
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_4 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.20
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_5 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.25
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_6 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.30
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_7 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.35
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_8 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.40
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_9 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.45
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_10 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.50
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_11 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.55
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_12 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.60
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_13 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.65
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_14 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.70
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_15 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.75
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_16 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.80
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_17 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.85
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_18 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.90
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_19 = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.95
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_1_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.02
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_2_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.04
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_3_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.06
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_4_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.08
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_5_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.10
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_6_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.12
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_7_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.14
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_8_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.16
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_9_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.18
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_10_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.20
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_11_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.22
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_12_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.24
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_13_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.26
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_14_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.28
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_15_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.30
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_16_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.32
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_17_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.34
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_18_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.36
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_19_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.38
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_20_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.40
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_21_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.42
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_22_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.44
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_23_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.47
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_24_adm = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.50
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_1_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.02
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_2_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.04
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_3_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.06
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_4_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.08
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_5_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.10
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_6_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.12
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_7_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.14
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_8_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.16
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_9_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.18
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_10_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.20
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_11_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.22
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_12_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.24
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_13_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.26
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_14_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.28
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_15_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.30
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_16_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.32
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_17_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.34
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_18_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.36
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_19_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.38
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_20_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.40
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_21_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.42
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_22_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.44
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_23_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.47
+	
+	hide_effects = yes
+}
+
+darkages_vassals_bureaucracy_24_celestial = {
+	icon = legitimacy_mixed
+
+	vassal_tax_mult = -0.50
+	
+	hide_effects = yes
+}
+
+darkages_raise_taxes = {
+	icon = economy_positive
+	
+	monthly_income_mult = 0.25
+}
+
+darkages_corrupt1 = {
+	icon = county_modifier_corruption_negative
+	
+	monthly_piety = -1
+	monthly_prestige = -1
+	
+}
+
+darkages_corrupt2 = {
+	icon = county_modifier_corruption_negative
+	
+	monthly_piety = -2
+	monthly_prestige = -2
+	
+}
+
+darkages_corrupt3 = {
+	icon = county_modifier_corruption_negative
+	
+	monthly_piety = -3
+	monthly_prestige = -3
+	
+}
+
+darkages_corrupt4 = {
+	icon = county_modifier_corruption_negative
+	
+	monthly_piety = -4
+	monthly_prestige = -4
+	
+}
+
+darkages_land_seized = {
+	icon = piety_negative
+	
+	religious_vassal_opinion = -50
+	religious_head_opinion = -50
+	
+	monthly_piety = -2
+	
+}
+
+darkages_m_d_1 = {
+	icon = family_positive
+	
+	fertility = 0.30
+	
+}
+
+darkages_m_d_2 = {
+	icon = family_positive
+	
+	fertility = 0.30
+	
+	diplomacy = 3
+	martial = 3
+	stewardship = 3
+	intrigue = 3
+	learning = 3
+	
+}
+
+darkages_modifier_stressfull_situation = {
+	icon = stress_negative
+	
+	stress_gain_mult = 0.20
+	stress_loss_mult = -0.20	
+	
+	diplomacy = -1
+	martial = -1
+	stewardship = -1
+	intrigue = -1
+	learning = -1	
+	
+}
+
+darkages_modifier_babysitting = {
+	icon = stress_negative
+	
+	stress_gain_mult = 0.20
+	
+}
+
+darkages_weak_leader = {
+	icon = prestige_negative
+	
+	diplomacy = -1
+	
+	monthly_dynasty_prestige = -0.05
+	monthly_prestige = -0.5	
+}
+
+darkages_impressive_leader = {
+	icon = prestige_positive
+	
+	diplomacy = 1
+	
+	monthly_dynasty_prestige = 0.05
+	monthly_prestige = 0.5	
+}
+
+darkages_focus_people = {
+	icon = dread_positive
+	
+	dread_gain_mult = -0.25
+	dread_loss_mult = 0.25
+	dread_decay_mult = 0.25
+	monthly_piety_gain_mult = 0.20
+	
+	
+}
+
+darkages_conflicting_followers = {
+	icon = compass_negative
+	
+	diplomacy = -2
+	martial = -2
+	stewardship = -2
+	intrigue = -2
+	learning = -2
+}
+
+darkages_plus_dip = {
+	icon = diplomacy_positive
+	
+	diplomacy = 2
+}
+
+darkages_plus_mar = {
+	icon = martial_positive
+	
+	martial = 2
+}
+
+darkages_plus_ste = {
+	icon = stewardship_positive
+	
+	stewardship = 2
+}
+
+darkages_plus_int = {
+	icon = intrigue_positive
+	
+	intrigue = 2
+}
+
+darkages_plus_lea = {
+	icon = learning_positive
+	
+	learning = 2
+}
+
+darkages_plus_overall = {
+	icon = compass_positive
+	
+	diplomacy = 1
+	martial = 1
+	stewardship = 1
+	intrigue = 1
+	learning = 1
+}
+
+darkages_poor_negotiator = {
+	icon = stewardship_negative
+	
+	stewardship = -2
+	
+	monthly_prestige = -0.5
+	general_opinion = -5
+	
+}
+
+darkages_battle_mastery = {
+	icon = martial_positive
+	
+	advantage = 20
+}

@@ -1,0 +1,1718 @@
+﻿namespace = darkages_control_brings_death
+
+
+###################################
+#
+#	CONTROL BRINGS DEATH
+#
+###################################
+					
+darkages_control_brings_death.01 = {
+	type = character_event
+	title = darkages_control_brings_death.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {		#moved this to be first because then we dont have to check for the flag down below
+				trigger = { 				
+					exists = scope:darkages_save_roll
+				}
+				desc = darkages_control_brings_death.01.desc_d
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}			
+				}
+				desc = darkages_control_brings_death.01.desc
+			}		
+			triggered_desc = {
+				trigger = {
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+				}
+				desc = darkages_control_brings_death.01.desc_b
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+				}
+				desc = darkages_control_brings_death.01.desc_c
+			}	
+		}
+	}
+	
+	theme = murder_scheme
+	override_background = { reference = terrain }
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		is_ai = no
+		is_adult = yes
+		is_at_war = no
+		is_imprisoned = no
+		NOT = { government_has_flag = government_is_nomadic }
+		NOT = { has_character_flag = darkages_life_attempt_control }
+		NOT = { has_character_flag = darkages_purge_saveroll }
+		
+		any_held_title = {
+			tier = tier_county
+			county = {		#not sure what this scopes to if the title is already county..
+				county_control < 90
+			}
+
+		}
+	}
+
+	weight_multiplier = {
+	
+		base = 1
+		
+		#I wanted to replace this with smth fancier but it didnt work :<
+		modifier = {
+			add = 0.5
+		
+			any_held_title = {
+				count = 2
+
+				tier = tier_county
+				county = {
+					county_control < 75
+				}
+			}
+		}
+		
+		modifier = {
+		
+			add = 1
+		
+			any_held_title = {
+				count = 3
+
+				tier = tier_county
+				county = {
+					county_control < 75
+				}
+			}
+		}
+
+		modifier = {
+			add = 1.5
+			
+			any_held_title = {
+				count = 4
+				tier = tier_county
+				county = {
+					county_control < 75
+				}
+			}
+		}
+
+		modifier = {
+			add = 2
+			
+			any_held_title = {
+				count >= 5
+			
+				tier = tier_county
+				county = {
+					county_control < 75
+				}
+			}		
+		}		
+		
+		
+		#So.... You are aware that this triggers even if you have 1 county below 75 control
+		#And every other one is at 100? Right? Seems weird to me.
+		modifier = {
+			add = 0.5
+			any_held_title = {
+				tier = tier_county
+				county = {
+					county_control < 75
+				}
+			}
+			any_held_title = {
+				tier = tier_county
+				county = {
+					county_control > 50
+				}
+			}
+		}
+		
+		modifier = {
+			add = 1
+			any_held_title = {
+				tier = tier_county
+				county = {
+					county_control <= 50
+				}
+			}
+			any_held_title = {
+				tier = tier_county
+				county = {
+					county_control > 35
+				}
+			}
+		}		
+	
+		modifier = {
+			add = 1.5
+			any_held_title = {
+				tier = tier_county
+				county = {
+					county_control <= 35
+				}
+			}
+			any_held_title = {
+				tier = tier_county
+				county = {
+					county_control > 20
+				}
+			}
+		}
+		modifier = {
+			add = 2
+			any_held_title = {
+				tier = tier_county
+				county = {
+					county_control <= 20
+				}
+			}
+			any_held_title = {
+				tier = tier_county
+				county = {
+					county_control > 10
+				}
+			}
+		}
+		modifier = {
+			add = 2.5
+			any_held_title = {
+				tier = tier_county
+				county = {
+					county_control <= 10
+				}
+			}
+		}
+		
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	immediate = {
+	
+		random_list = {
+			3 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_martial
+					value = 2
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_martial
+					value = 1.5
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_martial
+					value = 1
+				}
+			}
+		}
+
+		random_list = {
+			3 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_learning
+					value = 1.5
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_learning
+					value = 1.33
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_learning
+					value = 1
+				}
+			}
+		}
+
+		random_list = {
+			3 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_prowess
+					value = 1.33
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_prowess
+					value = 1.2
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_prowess
+					value = 1
+				}
+			}
+		}
+
+		random_list = {
+			2 = { }
+			1 = {
+				save_scope_value_as = {
+					name = darkages_gold_control
+					value = flag:yes
+				}
+			}
+		}
+	
+		random_held_title = {
+			limit = {
+				tier = tier_county
+				county = {
+					county_control < 90
+				}
+			}
+			save_scope_as = target_county
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}		
+		
+		random = {
+			chance = 33
+
+			modifier = {
+				add = {
+					value = 7
+					subtract = intrigue
+					divide = 2
+					floor = yes
+					add = 1
+					max = 4
+					multiply = -5
+				}
+				intrigue < 8
+			}
+			modifier = {
+				add = {
+					value = -12
+					add = intrigue
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 5
+				}
+				intrigue >= 12
+			}
+			modifier = {
+				add = -10
+				cp:councillor_spymaster = {
+					intrigue < 15
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 18
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 21
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					has_trait = schemer
+				}
+			}
+
+			save_scope_value_as = {
+				name = darkages_save_roll
+				value = flag:yes
+			}
+				
+		}	
+
+		if = {
+			limit = { 
+				NOT = { exists = scope:darkages_save_roll }
+			}
+			
+			add_character_flag = {
+				flag = darkages_life_attempt_control
+				days = 1825
+			}
+		}		
+
+	}
+
+	option = {
+		name = darkages_dread_brings_death.01.optz	#Uses this token for every save roll
+		add_internal_flag = special
+		trigger = {
+			exists = scope:darkages_save_roll
+		}
+		custom_tooltip = darkages_save_roll.tt
+		
+		stress_impact = {
+			wrathful = 20
+			impatient = 10
+			craven = 25
+			paranoid = 25
+			vengeful = 15
+		}
+	}
+
+	 
+	option = {
+		name = darkages_control_brings_death.01.opta
+		custom_tooltip = darkages_control_brings_death.01.tt
+		trigger = {
+			NOT = { exists = scope:darkages_save_roll }
+		}
+		random_list = {
+			2 = {
+				random = {
+					chance = 50
+					
+					random_courtier_or_guest = {
+						limit = {
+							NOT = { is_primary_heir_of = root }
+						}
+						death = {
+							death_reason = death_attacked
+						}
+					}
+				}
+			}
+			1 = {
+				random = {
+					chance = 50
+					
+					random_vassal = {
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}
+		}
+
+
+		random = {
+			chance = 25
+			modifier = {
+				add = 6
+				martial < 8
+			}	
+			modifier = {
+				add = 5
+				prowess < 6
+			}
+			modifier = {
+				add = -4
+				martial >= 12
+				martial < 15
+			}
+			modifier = {
+				add = -7
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				add = -10
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				add = -12
+				martial >= 21
+			}
+			modifier = {
+				add = -5
+				prowess >= 10
+				prowess < 15						
+			}
+			modifier = {
+				add = -8
+				prowess >= 15
+				prowess < 20						
+			}
+			modifier = {
+				add = -11
+				prowess >= 20
+			}
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+			modifier = {
+				factor = { value = scope:death_factor_multiplier_martial }
+				exists = scope:death_factor_multiplier_martial
+			}
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_control_brings_death.01.optb
+		custom_tooltip = darkages_control_brings_death.02.tt
+		trigger = {
+			NOT = { exists = scope:darkages_save_roll }
+		}
+
+		random_list = {
+			2 = {
+				random = {
+					chance = 50
+					
+					random_courtier_or_guest = {
+						limit = {
+							NOT = { is_primary_heir_of = root }
+						}
+						
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}
+			1 = {
+				random = {
+					chance = 50
+					
+					random_vassal = {
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}			
+			
+		}
+		random = {
+			chance = 25
+			modifier = {
+				add = 13
+				learning < 8
+			}	
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+			modifier = {
+				add = -4
+				learning >= 12
+				learning < 15
+			}
+			modifier = {
+				add = -7
+				learning >= 15
+				learning < 18
+			}
+			modifier = {
+				add = -10
+				learning >= 18
+				learning < 21
+			}
+			modifier = {
+				add = -12
+				learning >= 21
+			}
+			modifier = {
+				add = -5
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -11
+				prowess >= 20
+			}
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+			modifier = {
+				factor = { value = scope:death_factor_multiplier_learning }
+				exists = scope:death_factor_multiplier_learning
+			}
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+	}
+
+	option = {
+		name = darkages_control_brings_death.01.optc
+		custom_tooltip = darkages_control_brings_death.03.tt
+		trigger = {
+			has_trait = brave
+			NOT = { exists = scope:darkages_save_roll }
+		}
+		trait = brave
+
+		random_list = {
+			2 = {
+				random = {
+					
+					chance = 50
+					
+					random_courtier_or_guest = {
+						limit = {
+							NOT = { is_primary_heir_of = root }
+						}
+						
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}
+			1 = {
+				random = {
+					
+					chance = 50
+					
+					random_vassal = {
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}			
+			
+		}
+
+		add_prestige = { 80 120 }
+
+		random = {
+			chance = 35
+					
+			modifier = {
+				add = 33
+				prowess < 6
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -30
+				prowess >= 20
+			}
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+			modifier = {
+				factor = { value = scope:death_factor_multiplier_prowess }
+				exists = scope:death_factor_multiplier_prowess
+			}
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_control_brings_death.01.optd
+		add_internal_flag = special
+		custom_tooltip = darkages_control_brings_death.04.tt
+		trigger = {
+			NOT = { has_trait = greedy }
+			exists = scope:darkages_gold_control
+			NOT = { exists = scope:darkages_save_roll }
+		}
+
+		#I hate this 
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 50 100 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 150 250 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 250 400 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 400 650 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+
+			}
+			remove_short_term_gold = { 500 2000 }	#whoa the scaling here is insane
+		}		
+		
+	}
+}
+
+
+
+
+
+
+
+
+###################################
+###################################
+#
+#	OPINION BRINGS DEATH
+#
+###################################
+###################################
+
+
+
+
+
+
+darkages_control_brings_death.02 = {
+	type = character_event
+	title = darkages_control_brings_death.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					exists = scope:darkages_save_roll
+				}
+				desc = darkages_rivals_bring_death.02._z #Unique token
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}
+				}
+				desc = darkages_control_brings_death.01.desc2
+			}		
+			triggered_desc = {
+				trigger = {
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+				}
+				desc = darkages_control_brings_death.01.desc2_b
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+				}
+				desc = darkages_control_brings_death.01.desc2_c
+			}
+		}
+	}
+	
+	theme = murder_scheme
+	override_background = { reference = terrain }
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		is_ai = no
+		is_adult = yes
+		is_at_war = no
+		is_imprisoned = no
+		NOT = { has_character_flag = darkages_life_attempt_county_opinion }
+		NOT = { has_character_flag = darkages_purge_saveroll }	
+		
+		any_held_county = {
+			county_opinion < -15
+		}
+
+	}
+
+	weight_multiplier = {
+	
+		base = 1
+
+		modifier = {
+			add = 0.5
+
+			any_held_county = {
+				count >= 2
+				county_opinion < -15
+			}
+		}
+		
+		modifier = {
+			add = 1
+
+			any_held_county = {
+				count >= 3
+				county_opinion < -15
+			}
+		}
+
+		modifier = {
+			add = 1.5
+
+			any_held_county = {
+				count >= 4
+				county_opinion < -15
+			}
+		}
+
+		modifier = {
+			add = 2
+
+			any_held_county = {
+				count >= 5
+				county_opinion < -15
+			}
+		}		
+		
+		modifier = {
+			add = 0.5
+			
+			any_held_county = {
+				county_opinion < -25
+			}			
+			any_held_county = {
+				count >= 5
+				county_opinion >= -35
+			}
+		}
+
+		modifier = {
+			add = 1
+			
+			any_held_county = {
+				county_opinion < -35
+			}			
+			any_held_county = {
+				count >= 5
+				county_opinion >= -45
+			}
+			
+		}
+		
+		modifier = {
+			add = 1.5
+			
+			any_held_county = {
+				county_opinion < -45
+			}			
+			any_held_county = {
+				count >= 5
+				county_opinion >= -55
+			}
+			
+		}
+
+		modifier = {
+			add = 2
+			
+			any_held_county = {
+				county_opinion < -55
+			}			
+			any_held_county = {
+				count >= 5
+				county_opinion >= -65
+			}
+			
+		}
+
+		modifier = {
+			add = 2.5
+			
+			any_held_county = {
+				county_opinion < -65
+			}			
+		
+		}
+
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+		
+		
+	}
+
+	widget = {
+
+	}
+	immediate = {
+		#I literally just copy-pasted this and options from the above coz im pretty sure they're the same
+		random_list = {
+			3 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_martial
+					value = 2
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_martial
+					value = 1.5
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_martial
+					value = 1
+				}
+			}
+		}
+
+		random_list = {
+			3 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_learning
+					value = 1.5
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_learning
+					value = 1.33
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_learning
+					value = 1
+				}
+			}
+		}
+
+		random_list = {
+			3 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_prowess
+					value = 1.33
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_prowess
+					value = 1.2
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_factor_multiplier_prowess
+					value = 1
+				}
+			}
+		}
+
+		random_list = {
+			2 = { }
+			1 = {
+				save_scope_value_as = {
+					name = darkages_gold_control
+					value = flag:yes
+				}
+			}
+		}			
+
+		random_held_county = {
+			limit = {
+				county_opinion < -15
+			}
+			
+			save_scope_as = target_county
+			
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}		
+		
+		random = {
+			chance = 33
+
+			modifier = {
+				add = {
+					value = 7
+					subtract = intrigue
+					divide = 2
+					floor = yes
+					add = 1
+					max = 4
+					multiply = -5
+				}
+				intrigue < 8
+			}
+			modifier = {
+				add = {
+					value = -12
+					add = intrigue
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 5
+				}
+				intrigue >= 12
+			}
+			modifier = {
+				add = -10
+				cp:councillor_spymaster = {
+					intrigue < 15
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 18
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 21
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					has_trait = schemer
+				}
+			}
+			save_scope_value_as = {
+				name = darkages_save_roll
+				value = flag:yes
+			}
+				
+		}	
+
+		if = {
+			limit = { 
+				NOT = { exists = scope:darkages_save_roll }
+			}
+			
+			add_character_flag = {
+				flag = darkages_life_attempt_county_opinion
+				days = 3650
+			}
+		}		
+		
+
+	}
+	
+	
+	option = {
+		name = darkages_dread_brings_death.01.optz	#Uses this token for every save roll
+		add_internal_flag = special
+		trigger = {
+			exists = scope:darkages_save_roll
+		}
+		custom_tooltip = darkages_save_roll.tt
+		
+		stress_impact = {
+			wrathful = 20
+			impatient = 10
+			craven = 25
+			paranoid = 25
+			vengeful = 15
+		}
+	}	
+
+	option = {
+		name = darkages_control_brings_death.01.opta
+		custom_tooltip = darkages_control_brings_death.01.tt
+		trigger = {
+			NOT = { exists = scope:darkages_save_roll }
+		}
+		random_list = {
+			2 = {
+				random = {
+					chance = 50
+					
+					random_courtier_or_guest = {
+						limit = {
+							NOT = { is_primary_heir_of = root }
+						}
+						death = {
+							death_reason = death_attacked
+						}
+					}
+				}
+			}
+			1 = {
+				random = {
+					chance = 50
+					
+					random_vassal = {
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}
+		}
+
+
+		random = {
+			chance = 25
+			modifier = {
+				add = 6
+				martial < 8
+			}	
+			modifier = {
+				add = 5
+				prowess < 6
+			}
+			modifier = {		#I wont touch those FOR NOW, although this is certainly MARKED_FOR_DEATH
+				add = -4
+				martial >= 12
+				martial < 15
+			}
+			modifier = {
+				add = -7
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				add = -10
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				add = -12
+				martial >= 21
+			}
+			modifier = {
+				add = -5
+				prowess >= 10
+				prowess < 15						
+			}
+			modifier = {
+				add = -8
+				prowess >= 15
+				prowess < 20						
+			}
+			modifier = {
+				add = -11
+				prowess >= 20
+			}
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+			modifier = {
+				factor = { value = scope:death_factor_multiplier_martial }
+				exists = scope:death_factor_multiplier_martial
+			}
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_control_brings_death.01.optb
+		custom_tooltip = darkages_control_brings_death.02.tt
+		trigger = {
+			NOT = { exists = scope:darkages_save_roll }
+		}
+
+		random_list = {
+			2 = {
+				random = {
+					chance = 50
+					
+					random_courtier_or_guest = {
+						limit = {
+							NOT = { is_primary_heir_of = root }
+						}
+						
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}
+			1 = {
+				random = {
+					chance = 50
+					
+					random_vassal = {
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}			
+			
+		}
+		random = {
+			chance = 25
+			modifier = {
+				add = 13
+				learning < 8
+			}	
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+			modifier = {
+				add = -4
+				learning >= 12
+				learning < 15
+			}
+			modifier = {
+				add = -7
+				learning >= 15
+				learning < 18
+			}
+			modifier = {
+				add = -10
+				learning >= 18
+				learning < 21
+			}
+			modifier = {
+				add = -12
+				learning >= 21
+			}
+			modifier = {
+				add = -5
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -11
+				prowess >= 20
+			}
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+			modifier = {
+				factor = { value = scope:death_factor_multiplier_learning }
+				exists = scope:death_factor_multiplier_learning
+			}
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+	}
+
+	option = {
+		name = darkages_control_brings_death.01.optc
+		custom_tooltip = darkages_control_brings_death.03.tt
+		trigger = {
+			has_trait = brave
+			NOT = { exists = scope:darkages_save_roll }
+		}
+		trait = brave
+
+		random_list = {
+			2 = {
+				random = {
+					
+					chance = 50
+					
+					random_courtier_or_guest = {
+						limit = {
+							NOT = { is_primary_heir_of = root }
+						}
+						
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}
+			1 = {
+				random = {
+					
+					chance = 50
+					
+					random_vassal = {
+						death = { 
+							death_reason = death_attacked
+						}	
+					}
+				}
+			}			
+			
+		}
+
+		add_prestige = { 80 120 }
+
+		random = {
+			chance = 35
+					
+			modifier = {
+				add = 33
+				prowess < 6
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -30
+				prowess >= 20
+			}
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+			modifier = {
+				factor = { value = scope:death_factor_multiplier_prowess }
+				exists = scope:death_factor_multiplier_prowess
+			}
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_control_brings_death.01.optd
+		add_internal_flag = special
+		custom_tooltip = darkages_control_brings_death.04.tt
+		trigger = {
+			NOT = { has_trait = greedy }
+			exists = scope:darkages_gold_control
+			NOT = { exists = scope:darkages_save_roll }
+		}
+
+		#I hate this 
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 50 100 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 150 250 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 250 400 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 400 650 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+
+			}
+			remove_short_term_gold = { 500 2000 }	#whoa the scaling here is insane
+		}		
+		
+	}
+}
+
+
+############################################
+#
+#	SPYMASTER WARNING ABOUT COUNTY CONTROL
+#
+############################################
+
+
+darkages_control_brings_death.03 = {
+	type = character_event
+	title = darkages_control_brings_death.03.t
+	desc = darkages_control_brings_death.03.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}
+	
+	trigger = {	
+	
+		has_game_rule = darkages_murder_warnings_yes
+		NOT = { has_game_rule = darkages_murders_no }
+	
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		exists = cp:councillor_spymaster
+		
+		any_held_title = {
+			tier = tier_county
+			county = {
+				county_control < 90
+			}
+		}		
+		
+		NOT = { has_character_flag = darkages_spymaster_warning_control }
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			add = 1
+			cp:councillor_spymaster = {
+				intrigue >= 12
+			}
+		}
+		
+		modifier = {
+			add = 3
+			cp:councillor_spymaster = {
+				intrigue >= 15
+			}
+		}
+		modifier = {
+			add = 5
+			cp:councillor_spymaster = {
+				intrigue >= 18
+			}
+		}		
+		modifier = {
+			add = 7
+			cp:councillor_spymaster = {
+				intrigue >= 21
+			}
+		}		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_control_brings_death.03.opta
+		custom_tooltip = darkages_control_brings_death.03.tt10
+	}
+	
+	after = {
+
+		add_character_flag = {
+			flag = darkages_spymaster_warning_control
+			days = 1825
+		}
+		
+	}	
+	
+}
+
+
+############################################
+#
+#	SPYMASTER WARNING ABOUT COUNTY OPINION
+#
+############################################
+
+
+
+darkages_control_brings_death.04 = {
+	type = character_event
+	title = darkages_control_brings_death.04.t
+	desc = darkages_control_brings_death.04.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}
+	
+	trigger = {	
+	
+		has_game_rule = darkages_murder_warnings_yes
+		NOT = { has_game_rule = darkages_murders_no }
+	
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		exists = cp:councillor_spymaster
+		
+		any_held_county = {
+			county_opinion < -15
+		}
+		
+		NOT = { has_character_flag = darkages_spymaster_warning_county_opinion }
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			add = 1
+			cp:councillor_spymaster = {
+				intrigue >= 12
+			}
+		}
+		
+		modifier = {
+			add = 3
+			cp:councillor_spymaster = {
+				intrigue >= 15
+			}
+		}
+		modifier = {
+			add = 5
+			cp:councillor_spymaster = {
+				intrigue >= 18
+			}
+		}		
+		modifier = {
+			add = 7
+			cp:councillor_spymaster = {
+				intrigue >= 21
+			}
+		}		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_control_brings_death.04.opta
+	
+	}
+	
+	after = {
+
+		add_character_flag = {
+			flag = darkages_spymaster_warning_county_opinion
+			days = 1825
+		}
+		
+	}	
+	
+}

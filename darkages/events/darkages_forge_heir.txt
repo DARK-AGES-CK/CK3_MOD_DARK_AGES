@@ -1,0 +1,2028 @@
+﻿namespace = darkages_forge_heir
+
+darkages_forge_heir.01 = {
+	type = character_event
+	title = darkages_forge_heir.01.t
+	desc = darkages_forge_heir.01.desc
+	
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+		
+			25 = {
+				modifier = {
+					intrigue < 8
+					add = 25
+				}
+				modifier = {
+					intrigue < 6
+					add = 25
+				}				
+				modifier = {
+					intrigue < 4
+					add = 25
+				}				
+				modifier = {
+					intrigue < 2
+					add = 25
+				}				
+				
+				trigger_event = {
+					id = darkages_forge_heir.02
+					days = { 300 450 }
+				}				
+			}
+		
+			75 = {
+				
+				modifier = {
+					intrigue >= 12
+					add = 25
+				}
+				modifier = {
+					intrigue >= 15
+					add = 25
+				}
+				modifier = {
+					intrigue >= 18
+					add = 25
+				}
+				modifier = {
+					intrigue >= 21
+					add = 25
+				}	
+				modifier = {
+					has_trait = schemer
+					add = 150
+				}
+				modifier = {
+					has_trait = deceitful
+					add = 100
+				}
+				modifier = {
+					has_trait = ambitious
+					add = 75
+				}
+				modifier = {
+					has_trait = arbitrary
+					add = 50
+				}
+				modifier = {
+					has_trait = callous
+					add = 50
+				}
+				modifier = {
+					has_trait = eccentric
+					add = 50
+				}				
+				modifier = {
+					has_lifestyle = intrigue_lifestyle
+					add = 25
+				}				
+				
+				trigger_event = {
+					id = darkages_forge_heir.03
+					days = { 300 450 }
+				}				
+			}
+		
+		}
+	}
+	
+	option = {
+		name = darkages_forge_heir.01.opta
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				factor = 0
+				
+				is_female = yes
+				age > 45
+			}
+		}
+		custom_tooltip = darkages_forge_heir.01.tt1
+		add_character_flag = da_forge_heir_newborn
+	}
+	
+	option = {
+		name = darkages_forge_heir.01.optb
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				factor = 0
+				
+				is_female = yes
+				age > 49
+			}
+		}		
+		custom_tooltip = darkages_forge_heir.01.tt2
+		add_character_flag = da_forge_heir_child
+	}
+
+	option = {
+		name = darkages_forge_heir.01.optc
+		trigger = {
+			age > 36
+		}
+		custom_tooltip = darkages_forge_heir.01.tt3
+		add_character_flag = da_forge_heir_adult
+	}		
+	
+}
+
+
+darkages_forge_heir.02 = {
+	type = character_event
+	title = darkages_forge_heir.02.t
+	desc = darkages_forge_heir.02.desc
+	
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		remove_character_flag = da_forge_heir_adult
+		remove_character_flag = da_forge_heir_child
+		remove_character_flag = da_forge_heir_newborn
+		remove_character_flag = darkages_forge_heir_active
+	}
+	
+	option = {
+		name = darkages_forge_heir.02.opta
+		
+		stress_impact = {
+			base = 15
+			impatient = 10
+			ambitious = 15
+			fickle = 5
+			wrathful = 15
+			deceitful = 5
+		}
+	}
+	
+}
+
+
+darkages_forge_heir.03 = {
+	type = character_event
+	title = darkages_forge_heir.03.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = da_forge_heir_newborn
+				}
+				desc = darkages_forge_heir.03.desc1
+			}
+
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = da_forge_heir_child
+				}
+				desc = darkages_forge_heir.03.desc2
+			}
+			
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = da_forge_heir_adult
+				}
+				desc = darkages_forge_heir.03.desc3
+			}
+		}
+
+	}
+	
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_forge_heir.03.opta
+		trigger = {
+			has_character_flag = da_forge_heir_newborn
+		}
+		
+		custom_tooltip = darkages_ctt1
+
+		dynasty = { add_dynasty_prestige = -250 }
+
+		if = {
+			limit = {
+				is_male = yes
+			}
+
+			create_character = {
+				age = 1
+				random_traits = no
+
+				gender = male
+				dynasty = inherit
+				faith = root.faith
+				culture = root.culture
+				location = root.location
+				father = root
+				
+				
+				after_creation = {
+
+					add_prestige = { -75 -200 }
+					add_piety = { -75 -200 }
+					
+					random = {
+						chance = 40
+						add_trait = sickly
+					}
+				
+					add_trait = legitimized_bastard
+					add_character_modifier = darkages_questionable_bloodline
+					
+				}
+
+
+			}
+		}
+		else = {
+			create_character = {
+				age = 1
+				random_traits = no
+
+				gender = male
+				dynasty = inherit
+				faith = root.faith
+				culture = root.culture
+				location = root.location
+				mother = root
+				
+				
+				after_creation = {
+				
+					add_prestige = { -75 -200 }
+					add_piety = { -75 -200 }				
+					
+					random = {
+						chance = 40
+						add_trait = sickly
+					}
+				
+					add_trait = legitimized_bastard
+					add_character_modifier = darkages_questionable_bloodline
+					
+				}
+
+
+			}		
+		}
+
+	}
+	
+	option = {
+		name = darkages_forge_heir.03.optb
+		trigger = {
+			has_character_flag = da_forge_heir_child
+		}
+	
+		custom_tooltip = darkages_ctt2
+	
+		dynasty = { add_dynasty_prestige = -250 }	
+
+		if = {
+			limit = {
+				is_male = yes
+			}
+	
+			create_character = {
+				age = { 4 8 }
+				random_traits = no
+
+				gender = male
+				dynasty = inherit
+				faith = root.faith
+				culture = root.culture
+				location = root.location
+				father = root
+				
+
+				after_creation = {
+				
+					add_prestige = { -75 -200 }
+					add_piety = { -75 -200 }				
+					
+					random_list = {
+						1 = {
+							add_trait = rowdy
+						}
+						1 = {
+							add_trait = charming
+						}
+						1 = {
+							add_trait = curious
+						}
+						1 = {
+							add_trait = pensive
+						}
+						1 = {
+							add_trait = bossy
+						}					
+					}
+					
+					random = {
+						chance = 75
+						
+						random_list = {
+							1 = {
+								add_trait = beauty_bad_1
+							}
+							1 = {
+								add_trait = beauty_bad_2
+							}						
+							1 = {
+								add_trait = beauty_bad_3
+							}
+							1 = {
+								add_trait = intellect_bad_1
+							}
+							1 = {
+								add_trait = intellect_bad_2
+							}
+							1 = {
+								add_trait = intellect_bad_3
+							}
+							1 = {
+								add_trait = physique_bad_1
+							}
+							1 = {
+								add_trait = physique_bad_2
+							}						
+							1 = {
+								add_trait = physique_bad_3
+							}
+							1 = {
+								add_trait = clubfooted
+							}	
+							1 = {
+								add_trait = hunchbacked
+							}
+							1 = {
+								add_trait = lisping
+							}
+							1 = {
+								add_trait = stuttering
+							}
+							1 = {
+								add_trait = dwarf
+							}
+							1 = {
+								add_trait = inbred
+							}
+							1 = {
+								add_trait = weak
+							}
+							1 = {
+								add_trait = dull
+							}
+							1 = {
+								add_trait = scaly
+							}
+							1 = {
+								add_trait = spindly
+							}
+							1 = {
+								add_trait = albino
+							}
+							1 = {
+								add_trait = wheezing
+							}
+							1 = {
+								add_trait = bleeder
+							}
+						}
+					}
+
+					random = {
+						chance = 50
+						
+						random_list = {
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}
+								add_trait = beauty_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = beauty_bad_2
+							}						
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = beauty_bad_3
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_2
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_3
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_2
+							}						
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_3
+							}
+							1 = {
+								modifier = {
+									has_trait = clubfooted
+									factor = 0
+								}						
+								add_trait = clubfooted
+							}	
+							1 = {
+								modifier = {
+									has_trait = hunchbacked
+									factor = 0
+								}						
+								add_trait = hunchbacked
+							}
+							1 = {
+								modifier = {
+									has_trait = lisping
+									factor = 0
+								}						
+								add_trait = lisping
+							}
+							1 = {
+								modifier = {
+									has_trait = stuttering
+									factor = 0
+								}						
+								add_trait = stuttering
+							}
+							1 = {
+								modifier = {
+									has_trait = dwarf
+									factor = 0
+								}						
+								add_trait = dwarf
+							}
+							1 = {
+								modifier = {
+									has_trait = inbred
+									factor = 0
+								}						
+								add_trait = inbred
+							}
+							1 = {
+								modifier = {
+									has_trait = weak
+									factor = 0
+								}						
+								add_trait = weak
+							}
+							1 = {
+								modifier = {
+									has_trait = dull
+									factor = 0
+								}						
+								add_trait = dull
+							}
+							1 = {
+								modifier = {
+									has_trait = scaly
+									factor = 0
+								}						
+								add_trait = scaly
+							}
+							1 = {
+								modifier = {
+									has_trait = spindly
+									factor = 0
+								}						
+								add_trait = spindly
+							}
+							1 = {
+								modifier = {
+									has_trait = albino
+									factor = 0
+								}						
+								add_trait = albino
+							}
+							1 = {
+								modifier = {
+									has_trait = wheezing
+									factor = 0
+								}						
+								add_trait = wheezing
+							}
+							1 = {
+								modifier = {
+									has_trait = bleeder
+									factor = 0
+								}
+								add_trait = bleeder
+							}
+						}
+					}
+
+					random = {
+						chance = 25
+						
+						random_list = {
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}
+								add_trait = beauty_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = beauty_bad_2
+							}						
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = beauty_bad_3
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_2
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_3
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_2
+							}						
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_3
+							}
+							1 = {
+								modifier = {
+									has_trait = clubfooted
+									factor = 0
+								}						
+								add_trait = clubfooted
+							}	
+							1 = {
+								modifier = {
+									has_trait = hunchbacked
+									factor = 0
+								}						
+								add_trait = hunchbacked
+							}
+							1 = {
+								modifier = {
+									has_trait = lisping
+									factor = 0
+								}						
+								add_trait = lisping
+							}
+							1 = {
+								modifier = {
+									has_trait = stuttering
+									factor = 0
+								}						
+								add_trait = stuttering
+							}
+							1 = {
+								modifier = {
+									has_trait = dwarf
+									factor = 0
+								}						
+								add_trait = dwarf
+							}
+							1 = {
+								modifier = {
+									has_trait = inbred
+									factor = 0
+								}						
+								add_trait = inbred
+							}
+							1 = {
+								modifier = {
+									has_trait = weak
+									factor = 0
+								}						
+								add_trait = weak
+							}
+							1 = {
+								modifier = {
+									has_trait = dull
+									factor = 0
+								}						
+								add_trait = dull
+							}
+							1 = {
+								modifier = {
+									has_trait = scaly
+									factor = 0
+								}						
+								add_trait = scaly
+							}
+							1 = {
+								modifier = {
+									has_trait = spindly
+									factor = 0
+								}						
+								add_trait = spindly
+							}
+							1 = {
+								modifier = {
+									has_trait = albino
+									factor = 0
+								}						
+								add_trait = albino
+							}
+							1 = {
+								modifier = {
+									has_trait = wheezing
+									factor = 0
+								}						
+								add_trait = wheezing
+							}
+							1 = {
+								modifier = {
+									has_trait = bleeder
+									factor = 0
+								}
+								add_trait = bleeder
+							}
+						}
+					}				
+
+				
+					add_trait = legitimized_bastard
+					add_character_modifier = darkages_questionable_bloodline
+					
+				}
+			}
+
+		}		
+		else = {
+	
+			create_character = {
+				age = { 4 8 }
+				random_traits = no
+
+				gender = male
+				dynasty = inherit
+				faith = root.faith
+				culture = root.culture
+				location = root.location
+				mother = root
+				
+
+				after_creation = {
+				
+					add_prestige = { -75 -200 }
+					add_piety = { -75 -200 }				
+					
+					random_list = {
+						1 = {
+							add_trait = rowdy
+						}
+						1 = {
+							add_trait = charming
+						}
+						1 = {
+							add_trait = curious
+						}
+						1 = {
+							add_trait = pensive
+						}
+						1 = {
+							add_trait = bossy
+						}					
+					}
+					
+					random = {
+						chance = 75
+						
+						random_list = {
+							1 = {
+								add_trait = beauty_bad_1
+							}
+							1 = {
+								add_trait = beauty_bad_2
+							}						
+							1 = {
+								add_trait = beauty_bad_3
+							}
+							1 = {
+								add_trait = intellect_bad_1
+							}
+							1 = {
+								add_trait = intellect_bad_2
+							}
+							1 = {
+								add_trait = intellect_bad_3
+							}
+							1 = {
+								add_trait = physique_bad_1
+							}
+							1 = {
+								add_trait = physique_bad_2
+							}						
+							1 = {
+								add_trait = physique_bad_3
+							}
+							1 = {
+								add_trait = clubfooted
+							}	
+							1 = {
+								add_trait = hunchbacked
+							}
+							1 = {
+								add_trait = lisping
+							}
+							1 = {
+								add_trait = stuttering
+							}
+							1 = {
+								add_trait = dwarf
+							}
+							1 = {
+								add_trait = inbred
+							}
+							1 = {
+								add_trait = weak
+							}
+							1 = {
+								add_trait = dull
+							}
+							1 = {
+								add_trait = scaly
+							}
+							1 = {
+								add_trait = spindly
+							}
+							1 = {
+								add_trait = albino
+							}
+							1 = {
+								add_trait = wheezing
+							}
+							1 = {
+								add_trait = bleeder
+							}
+						}
+					}
+
+					random = {
+						chance = 50
+						
+						random_list = {
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}
+								add_trait = beauty_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = beauty_bad_2
+							}						
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = beauty_bad_3
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_2
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_3
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_2
+							}						
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_3
+							}
+							1 = {
+								modifier = {
+									has_trait = clubfooted
+									factor = 0
+								}						
+								add_trait = clubfooted
+							}	
+							1 = {
+								modifier = {
+									has_trait = hunchbacked
+									factor = 0
+								}						
+								add_trait = hunchbacked
+							}
+							1 = {
+								modifier = {
+									has_trait = lisping
+									factor = 0
+								}						
+								add_trait = lisping
+							}
+							1 = {
+								modifier = {
+									has_trait = stuttering
+									factor = 0
+								}						
+								add_trait = stuttering
+							}
+							1 = {
+								modifier = {
+									has_trait = dwarf
+									factor = 0
+								}						
+								add_trait = dwarf
+							}
+							1 = {
+								modifier = {
+									has_trait = inbred
+									factor = 0
+								}						
+								add_trait = inbred
+							}
+							1 = {
+								modifier = {
+									has_trait = weak
+									factor = 0
+								}						
+								add_trait = weak
+							}
+							1 = {
+								modifier = {
+									has_trait = dull
+									factor = 0
+								}						
+								add_trait = dull
+							}
+							1 = {
+								modifier = {
+									has_trait = scaly
+									factor = 0
+								}						
+								add_trait = scaly
+							}
+							1 = {
+								modifier = {
+									has_trait = spindly
+									factor = 0
+								}						
+								add_trait = spindly
+							}
+							1 = {
+								modifier = {
+									has_trait = albino
+									factor = 0
+								}						
+								add_trait = albino
+							}
+							1 = {
+								modifier = {
+									has_trait = wheezing
+									factor = 0
+								}						
+								add_trait = wheezing
+							}
+							1 = {
+								modifier = {
+									has_trait = bleeder
+									factor = 0
+								}
+								add_trait = bleeder
+							}
+						}
+					}
+
+					random = {
+						chance = 25
+						
+						random_list = {
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}
+								add_trait = beauty_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = beauty_bad_2
+							}						
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = beauty_bad_1
+										has_trait = beauty_bad_2
+										has_trait = beauty_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = beauty_bad_3
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_2
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = intellect_bad_1
+										has_trait = intellect_bad_2
+										has_trait = intellect_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = intellect_bad_3
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_1
+							}
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_2
+							}						
+							1 = {
+								modifier = {
+									OR = {
+										has_trait = physique_bad_1
+										has_trait = physique_bad_2
+										has_trait = physique_bad_3
+									}
+									factor = 0
+								}						
+								add_trait = physique_bad_3
+							}
+							1 = {
+								modifier = {
+									has_trait = clubfooted
+									factor = 0
+								}						
+								add_trait = clubfooted
+							}	
+							1 = {
+								modifier = {
+									has_trait = hunchbacked
+									factor = 0
+								}						
+								add_trait = hunchbacked
+							}
+							1 = {
+								modifier = {
+									has_trait = lisping
+									factor = 0
+								}						
+								add_trait = lisping
+							}
+							1 = {
+								modifier = {
+									has_trait = stuttering
+									factor = 0
+								}						
+								add_trait = stuttering
+							}
+							1 = {
+								modifier = {
+									has_trait = dwarf
+									factor = 0
+								}						
+								add_trait = dwarf
+							}
+							1 = {
+								modifier = {
+									has_trait = inbred
+									factor = 0
+								}						
+								add_trait = inbred
+							}
+							1 = {
+								modifier = {
+									has_trait = weak
+									factor = 0
+								}						
+								add_trait = weak
+							}
+							1 = {
+								modifier = {
+									has_trait = dull
+									factor = 0
+								}						
+								add_trait = dull
+							}
+							1 = {
+								modifier = {
+									has_trait = scaly
+									factor = 0
+								}						
+								add_trait = scaly
+							}
+							1 = {
+								modifier = {
+									has_trait = spindly
+									factor = 0
+								}						
+								add_trait = spindly
+							}
+							1 = {
+								modifier = {
+									has_trait = albino
+									factor = 0
+								}						
+								add_trait = albino
+							}
+							1 = {
+								modifier = {
+									has_trait = wheezing
+									factor = 0
+								}						
+								add_trait = wheezing
+							}
+							1 = {
+								modifier = {
+									has_trait = bleeder
+									factor = 0
+								}
+								add_trait = bleeder
+							}
+						}
+					}				
+
+				
+					add_trait = legitimized_bastard
+					add_character_modifier = darkages_questionable_bloodline
+					
+				}
+			}
+
+		}		
+
+	}
+
+	option = {
+		name = darkages_forge_heir.03.optc
+		trigger = {
+			has_character_flag = da_forge_heir_adult
+		}
+		custom_tooltip = darkages_ctt3	
+
+		dynasty = { add_dynasty_prestige = -250 }
+
+		if = {
+			limit = {
+				is_male = yes
+			}
+			create_character = {
+				age = { 16 20 }
+				random_traits = no
+
+				gender = male
+				dynasty = inherit
+				faith = root.faith
+				culture = root.culture
+				location = root.location
+				father = root
+
+				after_creation = {
+				
+					add_prestige = { -75 -200 }
+					add_piety = { -75 -200 }				
+
+					add_trait = deceitful
+					add_trait = legitimized_bastard
+					
+					add_character_modifier = darkages_questionable_bloodline
+					
+					random_list = {
+						95 = {
+							add_character_modifier = darkages_barren2
+						}
+						5 = {
+							add_character_modifier = darkages_barren2
+							add_character_flag = darkages_barren
+						}
+					}
+					
+					random_list = {
+						1 = {
+							random_list = {
+								4 = {
+									add_trait = education_diplomacy_1
+								}
+								3 = {
+									add_trait = education_diplomacy_2
+								}
+								2 = {
+									add_trait = education_diplomacy_3
+								}
+								1 = {
+									add_trait = education_diplomacy_4
+								}
+							}
+						}
+						
+						1 = {
+							random_list = {
+								4 = {
+									add_trait = education_martial_1
+								}
+								3 = {
+									add_trait = education_martial_2
+								}
+								2 = {
+									add_trait = education_martial_3
+								}
+								1 = {
+									add_trait = education_martial_4
+								}
+							}
+						}
+
+						1 = {
+							random_list = {
+								4 = {
+									add_trait = education_stewardship_1
+								}
+								3 = {
+									add_trait = education_stewardship_2
+								}
+								2 = {
+									add_trait = education_stewardship_3
+								}
+								1 = {
+									add_trait = education_stewardship_4
+								}
+							}
+						}
+
+						4 = {
+							random_list = {
+								1 = {
+									add_trait = education_intrigue_1
+								}
+								1 = {
+									add_trait = education_intrigue_2
+								}
+								1 = {
+									add_trait = education_intrigue_3
+								}
+								1 = {
+									add_trait = education_intrigue_4
+								}
+							}
+						}
+
+						1 = {
+							random_list = {
+								4 = {
+									add_trait = education_learning_1
+								}
+								3 = {
+									add_trait = education_learning_2
+								}
+								2 = {
+									add_trait = education_learning_3
+								}
+								1 = {
+									add_trait = education_learning_4
+								}
+							}
+						}					
+
+					}				
+					
+					random_list = {
+						1 = {
+							add_trait = beauty_bad_1
+						}
+						2 = {
+							add_trait = beauty_bad_2
+						}						
+						3 = {
+							add_trait = beauty_bad_3
+						}
+						8 = {
+						}
+					}
+
+					random_list = {
+						1 = {
+							add_trait = intellect_bad_1
+						}
+						2 = {
+							add_trait = intellect_bad_2
+						}						
+						3 = {
+							add_trait = intellect_bad_3
+						}
+						8 = {
+						}
+					}		
+
+					random_list = {
+						1 = {
+							add_trait = physique_bad_1
+						}
+						2 = {
+							add_trait = physique_bad_2
+						}						
+						3 = {
+							add_trait = physique_bad_3
+						}
+						8 = {
+						}
+					}
+
+					random_list = {
+						1 = {
+							add_trait = vengeful
+						}
+						1 = {
+							add_trait = wrathful
+						}
+						1 = {
+							add_trait = callous
+						}
+						1 = {
+							add_trait = sadistic
+						}
+						1 = {
+							add_trait = greedy
+						}
+						1 = {
+							add_trait = lazy
+						}
+						1 = {
+							add_trait = arrogant
+						}
+						1 = {
+							add_trait = paranoid
+						}
+						1 = {
+							add_trait = arbitrary
+						}
+						1 = {
+							add_trait = patient
+						}					
+				
+					}
+					
+					random_list = {
+						1 = {
+							modifier = {
+								has_trait = vengeful
+								factor = 0
+							}
+							add_trait = vengeful
+						}
+						1 = {
+							modifier = {
+								has_trait = wrathful
+								factor = 0
+							}					
+							add_trait = wrathful
+						}
+						1 = {
+							modifier = {
+								has_trait = callous
+								factor = 0
+							}					
+							add_trait = callous
+						}
+						1 = {
+							modifier = {
+								has_trait = sadistic
+								factor = 0
+							}					
+							add_trait = sadistic
+						}
+						1 = {
+							modifier = {
+								has_trait = greedy
+								factor = 0
+							}					
+							add_trait = greedy
+						}
+						1 = {
+							modifier = {
+								has_trait = lazy
+								factor = 0
+							}					
+							add_trait = lazy
+						}
+						1 = {
+							modifier = {
+								has_trait = arrogant
+								factor = 0
+							}					
+							add_trait = arrogant
+						}
+						1 = {
+							modifier = {
+								has_trait = paranoid
+								factor = 0
+							}					
+							add_trait = paranoid
+						}
+						1 = {
+							modifier = {
+								has_trait = arbitrary
+								factor = 0
+							}					
+							add_trait = arbitrary
+						}
+						1 = {
+							modifier = {
+								has_trait = patient
+								factor = 0
+							}					
+							add_trait = patient
+						}					
+				
+					}
+
+					random_list = {
+						1 = {
+							add_trait = drunkard
+						}
+						1 = {
+							add_trait = rakish
+						}
+						1 = {
+							add_trait = reclusive
+						}
+						1 = {
+							add_trait = irritable
+						}
+						1 = {
+							add_trait = flagellant
+						}
+						1 = {
+							add_trait = profligate
+						}
+						1 = {
+							add_trait = improvident
+						}	
+						1 = {
+							add_trait = contrite
+						}
+						1 = {
+							add_trait = comfort_eater
+						}	
+						1 = {
+							add_trait = inappetetic
+						}
+						1 = {
+							add_trait = dull
+						}
+						1 = {
+							add_trait = weak
+						}					
+						12 = {
+						}
+					}
+
+					
+				
+				}
+			}
+		}
+		else = {
+
+			create_character = {
+				age = { 16 20 }
+				random_traits = no
+
+				gender = male
+				dynasty = inherit
+				faith = root.faith
+				culture = root.culture
+				location = root.location
+				mother = root
+
+				after_creation = {
+				
+					add_prestige = { -75 -200 }
+					add_piety = { -75 -200 }				
+
+					add_trait = deceitful
+					add_trait = legitimized_bastard
+					
+					add_character_modifier = darkages_questionable_bloodline
+					
+					random_list = {
+						95 = {
+							add_character_modifier = darkages_barren2
+						}
+						5 = {
+							add_character_modifier = darkages_barren2
+							add_character_flag = darkages_barren
+						}
+					}
+					
+					random_list = {
+						1 = {
+							random_list = {
+								4 = {
+									add_trait = education_diplomacy_1
+								}
+								3 = {
+									add_trait = education_diplomacy_2
+								}
+								2 = {
+									add_trait = education_diplomacy_3
+								}
+								1 = {
+									add_trait = education_diplomacy_4
+								}
+							}
+						}
+						
+						1 = {
+							random_list = {
+								4 = {
+									add_trait = education_martial_1
+								}
+								3 = {
+									add_trait = education_martial_2
+								}
+								2 = {
+									add_trait = education_martial_3
+								}
+								1 = {
+									add_trait = education_martial_4
+								}
+							}
+						}
+
+						1 = {
+							random_list = {
+								4 = {
+									add_trait = education_stewardship_1
+								}
+								3 = {
+									add_trait = education_stewardship_2
+								}
+								2 = {
+									add_trait = education_stewardship_3
+								}
+								1 = {
+									add_trait = education_stewardship_4
+								}
+							}
+						}
+
+						4 = {
+							random_list = {
+								1 = {
+									add_trait = education_intrigue_1
+								}
+								1 = {
+									add_trait = education_intrigue_2
+								}
+								1 = {
+									add_trait = education_intrigue_3
+								}
+								1 = {
+									add_trait = education_intrigue_4
+								}
+							}
+						}
+
+						1 = {
+							random_list = {
+								4 = {
+									add_trait = education_learning_1
+								}
+								3 = {
+									add_trait = education_learning_2
+								}
+								2 = {
+									add_trait = education_learning_3
+								}
+								1 = {
+									add_trait = education_learning_4
+								}
+							}
+						}					
+
+					}				
+					
+					random_list = {
+						1 = {
+							add_trait = beauty_bad_1
+						}
+						2 = {
+							add_trait = beauty_bad_2
+						}						
+						3 = {
+							add_trait = beauty_bad_3
+						}
+						8 = {
+						}
+					}
+
+					random_list = {
+						1 = {
+							add_trait = intellect_bad_1
+						}
+						2 = {
+							add_trait = intellect_bad_2
+						}						
+						3 = {
+							add_trait = intellect_bad_3
+						}
+						8 = {
+						}
+					}		
+
+					random_list = {
+						1 = {
+							add_trait = physique_bad_1
+						}
+						2 = {
+							add_trait = physique_bad_2
+						}						
+						3 = {
+							add_trait = physique_bad_3
+						}
+						8 = {
+						}
+					}
+
+					random_list = {
+						1 = {
+							add_trait = vengeful
+						}
+						1 = {
+							add_trait = wrathful
+						}
+						1 = {
+							add_trait = callous
+						}
+						1 = {
+							add_trait = sadistic
+						}
+						1 = {
+							add_trait = greedy
+						}
+						1 = {
+							add_trait = lazy
+						}
+						1 = {
+							add_trait = arrogant
+						}
+						1 = {
+							add_trait = paranoid
+						}
+						1 = {
+							add_trait = arbitrary
+						}
+						1 = {
+							add_trait = patient
+						}					
+				
+					}
+					
+					random_list = {
+						1 = {
+							modifier = {
+								has_trait = vengeful
+								factor = 0
+							}
+							add_trait = vengeful
+						}
+						1 = {
+							modifier = {
+								has_trait = wrathful
+								factor = 0
+							}					
+							add_trait = wrathful
+						}
+						1 = {
+							modifier = {
+								has_trait = callous
+								factor = 0
+							}					
+							add_trait = callous
+						}
+						1 = {
+							modifier = {
+								has_trait = sadistic
+								factor = 0
+							}					
+							add_trait = sadistic
+						}
+						1 = {
+							modifier = {
+								has_trait = greedy
+								factor = 0
+							}					
+							add_trait = greedy
+						}
+						1 = {
+							modifier = {
+								has_trait = lazy
+								factor = 0
+							}					
+							add_trait = lazy
+						}
+						1 = {
+							modifier = {
+								has_trait = arrogant
+								factor = 0
+							}					
+							add_trait = arrogant
+						}
+						1 = {
+							modifier = {
+								has_trait = paranoid
+								factor = 0
+							}					
+							add_trait = paranoid
+						}
+						1 = {
+							modifier = {
+								has_trait = arbitrary
+								factor = 0
+							}					
+							add_trait = arbitrary
+						}
+						1 = {
+							modifier = {
+								has_trait = patient
+								factor = 0
+							}					
+							add_trait = patient
+						}					
+				
+					}
+
+					random_list = {
+						1 = {
+							add_trait = drunkard
+						}
+						1 = {
+							add_trait = rakish
+						}
+						1 = {
+							add_trait = reclusive
+						}
+						1 = {
+							add_trait = irritable
+						}
+						1 = {
+							add_trait = flagellant
+						}
+						1 = {
+							add_trait = profligate
+						}
+						1 = {
+							add_trait = improvident
+						}	
+						1 = {
+							add_trait = contrite
+						}
+						1 = {
+							add_trait = comfort_eater
+						}	
+						1 = {
+							add_trait = inappetetic
+						}
+						1 = {
+							add_trait = dull
+						}
+						1 = {
+							add_trait = weak
+						}					
+						12 = {
+						}
+					}
+
+					
+				
+				}
+			}
+		}
+
+	}	
+	
+	after = {
+		remove_character_flag = da_forge_heir_adult
+		remove_character_flag = da_forge_heir_child
+		remove_character_flag = da_forge_heir_newborn
+		remove_character_flag = darkages_forge_heir_active
+	}	
+	
+}

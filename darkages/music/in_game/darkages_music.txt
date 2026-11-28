@@ -1,0 +1,1741 @@
+﻿darkages_song_1 = {
+	music = "file:/music/BLACK_SHIELD_WHITE_CROSS.mp3"
+	name = darkages_song_1
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_2 = {
+	music = "file:/music/BROTHERHOOD_OF_CLUNY.mp3"
+	name = darkages_song_2
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_3 = {
+	music = "file:/music/CRAC_DES_CHEVALIERS.mp3"
+	name = darkages_song_3
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_4 = {
+	music = "file:/music/CROSS_OR_CROWN.mp3"
+	name = darkages_song_4
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_5 = {
+	music = "file:/music/CRUSADER_KINGS.mp3"
+	name = darkages_song_5
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_6 = {
+	music = "file:/music/DANCE_WITH_THE_REAPER.mp3"
+	name = darkages_song_6
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_7 = {
+	music = "file:/music/EASTERN_WIND.mp3"
+	name = darkages_song_7
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_8 = {
+	music = "file:/music/EL_CID.mp3"
+	name = darkages_song_8
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_9 = {
+	music = "file:/music/LA_SERENISIMA.mp3"
+	name = darkages_song_9
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_10 = {
+	music = "file:/music/MENU.mp3"
+	name = darkages_song_10
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_11 = {
+	music = "file:/music/SCORPION_IN_THE_SAND.mp3"
+	name = darkages_song_11
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_12 = {
+	music = "file:/music/VOICES_OF_WAR.mp3"
+	name = darkages_song_12
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+darkages_song_13 = {
+	music = "file:/music/WAR_WITHOUT_END.mp3"
+	name = darkages_song_13
+	
+	
+	mood = yes
+	can_be_interrupted = yes 
+}
+ck2music1 = {
+	music = "file:/music/akingisdead.ogg"
+	name = ck2music1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music2 = {
+	music = "file:/music/asimplesongforcommoners.ogg"
+	name = ck2music2
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music3 = {
+	music = "file:/music/coeurdelion.ogg"
+	name = ck2music3
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music4 = {
+	music = "file:/music/crusaders.ogg"
+	name = ck2music4
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music5 = {
+	music = "file:/music/guyderosesquandary.ogg"
+	name = ck2music5
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music6 = {
+	music = "file:/music/hornsofhattinandaftermath.ogg"
+	name = ck2music6
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music7 = {
+	music = "file:/music/intaberna.ogg"
+	name = ck2music7
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music8 = {
+	music = "file:/music/journeytoabsolution.ogg"
+	name = ck2music9
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+ck2music9 = {
+	music = "file:/music/kingdomofjerusalem.ogg"
+	name = ck2music9
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+ck2music10 = {
+	music = "file:/music/krakdeschevaliers.ogg"
+	name = ck2music10
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music11 = {
+	music = "file:/music/marchtoholyland.ogg"
+	name = ck2music11
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music12 = {
+	music = "file:/music/orderofthetemple.ogg"
+	name = ck2music12
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music13 = {
+	music = "file:/music/pathtoglory.ogg"
+	name = ck2music13
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music14 = {
+	music = "file:/music/pilgrimage.ogg"
+	name = ck2music14
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music15 = {
+	music = "file:/music/royalmarriage.ogg"
+	name = ck2music15
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music16 = {
+	music = "file:/music/saladinbesiegejerusalem.ogg"
+	name = ck2music16
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music17 = {
+	music = "file:/music/sanctus.ogg"
+	name = ck2music17
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music18 = {
+	music = "file:/music/siegeofkerak.ogg"
+	name = ck2music18
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music19 = {
+	music = "file:/music/tedonimum.ogg"
+	name = ck2music19
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music20 = {
+	music = "file:/music/thefirstcrusade.ogg"
+	name = ck2music20
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music21 = {
+	music = "file:/music/thefranks.ogg"
+	name = ck2music21
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music22 = {
+	music = "file:/music/theholysepulchre.ogg"
+	name = ck2music22
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music23 = {
+	music = "file:/music/thelastcrusade_finale.ogg"
+	name = ck2music23
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music24 = {
+	music = "file:/music/turexgloriae.ogg"
+	name = ck2music24
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+ck2music25 = {
+	music = "file:/music/marchofpeasants.ogg"
+	name = ck2music25
+
+	
+	mood = yes
+	can_be_interrupted = yes
+}
+
+### SONGS OF ALBION ###
+
+ck2music_albion1 = {
+	music = "file:/music/englandanno1066.ogg"
+	name = ck2music_albion1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+			
+		OR = {
+			capital_province = { geographical_region = ghw_region_britannia }
+			culture = { has_cultural_pillar = heritage_goidelic }
+			AND = {
+				culture = { has_cultural_pillar = heritage_west_germanic }
+				NOT = { culture = culture:old_saxon }
+			}
+			AND = {
+				culture = { has_cultural_pillar = heritage_brythonic }
+				NOT = { culture = culture:breton }
+			}
+		}
+	}
+}
+
+ck2music_albion2 = {
+	music = "file:/music/thecoronationofaking.ogg"
+	name = ck2music_albion2
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+	
+		OR = {
+			capital_province = { geographical_region = ghw_region_britannia }
+			culture = { has_cultural_pillar = heritage_goidelic }
+			AND = {
+				culture = { has_cultural_pillar = heritage_west_germanic }
+				NOT = { culture = culture:old_saxon }
+			}
+			AND = {
+				culture = { has_cultural_pillar = heritage_brythonic }
+				NOT = { culture = culture:breton }
+			}
+		}
+	}
+}
+
+ck2music_albion3 = {
+	music = "file:/music/theforest.ogg"
+	name = ck2music_albion3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+	
+		OR = {
+			capital_province = { geographical_region = ghw_region_britannia }
+			culture = { has_cultural_pillar = heritage_goidelic }
+			AND = {
+				culture = { has_cultural_pillar = heritage_west_germanic }
+				NOT = { culture = culture:old_saxon }
+			}
+			AND = {
+				culture = { has_cultural_pillar = heritage_brythonic }
+				NOT = { culture = culture:breton }
+			}
+		}
+	}
+}
+
+ck2music_albion4 = {
+	music = "file:/music/thekingscrusade.ogg"
+	name = ck2music_albion4
+		
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+		
+		OR = {
+			capital_province = { geographical_region = ghw_region_britannia }
+			culture = { has_cultural_pillar = heritage_goidelic }
+			AND = {
+				culture = { has_cultural_pillar = heritage_west_germanic }
+				NOT = { culture = culture:old_saxon }
+			}
+			AND = {
+				culture = { has_cultural_pillar = heritage_brythonic }
+				NOT = { culture = culture:breton }
+			}
+		}
+	}
+}
+
+### SONGS OF FAITH ###
+
+ck2music_faith1 = {
+	music = "file:/music/inthenameofgod.ogg"
+	name = ck2music_faith1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = { 
+		religion = religion:christianity_religion 
+	}
+}
+
+ck2music_faith2 = {
+	music = "file:/music/thetemplechurch.ogg"
+	name = ck2music_faith2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = { 
+		religion = religion:christianity_religion 
+	}
+}
+
+### SONGS OF THE HOLY LAND ###
+
+ck2music_holyland1 = {
+	music = "file:/music/ascalon.ogg"
+	name = ck2music_holyland1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = { 
+		capital_province = { geographical_region = custom_outremer } 
+	}
+}
+
+ck2music_holyland2 = {
+	music = "file:/music/theholyland.ogg"
+	name = ck2music_holyland2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = { 
+		capital_province = { geographical_region = custom_outremer } 
+	}
+}
+
+### SONGS OF THE CALIPH ###
+
+ck2music_caliph1 = {
+	music = "file:/music/saladinarrivesatjerusalem.ogg"
+	name = ck2music_caliph1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = { 
+		religion = religion:islam_religion 
+	}
+}
+
+ck2music_caliph2 = {
+	music = "file:/music/thepersianarmy.ogg"
+	name = ck2music_caliph2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = { 
+		religion = religion:islam_religion 
+	}
+}
+
+### SONGS OF BYZANTIUM ###
+
+ck2music_byzantium1 = {
+	music = "file:/music/komnenos.ogg"
+	name = ck2music_byzantium1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = { 
+		culture = { has_cultural_pillar = heritage_byzantine } 
+	}
+}
+
+ck2music_byzantium2 = {
+	music = "file:/music/legacyofrome.ogg"
+	name = ck2music_byzantium2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = { culture = { 
+		has_cultural_pillar = heritage_byzantine } 
+	}
+}
+
+ck2music_byzantium3 = {
+	music = "file:/music/thebyzantineempire.ogg"
+	name = ck2music_byzantium3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = { 
+		culture = { has_cultural_pillar = heritage_byzantine } 
+	}
+}
+
+### SONGS OF THE RUS ###
+
+ck2music_rus1 = {
+	music = "file:/music/alexandernevskyridestobattle.ogg"
+	name = ck2music_rus1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = { 
+		culture = { has_cultural_pillar = heritage_east_slavic } 
+	}
+}
+
+ck2music_rus2 = {
+	music = "file:/music/landoftherus.ogg"
+	name = ck2music_rus2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = { 
+		culture = { has_cultural_pillar = heritage_east_slavic } 
+	}
+}
+
+ck2music_rus3 = {
+	music = "file:/music/thetraderoute.ogg"
+	name = ck2music_rus3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = { 
+		culture = { has_cultural_pillar = heritage_east_slavic } 
+	}
+}
+
+### SONGS OF PROSPERITY ###
+
+ck2music_prosperity1 = {
+	music = "file:/music/atuscannight.ogg"
+	name = ck2music_prosperity1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+		
+		OR = {
+			culture = { has_cultural_pillar = heritage_latin }
+			has_government = republic_government
+		}
+	}
+}
+
+ck2music_prosperity2 = {
+	music = "file:/music/florence.ogg"
+	name = ck2music_prosperity2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+		
+		OR = {
+			culture = { has_cultural_pillar = heritage_latin }
+			has_government = republic_government
+		}
+	}
+}
+
+ck2music_prosperity3 = {
+	music = "file:/music/theballadformaria.ogg"
+	name = ck2music_prosperity3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+					
+		OR = {
+			culture = { has_cultural_pillar = heritage_latin }
+			has_government = republic_government
+		}
+	}
+}
+
+
+### HYMNS TO THE OLD GODS ###
+
+ck2music_oldgods1 = {
+	music = "file:/music/thecityofbirka.ogg"
+	name = ck2music_oldgods1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+	
+		OR = {
+			culture = { has_cultural_pillar = heritage_north_germanic }
+			religion = religion:germanic_religion
+		}
+	}
+}
+
+ck2music_oldgods2 = {
+	music = "file:/music/thor.ogg"
+	name = ck2music_oldgods2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+	
+		OR = {
+			culture = { has_cultural_pillar = heritage_north_germanic }
+			religion = religion:germanic_religion
+		}
+	}
+}
+
+ck2music_oldgods3 = {
+	music = "file:/music/wearenorse.ogg"
+	name = ck2music_oldgods3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+	
+		OR = {
+			culture = { has_cultural_pillar = heritage_north_germanic }
+			religion = religion:germanic_religion
+		}
+	}
+}
+
+ck2music_oldgods4 = {
+	music = "file:/music/wilderness.ogg"
+	name = ck2music_oldgods4
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+	
+		OR = {
+			culture = { has_cultural_pillar = heritage_north_germanic }
+			religion = religion:germanic_religion
+		}
+	}
+}
+
+### HYMNS OF ABRAHAM ###
+
+ck2music_abraham1 = {
+	music = "file:/music/andthelordsaid.ogg"
+	name = ck2music_abraham1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	is_valid = { 
+		religion = religion:christianity_religion 
+	}
+}
+
+ck2music_abraham2 = {
+	music = "file:/music/goforthoutofthycountry.ogg"
+	name = ck2music_abraham2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	is_valid = { 
+		religion = religion:christianity_religion 
+	}
+}
+
+### SONGS OF INDIA ###
+
+ck2music_india1 = {
+	music = "file:/music/aladdinbesiegechittor.ogg"
+	name = ck2music_india1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = {
+	
+		OR = {
+			capital_province = { geographical_region = world_india }
+			capital_province = { geographical_region = world_burma }
+			culture = { has_cultural_pillar = heritage_indo_aryan }
+			culture = { has_cultural_pillar = heritage_dravidian }
+			culture = { has_cultural_pillar = heritage_burman }
+			religion = religion:hinduism_religion
+			religion = religion:jainism_religion
+			religion = religion:buddhism_religion
+		}
+	}
+}
+
+ck2music_india2 = {
+	music = "file:/music/chargeofthewarelephants.ogg"
+	name = ck2music_india2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = {
+
+		OR = {
+			capital_province = { geographical_region = world_india }
+			capital_province = { geographical_region = world_burma }
+			culture = { has_cultural_pillar = heritage_indo_aryan }
+			culture = { has_cultural_pillar = heritage_dravidian }
+			culture = { has_cultural_pillar = heritage_burman }
+			religion = religion:hinduism_religion
+			religion = religion:jainism_religion
+			religion = religion:buddhism_religion
+		}
+	}
+}
+
+ck2music_india3 = {
+	music = "file:/music/fromaasttofartheraast.ogg"
+	name = ck2music_india3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = {
+	
+		OR = {
+			capital_province = { geographical_region = world_india }
+			capital_province = { geographical_region = world_burma }
+			culture = { has_cultural_pillar = heritage_indo_aryan }
+			culture = { has_cultural_pillar = heritage_dravidian }
+			culture = { has_cultural_pillar = heritage_burman }
+			religion = religion:hinduism_religion
+			religion = religion:jainism_religion
+			religion = religion:buddhism_religion
+		}
+	}
+}
+
+### SONGS OF THE STEPPE ###
+
+ck2music_steppe1 = {
+	music = "file:/music/cataramanmirage.ogg"
+	name = ck2music_steppe1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+	
+		OR = {
+			capital_province = { geographical_region = world_steppe }
+			culture = { has_cultural_pillar = heritage_turkic }
+			culture = { has_cultural_pillar = heritage_mongolic }
+			religion = religion:tengrism_religion
+			religion = religion:magyar_religion
+		}
+	}
+}
+
+ck2music_steppe2 = {
+	music = "file:/music/hurricanewasteland.ogg"
+	name = ck2music_steppe2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+	
+		OR = {
+			capital_province = { geographical_region = world_steppe }
+			culture = { has_cultural_pillar = heritage_turkic }
+			culture = { has_cultural_pillar = heritage_mongolic }
+			religion = religion:tengrism_religion
+			religion = religion:magyar_religion
+		}
+	}
+}
+
+ck2music_steppe3 = {
+	music = "file:/music/sandlightandmoonlight.ogg"
+	name = ck2music_steppe3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+	
+		OR = {
+			capital_province = { geographical_region = world_steppe }
+			culture = { has_cultural_pillar = heritage_turkic }
+			culture = { has_cultural_pillar = heritage_mongolic }
+			religion = religion:tengrism_religion
+			religion = religion:magyar_religion
+		}
+	}
+}
+
+ck2music_steppe4 = {
+	music = "file:/music/steppesofthenomads.ogg"
+	name = ck2music_steppe4
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+
+		OR = {
+			capital_province = { geographical_region = world_steppe }
+			culture = { has_cultural_pillar = heritage_turkic }
+			culture = { has_cultural_pillar = heritage_mongolic }
+			religion = religion:tengrism_religion
+			religion = religion:magyar_religion
+		}
+	}
+}
+
+### HYMNS OF REVELATION ###
+
+ck2music_revelation1 = {
+	music = "file:/music/01agnusdei.ogg"
+	name = ck2music_revelation1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	is_valid = {
+
+		AND = {
+			capital_province = { geographical_region = world_europe }
+			OR = {
+				faith = faith:catholic
+				faith = faith:insular_celtic
+				faith = faith:cathar
+				faith = faith:lollard
+				faith = faith:waldensian
+			}
+		}
+	}
+}
+
+ck2music_revelation2 = {
+	music = "file:/music/02avemarisstella.ogg"
+	name = ck2music_revelation2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	is_valid = {
+
+		AND = {
+			capital_province = { geographical_region = world_europe }
+			OR = {
+				faith = faith:catholic
+				faith = faith:insular_celtic
+				faith = faith:cathar
+				faith = faith:lollard
+				faith = faith:waldensian
+			}
+		}
+	}
+}
+
+ck2music_revelation3 = {
+	music = "file:/music/03deusmisere.ogg"
+	name = ck2music_revelation3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	is_valid = {
+
+		AND = {
+			capital_province = { geographical_region = world_europe }
+			OR = {
+				faith = faith:catholic
+				faith = faith:insular_celtic
+				faith = faith:cathar
+				faith = faith:lollard
+				faith = faith:waldensian
+			}
+		}
+	}
+}
+
+ck2music_revelation4 = {
+	music = "file:/music/04mystery.ogg"
+	name = ck2music_revelation4
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	is_valid = {
+
+		AND = {
+			capital_province = { geographical_region = world_europe }
+			OR = {
+				faith = faith:catholic
+				faith = faith:insular_celtic
+				faith = faith:cathar
+				faith = faith:lollard
+				faith = faith:waldensian
+			}
+		}
+	}
+}
+
+ck2music_revelation5 = {
+	music = "file:/music/05roratecaeli.ogg"
+	name = ck2music_revelation5
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	is_valid = {
+
+		AND = {
+			capital_province = { geographical_region = world_europe }
+			OR = {
+				faith = faith:catholic
+				faith = faith:insular_celtic
+				faith = faith:cathar
+				faith = faith:lollard
+				faith = faith:waldensian
+			}
+		}
+	}
+}
+
+### HOLY FURY ###
+
+ck2music_holyfury1 = {
+	music = "file:/music/gulfofriga.ogg"
+	name = ck2music_holyfury1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = {
+
+		OR = {
+			capital_province = { geographical_region = custom_eastern_baltic }
+			religion = religion:baltic_religion
+			religion = religion:finno_ugric_religion
+		}
+	}
+}
+
+ck2music_holyfury2 = {
+	music = "file:/music/thefifthcrusade.ogg"
+	name = ck2music_holyfury2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	is_valid = {
+
+		OR = {
+			faith = faith:catholic
+			capital_province = { geographical_region = custom_outremer }
+		}
+	}
+}
+
+ck2music_holyfury3 = {
+	music = "file:/music/vassaloftripoli.ogg"
+	name = ck2music_holyfury3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+	
+	is_valid = { 
+		capital_province = { geographical_region = world_africa } 
+	}
+}
+
+### JADE DRAGON ###
+
+ck2music_jadedragon1 = {
+	music = "file:/music/avenerabledynasty.ogg"
+	name = ck2music_jadedragon1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+
+		OR = {
+			capital_province = { geographical_region = world_tibet }
+			capital_province = { geographical_region = world_burma }
+			culture = { has_cultural_pillar = heritage_chinese }
+			culture = { has_cultural_pillar = heritage_mongolic }
+			culture = { has_cultural_pillar = heritage_tibetan }
+			culture = { has_cultural_pillar = heritage_burman }
+			culture = { has_cultural_pillar = heritage_qiangic }
+			religion = religion:taoism_religion
+			religion = religion:bon_religion
+		}
+	}
+}
+
+ck2music_jadedragon2 = {
+	music = "file:/music/greenvalley.ogg"
+	name = ck2music_jadedragon2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+
+		OR = {
+			capital_province = { geographical_region = world_tibet }
+			capital_province = { geographical_region = world_burma }
+			culture = { has_cultural_pillar = heritage_chinese }
+			culture = { has_cultural_pillar = heritage_mongolic }
+			culture = { has_cultural_pillar = heritage_tibetan }
+			culture = { has_cultural_pillar = heritage_burman }
+			culture = { has_cultural_pillar = heritage_qiangic }
+			religion = religion:taoism_religion
+			religion = religion:bon_religion
+		}
+	}
+}
+
+ck2music_jadedragon3 = {
+	music = "file:/music/thewayofthedragon.ogg"
+	name = ck2music_jadedragon3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+
+	is_valid = {
+
+		OR = {
+			capital_province = { geographical_region = world_tibet }
+			capital_province = { geographical_region = world_burma }
+			culture = { has_cultural_pillar = heritage_chinese }
+			culture = { has_cultural_pillar = heritage_mongolic }
+			culture = { has_cultural_pillar = heritage_tibetan }
+			culture = { has_cultural_pillar = heritage_burman }
+			culture = { has_cultural_pillar = heritage_qiangic }
+			religion = religion:taoism_religion
+			religion = religion:bon_religion
+		}
+	}
+}
+
+
+### ORCHESTRAL HORSE LORDS ###
+
+ck2music_orchestral1 = {
+	music = "file:/music/maintheme_orchestral.ogg"
+	name = ck2music_orchestral1
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+}
+
+ck2music_orchestral2 = {
+	music = "file:/music/journeytoabsolution_orchestral.ogg"
+	name = ck2music_orchestral2
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+}
+
+ck2music_orchestral3 = {
+	music = "file:/music/kingdomofjerusalem_orchestral.ogg"
+	name = ck2music_orchestral3
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+
+}
+
+ck2music_orchestral4 = {
+	music = "file:/music/hornsofhattinandtheaftermath_orchestral.ogg"
+	name = ck2music_orchestral4
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+}
+
+ck2music_orchestral5 = {
+	music = "file:/music/thefirstcrusade_orchestral.ogg"
+	name = ck2music_orchestral5
+	
+	
+	mood = yes
+	can_be_interrupted = yes
+	
+}
+
+koh_first_battle = {
+    music = "file:/music/first_battle.mp3"
+	name = koh_first_battle
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_bards_tale = {
+    music = "file:/music/bards_tale.mp3"
+	name = koh_bards_tale
+
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_castle_dance = {
+    music = "file:/music/castle_dance.mp3"
+	name = koh_castle_dance
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+
+}
+
+koh_crusade = {
+    music = "file:/music/crusade.mp3"
+	name = koh_crusade
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_desert_flowers = {
+    music = "file:/music/desert_flowers.mp3"
+	name = koh_desert_flowers
+
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_dove_in_the_sky = {
+    music = "file:/music/dove_in_the_sky.mp3"
+	name = koh_dove_in_the_sky
+ 
+	
+    mood = yes
+    can_be_interrupted = yes
+
+}
+
+koh_handful_of_sorrow = {
+    music = "file:/music/handful_of_sorrow.mp3"
+	name = koh_handful_of_sorrow
+
+    
+    mood = yes
+    can_be_interrupted = yes
+
+}
+
+koh_echo_in_eternity = {
+    music = "file:/music/echo_in_eternity.mp3"
+	name = koh_echo_in_eternity
+ 
+	
+    mood = yes
+    can_be_interrupted = yes
+
+}
+
+koh_knights_fall = {
+    music = "file:/music/knights_fall.mp3"
+	name = koh_knights_fall
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+
+}
+
+koh_last_fortress = {
+    music = "file:/music/last_fortress.mp3"
+	name = koh_last_fortress
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_lost_battle = {
+    music = "file:/music/lost_battle.mp3"
+	name = koh_lost_battle
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_march_of_honor = {
+    music = "file:/music/march_of_honor.mp3"
+	name = koh_march_of_honor
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_pride_or_pain = {
+    music = "file:/music/pride_or_pain.mp3"
+	name = koh_pride_or_pain
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_sword_and_faith = {
+    music = "file:/music/sword_and_faith.mp3"
+	name = koh_sword_and_faith
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_the_die_is_cast = {
+    music = "file:/music/the_die_is_cast.mp3"
+	name = koh_the_die_is_cast
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_vultures_lair = {
+    music = "file:/music/vultures_lair.mp3"
+	name = koh_vultures_lair
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh_where_my_heart_is = {
+    music = "file:/music/where_my_heart_is.mp3"
+	name = koh_where_my_heart_is
+	
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_a_sand_storm_is_coming = {
+    music = "file:/music/a_sand_storm_is_coming.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_a_stroll_in_the_forest = {
+    music = "file:/music/a_stroll_in_the_forest.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_a_traveller_s_tale = {
+    music = "file:/music/a_traveller_s_tale.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_an_ode_to_nature = {
+    music = "file:/music/an_ode_to_nature.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_at_the_bazaar = {
+    music = "file:/music/at_the_bazaar.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_battle_preparations = {
+    music = "file:/music/battle_preparations.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_dragonboats = {
+    music = "file:/music/dragonboats.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_dry_grass = {
+    music = "file:/music/dry_grass.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_fetch_your_armour = {
+    music = "file:/music/fetch_your_armour.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_feudal_life_short = {
+    music = "file:/music/feudal_life_short.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_feudal_life = {
+    music = "file:/music/feudal_life.mp3"
+    
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_for_honor = {
+    music = "file:/music/for_honor.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_foreign_knowledge = {
+    music = "file:/music/foreign_knowledge.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_funus_regium = {
+    music = "file:/music/funus_regium.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_growing_up_in_the_year_1200 = {
+    music = "file:/music/growing_up_in_the_year_1200.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_heads_will_roll = {
+    music = "file:/music/heads_will_roll.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_jihad = {
+    music = "file:/music/jihad.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_knight_s_charge = {
+    music = "file:/music/knight_s_charge.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_new_crusade = {
+    music = "file:/music/new_crusade.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_nomads = {
+    music = "file:/music/nomads.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_pagan_rituals = {
+    music = "file:/music/pagan_rituals.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_ready_to_deploy = {
+    music = "file:/music/ready_to_deploy.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_romance_under_oak = {
+    music = "file:/music/romance_under_oak.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_romance_under_palm_trees = {
+    music = "file:/music/romance_under_palm_trees.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_royal_banquet = {
+    music = "file:/music/royal_banquet.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_royal_stampede = {
+    music = "file:/music/royal_stampede.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_runestones = {
+    music = "file:/music/runestones.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_sand_dust = {
+    music = "file:/music/sand_dust.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_sounds_the_attack = {
+    music = "file:/music/sounds_the_attack.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_tea_dates_and_luxuries = {
+    music = "file:/music/tea_dates_and_luxuries.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_the_armed_man_reprise = {
+    music = "file:/music/the_armed_man_reprise.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_the_armed_man = {
+    music = "file:/music/the_armed_man.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_the_bird_that_sings_at_dawn = {
+    music = "file:/music/the_bird_that_sings_at_dawn.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_the_great_tide = {
+    music = "file:/music/the_great_tide.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_the_king_s_memories = {
+    music = "file:/music/the_king_s_memories.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_the_king_s_theme = {
+    music = "file:/music/the_king_s_theme.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_the_medina_at_night = {
+    music = "file:/music/the_medina_at_night.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_the_silk_road = {
+    music = "file:/music/the_silk_road.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_the_song_for_the_soldier = {
+    music = "file:/music/the_song_for_the_soldier.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_thirst_for_revenge = {
+    music = "file:/music/thirst_for_revenge.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_to_swing_a_sword = {
+    music = "file:/music/to_swing_a_sword.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_wandering_hills = {
+    music = "file:/music/wandering_hills.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+koh2_wind_in_the_dunes = {
+    music = "file:/music/wind_in_the_dunes.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}

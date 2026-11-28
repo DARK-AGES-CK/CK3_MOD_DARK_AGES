@@ -1,0 +1,213 @@
+﻿namespace = darkages_prison_brings_death
+
+##############################################
+#
+# Own traits risks death
+#
+##############################################
+
+
+darkages_prison_brings_death.01 = {
+	type = character_event
+	title = darkages_prison_brings_death.01.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					NOR = {
+						has_trait = ill
+						has_trait = pneumonic
+						has_trait = great_pox
+						has_trait = early_great_pox
+						has_trait = leper
+						has_trait = infirm
+						has_trait = incapable
+						has_trait = gout_ridden
+						has_trait = consumption
+						has_trait = cancer
+						has_trait = typhus
+						has_trait = bubonic_plague
+						has_trait = smallpox
+					}
+					
+					NOR = {
+						has_trait = wounded_1
+						has_trait = wounded_2
+						has_trait = wounded_3
+					}
+				}
+				desc = darkages_prison_brings_death1.01.desc
+			}		
+	
+			triggered_desc = {
+				trigger = { 				
+					NOR = {
+						has_trait = ill
+						has_trait = pneumonic
+						has_trait = great_pox
+						has_trait = early_great_pox
+						has_trait = leper
+						has_trait = infirm
+						has_trait = incapable
+						has_trait = gout_ridden
+						has_trait = consumption
+						has_trait = cancer
+						has_trait = typhus
+						has_trait = bubonic_plague
+						has_trait = smallpox
+					}
+
+					OR = {
+						has_trait = wounded_1
+						has_trait = wounded_2
+						has_trait = wounded_3
+					}
+					
+				}
+				desc = darkages_prison_brings_death2.01.desc
+			}
+			
+			triggered_desc = {
+				trigger = { 				
+					OR = {
+						has_trait = ill
+						has_trait = pneumonic
+						has_trait = great_pox
+						has_trait = early_great_pox
+						has_trait = leper
+						has_trait = infirm
+						has_trait = incapable
+						has_trait = gout_ridden
+						has_trait = consumption
+						has_trait = cancer
+						has_trait = typhus
+						has_trait = bubonic_plague
+						has_trait = smallpox
+					}
+					
+					NOR = {
+						has_trait = wounded_1
+						has_trait = wounded_2
+						has_trait = wounded_3
+					}
+				}
+				desc = darkages_prison_brings_death3.01.desc
+			}
+
+			triggered_desc = {
+				trigger = { 				
+					OR = {
+						has_trait = ill
+						has_trait = pneumonic
+						has_trait = great_pox
+						has_trait = early_great_pox
+						has_trait = leper
+						has_trait = infirm
+						has_trait = incapable
+						has_trait = gout_ridden
+						has_trait = consumption
+						has_trait = cancer
+						has_trait = typhus
+						has_trait = bubonic_plague
+						has_trait = smallpox
+					}
+					
+					OR = {
+						has_trait = wounded_1
+						has_trait = wounded_2
+						has_trait = wounded_3
+					}
+				}
+				desc = darkages_prison_brings_death4.01.desc
+			}			
+		}
+	}
+	
+	theme = prison
+
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+	
+	trigger = {	
+		is_ai = no
+		is_imprisoned = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 7
+			OR = {
+				has_trait = ill
+				has_trait = pneumonic
+				has_trait = great_pox
+				has_trait = early_great_pox
+				has_trait = leper
+				has_trait = infirm
+				has_trait = incapable
+				has_trait = gout_ridden
+				has_trait = consumption
+				has_trait = cancer
+				has_trait = typhus
+				has_trait = bubonic_plague
+				has_trait = smallpox
+			}
+		}
+		modifier = {
+			add = 4
+			OR = {
+				has_trait = depressed_1
+				has_trait = depressed_genetic
+			}
+		}
+		modifier = {
+			add = 2
+			has_trait = wounded_1
+		}
+		modifier = {
+			add = 7
+			has_trait = wounded_2
+		}
+		modifier = {
+			add = 14
+			has_trait = wounded_3
+		}
+		
+		modifier = {
+			add = 3
+			health < death_chance_starts_health
+			health >= death_chance_dying_health
+		}
+
+		modifier = {
+			add = 6
+			health < death_chance_dying_health
+		}
+
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		play_music_cue = "mx_cue_prison"	
+	}
+
+	option = {
+		name = darkages_prison_brings_death.01.opta
+		custom_tooltip = darkages_prison_brings_death.01.tt					
+		death = { 
+			death_reason = darkages_death_prison
+		}					
+		
+	}
+	
+}

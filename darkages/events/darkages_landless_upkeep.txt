@@ -1,0 +1,669 @@
+﻿namespace = darkages_landless_upkeep
+
+darkages_landless_upkeep.01 = {
+	type = character_event
+	hidden = yes
+
+	
+	trigger = {
+		number_of_maa_regiments > 0
+		number_of_maa_regiments < 5
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+	
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vlow
+				domicile = { provisions >= 20 }
+			}
+		
+			domicile = { change_provisions = -10 }
+		
+		}
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_low
+				domicile = { provisions >= 40 }
+			}
+		
+			domicile = { change_provisions = -20 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_average
+				domicile = { provisions >= 60 }
+			}
+		
+			domicile = { change_provisions = -30 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_high
+				domicile = { provisions >= 80 }
+			}
+		
+			domicile = { change_provisions = -40 }
+		
+		}	
+
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vhigh
+				domicile = { provisions >= 100 }
+			}
+		
+			domicile = { change_provisions = -50 }
+		
+		}		
+		
+	}
+	
+
+	
+}
+
+
+darkages_landless_upkeep.02 = {
+	type = character_event
+	hidden = yes
+
+	
+	trigger = {
+		number_of_maa_regiments >= 5
+		number_of_maa_regiments < 10
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+	
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vlow
+				domicile = { provisions >= 40 }
+			}
+		
+			domicile = { change_provisions = -20 }
+		
+		}
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_low
+				domicile = { provisions >= 80 }
+			}
+		
+			domicile = { change_provisions = -40 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_average
+				domicile = { provisions >= 120 }
+			}
+		
+			domicile = { change_provisions = -60 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_high
+				domicile = { provisions >= 160 }
+			}
+		
+			domicile = { change_provisions = -80 }
+		
+		}	
+
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vhigh
+				domicile = { provisions >= 200 }
+			}
+		
+			domicile = { change_provisions = -100 }
+		
+		}		
+		
+	}
+	
+
+	
+}
+
+darkages_landless_upkeep.03 = {
+	type = character_event
+	hidden = yes
+
+	
+	trigger = {
+		number_of_maa_regiments >= 10
+		number_of_maa_regiments < 15
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+	
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vlow
+				domicile = { provisions >= 60 }
+			}
+		
+			domicile = { change_provisions = -30 }
+		
+		}
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_low
+				domicile = { provisions >= 120 }
+			}
+		
+			domicile = { change_provisions = -60 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_average
+				domicile = { provisions >= 180 }
+			}
+		
+			domicile = { change_provisions = -90 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_high
+				domicile = { provisions >= 240 }
+			}
+		
+			domicile = { change_provisions = -120 }
+		
+		}	
+
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vhigh
+				domicile = { provisions >= 300 }
+			}
+		
+			domicile = { change_provisions = -150 }
+		
+		}		
+		
+	}
+	
+
+	
+}
+
+darkages_landless_upkeep.04 = {
+	type = character_event
+	hidden = yes
+
+	
+	trigger = {
+		number_of_maa_regiments >= 15
+		number_of_maa_regiments < 20
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+	
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vlow
+				domicile = { provisions >= 80 }
+			}
+		
+			domicile = { change_provisions = -40 }
+		
+		}
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_low
+				domicile = { provisions >= 160 }
+			}
+		
+			domicile = { change_provisions = -80 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_average
+				domicile = { provisions >= 240 }
+			}
+		
+			domicile = { change_provisions = -120 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_high
+				domicile = { provisions >= 320 }
+			}
+		
+			domicile = { change_provisions = -160 }
+		
+		}	
+
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vhigh
+				domicile = { provisions >= 400 }
+			}
+		
+			domicile = { change_provisions = -200 }
+		
+		}		
+		
+	}
+	
+
+	
+}
+
+darkages_landless_upkeep.05 = {
+	type = character_event
+	hidden = yes
+
+	
+	trigger = {
+		number_of_maa_regiments >= 20
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+	
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vlow
+				domicile = { provisions >= 100 }
+			}
+		
+			domicile = { change_provisions = -50 }
+		
+		}
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_low
+				domicile = { provisions >= 200 }
+			}
+		
+			domicile = { change_provisions = -100 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_average
+				domicile = { provisions >= 300 }
+			}
+		
+			domicile = { change_provisions = -150 }
+		
+		}		
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_high
+				domicile = { provisions >= 400 }
+			}
+		
+			domicile = { change_provisions = -200 }
+		
+		}	
+
+		if = {
+			limit = {
+				has_game_rule = darkages_rule_landless_provisions_vhigh
+				domicile = { provisions >= 500 }
+			}
+		
+			domicile = { change_provisions = -250 }
+		
+		}		
+		
+	}
+	
+
+	
+}
+
+
+darkages_landless_upkeep.06 = {
+	type = character_event
+	title = darkages_landless_upkeep.06.t
+
+	desc = {
+	
+#########################VLOW##########################	
+	
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments < 1
+					has_game_rule = darkages_rule_landless_provisions_vlow
+				}
+				desc = darkages_landless_upkeep.06.desc0
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments > 0
+					number_of_maa_regiments < 5
+					has_game_rule = darkages_rule_landless_provisions_vlow
+					
+				}
+				desc = darkages_landless_upkeep.06.desc1
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 5
+					number_of_maa_regiments < 10
+					has_game_rule = darkages_rule_landless_provisions_vlow
+					
+				}
+				desc = darkages_landless_upkeep.06.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 10
+					number_of_maa_regiments < 15
+					has_game_rule = darkages_rule_landless_provisions_vlow
+					
+				}
+				desc = darkages_landless_upkeep.06.desc3
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 15
+					number_of_maa_regiments < 20
+					has_game_rule = darkages_rule_landless_provisions_vlow
+					
+				}
+				desc = darkages_landless_upkeep.06.desc4
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 20
+					has_game_rule = darkages_rule_landless_provisions_vlow
+					
+				}
+				desc = darkages_landless_upkeep.06.desc5
+			}	
+
+#########################LOW##########################
+
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments < 1
+					has_game_rule = darkages_rule_landless_provisions_low
+				}
+				desc = darkages_landless_upkeep.06.desc0
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments > 0
+					number_of_maa_regiments < 5
+					has_game_rule = darkages_rule_landless_provisions_low
+					
+				}
+				desc = darkages_landless_upkeep.06.desc6
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 5
+					number_of_maa_regiments < 10
+					has_game_rule = darkages_rule_landless_provisions_low
+					
+				}
+				desc = darkages_landless_upkeep.06.desc7
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 10
+					number_of_maa_regiments < 15
+					has_game_rule = darkages_rule_landless_provisions_low
+					
+				}
+				desc = darkages_landless_upkeep.06.desc8
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 15
+					number_of_maa_regiments < 20
+					has_game_rule = darkages_rule_landless_provisions_low
+					
+				}
+				desc = darkages_landless_upkeep.06.desc9
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 20
+					has_game_rule = darkages_rule_landless_provisions_low
+					
+				}
+				desc = darkages_landless_upkeep.06.desc10
+			}			
+
+#########################AVERAGE##########################
+
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments < 1
+					has_game_rule = darkages_rule_landless_provisions_average
+				}
+				desc = darkages_landless_upkeep.06.desc0
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments > 0
+					number_of_maa_regiments < 5
+					has_game_rule = darkages_rule_landless_provisions_average
+					
+				}
+				desc = darkages_landless_upkeep.06.desc11
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 5
+					number_of_maa_regiments < 10
+					has_game_rule = darkages_rule_landless_provisions_average
+					
+				}
+				desc = darkages_landless_upkeep.06.desc12
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 10
+					number_of_maa_regiments < 15
+					has_game_rule = darkages_rule_landless_provisions_average
+					
+				}
+				desc = darkages_landless_upkeep.06.desc13
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 15
+					number_of_maa_regiments < 20
+					has_game_rule = darkages_rule_landless_provisions_average
+					
+				}
+				desc = darkages_landless_upkeep.06.desc14
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 20
+					has_game_rule = darkages_rule_landless_provisions_average
+					
+				}
+				desc = darkages_landless_upkeep.06.desc15
+			}	
+
+#########################HIGH##########################			
+
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments < 1
+					has_game_rule = darkages_rule_landless_provisions_high
+				}
+				desc = darkages_landless_upkeep.06.desc0
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments > 0
+					number_of_maa_regiments < 5
+					has_game_rule = darkages_rule_landless_provisions_high
+					
+				}
+				desc = darkages_landless_upkeep.06.desc16
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 5
+					number_of_maa_regiments < 10
+					has_game_rule = darkages_rule_landless_provisions_high
+					
+				}
+				desc = darkages_landless_upkeep.06.desc17
+			}	
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 10
+					number_of_maa_regiments < 15
+					has_game_rule = darkages_rule_landless_provisions_high
+					
+				}
+				desc = darkages_landless_upkeep.06.desc18
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 15
+					number_of_maa_regiments < 20
+					has_game_rule = darkages_rule_landless_provisions_high
+					
+				}
+				desc = darkages_landless_upkeep.06.desc19
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 20
+					has_game_rule = darkages_rule_landless_provisions_high
+					
+				}
+				desc = darkages_landless_upkeep.06.desc20
+			}
+
+#########################VHIGH##########################
+
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments < 1
+					has_game_rule = darkages_rule_landless_provisions_vhigh
+				}
+				desc = darkages_landless_upkeep.06.desc0
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments > 0
+					number_of_maa_regiments < 5
+					has_game_rule = darkages_rule_landless_provisions_vhigh
+					
+				}
+				desc = darkages_landless_upkeep.06.desc21
+			}
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 5
+					number_of_maa_regiments < 10
+					has_game_rule = darkages_rule_landless_provisions_vhigh
+					
+				}
+				desc = darkages_landless_upkeep.06.desc22
+			}	
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 10
+					number_of_maa_regiments < 15
+					has_game_rule = darkages_rule_landless_provisions_vhigh
+					
+				}
+				desc = darkages_landless_upkeep.06.desc23
+			}			
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 15
+					number_of_maa_regiments < 20
+					has_game_rule = darkages_rule_landless_provisions_vhigh
+					
+				}
+				desc = darkages_landless_upkeep.06.desc24
+			}	
+			triggered_desc = {
+				trigger = { 				
+					number_of_maa_regiments >= 20
+					has_game_rule = darkages_rule_landless_provisions_vhigh
+					
+				}
+				desc = darkages_landless_upkeep.06.desc25
+			}			
+			
+		}
+		
+	}
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_landless_upkeep.06.opta
+		
+	}	
+	
+}

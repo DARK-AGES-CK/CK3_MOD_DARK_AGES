@@ -1,0 +1,211 @@
+﻿namespace = darkages_celestial_fix
+
+##################
+#
+#	FOR REASONABLE SUMS (NOW FOR ALL GOVERNMENTS)
+#
+##################
+
+darkages_celestial_fix.01 = {
+	type = character_event
+	title = darkages_startup.05.t
+	desc = darkages_startup.05.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+		short_term_gold < -74
+		
+		OR = {
+		
+			is_at_war = no
+		
+			NOT = {
+				any_war_enemy = {
+					is_ai = no
+				}
+			}
+		}
+		
+		is_ai = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random = {
+			chance = 30
+			
+			modifier = {
+				add = {
+					value = stewardship
+					subtract = 12
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 15
+				}
+				stewardship >= 12						
+			}			
+			
+			add_gold = { 75 150 }
+		}
+		
+	}
+	
+}
+
+darkages_celestial_fix.02 = {
+	type = character_event
+	title = darkages_startup.05.t
+	desc = darkages_startup.05.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+		short_term_treasury_or_gold < -74
+		OR = {
+		
+			is_at_war = no
+		
+			NOT = {
+				any_war_enemy = {
+					is_ai = no
+				}
+			}
+		}
+		is_ai = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random = {
+			chance = 30
+			
+			modifier = {
+				add = {
+					value = stewardship
+					subtract = 12
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 15
+				}
+				stewardship >= 12						
+			}			
+			
+			add_treasury_or_gold = { 75 150 }
+		}	
+		
+	}
+	
+}
+
+
+##################
+#
+#	FOR HUGE SUMS
+#
+##################
+
+darkages_celestial_fix.03 = {
+	type = character_event
+	title = darkages_startup.05.t
+	desc = darkages_startup.05.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+		short_term_gold < -999
+		OR = {
+		
+			is_at_war = no
+		
+			NOT = {
+				any_war_enemy = {
+					is_ai = no
+				}
+			}
+		}
+		is_ai = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_gold = { 1000 1250 }
+	
+	}
+	
+}
+
+darkages_celestial_fix.04 = {
+	type = character_event
+	title = darkages_startup.05.t
+	desc = darkages_startup.05.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+		short_term_treasury_or_gold < -999
+		OR = {
+		
+			is_at_war = no
+		
+			NOT = {
+				any_war_enemy = {
+					is_ai = no
+				}
+			}
+		}
+		is_ai = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_treasury_or_gold = 1100
+
+	}
+	
+}

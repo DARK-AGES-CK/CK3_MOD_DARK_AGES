@@ -1,0 +1,185 @@
+﻿namespace = darkages_harsh_rule
+
+darkages_harsh_rule.01 = {
+	type = character_event
+	title = darkages_infertility.01.t
+	desc = darkages_infertility.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		has_character_flag = darkages_harsh_rule_enacted
+		dread < 20
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_dread = 10
+
+	}
+	
+}
+
+darkages_harsh_rule.03 = {
+	type = character_event
+	title = darkages_infertility.01.t
+	desc = darkages_infertility.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		has_character_flag = darkages_harsh_rule_enacted
+		any_held_county = {
+			NOT = { has_county_modifier = darkages_opinion_county_harsh_rule }
+		}		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		every_held_county = {
+			limit = {
+				NOT = { has_county_modifier = darkages_opinion_county_harsh_rule }
+			}
+			
+			change_county_control = 5
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_harsh_rule
+			}			
+			
+		}		
+
+	}
+	
+}
+
+
+darkages_harsh_rule.04 = {
+	type = character_event
+	title = darkages_infertility.01.t
+	desc = darkages_infertility.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		#TRIGGER in on action darkages_yearly_harsh_rule_stress
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		if = {
+			limit = {
+				NOR = {
+					has_trait = generous
+					has_trait = forgiving
+					has_trait = compassionate
+					has_trait = temperate
+				}
+			}
+			
+			add_stress = 2
+			
+		}
+		else = {
+			add_stress = 5
+		}
+
+	}
+	
+}
+
+#######################################
+#
+#	Clears the provinces of harsh rule when not ordering it and being nomad or celestial
+#
+#######################################
+
+darkages_harsh_rule.05 = {
+	type = character_event
+	title = darkages_infertility.01.t
+	desc = darkages_infertility.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		any_held_county = {
+			has_county_modifier = darkages_opinion_county_harsh_rule
+		}
+		#Complete TRIGGER in on action darkages_quarterly_harsh_rule_domicile
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		every_held_county = {
+			limit = {
+				has_county_modifier = darkages_opinion_county_harsh_rule
+			}
+			
+			remove_county_modifier = darkages_opinion_county_harsh_rule
+			
+			change_county_control = -10
+		
+		}		
+
+	}
+	
+}

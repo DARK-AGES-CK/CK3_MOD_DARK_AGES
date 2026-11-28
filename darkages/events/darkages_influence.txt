@@ -1,0 +1,3870 @@
+﻿namespace = darkages_influence
+
+##################################
+#
+#	INFLUENCE CHALLENGE (DIPLOMACY)
+#
+##################################
+
+darkages_influence.01 = {
+	type = character_event
+	title = darkages_influence.01.t
+	desc = darkages_influence.01.desc
+	
+	theme = diplomacy
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	
+	trigger = {
+		#TRIGGERS IN ON ACTION darkages_influence_medley
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_opt_1
+			}
+			1 = {
+				add_character_flag = darkages_opt_2
+			}
+			1 = {
+				add_character_flag = darkages_opt_3
+			}
+			1 = {
+				add_character_flag = darkages_opt_4
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_influence.01.opta #AVOID THE LOSS
+		custom_tooltip = darkages_influence.01.tt1
+		
+		switch = {
+			trigger = has_character_flag
+			
+			darkages_opt_1 = {
+				add_prestige = { -50 -100 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}					
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}
+			}
+			
+			darkages_opt_2 = {
+				add_prestige = { -100 -150 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}					
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_3 = {
+				add_prestige = { -150 -200 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}					
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_4 = {
+				add_prestige = { -200 -250 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}					
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.01.optb #SUFFER THE LOSS
+		custom_tooltip = darkages_influence.01.tt2
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -50
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -75
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -350
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -500
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -750
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -1000
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.01.optc #CHALLENGE
+		custom_tooltip = darkages_influence.01.tt3
+
+		random_list = {
+			40 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					diplomacy >= 12
+					add = 25
+				}
+				modifier = {
+					diplomacy >= 15
+					add = 25
+				}				
+				modifier = {
+					diplomacy >= 18
+					add = 25
+				}				
+				modifier = {
+					diplomacy >= 21
+					add = 25
+				}
+				modifier = {
+					has_trait = diplomat
+					add = 50
+				}
+				modifier = {
+					has_trait = gregarious
+					add = 25
+				}
+				modifier = {
+					has_education_diplomacy_trigger = yes
+					add = 20
+				}
+				
+				add_prestige = { 50 100 }
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.01.toast1
+					}
+				}
+				
+			}
+			60 = {	#FAILURE
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					diplomacy < 8
+					add = 20
+				}
+				modifier = {
+					diplomacy < 6
+					add = 20
+				}
+				modifier = {
+					diplomacy < 4
+					add = 20
+				}
+				modifier = {
+					diplomacy < 2
+					add = 20
+				}				
+				modifier = {
+					has_trait = impatient
+					add = 25
+				}
+				modifier = {
+					has_trait = wrathful
+					add = 25
+				}
+				
+				if = {
+					limit = {
+						influence < 100
+					}
+					
+					change_influence = -50
+				}
+				if = {
+					limit = {
+						influence > 99
+						influence < 200
+					}
+					
+					change_influence = -75
+				}
+				if = {
+					limit = {
+						influence > 199
+						influence < 350
+					}
+					
+					change_influence = -127
+				}
+				if = {
+					limit = {
+						influence > 349
+						influence < 500
+					}
+					
+					change_influence = -175
+				}
+				if = {
+					limit = {
+						influence > 499
+						influence < 750
+					}
+					
+					change_influence = -250
+				}
+				if = {
+					limit = {
+						influence > 749
+						influence < 1000
+					}
+					
+					change_influence = -350
+				}
+				if = {
+					limit = {
+						influence > 999
+						influence < 1500
+					}
+					
+					change_influence = -500
+				}
+				if = {
+					limit = {
+						influence > 1499
+						influence < 2000
+					}
+					
+					change_influence = -750
+				}		
+				if = {
+					limit = {
+						influence > 1999
+					}
+					
+					change_influence = -1000
+				}
+
+				add_prestige = { -200 -250 }
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}				
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.01.toast2
+					}
+				}
+				
+			}
+			
+		}
+
+	}	
+
+	option = {
+		name = darkages_influence.01.optd #SHREWD
+		trigger = {
+			has_trait = shrewd
+		}
+		custom_tooltip = darkages_influence.01.tt4
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -25
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -40
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -65
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -90
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -375
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -500
+		}	
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_opt_1
+		remove_character_flag = darkages_opt_2
+		remove_character_flag = darkages_opt_3
+		remove_character_flag = darkages_opt_4
+	
+	}
+	
+	
+}
+
+
+
+
+##################################
+#
+#	INFLUENCE CHALLENGE (MARTIAL)
+#
+##################################
+
+darkages_influence.02 = {
+	type = character_event
+	title = darkages_influence.02.t
+	desc = darkages_influence.02.desc
+	
+	theme = martial
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	
+	trigger = {
+		#TRIGGERS IN ON ACTION darkages_influence_medley
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_opt_1
+			}
+			1 = {
+				add_character_flag = darkages_opt_2
+			}
+			1 = {
+				add_character_flag = darkages_opt_3
+			}
+			1 = {
+				add_character_flag = darkages_opt_4
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_influence.02.opta #AVOID THE LOSS
+		custom_tooltip = darkages_influence.02.tt1
+		
+		switch = {
+			trigger = has_character_flag
+			
+			darkages_opt_1 = {
+				add_prestige = { -50 -100 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}
+			}
+			
+			darkages_opt_2 = {
+				add_prestige = { -100 -150 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_3 = {
+				add_prestige = { -150 -200 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_4 = {
+				add_prestige = { -200 -250 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.02.optb #SUFFER THE LOSS
+		custom_tooltip = darkages_influence.02.tt2
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -50
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -75
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -350
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -500
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -750
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -1000
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.02.optc #CHALLENGE
+		custom_tooltip = darkages_influence.02.tt3
+
+		random_list = {
+			40 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					martial >= 12
+					add = 25
+				}
+				modifier = {
+					martial >= 15
+					add = 25
+				}				
+				modifier = {
+					martial >= 18
+					add = 25
+				}				
+				modifier = {
+					martial >= 21
+					add = 25
+				}
+				modifier = {
+					has_trait = strategist
+					add = 50
+				}
+				modifier = {
+					has_trait = stubborn
+					add = 25
+				}
+				modifier = {
+					has_education_martial_trigger = yes
+					add = 20
+				}
+				
+				add_prestige = { 50 100 }
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.02.toast1
+					}
+				}
+				
+			}
+			60 = {	#FAILURE
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					martial < 8
+					add = 20
+				}
+				modifier = {
+					martial < 6
+					add = 20
+				}
+				modifier = {
+					martial < 4
+					add = 20
+				}
+				modifier = {
+					martial < 2
+					add = 20
+				}				
+				modifier = {
+					has_trait = craven
+					add = 25
+				}
+				modifier = {
+					has_trait = humble
+					add = 25
+				}
+				
+				if = {
+					limit = {
+						influence < 100
+					}
+					
+					change_influence = -50
+				}
+				if = {
+					limit = {
+						influence > 99
+						influence < 200
+					}
+					
+					change_influence = -75
+				}
+				if = {
+					limit = {
+						influence > 199
+						influence < 350
+					}
+					
+					change_influence = -127
+				}
+				if = {
+					limit = {
+						influence > 349
+						influence < 500
+					}
+					
+					change_influence = -175
+				}
+				if = {
+					limit = {
+						influence > 499
+						influence < 750
+					}
+					
+					change_influence = -250
+				}
+				if = {
+					limit = {
+						influence > 749
+						influence < 1000
+					}
+					
+					change_influence = -350
+				}
+				if = {
+					limit = {
+						influence > 999
+						influence < 1500
+					}
+					
+					change_influence = -500
+				}
+				if = {
+					limit = {
+						influence > 1499
+						influence < 2000
+					}
+					
+					change_influence = -750
+				}		
+				if = {
+					limit = {
+						influence > 1999
+					}
+					
+					change_influence = -1000
+				}
+
+				add_prestige = { -200 -250 }
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}				
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.02.toast2
+					}
+				}
+				
+			}
+			
+		}
+
+	}	
+
+	option = {
+		name = darkages_influence.02.optd #SHREWD
+		trigger = {
+			has_trait = shrewd
+		}
+		custom_tooltip = darkages_influence.02.tt4
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -25
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -40
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -65
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -90
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -375
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -500
+		}	
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_opt_1
+		remove_character_flag = darkages_opt_2
+		remove_character_flag = darkages_opt_3
+		remove_character_flag = darkages_opt_4
+	
+	}
+	
+	
+}
+
+
+
+##################################
+#
+#	INFLUENCE CHALLENGE (STEWARDSHIP)
+#
+##################################
+
+darkages_influence.03 = {
+	type = character_event
+	title = darkages_influence.03.t
+	desc = darkages_influence.03.desc
+	
+	theme = stewardship
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	
+	trigger = {
+		#TRIGGERS IN ON ACTION darkages_influence_medley
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_opt_1
+			}
+			1 = {
+				add_character_flag = darkages_opt_2
+			}
+			1 = {
+				add_character_flag = darkages_opt_3
+			}
+			1 = {
+				add_character_flag = darkages_opt_4
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_influence.03.opta #AVOID THE LOSS
+		custom_tooltip = darkages_influence.03.tt1
+		
+		switch = {
+			trigger = has_character_flag
+			
+			darkages_opt_1 = {
+				add_prestige = { -50 -100 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}
+			}
+			
+			darkages_opt_2 = {
+				add_prestige = { -100 -150 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_3 = {
+				add_prestige = { -150 -200 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_4 = {
+				add_prestige = { -200 -250 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.03.optb #SUFFER THE LOSS
+		custom_tooltip = darkages_influence.03.tt2
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -50
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -75
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -350
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -500
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -750
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -1000
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.03.optc #CHALLENGE
+		custom_tooltip = darkages_influence.03.tt3
+
+		random_list = {
+			40 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					stewardship >= 12
+					add = 25
+				}
+				modifier = {
+					stewardship >= 15
+					add = 25
+				}				
+				modifier = {
+					stewardship >= 18
+					add = 25
+				}				
+				modifier = {
+					stewardship >= 21
+					add = 25
+				}
+				modifier = {
+					has_trait = administrator
+					add = 50
+				}
+				modifier = {
+					has_trait = diligent
+					add = 25
+				}
+				modifier = {
+					has_education_stewardship_trigger = yes
+					add = 20
+				}
+				
+				add_prestige = { 50 100 }
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.03.toast1
+					}
+				}
+				
+			}
+			60 = {	#FAILURE
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					stewardship < 8
+					add = 20
+				}
+				modifier = {
+					stewardship < 6
+					add = 20
+				}
+				modifier = {
+					stewardship < 4
+					add = 20
+				}
+				modifier = {
+					stewardship < 2
+					add = 20
+				}				
+				modifier = {
+					has_trait = lazy
+					add = 25
+				}
+				modifier = {
+					has_trait = fickle
+					add = 25
+				}
+				
+				if = {
+					limit = {
+						influence < 100
+					}
+					
+					change_influence = -50
+				}
+				if = {
+					limit = {
+						influence > 99
+						influence < 200
+					}
+					
+					change_influence = -75
+				}
+				if = {
+					limit = {
+						influence > 199
+						influence < 350
+					}
+					
+					change_influence = -127
+				}
+				if = {
+					limit = {
+						influence > 349
+						influence < 500
+					}
+					
+					change_influence = -175
+				}
+				if = {
+					limit = {
+						influence > 499
+						influence < 750
+					}
+					
+					change_influence = -250
+				}
+				if = {
+					limit = {
+						influence > 749
+						influence < 1000
+					}
+					
+					change_influence = -350
+				}
+				if = {
+					limit = {
+						influence > 999
+						influence < 1500
+					}
+					
+					change_influence = -500
+				}
+				if = {
+					limit = {
+						influence > 1499
+						influence < 2000
+					}
+					
+					change_influence = -750
+				}		
+				if = {
+					limit = {
+						influence > 1999
+					}
+					
+					change_influence = -1000
+				}
+
+				add_prestige = { -200 -250 }
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}				
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.03.toast2
+					}
+				}
+				
+			}
+			
+		}
+
+	}	
+
+	option = {
+		name = darkages_influence.03.optd #SHREWD
+		trigger = {
+			has_trait = shrewd
+		}
+		custom_tooltip = darkages_influence.03.tt4
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -25
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -40
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -65
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -90
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -375
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -500
+		}	
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_opt_1
+		remove_character_flag = darkages_opt_2
+		remove_character_flag = darkages_opt_3
+		remove_character_flag = darkages_opt_4
+	
+	}
+	
+	
+}
+
+
+
+
+
+
+
+##################################
+#
+#	INFLUENCE CHALLENGE (INTRIGUE)
+#
+##################################
+
+darkages_influence.04 = {
+	type = character_event
+	title = darkages_influence.04.t
+	desc = darkages_influence.04.desc
+	
+	theme = seduction
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	
+	trigger = {
+		#TRIGGERS IN ON ACTION darkages_influence_medley
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_opt_1
+			}
+			1 = {
+				add_character_flag = darkages_opt_2
+			}
+			1 = {
+				add_character_flag = darkages_opt_3
+			}
+			1 = {
+				add_character_flag = darkages_opt_4
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_influence.04.opta #AVOID THE LOSS
+		custom_tooltip = darkages_influence.04.tt1
+		
+		switch = {
+			trigger = has_character_flag
+			
+			darkages_opt_1 = {
+				add_prestige = { -50 -100 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}
+			}
+			
+			darkages_opt_2 = {
+				add_prestige = { -100 -150 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_3 = {
+				add_prestige = { -150 -200 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_4 = {
+				add_prestige = { -200 -250 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.04.optb #SUFFER THE LOSS
+		custom_tooltip = darkages_influence.04.tt2
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -50
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -75
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -350
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -500
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -750
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -1000
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.04.optc #CHALLENGE
+		custom_tooltip = darkages_influence.04.tt3
+
+		random_list = {
+			40 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					intrigue >= 12
+					add = 25
+				}
+				modifier = {
+					intrigue >= 15
+					add = 25
+				}				
+				modifier = {
+					intrigue >= 18
+					add = 25
+				}				
+				modifier = {
+					intrigue >= 21
+					add = 25
+				}
+				modifier = {
+					has_trait = seducer
+					add = 50
+				}
+				modifier = {
+					has_trait = deceitful
+					add = 25
+				}
+				modifier = {
+					has_education_intrigue_trigger = yes
+					add = 20
+				}
+				
+				add_prestige = { 50 100 }
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.04.toast1
+					}
+				}
+				
+			}
+			60 = {	#FAILURE
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					intrigue < 8
+					add = 20
+				}
+				modifier = {
+					intrigue < 6
+					add = 20
+				}
+				modifier = {
+					intrigue < 4
+					add = 20
+				}
+				modifier = {
+					intrigue < 2
+					add = 20
+				}				
+				modifier = {
+					has_trait = honest
+					add = 25
+				}
+				modifier = {
+					has_trait = chaste
+					add = 25
+				}
+				
+				if = {
+					limit = {
+						influence < 100
+					}
+					
+					change_influence = -50
+				}
+				if = {
+					limit = {
+						influence > 99
+						influence < 200
+					}
+					
+					change_influence = -75
+				}
+				if = {
+					limit = {
+						influence > 199
+						influence < 350
+					}
+					
+					change_influence = -127
+				}
+				if = {
+					limit = {
+						influence > 349
+						influence < 500
+					}
+					
+					change_influence = -175
+				}
+				if = {
+					limit = {
+						influence > 499
+						influence < 750
+					}
+					
+					change_influence = -250
+				}
+				if = {
+					limit = {
+						influence > 749
+						influence < 1000
+					}
+					
+					change_influence = -350
+				}
+				if = {
+					limit = {
+						influence > 999
+						influence < 1500
+					}
+					
+					change_influence = -500
+				}
+				if = {
+					limit = {
+						influence > 1499
+						influence < 2000
+					}
+					
+					change_influence = -750
+				}		
+				if = {
+					limit = {
+						influence > 1999
+					}
+					
+					change_influence = -1000
+				}
+
+				add_prestige = { -200 -250 }
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}				
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.04.toast2
+					}
+				}
+				
+			}
+			
+		}
+
+	}	
+
+	option = {
+		name = darkages_influence.04.optd #SHREWD
+		trigger = {
+			has_trait = shrewd
+		}
+		custom_tooltip = darkages_influence.04.tt4
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -25
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -40
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -65
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -90
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -375
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -500
+		}	
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_opt_1
+		remove_character_flag = darkages_opt_2
+		remove_character_flag = darkages_opt_3
+		remove_character_flag = darkages_opt_4
+	
+	}
+	
+	
+}
+
+
+
+
+
+##################################
+#
+#	INFLUENCE CHALLENGE (LEARNING)
+#
+##################################
+
+darkages_influence.05 = {
+	type = character_event
+	title = darkages_influence.05.t
+	desc = darkages_influence.05.desc
+	
+	theme = learning
+
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	
+	trigger = {
+		#TRIGGERS IN ON ACTION darkages_influence_medley
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_opt_1
+			}
+			1 = {
+				add_character_flag = darkages_opt_2
+			}
+			1 = {
+				add_character_flag = darkages_opt_3
+			}
+			1 = {
+				add_character_flag = darkages_opt_4
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_influence.05.opta #AVOID THE LOSS
+		custom_tooltip = darkages_influence.05.tt1
+		
+		switch = {
+			trigger = has_character_flag
+			
+			darkages_opt_1 = {
+				add_prestige = { -50 -100 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}
+			}
+			
+			darkages_opt_2 = {
+				add_prestige = { -100 -150 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_3 = {
+				add_prestige = { -150 -200 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}
+
+			darkages_opt_4 = {
+				add_prestige = { -200 -250 }
+				
+				random = {
+					chance = 33
+					
+					if = {
+						limit = {
+							influence < 100
+						}
+						
+						change_influence = -25
+					}
+					if = {
+						limit = {
+							influence > 99
+							influence < 200
+						}
+						
+						change_influence = -40
+					}
+					if = {
+						limit = {
+							influence > 199
+							influence < 350
+						}
+						
+						change_influence = -65
+					}
+					if = {
+						limit = {
+							influence > 349
+							influence < 500
+						}
+						
+						change_influence = -90
+					}
+					if = {
+						limit = {
+							influence > 499
+							influence < 750
+						}
+						
+						change_influence = -125
+					}
+					if = {
+						limit = {
+							influence > 749
+							influence < 1000
+						}
+						
+						change_influence = -175
+					}
+					if = {
+						limit = {
+							influence > 999
+							influence < 1500
+						}
+						
+						change_influence = -250
+					}
+					if = {
+						limit = {
+							influence > 1499
+							influence < 2000
+						}
+						
+						change_influence = -375
+					}		
+					if = {
+						limit = {
+							influence > 1999
+						}
+						
+						change_influence = -500
+					}					
+					
+				}				
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}			
+			}			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.05.optb #SUFFER THE LOSS
+		custom_tooltip = darkages_influence.05.tt2
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -50
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -75
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -350
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -500
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -750
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -1000
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_influence.05.optc #CHALLENGE
+		custom_tooltip = darkages_influence.05.tt3
+
+		random_list = {
+			40 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					learning >= 12
+					add = 25
+				}
+				modifier = {
+					learning >= 15
+					add = 25
+				}				
+				modifier = {
+					learning >= 18
+					add = 25
+				}				
+				modifier = {
+					learning >= 21
+					add = 25
+				}
+				modifier = {
+					has_trait = lifestyle_scholar
+					add = 50
+				}
+				modifier = {
+					has_trait = stubborn
+					add = 25
+				}
+				modifier = {
+					has_education_learning_trigger = yes
+					add = 20
+				}
+				
+				add_prestige = { 50 100 }
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.05.toast1
+					}
+				}
+				
+			}
+			60 = {	#FAILURE
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					learning < 8
+					add = 20
+				}
+				modifier = {
+					learning < 6
+					add = 20
+				}
+				modifier = {
+					learning < 4
+					add = 20
+				}
+				modifier = {
+					learning < 2
+					add = 20
+				}				
+				modifier = {
+					has_trait = eccentric
+					add = 25
+				}
+				modifier = {
+					has_trait = lazy
+					add = 25
+				}
+				
+				if = {
+					limit = {
+						influence < 100
+					}
+					
+					change_influence = -50
+				}
+				if = {
+					limit = {
+						influence > 99
+						influence < 200
+					}
+					
+					change_influence = -75
+				}
+				if = {
+					limit = {
+						influence > 199
+						influence < 350
+					}
+					
+					change_influence = -127
+				}
+				if = {
+					limit = {
+						influence > 349
+						influence < 500
+					}
+					
+					change_influence = -175
+				}
+				if = {
+					limit = {
+						influence > 499
+						influence < 750
+					}
+					
+					change_influence = -250
+				}
+				if = {
+					limit = {
+						influence > 749
+						influence < 1000
+					}
+					
+					change_influence = -350
+				}
+				if = {
+					limit = {
+						influence > 999
+						influence < 1500
+					}
+					
+					change_influence = -500
+				}
+				if = {
+					limit = {
+						influence > 1499
+						influence < 2000
+					}
+					
+					change_influence = -750
+				}		
+				if = {
+					limit = {
+						influence > 1999
+					}
+					
+					change_influence = -1000
+				}
+
+				add_prestige = { -200 -250 }
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}				
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_influence.05.toast2
+					}
+				}
+				
+			}
+			
+		}
+
+	}	
+
+	option = {
+		name = darkages_influence.05.optd #SHREWD
+		trigger = {
+			has_trait = shrewd
+		}
+		custom_tooltip = darkages_influence.05.tt4
+		
+		if = {
+			limit = {
+				influence < 100
+			}
+			
+			change_influence = -25
+		}
+		if = {
+			limit = {
+				influence > 99
+				influence < 200
+			}
+			
+			change_influence = -40
+		}
+		if = {
+			limit = {
+				influence > 199
+				influence < 350
+			}
+			
+			change_influence = -65
+		}
+		if = {
+			limit = {
+				influence > 349
+				influence < 500
+			}
+			
+			change_influence = -90
+		}
+		if = {
+			limit = {
+				influence > 499
+				influence < 750
+			}
+			
+			change_influence = -125
+		}
+		if = {
+			limit = {
+				influence > 749
+				influence < 1000
+			}
+			
+			change_influence = -175
+		}
+		if = {
+			limit = {
+				influence > 999
+				influence < 1500
+			}
+			
+			change_influence = -250
+		}
+		if = {
+			limit = {
+				influence > 1499
+				influence < 2000
+			}
+			
+			change_influence = -375
+		}		
+		if = {
+			limit = {
+				influence > 1999
+			}
+			
+			change_influence = -500
+		}	
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_opt_1
+		remove_character_flag = darkages_opt_2
+		remove_character_flag = darkages_opt_3
+		remove_character_flag = darkages_opt_4
+	
+	}
+	
+	
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##################################
+#
+#	ADDRESSES GAME RULE ABOUT BONUS TO AI REGARDING INFLUENCE
+#
+##################################
+
+
+
+darkages_influence.99 = {
+	type = character_event
+	title = darkages_startup.02.t
+	desc = darkages_startup.02.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_influence_small
+			}
+			
+			random_list = {
+				1 = {
+					change_influence = 35
+				}
+				1 = {
+					change_influence = 45
+				}
+				1 = {
+					change_influence = 50
+				}
+				1 = {
+					change_influence = 55
+				}
+				1 = {
+					change_influence = 65
+				}
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				has_game_rule = darkages_influence_medium
+			}
+			
+			random_list = {
+				1 = {
+					change_influence = 80
+				}
+				1 = {
+					change_influence = 90
+				}
+				1 = {
+					change_influence = 100
+				}
+				1 = {
+					change_influence = 110
+				}
+				1 = {
+					change_influence = 120
+				}
+			}
+			
+		}
+
+		if = {
+			limit = {
+				has_game_rule = darkages_influence_large
+			}
+			
+			random_list = {
+				1 = {
+					change_influence = 130
+				}
+				1 = {
+					change_influence = 140
+				}
+				1 = {
+					change_influence = 150
+				}
+				1 = {
+					change_influence = 160
+				}
+				1 = {
+					change_influence = 170
+				}
+			}
+			
+		}		
+		
+	}
+	
+	
+}

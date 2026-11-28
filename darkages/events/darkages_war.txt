@@ -1,0 +1,3487 @@
+﻿namespace = darkages_war
+
+
+##################################################
+#
+#	Gain a Point of Martial Skill, but at what cost...
+#
+##################################################
+
+
+darkages_war.01 = {
+	type = character_event
+	title = darkages_war.01.t
+	desc = darkages_war.01.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = scheme
+	}
+	
+	trigger = {
+
+		NOT = { has_character_flag = darkages_war_1 }
+
+		is_at_war = yes
+		has_raised_armies = yes
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+		
+			25 = {
+				random_list = {
+					1 = {
+						add_character_flag = darkages_minus_diplomacy_intrigue
+					}
+					
+					1 = {
+						add_character_flag = darkages_minus_stewardship_learning
+					}
+				}	
+			}
+			
+			25 = {
+				add_character_flag = darkages_minus_one
+			}
+			
+			25 = {
+				modifier = {
+					add = 25
+					has_trait = calm
+				}
+				modifier = {
+					add = 25
+					has_trait = patient
+				}				
+				modifier = {
+					add = 50
+					has_trait = diligent
+				}
+				modifier = {
+					add = 25
+					has_trait = shrewd
+				}				
+				modifier = {
+					add = 50
+					has_lifestyle = martial_lifestyle
+				}
+				modifier = {
+					add = 25
+					has_trait = intellect_good_1
+				}
+				modifier = {
+					add = 50
+					has_trait = intellect_good_2
+				}				
+				modifier = {
+					add = 75
+					has_trait = intellect_good_3
+				}
+				modifier = {
+					add = 25
+					has_education_martial_trigger = yes
+				}				
+				
+				add_character_flag = darkages_clean			
+			}
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_war.01.opta
+		custom_tooltip = darkages_war.01.tt1
+		ai_chance = {
+			base = 25
+		}
+		
+		add_martial_skill = 1
+	
+		hidden_effect = {
+			
+			if = {
+				limit = { has_character_flag = darkages_minus_diplomacy_intrigue }
+				
+				trigger_event = darkages_war.02
+			}
+			
+			if = {
+				limit = { has_character_flag = darkages_minus_stewardship_learning }
+				
+				trigger_event = darkages_war.03
+			}
+
+			if = {
+				limit = { has_character_flag = darkages_minus_one }
+				
+				random_list = {
+					1 = {
+						add_character_flag = darkages_alpha
+						trigger_event = darkages_war.04
+					}
+					1 = {
+						add_character_flag = darkages_beta
+						trigger_event = darkages_war.04
+					}					
+					1 = {
+						add_character_flag = darkages_gamma
+						trigger_event = darkages_war.04
+					}					
+					1 = {
+						add_character_flag = darkages_delta
+						trigger_event = darkages_war.04
+					}					
+				}
+
+			}
+
+			if = {
+				limit = { has_character_flag = darkages_clean }
+				
+				trigger_event = darkages_war.05
+			}			
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_war.01.optb
+		custom_tooltip = darkages_war.01.tt2
+		ai_chance = {
+			base = 50
+		}
+		
+		add_prestige = { -80 -120 }
+	
+	}
+	
+	after = {
+		remove_character_flag = darkages_minus_diplomacy_intrigue
+		remove_character_flag = darkages_minus_stewardship_learning
+		remove_character_flag = darkages_minus_one
+		remove_character_flag = darkages_clean
+		
+		add_character_flag = {
+			flag = darkages_war_1
+			days = 3650			
+		}		
+		
+	}
+	
+	
+}
+
+
+darkages_war.02 = {
+	type = character_event
+	title = darkages_war.02.t
+	desc = darkages_war.02.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_war.02.opta
+	
+		add_diplomacy_skill = -1
+		add_intrigue_skill = -1
+	
+	}
+	
+}
+
+darkages_war.03 = {
+	type = character_event
+	title = darkages_war.03.t
+	desc = darkages_war.03.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_war.02.opta
+	
+		add_stewardship_skill = -1
+		add_learning_skill = -1
+	
+	}
+	
+}
+
+darkages_war.04 = {
+	type = character_event
+	title = darkages_war.04.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_alpha
+				}
+				desc = darkages_war.04.desc1
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_beta
+				}
+				desc = darkages_war.04.desc2
+			}			
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_gamma
+				}
+				desc = darkages_war.04.desc3
+			}			
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_delta
+				}
+				desc = darkages_war.04.desc4
+			}			
+		
+		}
+	}
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_war.04.opta
+		
+		if = {
+			limit = { has_character_flag = darkages_alpha }
+			
+			add_diplomacy_skill = -1
+		}
+		if = {
+			limit = { has_character_flag = darkages_beta }
+			
+			add_stewardship_skill = -1
+		}		
+		if = {
+			limit = { has_character_flag = darkages_gamma }
+			
+			add_intrigue_skill = -1
+		}		
+		if = {
+			limit = { has_character_flag = darkages_delta }
+			
+			add_learning_skill = -1
+		}		
+		
+	}
+
+	after = {
+		remove_character_flag = darkages_alpha
+		remove_character_flag = darkages_beta
+		remove_character_flag = darkages_gamma
+		remove_character_flag = darkages_delta		
+	}
+	
+}
+
+
+darkages_war.05 = {
+	type = character_event
+	title = darkages_war.05.t
+	desc = darkages_war.05.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_war.05.opta
+	
+		add_prestige = { 60 90 }
+	}
+	
+}
+
+
+
+##################################################
+#
+#	Gain Lifestyle experience
+#
+##################################################
+
+darkages_war.06 = {
+	type = character_event
+	title = darkages_war.06.t
+	desc = darkages_war.06.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+
+		NOT = { has_character_flag = darkages_war_2 }
+
+		is_at_war = yes
+		has_raised_armies = yes
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_war.06.opta
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = 150
+				has_lifestyle = martial_lifestyle
+			}
+		}	
+		add_martial_lifestyle_xp = 750
+		add_prestige = { -100 -200 }
+		
+		every_vassal = {
+			add_opinion = {
+				modifier = darkages_opinion_unimpressed
+				target = root
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_war.06.optb
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				stress >= 50
+			}			
+		}
+		
+		add_stress = 25
+	}
+	
+	after = {
+	
+		add_character_flag = {
+			flag = darkages_war_2
+			days = 3650			
+		}	
+	
+	}
+	
+}
+
+#####################################################################
+#
+#	By mingling with his soldiers the player will get a nice modifier for 3 years... at the price of Prestige
+#
+#####################################################################
+
+darkages_war.07 = {
+	type = character_event
+	title = darkages_war.07.t
+	desc = darkages_war.07.desc
+	
+	theme = war
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		NOT = { has_character_flag = darkages_war_3 }
+
+		is_at_war = yes
+		has_raised_armies = yes
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_war.07.opta
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 100
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 50
+				has_trait = diligent
+			}			
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_indepth_leadership
+			years = 3
+		}
+	
+		add_prestige = { -170 -230 }
+
+	}
+	
+	option = {
+		name = darkages_war.07.optb
+		ai_chance = {
+			base = 50	
+			modifier = {
+				add = -25
+				has_trait = content
+			}
+			modifier = {
+				add = -25
+				has_trait = lazy
+			}
+			modifier = {
+				factor = 0
+				stress >= 50
+			}			
+			
+		}
+		custom_tooltip = darkages_war.07.tt1
+		
+		if = {
+			limit = {
+				NOR = { 
+					has_trait = arrogant
+					has_trait = humble
+				}
+			}
+			add_stress = 15
+		}
+		
+		if = {
+			limit = {
+				has_trait = humble
+			}
+			add_stress = 25
+		}		
+		
+	}
+
+	after = {
+	
+		add_character_flag = {
+			flag = darkages_war_3
+			days = 3650			
+		}	
+	
+	}
+	
+}
+
+#################################################################
+#
+#	Gain Defender or Attacker Advantage or Nothing
+#
+#################################################################
+
+
+darkages_war.08 = {
+	type = character_event
+	title = darkages_war.08.t
+	desc = darkages_war.08.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		NOT = { has_character_flag = darkages_war_4 }
+
+		is_at_war = yes
+		has_raised_armies = yes
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_war.08.opta
+		ai_chance = {
+			base = 33
+		}
+
+		add_character_modifier = {
+			modifier = darkages_defender_advantage
+			years = 3
+		}
+		
+		if = {
+			limit = {
+				has_lifestyle = diplomacy_lifestyle
+			}
+
+			add_diplomacy_lifestyle_xp = -750
+		}
+		
+		if = {
+			limit = {
+				has_lifestyle = martial_lifestyle
+			}
+
+			add_martial_lifestyle_xp = -750
+		}
+
+		if = {
+			limit = {
+				has_lifestyle = stewardship_lifestyle
+			}
+
+			add_stewardship_lifestyle_xp = -750
+		}
+
+		if = {
+			limit = {
+				has_lifestyle = intrigue_lifestyle
+			}
+
+			add_intrigue_lifestyle_xp = -750
+		}
+
+		if = {
+			limit = {
+				has_lifestyle = learning_lifestyle
+			}
+
+			add_learning_lifestyle_xp = -750
+		}				
+	
+	}
+	
+	option = {
+		name = darkages_war.08.optb
+		ai_chance = {
+			base = 33
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_attacker_advantage
+			years = 3
+		}
+		
+		if = {
+			limit = {
+				has_lifestyle = diplomacy_lifestyle
+			}
+
+			add_diplomacy_lifestyle_xp = -750
+		}
+		
+		if = {
+			limit = {
+				has_lifestyle = martial_lifestyle
+			}
+
+			add_martial_lifestyle_xp = -750
+		}
+
+		if = {
+			limit = {
+				has_lifestyle = stewardship_lifestyle
+			}
+
+			add_stewardship_lifestyle_xp = -750
+		}
+
+		if = {
+			limit = {
+				has_lifestyle = intrigue_lifestyle
+			}
+
+			add_intrigue_lifestyle_xp = -750
+		}
+
+		if = {
+			limit = {
+				has_lifestyle = learning_lifestyle
+			}
+
+			add_learning_lifestyle_xp = -750
+		}		
+	}
+
+	option = {
+		name = darkages_war.08.optc
+		ai_chance = {
+			base = 33
+		}
+		
+	}
+
+	after = {
+	
+		add_character_flag = {
+			flag = darkages_war_4
+			days = 3650			
+		}	
+	
+	}
+	
+}
+
+darkages_war.09 = {
+	type = character_event
+	title = darkages_war.09.t
+	desc = darkages_war.09.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		NOT = { has_character_flag = darkages_war_5 }
+
+		is_at_war = yes
+		has_raised_armies = yes
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+
+	}
+	
+	option = {
+		name = darkages_war.09.opta
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 100
+				has_trait = cynical
+			}
+			modifier = {
+				add = 50
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 50
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 25
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 25
+				has_trait = callous
+			}			
+		}
+		
+		add_martial_lifestyle_perk_points = 1
+		add_piety = -150
+		add_dread = 20
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			stress_impact = {
+				just = 40
+				compassionate = 50
+				generous = 35
+				temperate = 35
+				calm = 20
+				patient = 25
+				humble = 25				
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_war.09.optb
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 100
+				has_trait = zealous
+			}
+			modifier = {
+				add = 50
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 50
+				has_trait = forgiving
+			}
+			modifier = {
+				add = 25
+				has_trait = generous
+			}
+			modifier = {
+				add = 25
+				has_trait = calm
+			}			
+		}
+
+		if = {
+			limit = {
+				is_ai = no
+			}
+			stress_impact = {
+				sadistic = 30
+				callous = 30
+				wrathful = 30
+			}
+		}
+	
+		add_piety = 150
+	}	
+	
+	after = {
+
+		add_character_flag = {
+			flag = darkages_war_5
+			days = 3650			
+		}
+
+	}
+	
+}
+
+
+darkages_war.10 = {
+	type = character_event
+	title = darkages_war.10.t
+	desc = darkages_war.10.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		NOT = { has_character_flag = darkages_war_6 }
+
+		is_at_war = yes
+		has_raised_armies = yes
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_character_war = {
+			save_scope_as = darkages_war
+		}
+
+		random_list = {
+		
+			4 = {
+				modifier = {
+					add = 5
+					primary_title.tier = tier_county
+				}
+				
+				add_character_flag = darkages_levy_250
+			}
+			3 = {
+				modifier = {
+					add = 6
+					primary_title.tier = tier_duchy
+				}			
+				add_character_flag = darkages_levy_500
+			}
+			2 = {
+				modifier = {
+					add = 7
+					primary_title.tier = tier_kingdom
+				}			
+				add_character_flag = darkages_levy_750
+			}			
+			1 = {
+				modifier = {
+					add = 8
+					primary_title.tier >= tier_empire
+				}			
+				add_character_flag = darkages_levy_1000
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_war.10.opta
+		trigger = {
+			has_character_flag = darkages_levy_250
+		}
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 100
+				has_trait = cynical
+			}
+			modifier = {
+				add = 50
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 50
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 25
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 25
+				has_trait = callous
+			}			
+		}
+		
+		remove_short_term_gold = { 7 13 }
+		
+		spawn_army = {
+			name = darkages_event_troop_name_1
+			levies = 250
+			location = capital_province
+			war = scope:darkages_war
+		}
+
+		add_prestige = { -50 -100 }
+		add_piety = { -35 -70 }
+		
+	}
+	
+	option = {
+		name = darkages_war.10.opta
+		trigger = {
+			has_character_flag = darkages_levy_500
+		}
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 100
+				has_trait = cynical
+			}
+			modifier = {
+				add = 50
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 50
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 25
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 25
+				has_trait = callous
+			}			
+		}
+		
+		remove_short_term_gold = { 17 23 }
+		
+		spawn_army = {
+			name = darkages_event_troop_name_1
+			levies = 500
+			location = capital_province
+			war = scope:darkages_war
+		}
+
+		add_prestige = { -75 -125 }
+		add_piety = { -50 -90 }
+		
+	}
+
+	option = {
+		name = darkages_war.10.opta
+		trigger = {
+			has_character_flag = darkages_levy_750
+		}
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 100
+				has_trait = cynical
+			}
+			modifier = {
+				add = 50
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 50
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 25
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 25
+				has_trait = callous
+			}			
+		}
+		
+		remove_short_term_gold = { 27 33 }
+		
+		spawn_army = {
+			name = darkages_event_troop_name_1
+			levies = 750
+			location = capital_province
+			war = scope:darkages_war
+		}
+
+		add_prestige = { -75 -125 }
+		add_piety = { -50 -90 }
+		
+	}	
+	
+	option = {
+		name = darkages_war.10.opta
+		trigger = {
+			has_character_flag = darkages_levy_1000
+		}
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 100
+				has_trait = cynical
+			}
+			modifier = {
+				add = 50
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 50
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 25
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 25
+				has_trait = callous
+			}			
+		}
+		
+		spawn_army = {
+			name = darkages_event_troop_name_1
+			levies = 1000
+			location = capital_province
+			war = scope:darkages_war
+		}
+
+		remove_short_term_gold = { 40 60 }
+
+		add_prestige = { -75 -125 }
+		add_piety = { -50 -90 }
+		
+	}	
+	
+	option = {
+		name = darkages_war.10.optb
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 100
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 100
+				has_trait = forgiving
+			}
+			modifier = {
+				add = 50
+				has_trait = generous
+			}			
+			modifier = {
+				add = 25
+				has_trait = patient
+			}
+			modifier = {
+				add = 25
+				has_trait = calm
+			}			
+		}
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			stress_impact = {
+				craven = 30
+				ambitious = 25
+				diligent = 20
+				impatient = 20
+			}
+		}
+
+	
+	}	
+	
+	after = {
+		
+		add_character_flag = {
+			flag = darkages_war_6
+			days = 3650			
+		}
+
+		remove_character_flag = darkages_levy_250
+		remove_character_flag = darkages_levy_500
+		remove_character_flag = darkages_levy_750
+		remove_character_flag = darkages_levy_1000
+	
+	}
+	
+	
+}
+
+#################################################################
+#
+#	IF AT WAR AS ATACKER POPULATION MIGHT DISLIKE THE IDEA
+#
+#################################################################
+
+darkages_war.11 = {
+	type = character_event
+	title = darkages_war.11.t
+	desc = darkages_war.11.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	
+	trigger = {
+		is_ai = no
+		NOT = { has_character_flag = darkages_war_7 }
+		has_raised_armies = yes
+		is_at_war_as_attacker = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = darkages_war_7
+	
+		random_list = {
+			100 = {
+				modifier = {
+					add = 100
+					has_trait = calm
+				}
+				modifier = {
+					add = 100
+					has_trait = just
+				}
+				modifier = {
+					add = 100
+					has_trait = compassionate
+				}
+				modifier = {
+					add = 50
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 50
+					diplomacy >= 15
+				}				
+				modifier = {
+					add = 50
+					diplomacy >= 18
+				}				
+				modifier = {
+					add = 50
+					diplomacy >= 21
+				}				
+				add_character_flag = darkages_opt1
+			}
+			100 = {
+				modifier = {
+					add = 50
+					has_trait = calm
+				}
+				modifier = {
+					add = 50
+					has_trait = just
+				}
+				modifier = {
+					add = 50
+					has_trait = compassionate
+				}
+				modifier = {
+					add = 25
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 25
+					diplomacy >= 15
+				}				
+				modifier = {
+					add = 25
+					diplomacy >= 18
+				}				
+				modifier = {
+					add = 25
+					diplomacy >= 21
+				}			
+				add_character_flag = darkages_opt2			
+			}
+			100 = {
+				modifier = {
+					add = 50
+					has_trait = callous
+				}
+				modifier = {
+					add = 50
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 50
+					has_trait = impatient
+				}
+				modifier = {
+					add = 25
+					diplomacy < 8
+				}
+				modifier = {
+					add = 25
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 25
+					diplomacy < 4
+				}				
+				modifier = {
+					add = 25
+					diplomacy < 2
+				}
+				
+				add_character_flag = darkages_opt3			
+			}
+			100 = {
+				modifier = {
+					add = 100
+					has_trait = callous
+				}
+				modifier = {
+					add = 100
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 100
+					has_trait = impatient
+				}
+				modifier = {
+					add = 50
+					diplomacy < 8
+				}
+				modifier = {
+					add = 50
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 50
+					diplomacy < 4
+				}				
+				modifier = {
+					add = 50
+					diplomacy < 2
+				}			
+				add_character_flag = darkages_opt4			
+			}			
+		}
+		
+		random_list = {
+			100 = {
+				modifier = {
+					add = 50
+					stewardship >= 12
+				}
+				modifier = {
+					add = 50
+					stewardship >= 15
+				}
+				modifier = {
+					add = 50
+					stewardship >= 18
+				}
+				modifier = {
+					add = 50
+					stewardship >= 21
+				}				
+				add_character_flag = darkages_opt5
+			}
+			100 = {
+				modifier = {
+					add = 25
+					stewardship >= 12
+				}
+				modifier = {
+					add = 25
+					stewardship >= 15
+				}
+				modifier = {
+					add = 25
+					stewardship >= 18
+				}
+				modifier = {
+					add = 25
+					stewardship >= 21
+				}			
+				add_character_flag = darkages_opt6			
+			}
+			100 = {
+				modifier = {
+					add = 25
+					stewardship < 8
+				}
+				modifier = {
+					add = 25
+					stewardship < 6
+				}
+				modifier = {
+					add = 25
+					stewardship < 4
+				}
+				modifier = {
+					add = 25
+					stewardship < 2
+				}			
+				add_character_flag = darkages_opt7		
+			}
+			100 = {
+				modifier = {
+					add = 50
+					stewardship < 8
+				}
+				modifier = {
+					add = 50
+					stewardship < 6
+				}
+				modifier = {
+					add = 50
+					stewardship < 4
+				}
+				modifier = {
+					add = 50
+					stewardship < 2
+				}			
+				add_character_flag = darkages_opt8			
+			}			
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_war.11.opta
+		custom_tooltip = darkages_war.11.tt1
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_opt1
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt5
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion1
+					change_county_control = -5
+				}
+
+			}
+			
+			if = {
+				limit = {
+					has_character_flag = darkages_opt6
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion1
+					change_county_control = -10
+				}
+
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt7
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion1
+					change_county_control = -15
+				}
+
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt8
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion1
+					change_county_control = -20
+				}
+
+			}			
+		
+		}
+		
+
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_opt2
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt5
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion2
+					change_county_control = -5
+				}
+
+			}
+			
+			if = {
+				limit = {
+					has_character_flag = darkages_opt6
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion2
+					change_county_control = -10
+				}
+
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt7
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion2
+					change_county_control = -15
+				}
+
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt8
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion2
+					change_county_control = -20
+				}
+
+			}			
+		
+		}
+
+
+		if = {
+			limit = {
+				has_character_flag = darkages_opt3
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt5
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion3
+					change_county_control = -5
+				}
+
+			}
+			
+			if = {
+				limit = {
+					has_character_flag = darkages_opt6
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion3
+					change_county_control = -10
+				}
+
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt7
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion3
+					change_county_control = -15
+				}
+
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt8
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion3
+					change_county_control = -20
+				}
+
+			}			
+		
+		}
+
+
+		if = {
+			limit = {
+				has_character_flag = darkages_opt4
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt5
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion4
+					change_county_control = -5
+				}
+
+			}
+			
+			if = {
+				limit = {
+					has_character_flag = darkages_opt6
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion4
+					change_county_control = -10
+				}
+
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt7
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion4
+					change_county_control = -15
+				}
+
+			}
+
+			if = {
+				limit = {
+					has_character_flag = darkages_opt8
+				}
+
+
+				every_held_county = {
+					add_county_modifier = darkages_county_opinion_war_exhaustion4
+					change_county_control = -20
+				}
+
+			}			
+		
+		}		
+	
+	
+	
+	
+	}
+	
+	after = {
+		remove_character_flag = darkages_opt1
+		remove_character_flag = darkages_opt2
+		remove_character_flag = darkages_opt3
+		remove_character_flag = darkages_opt4
+		remove_character_flag = darkages_opt5
+		remove_character_flag = darkages_opt6
+		remove_character_flag = darkages_opt7
+		remove_character_flag = darkages_opt8		
+	}
+	
+}
+
+#################################################
+#
+#	REMOVE THE WAR EXHAUSTION MODIFIERS
+#
+#################################################
+
+darkages_war.12 = {
+	type = character_event
+	title = darkages_war.09.t
+	desc = darkages_war.09.desc
+	hidden = yes
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		is_at_war = no
+	
+		any_held_county = {
+			OR = {
+				has_county_modifier = darkages_county_opinion_war_exhaustion1
+				has_county_modifier = darkages_county_opinion_war_exhaustion2
+				has_county_modifier = darkages_county_opinion_war_exhaustion3
+				has_county_modifier = darkages_county_opinion_war_exhaustion4
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		remove_character_flag = darkages_war_7
+	
+		every_held_county = {
+			remove_county_modifier = darkages_county_opinion_war_exhaustion1
+			remove_county_modifier = darkages_county_opinion_war_exhaustion2
+			remove_county_modifier = darkages_county_opinion_war_exhaustion3
+			remove_county_modifier = darkages_county_opinion_war_exhaustion4
+			
+			change_county_control = 5
+		}
+
+	}
+	
+	
+}
+
+#################################################
+#
+#	VASSALS MIGHT SUFFER FROM WAR EXHAUSTION TOO
+#
+#################################################
+
+darkages_war.13 = {
+	type = character_event
+	title = darkages_war.13.t
+	desc = darkages_war.13.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	
+	trigger = {
+		is_ai = no
+		NOT = { has_character_flag = darkages_war_8 }
+		has_raised_armies = yes
+		is_at_war_as_attacker = yes
+		
+		any_vassal = {
+			NOR = {
+				has_trait = brave
+				has_trait = sadistic
+				has_trait = wrathful
+				has_trait = callous
+			}
+			
+			faith = {
+				NOT = { has_doctrine = tenet_warmonger }
+			}			
+			
+			highest_held_title_tier > tier_barony
+			count > 0			
+		}
+		
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_character_flag = darkages_war_8
+	}
+	
+	option = {
+		name = darkages_war.13.opta
+		custom_tooltip = darkages_war.13.tt1
+
+		every_vassal = {
+			limit = {
+				NOR = {
+					has_trait = brave
+					has_trait = sadistic
+					has_trait = wrathful
+					has_trait = callous
+				}
+				
+				faith = {
+					NOT = { has_doctrine = tenet_warmonger }
+				}				
+				
+			}
+			
+			add_opinion = {
+				modifier = darkages_opinion_war_exhaustion
+				target = root			
+			}
+		}
+		
+	}
+
+	
+	after = {
+
+	}
+	
+}
+
+#################################################
+#
+#	WHEN AT PEACE, VASSALS WILL NOT HAVE THE WAR EXHAUSTION MODIFIER
+#
+#################################################
+
+darkages_war.14 = {
+	type = character_event
+	title = darkages_war.13.t
+	desc = darkages_war.13.desc
+	hidden = yes
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	
+	trigger = {
+		is_at_war = no
+		any_vassal = {
+			has_opinion_modifier = {
+				target = root
+				modifier = darkages_opinion_war_exhaustion
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		remove_character_flag = darkages_war_8
+		
+		every_vassal = {
+			remove_opinion = {
+				target = root
+				modifier = darkages_opinion_war_exhaustion
+			}
+		}
+		
+	}
+	
+	
+	after = {
+
+	}
+	
+}
+
+
+##############################################
+#
+#	ALLY THAT IS AT WAR AND PLAYER DOESN'T HELP THREATENS THE PLAYER
+#
+##############################################
+
+darkages_war.15 = {
+	type = character_event
+	title = darkages_war.15.t
+	desc = darkages_war.15.desc
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:ally
+		animation = anger
+	}
+
+	
+	trigger = {
+		is_ai = no
+		NOT = { has_character_flag = darkages_war_9 }
+		is_at_war = yes
+		has_raised_armies = no
+
+		any_ally = {
+			is_at_war = yes
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_character_flag = {
+			flag = darkages_war_9
+			years = 10
+		}
+
+		random_ally = {
+			limit = {
+				is_at_war = yes
+			}
+			
+			save_scope_as = ally
+		
+		}
+		
+		random_list = {
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue < 8
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue < 6
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue < 4
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue < 2
+					}
+				}				
+				add_character_flag = darkages_opt1
+			}
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue < 8
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue < 6
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue < 4
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue < 2
+					}
+				}			
+				add_character_flag = darkages_opt2			
+			}
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue >= 12
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue >= 15
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue >= 18
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue >= 21
+					}
+				}			
+				add_character_flag = darkages_opt3			
+			}
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue >= 12
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue >= 15
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue >= 18
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						intrigue >= 21
+					}
+				}			
+				add_character_flag = darkages_opt4			
+			}
+		}
+		
+		random_list = {
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 8
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 6
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 4
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 2
+					}
+				}			
+				add_character_flag = darkages_opta
+			}
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 8
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 6
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 4
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 2
+					}
+				}			
+				add_character_flag = darkages_optb			
+			}
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 8
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 6
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 4
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy < 2
+					}
+				}			
+				add_character_flag = darkages_optc			
+			}
+			175 = {
+				add_character_flag = darkages_optd			
+			}
+			175 = {
+				add_character_flag = darkages_opte
+			}
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 12
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 15
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 18
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 21
+					}
+				}			
+				add_character_flag = darkages_optf			
+			}
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 12
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 15
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 18
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 21
+					}
+				}			
+				add_character_flag = darkages_optg			
+			}
+			100 = {
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 12
+					}
+				}
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 15
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 18
+					}
+				}				
+				modifier = {
+					add = 25
+					scope:ally = {
+						diplomacy >= 21
+					}
+				}			
+				add_character_flag = darkages_opth			
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_war.15.opta
+		
+		if = {
+			limit = {
+				NOR = { 
+					has_trait = disloyal
+					has_trait = loyal 
+				}
+			}
+			
+			add_trait = disloyal
+			
+		}
+		
+		stress_impact = {
+			loyal = 75
+			just = 50
+			honest = 33
+		}
+
+		add_prestige_level = -1
+
+		if = {
+			limit = {
+				has_character_flag = darkages_opt1
+			}
+			
+			if = {
+				limit = {
+					prestige < 100
+				}
+			
+				add_prestige = { -50 -100 }
+				
+			}
+			
+			if = {
+				limit = {
+					prestige >= 100
+					prestige < 200
+				}
+			
+				add_prestige = { -75 -200 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 200
+					prestige < 350
+				}
+			
+				add_prestige = { -150 -350 }
+				
+			}	
+
+			if = {
+				limit = {
+					prestige >= 350
+					prestige < 500
+				}
+			
+				add_prestige = { -250 -500 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 500
+					prestige < 750
+				}
+			
+				add_prestige = { -400 -750 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 750
+					prestige < 1000
+				}
+			
+				add_prestige = { -600 -1000 }
+				
+			}	
+
+			if = {
+				limit = {
+					prestige >= 1000
+				}
+			
+				add_prestige = { -750 -1250 }
+				
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_opt2
+			}
+			
+			if = {
+				limit = {
+					prestige < 100
+				}
+			
+				add_prestige = { -65 -100 }
+				
+			}
+			
+			if = {
+				limit = {
+					prestige >= 100
+					prestige < 200
+				}
+			
+				add_prestige = { -100 -200 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 200
+					prestige < 350
+				}
+			
+				add_prestige = { -200 -350 }
+				
+			}	
+
+			if = {
+				limit = {
+					prestige >= 350
+					prestige < 500
+				}
+			
+				add_prestige = { -300 -500 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 500
+					prestige < 750
+				}
+			
+				add_prestige = { -475 -750 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 750
+					prestige < 1000
+				}
+			
+				add_prestige = { -700 -1000 }
+				
+			}	
+
+			if = {
+				limit = {
+					prestige >= 1000
+				}
+			
+				add_prestige = { -850 -1250 }
+				
+			}
+
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_opt3
+			}
+			
+			if = {
+				limit = {
+					prestige < 100
+				}
+			
+				add_prestige = { -75 -100 }
+				
+			}
+			
+			if = {
+				limit = {
+					prestige >= 100
+					prestige < 200
+				}
+			
+				add_prestige = { -125 -200 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 200
+					prestige < 350
+				}
+			
+				add_prestige = { -240 -350 }
+				
+			}	
+
+			if = {
+				limit = {
+					prestige >= 350
+					prestige < 500
+				}
+			
+				add_prestige = { -350 -500 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 500
+					prestige < 750
+				}
+			
+				add_prestige = { -540 -750 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 750
+					prestige < 1000
+				}
+			
+				add_prestige = { -825 -1000 }
+				
+			}	
+
+			if = {
+				limit = {
+					prestige >= 1000
+				}
+			
+				add_prestige = { -950 -1250 }
+				
+			}
+
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_opt4
+			}
+			
+			if = {
+				limit = {
+					prestige < 100
+				}
+			
+				add_prestige = { -90 -100 }
+				
+			}
+			
+			if = {
+				limit = {
+					prestige >= 100
+					prestige < 200
+				}
+			
+				add_prestige = { -150 -200 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 200
+					prestige < 350
+				}
+			
+				add_prestige = { -300 -350 }
+				
+			}	
+
+			if = {
+				limit = {
+					prestige >= 350
+					prestige < 500
+				}
+			
+				add_prestige = { -425 -500 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 500
+					prestige < 750
+				}
+			
+				add_prestige = { -625 -750 }
+				
+			}
+
+			if = {
+				limit = {
+					prestige >= 750
+					prestige < 1000
+				}
+			
+				add_prestige = { -900 -1000 }
+				
+			}	
+
+			if = {
+				limit = {
+					prestige >= 1000
+				}
+			
+				add_prestige = { -1050 -1250 }
+				
+			}
+			
+		}	
+		
+		scope:ally = {
+			break_alliance = root
+		}
+		
+	}
+	
+	option = {
+		name = darkages_war.15.optb
+		
+		if = {
+			limit = { has_character_flag = darkages_opta }
+			
+			if = {
+				limit = {
+					monthly_character_income < 2					
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 36
+				}				
+				
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 58
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 58
+				}
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 84
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 109
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 120
+				}
+			}				
+			
+		
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_optb }
+			
+			if = {
+				limit = {
+					monthly_character_income < 2					
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 45
+				}				
+				
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 72
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 73
+				}
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 103
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 138
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 172
+				}
+			}
+			
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_optc }
+
+			if = {
+				limit = {
+					monthly_character_income < 2					
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 55
+				}				
+				
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 81
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 97
+				}
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 130
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 164
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 211
+				}
+			}
+		
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_optd }
+
+			if = {
+				limit = {
+					monthly_character_income < 2					
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 66
+				}				
+				
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 93
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 118
+				}
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 148
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 199
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 265
+				}
+			}
+		
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_opte }
+
+			if = {
+				limit = {
+					monthly_character_income < 2					
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 79
+				}				
+				
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 111
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 131
+				}
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 176
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 225
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 304
+				}
+			}
+		
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_optf }
+			
+			if = {
+				limit = {
+					monthly_character_income < 2					
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 94
+				}				
+				
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 133
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 158
+				}
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 206
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 256
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 359
+				}
+			}
+			
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_optg }
+
+			if = {
+				limit = {
+					monthly_character_income < 2					
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 104
+				}				
+				
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 142
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 170
+				}
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 220
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 288
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 370
+				}
+			}
+	
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_opth }
+			
+			if = {
+				limit = {
+					monthly_character_income < 2					
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 119
+				}				
+				
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 154
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 185
+				}
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 243
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 300
+				}
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				
+				pay_short_term_gold = {
+					target = scope:ally
+					gold = 400
+				}
+			}
+			
+		}		
+		
+	}
+
+	
+	after = {
+	
+		remove_character_flag = darkages_opt1
+		remove_character_flag = darkages_opt2
+		remove_character_flag = darkages_opt3
+		remove_character_flag = darkages_opt4
+		
+		remove_character_flag = darkages_opta
+		remove_character_flag = darkages_optb
+		remove_character_flag = darkages_optc
+		remove_character_flag = darkages_optd
+		remove_character_flag = darkages_opte
+		remove_character_flag = darkages_optf
+		remove_character_flag = darkages_optg
+		remove_character_flag = darkages_opth		
+
+	}
+	
+}
+
+
+###############################################
+#
+#	EVENT TO SILENTLY INCREASE STRESS IN CASE OF OFFENSIVE WAR
+#
+##############################################
+
+darkages_war.16 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.01.t
+	desc = darkages_add_shrewd_dull.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		#TIGGERS IN ON_ACTION darkages_increased_stress_aggressive_warfare
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_stress_increase_timer
+			days = 365
+		}	
+	
+		if = {
+			limit = {
+				has_trait = lustful
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = chaste
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = gluttonous
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = temperate
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = greedy
+			}
+			add_stress = { 1 4 }
+		}
+		if = {
+			limit = {
+				has_trait = generous
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = lazy
+			}
+			add_stress = { 4 8 }
+		}	
+		if = {
+			limit = {
+				has_trait = diligent
+			}
+			add_stress = { 4 8 }
+		}	
+		if = {
+			limit = {
+				has_trait = wrathful
+			}
+			add_stress = { 1 4 }
+		}	
+		if = {
+			limit = {
+				has_trait = calm
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = patient
+			}
+			add_stress = { 4 8 }
+		}		
+		if = {
+			limit = {
+				has_trait = impatient
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = arrogant
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = humble
+			}
+			add_stress = { 8 12 }
+		}
+		if = {
+			limit = {
+				has_trait = deceitful
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = honest
+			}
+			add_stress = { 8 12 }
+		}				
+		if = {
+			limit = {
+				has_trait = craven
+			}
+			add_stress = { 8 12 }
+		}				
+		if = {
+			limit = {
+				has_trait = brave
+			}
+			add_stress = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = shy
+			}
+			add_stress = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = gregarious
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = ambitious
+			}
+			add_stress = { 1 4 }
+		}				
+		if = {
+			limit = {
+				has_trait = content
+			}
+			add_stress = { 8 12 }
+		}				
+		if = {
+			limit = {
+				has_trait = arbitrary
+			}
+			add_stress = { 1 4 }
+		}
+		if = {
+			limit = {
+				has_trait = just
+			}
+			add_stress = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = cynical
+			}
+			add_stress = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			add_stress = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = paranoid
+			}
+			add_stress = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = trusting
+			}
+			add_stress = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = compassionate
+			}
+			add_stress = { 8 12 }
+		}
+		if = {
+			limit = {
+				has_trait = callous
+			}
+			add_stress = { 1 4 }
+		}
+		if = {
+			limit = {
+				has_trait = sadistic
+			}
+			add_stress = { 1 4 }
+		}
+		if = {
+			limit = {
+				has_trait = stubborn
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = fickle
+			}
+			add_stress = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = vengeful
+			}
+			add_stress = { 1 4 }
+		}				
+		if = {
+			limit = {
+				has_trait = forgiving
+			}
+			add_stress = { 8 12 }
+		}
+		if = {
+			limit = {
+				has_trait = eccentric
+			}
+			add_stress = { 4 8 }
+		}		
+		
+	}
+	
+	
+}

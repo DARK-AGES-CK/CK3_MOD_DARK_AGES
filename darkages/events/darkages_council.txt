@@ -1,0 +1,2025 @@
+﻿namespace = darkages_council
+
+
+#################################################################################
+#
+#	BICKERING IN THE COUNCIL
+#
+#################################################################################
+
+darkages_council.01 = {
+	type = character_event
+	title = darkages_council.01.t
+	desc = darkages_council.01.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	
+	right_portrait = {
+		character = scope:councillor
+		animation = personality_callous
+	}	
+
+	
+	trigger = {
+
+		is_adult = yes
+		is_incapable = no
+		is_imprisoned = no
+		
+		any_councillor = {
+			is_ai = yes
+			opinion = {
+				target = root
+				value < 0
+			}
+			ai_boldness >= low_positive_boldness
+		}
+		
+		NOT = {
+			has_character_flag = darkages_council_1
+		}
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_councillor = {
+			limit = {
+				is_ai = yes
+				opinion = {
+					target = root
+					value < 0
+				}
+				ai_boldness >= low_positive_boldness
+			}
+			
+			save_scope_as = councillor
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_council.01.opta #Accept the fate
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = 100
+				has_trait = humble
+			}
+			modifier = {
+				add = 100
+				has_trait = content
+			}
+			modifier = {
+				add = 250
+				diplomacy < 8
+			}
+			modifier = {
+				add = 500
+				diplomacy < 6
+			}
+			
+		}
+	
+		add_prestige = { -50 -150 }
+	}
+	
+	option = {
+		name = darkages_council.01.optb #try to outwit the councillor
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = 100
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 100
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 250
+				has_trait = darkages_experienced_politician
+			}			
+			modifier = {
+				add = 100
+				diplomacy >= 12
+			}
+			modifier = {
+				add = 100
+				diplomacy >= 15
+			}			
+			modifier = {
+				add = 150
+				diplomacy >= 18
+			}			
+			modifier = {
+				add = 200
+				diplomacy >= 21
+			}			
+			
+		}		
+		custom_tooltip = darkages_council.01.tt1
+		
+		random_list = {
+			500 = {	#SUCCESS
+			
+				modifier = {
+					add = 500
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 500
+					scope:councillor = { has_trait = dull }
+				}				
+				modifier = {
+					add = 1000
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = 200
+					diplomacy >= 12
+				}	
+				modifier = {
+					add = 300
+					diplomacy >= 15
+				}
+				modifier = {
+					add = 400
+					diplomacy >= 18
+				}
+				modifier = {
+					add = 500
+					diplomacy >= 21
+				}
+
+				custom_tooltip = darkages_council.tt1
+				
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.01.toast1
+					}
+				}
+
+				add_prestige = { 25 75 }
+				
+			}	
+
+			500 = {
+				modifier = {
+					add = 2000
+					has_trait = dull
+				}
+				modifier = {
+					add = 200
+					diplomacy < 8
+				}	
+				modifier = {
+					add = 300
+					diplomacy < 6
+				}
+				modifier = {
+					add = 400
+					diplomacy < 4
+				}
+				modifier = {
+					add = 500
+					diplomacy < 2
+				}
+				
+				modifier = {
+					add = 200
+					scope:councillor = { diplomacy >= 12 }
+				}	
+				modifier = {
+					add = 300
+					scope:councillor = { diplomacy >= 15 }
+				}
+				modifier = {
+					add = 400
+					scope:councillor = { diplomacy >= 18 }
+				}
+				modifier = {
+					add = 500
+					scope:councillor = { diplomacy >= 21 }
+				}	
+				modifier = {
+					add = 1000
+					scope:councillor = { has_trait = darkages_experienced_politician }
+				}	
+				modifier = {
+					add = 500
+					scope:councillor = { has_trait = shrewd }
+				}
+
+				custom_tooltip = darkages_council.tt2				
+
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.01.toast2
+					}
+				}
+				
+				add_prestige = { -100 -200 }
+				add_dread = { -10 -20 }
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_disrespectful
+					}
+				}				
+				
+				
+			}
+		
+		}
+	}	
+	
+	option = {
+		name = darkages_council.01.optc #Instill fear
+		trigger = {
+			dread >= 25
+		}
+		reason = dread	#added this so it shows "this option is avaliable because of X" or smth like that
+		ai_chance = {
+			base = 100
+			
+			modifier = {
+				add = 100
+				has_trait = callous
+			}
+			modifier = {
+				add = 100
+				has_trait = wrathful
+			}			
+			modifier = {
+				add = 100
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 100
+				has_trait = vengeful
+			}			
+		}
+		custom_tooltip = darkages_council.01.tt2
+		
+		add_dread = { 10 20 }
+		
+		every_councillor = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_wary
+			}
+		}		
+		
+	}
+	
+	after = {
+		add_character_flag = {
+			flag = darkages_council_1
+			years = 20
+		}
+	}
+	
+}
+
+
+
+
+#################################################################################
+#
+#	TALENTED POLITICIAN CORNERS PC
+#
+#################################################################################
+
+darkages_council.02 = {
+	type = character_event
+	title = darkages_council.02.t
+	desc = darkages_council.02.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:councillor
+		animation = scheme
+	}	
+
+	
+	trigger = {
+
+		is_adult = yes
+		is_incapable = no
+		is_imprisoned = no
+		
+		any_councillor = {
+			is_ai = yes
+			has_trait = darkages_experienced_politician
+		}
+		
+		NOT = {
+			has_character_flag = darkages_council_2
+		}
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_councillor = {
+			limit = {
+				is_ai = yes
+				has_trait = darkages_experienced_politician
+			}
+			
+			save_scope_as = councillor
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_council.02.opta #Avoid challenging the councillor
+		ai_chance = {
+			base = 100
+			
+			modifier = {
+				add = 100
+				has_trait = content
+			}
+			modifier = {
+				add = 100
+				has_trait = humble
+			}			
+			modifier = {
+				add = 250
+				diplomacy < 8
+			}
+			modifier = {
+				add = 150
+				monthly_character_income < 3
+			}			
+			
+		}
+		
+		add_prestige = { -75 -175 }
+		
+		scope:councillor = {
+			add_prestige = { 50 100 }
+		}
+		
+		add_gold = { 20 75 }
+		
+		every_held_county = {
+			custom = custom.every_held_county
+			change_county_control = -15
+		}				
+		
+	}
+	
+	option = {
+		name = darkages_council.02.optb #challenge the councillor
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = 100
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 100
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 250
+				has_trait = darkages_experienced_politician
+			}			
+			modifier = {
+				add = 100
+				diplomacy >= 12
+			}
+			modifier = {
+				add = 100
+				diplomacy >= 15
+			}			
+			modifier = {
+				add = 150
+				diplomacy >= 18
+			}			
+			modifier = {
+				add = 200
+				diplomacy >= 21
+			}			
+			
+		}		
+		custom_tooltip = darkages_council.02.tt1
+		
+		random_list = {
+			500 = {	#SUCCESS
+			
+				modifier = {
+					add = 500
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 500
+					scope:councillor = { has_trait = dull }
+				}				
+				modifier = {
+					add = 1000
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = 350
+					diplomacy >= 12
+				}	
+				modifier = {
+					add = 350
+					diplomacy >= 15
+				}
+				modifier = {
+					add = 350
+					diplomacy >= 18
+				}
+				modifier = {
+					add = 350
+					diplomacy >= 21
+				}
+				modifier = {
+					add = 500
+					has_trait = schemer
+				}								
+
+				custom_tooltip = darkages_council.02.tt10
+				
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.01.toast3
+					}
+				}
+
+				add_prestige = { 100 175 }
+				
+				if = {
+					limit = {
+						NOT = { has_trait = darkages_experienced_politician }
+					}
+					
+					random = {
+						chance = 20
+						add_trait = darkages_experienced_politician
+					}
+				}
+				
+			}	
+
+			1000 = {
+				modifier = {
+					add = 2000
+					has_trait = dull
+				}
+				modifier = {
+					add = 200
+					diplomacy < 8
+				}	
+				modifier = {
+					add = 300
+					diplomacy < 6
+				}
+				modifier = {
+					add = 400
+					diplomacy < 4
+				}
+				modifier = {
+					add = 500
+					diplomacy < 2
+				}
+				
+				modifier = {
+					add = 200
+					scope:councillor = { diplomacy >= 12 }
+				}	
+				modifier = {
+					add = 200
+					scope:councillor = { diplomacy >= 15 }
+				}
+				modifier = {
+					add = 200
+					scope:councillor = { diplomacy >= 18 }
+				}
+				modifier = {
+					add = 200
+					scope:councillor = { diplomacy >= 21 }
+				}	
+				modifier = {
+					add = 500
+					scope:councillor = { has_trait = shrewd }
+				}
+				modifier = {
+					add = 500
+					scope:councillor = { has_trait = schemer }
+				}				
+
+				custom_tooltip = darkages_council.02.tt9
+
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.01.toast4
+					}
+				}
+				
+				add_prestige = { -125 -250 }
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_disrespectful
+					}
+				}				
+				
+				
+			}
+		
+		}
+	}	
+	
+	option = {
+		name = darkages_council.02.optc #Reach for a great compromise
+		trigger = {
+			OR = {
+				diplomacy >= 12
+				has_trait = gregarious
+				has_education_diplomacy_trigger = yes
+				has_trait = diplomat
+				has_trait = darkages_experienced_politician
+			}
+		}
+		skill = diplomacy
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = 100
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 100
+				has_trait = just
+			}
+			modifier = {
+				add = 200
+				has_trait = temperate
+			}	
+			modifier = {
+				add = 200
+				has_trait = diplomat
+			}			
+			modifier = {
+				add = 150
+				has_trait = darkages_experienced_politician
+			}			
+			modifier = {
+				add = 150
+				diplomacy >= 18
+			}			
+			modifier = {
+				add = 200
+				diplomacy >= 21
+			}			
+			
+		}		
+		custom_tooltip = darkages_council.02.tt2
+		
+		random_list = {
+			500 = {
+				modifier = {
+					add = -150
+					diplomacy < 15
+				}			
+				modifier = {
+					add = 200
+					diplomacy >= 18
+				}
+				modifier = {
+					add = 250
+					diplomacy >= 21
+				}			
+				modifier = {
+					add = 350
+					has_trait = gregarious
+				}
+				modifier = {
+					add = 500
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = 400
+					has_trait = diplomat
+				}	
+
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.02.toast1
+					}
+				}
+
+				add_prestige = { 50 100 }
+				add_gold = { 20 40 }
+				
+				every_held_county = {
+					custom = custom.every_held_county
+					change_county_control = -5
+				}				
+
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_impressed
+					}
+				}				
+				
+			}
+			700 = {
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.02.toast2
+					}
+				}
+
+				add_prestige = { -50 -100 }
+				
+				every_councillor = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_unimpressed
+					}
+				}				
+			
+			}
+			
+		}
+		
+	
+	}	
+	
+	after = {
+		add_character_flag = {
+			flag = darkages_council_2
+			years = 20
+		}
+	}
+	
+}
+
+
+
+#################################################################################
+#
+#	COUNCIL GOES SMOOTHLY AND SIGNIFICANT IMPROVEMENTS WERE MADE
+#
+#################################################################################
+
+darkages_council.03 = {
+	type = character_event
+	title = darkages_council.03.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:council_skill = flag:diplomacy
+				}
+				desc = darkages_council.03.desc1
+			}	
+			triggered_desc = {
+				trigger = {
+					scope:council_skill = flag:martial
+				}
+				desc = darkages_council.03.desc2
+			}
+			triggered_desc = {
+				trigger = {
+					scope:council_skill = flag:stewardship
+				}
+				desc = darkages_council.03.desc3
+			}
+			triggered_desc = {
+				trigger = {
+					scope:council_skill = flag:intrigue
+				}
+				desc = darkages_council.03.desc4
+			}
+			triggered_desc = {
+				trigger = {
+					scope:council_skill = flag:learning
+				}
+				desc = darkages_council.03.desc5
+			}			
+			
+		}
+	}
+
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	
+	trigger = {
+
+		is_adult = yes
+		is_incapable = no
+		is_imprisoned = no
+		
+		NOT = {
+			has_character_flag = darkages_council_3
+		}
+		
+		OR = {
+			any_councillor = {
+				opinion = {
+					target = root
+					value >= 0
+				}	
+				count > 2
+			}
+			has_trait = diplomat
+			has_trait = darkages_experienced_politician
+			has_trait = shrewd
+			diplomacy >= 12
+			intrigue >= 12
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:diplomacy
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:martial
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:stewardship
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:intrigue
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:learning
+				}
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_council.03.opta #Implement the agenda
+		ai_chance = {
+			base = 200
+			modifier = {
+				add = 200
+				has_trait = diligent
+			}
+			modifier = {
+				add = 100
+				has_trait = just
+			}
+			modifier = {
+				add = 100
+				has_trait = loyal
+			}
+			modifier = {
+				add = 200
+				has_trait = administrator
+			}
+			modifier = {
+				add = 100
+				has_trait = ambitious
+			}			
+			modifier = {
+				add = 150
+				has_trait = darkages_experienced_politician
+			}	
+			modifier = {
+				add = 150
+				has_education_diplomacy_trigger = yes
+			}			
+			
+		}
+		
+		add_prestige = { -50 -100 }	
+		
+		switch = {
+			trigger = scope:council_skill
+			flag:diplomacy = { 
+				add_character_modifier = {
+					modifier = darkages_council_diplomacy
+					years = 5
+				}
+			}
+			flag:martial = { 
+				add_character_modifier = {
+					modifier = darkages_council_martial
+					years = 5
+				}
+			}
+			flag:stewardship = { 
+				add_character_modifier = {
+					modifier = darkages_council_stewardship
+					years = 5
+				}
+			}
+			flag:intrigue = { 
+				add_character_modifier = {
+					modifier = darkages_council_intrigue
+					years = 5
+				}
+			}
+			flag:learning = { 
+				add_character_modifier = {
+					modifier = darkages_council_learning
+					years = 5
+				}
+			}
+			fallback = { }
+		}
+	}
+	
+	option = {
+		name = darkages_council.03.optb #Manipulate the meeting
+		trigger = {
+			OR = {
+				intrigue >= 15
+				has_trait = schemer
+				has_trait = deceitful
+			}
+		}
+		skill = intrigue
+		ai_chance = {
+			base = 200
+			
+			modifier = {
+				add = 100
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 200
+				has_trait = schemer
+			}
+			modifier = {
+				add = 200
+				has_trait = disloyal
+			}
+			modifier = {
+				add = 100
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 150
+				has_education_intrigue_trigger = yes
+			}			
+			
+		}		
+		custom_tooltip = darkages_council.03.tt1
+		
+		switch = {
+			trigger = scope:council_skill
+			flag:diplomacy = { add_diplomacy_skill = 1 }
+			flag:martial = { add_martial_skill = 1 }
+			flag:stewardship = { add_stewardship_skill = 1 }
+			flag:intrigue = { add_intrigue_skill = 1 }
+			flag:learning = { add_learning_skill = 1 }
+			fallback = { }
+		}
+	}	
+	
+	option = {
+		name = darkages_council.03.optc #Refuse the ideas presented
+		ai_chance = {
+			base = 100
+			
+			modifier = {
+				add = 100
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 200
+				has_trait = stubborn
+			}
+			modifier = {
+				add = 100
+				has_trait = callous
+			}
+			
+		}
+		custom_tooltip = darkages_council.03.tt2
+		
+		add_dread = { 5 10 }
+		add_prestige = { 100 200 }
+		
+		every_councillor = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_wary
+			}
+		}		
+		
+	}	
+	
+	after = {
+		add_character_flag = {
+			flag = darkages_council_3
+			years = 20
+		}
+	}
+}
+
+
+
+
+
+#################################################################################
+#
+#	DEEP DISCUSSION IN THE COUNCIL OF MATTERS ABOUT DIFFERENT SUBJECTS. HOW WILL THE PC FARES?
+#
+#################################################################################
+
+darkages_council.04 = {
+	type = character_event
+	title = darkages_council.04.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:council_skill = flag:diplomacy
+				}
+				desc = darkages_council.04.desc1
+			}	
+			triggered_desc = {
+				trigger = { 				
+					scope:council_skill = flag:martial
+				}
+				desc = darkages_council.04.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:council_skill = flag:stewardship
+				}
+				desc = darkages_council.04.desc3
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:council_skill = flag:intrigue
+				}
+				desc = darkages_council.04.desc4
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:council_skill = flag:learning
+				}
+				desc = darkages_council.04.desc5
+			}			
+			
+		}
+	}
+
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+
+		is_adult = yes
+		is_incapable = no
+		is_imprisoned = no
+		
+		NOT = {
+			has_character_flag = darkages_council_4
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:diplomacy
+				}
+				save_scope_value_as = {
+					name = relevant_skill_value
+					value = diplomacy
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:martial
+				}
+				save_scope_value_as = {
+					name = relevant_skill_value
+					value = martial
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:stewardship
+				}
+				save_scope_value_as = {
+					name = relevant_skill_value
+					value = stewardship
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:intrigue
+				}
+				save_scope_value_as = {
+					name = relevant_skill_value
+					value = intrigue
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = council_skill
+					value = flag:learning
+				}
+				save_scope_value_as = {
+					name = relevant_skill_value
+					value = learning
+				}
+			}			
+		}
+		
+		#This will get a bit big, but it's probably better than repeating it 5 times
+		random_list = {
+			500 = { #WIN
+				modifier = {
+					add = {
+						value = -12
+						add = scope:relevant_skill_value
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 250
+					}
+					scope:relevant_skill_value >= 12
+				}
+				modifier = {
+					add = 250
+					has_trait = shrewd
+				}					
+				modifier = {
+					add = 500
+					OR = {
+						AND = {
+							scope:council_skill = flag:diplomacy
+							has_trait = diplomat
+						}
+						AND = {
+							scope:council_skill = flag:martial
+							has_trait = strategist
+						}
+						AND = {
+							scope:council_skill = flag:stewardship
+							has_trait = administrator
+						}
+						AND = {
+							scope:council_skill = flag:intrigue
+							has_trait = schemer
+						}
+						AND = {
+							scope:council_skill = flag:learning
+							has_trait = theologian
+						}
+					}
+				}	
+				modifier = {
+					add = 250
+					OR = {
+						AND = {
+							scope:council_skill = flag:diplomacy
+							has_trait = gregarious
+						}
+						AND = {
+							scope:council_skill = flag:martial
+							has_trait = brave
+						}
+						AND = {
+							scope:council_skill = flag:stewardship
+							has_trait = greedy
+						}
+						AND = {
+							scope:council_skill = flag:intrigue
+							has_trait = deceitful
+						}
+						AND = {
+							scope:council_skill = flag:learning
+							has_trait = diligent
+						}
+					}
+				}
+				modifier = {
+					add = 250
+					OR = {
+						AND = {
+							scope:council_skill = flag:diplomacy
+							has_trait = compassionate
+						}
+						AND = {
+							scope:council_skill = flag:martial
+							has_trait = wrathful
+						}
+						AND = {
+							scope:council_skill = flag:stewardship
+							has_trait = temperate
+						}
+						AND = {
+							scope:council_skill = flag:intrigue
+							has_trait = patient
+						}
+						AND = {
+							scope:council_skill = flag:learning
+							has_trait = zealous
+						}
+					}
+				}
+				modifier = {
+					add = 250
+					OR = {
+						AND = {
+							scope:council_skill = flag:diplomacy
+							has_education_diplomacy_trigger = yes
+						}
+						AND = {
+							scope:council_skill = flag:martial
+							has_education_martial_trigger = yes
+						}
+						AND = {
+							scope:council_skill = flag:stewardship
+							has_education_stewardship_trigger = yes
+						}
+						AND = {
+							scope:council_skill = flag:intrigue
+							has_education_intrigue_trigger = yes
+						}
+						AND = {
+							scope:council_skill = flag:learning
+							has_education_learning_trigger = yes
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:win
+				}
+			}
+			500 = {	#LOSE
+				modifier = {
+					add = {
+						value = 7
+						subtract = scope:relevant_skill_value
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 250
+					}
+					scope:relevant_skill_value < 8
+				}
+				modifier = {
+					add = 250
+					has_trait = dull
+				}
+				#I think this could've been done a bit prettier, but whatever.
+				modifier = {
+					add = 250
+					OR = {
+						AND = {
+							scope:council_skill = flag:diplomacy
+							has_trait = shy
+						}
+						AND = {
+							scope:council_skill = flag:martial
+							has_trait = craven
+						}
+						AND = {
+							scope:council_skill = flag:stewardship
+							has_trait = generous
+						}
+						AND = {
+							scope:council_skill = flag:intrigue
+							has_trait = honest
+						}
+						AND = {
+							scope:council_skill = flag:learning
+							has_trait = lazy
+						}
+					}
+				}	
+				modifier = {
+					add = 250
+					OR = {
+						AND = {
+							scope:council_skill = flag:diplomacy
+							has_trait = callous
+						}
+						AND = {
+							scope:council_skill = flag:martial
+							has_trait = compassionate
+						}
+						AND = {
+							scope:council_skill = flag:stewardship
+							has_trait = forgiving
+						}
+						AND = {
+							scope:council_skill = flag:intrigue
+							has_trait = wrathful
+						}
+						AND = {
+							scope:council_skill = flag:learning
+							has_trait = cynical
+						}
+					}
+				}
+				modifier = {
+					add = 250
+					OR = {
+						AND = {
+							scope:council_skill = flag:diplomacy
+							has_trait = sadistic
+						}
+						AND = {
+							scope:council_skill = flag:martial
+							has_trait = temperate
+						}
+						AND = {
+							scope:council_skill = flag:stewardship
+							has_trait = impatient
+						}
+						AND = {
+							scope:council_skill = flag:intrigue
+							has_trait = just
+						}
+						AND = {
+							scope:council_skill = flag:learning
+							has_trait = fickle
+						}
+					}
+				}
+				save_scope_value_as = {
+					name = roll_result
+					value = flag:loss
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_council.04.opta #Involve deeply in the debate
+		ai_chance = {
+			base = 100
+			
+			modifier = {
+				add = 100
+				scope:relevant_skill_value >= 12
+			}
+			modifier = {
+				add = 150
+				scope:relevant_skill_value >= 15
+			}			
+			modifier = {
+				add = 200
+				scope:relevant_skill_value >= 18
+			}			
+			modifier = {
+				add = 250
+				scope:relevant_skill_value >= 21
+			}
+			#I added a bunch here and moved ambitious to be a multiplier (and added lazy as a counterpart)
+			modifier = {
+				add = 500
+				has_trait = shrewd
+			}
+			modifier = {
+				add = -500
+				has_trait = dull
+			}
+			modifier = {
+				factor = 2
+				has_trait = ambitious
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = lazy
+			}
+			
+		}
+		switch = {
+			trigger = scope:council_skill
+			flag:diplomacy = { custom_tooltip = darkages_council.04.tt1 }
+			flag:martial = { custom_tooltip = darkages_council.04.tt2 }
+			flag:stewardship = { custom_tooltip = darkages_council.04.tt3 }
+			flag:intrigue = { custom_tooltip = darkages_council.04.tt4 }
+			flag:learning = { custom_tooltip = darkages_council.04.tt5 }
+			fallback = { }
+		}
+
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:roll_result = flag:win
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_success.toast
+					left_icon = root
+					custom_tooltip = darkages_council.04.toast1
+				}	
+				#the line below could be a part of the toeast too imo
+				add_prestige = { 75 150 }
+				
+			}
+			else_if = {
+				limit = {
+					scope:roll_result = flag:loss
+				}
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_failure.toast
+					left_icon = root
+					custom_tooltip = darkages_council.04.toast2
+				}
+				#the line below could be a part of the toeast too imo
+				add_prestige = { -100 -200 }				
+				
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_council.04.optb #Pretend to know the subject matter
+		ai_chance = {
+			base = 5
+			
+			modifier = {
+				add = 75
+				intrigue >= 12
+			}
+			modifier = {
+				add = 75
+				intrigue >= 15
+			}			
+			modifier = {
+				add = 100
+				intrigue >= 18
+			}			
+			modifier = {
+				add = 100
+				intrigue >= 21
+			}
+			modifier = {
+				add = 100
+				has_trait = deceitful
+				intrigue >= 12
+			}
+			modifier = {
+				add = 100
+				has_trait = schemer
+				intrigue >= 12
+			}
+			modifier = {
+				add = 100
+				has_trait = darkages_experienced_politician
+				intrigue >= 12
+			}						
+			
+		}
+		custom_tooltip = darkages_council.04.tt6
+
+
+		random = {
+			chance = 90
+			
+			modifier = {
+				add = -10
+				intrigue >= 12
+			}
+			modifier = {
+				add = -10
+				intrigue >= 15
+			}
+			modifier = {
+				add = -20
+				intrigue >= 18
+			}
+			modifier = {
+				add = -20
+				intrigue >= 21
+			}
+			modifier = {
+				add = -25
+				
+				OR = {
+					has_trait = deceitful
+					has_trait = arbitrary
+					has_trait = fickle
+					has_trait = schemer
+					has_trait = shrewd
+					has_trait = darkages_experienced_politician
+				}
+			}			
+			
+			add_prestige = { -100 -175 }	
+
+			add_character_modifier = {
+				modifier = darkages_dilettante
+				years = 5
+			}
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_council.04.optc #Refuse to participate in the debate
+		custom_tooltip = darkages_council.04.tt7
+		ai_chance = {
+			base = 100
+		
+			modifier = {
+				add = 50
+				intrigue < 12
+			}
+			modifier = {
+				add = 100
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 300
+				has_trait = honest
+				scope:relevant_skill_value < 18
+			}
+			#Added lazy here because i think it's appropriate
+			modifier = {
+				add = 100
+				has_trait = lazy
+			}	
+		}
+
+
+		add_prestige = { -100 -175 }	
+		
+		every_vassal = {
+			limit = {
+				is_councillor = no
+				OR = {
+					has_trait = honest
+					has_trait = just
+					has_trait = compassionate
+					has_trait = forgiving
+					has_trait = loyal
+				}
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_impressed
+			}
+			
+		}
+		
+		every_councillor = {
+			limit = {
+				OR = {
+					has_trait = honest
+					has_trait = just
+					has_trait = compassionate
+					has_trait = forgiving
+					has_trait = loyal
+				}
+			}
+
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_impressed
+			}
+			
+		}
+
+	}	
+	
+
+	after = {
+		add_character_flag = {
+			flag = darkages_council_4
+			years = 20
+		}
+	}
+	
+}
+
+
+#################################################################################
+#
+#	USING THE COUNCIL TO IMPROVE RENOWN
+#
+#################################################################################
+
+darkages_council.05 = {
+	type = character_event
+	title = darkages_council.05.t
+	desc = darkages_council.05.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:councillor
+		animation = personality_rational
+	}	
+
+	
+	trigger = {
+
+		is_adult = yes
+		is_incapable = no
+		is_imprisoned = no
+		
+		any_councillor = {
+			is_ai = yes
+			NOT = { dynasty = root.dynasty }
+			
+			opinion = {
+				target = root
+				value > 0
+			}			
+		}
+		
+		NOT = {
+			has_character_flag = darkages_council_5
+		}
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_councillor = {
+			limit = {
+				NOT = { dynasty = root.dynasty }
+				opinion = {
+					target = root
+					value > 0
+				}
+			}
+			save_scope_as = councillor
+		}
+	}
+	
+	option = {
+		name = darkages_council.05.opta #Promote the dynasty
+		ai_chance = {
+			base = 100
+		
+			modifier = {
+				add = 100
+				diplomacy >= 12
+			}
+			modifier = {
+				add = 300
+				has_trait = arrogant
+			}
+			
+		}		
+		custom_tooltip = darkages_council.05.tt1
+		
+		#I hate this.
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 25 45 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 45 75 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 75 125 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 125 225 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 225 350 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 350 500 }
+		}	
+
+		random_list = {
+			35 = {
+			
+				modifier = {
+					add = 18
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 13
+					diplomacy >= 15
+				}
+				modifier = {
+					add = 13
+					diplomacy >= 18
+				}
+				modifier = {
+					add = 13
+					diplomacy >= 21
+				}
+				modifier = {
+					add = -13
+					diplomacy < 8
+				}	
+				modifier = {
+					add = -6
+					diplomacy < 6
+				}
+				modifier = {
+					add = -6
+					diplomacy < 4
+				}				
+				modifier = {
+					add = -6
+					diplomacy < 2
+				}						
+				modifier = {
+					add = 18
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = 10
+					has_lifestyle = diplomacy_lifestyle
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.05.toast3
+					}
+				}
+				#this should really be a part of the toast \/
+				dynasty = { add_dynasty_prestige = major_dynasty_prestige_gain }
+			}
+			
+			65 = {
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.05.toast4
+					}
+				}			
+			}
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_council.05.optb #Threaten the Councillors
+		ai_chance = {
+			base = 10
+		
+			modifier = {
+				add = 25
+				intrigue >= 12
+			}
+			modifier = {
+				add = 75
+				has_trait = callous
+			}
+			modifier = {
+				add = 75
+				has_trait = wrathful
+			}			
+			modifier = {
+				add = 75
+				has_trait = vengeful
+			}			
+			modifier = {
+				add = 200
+				has_trait = torturer
+			}			
+			modifier = {
+				add = 100
+				has_trait = sadistic
+			}			
+			modifier = {
+				add = 100
+				has_trait = darkages_experienced_politician
+			}	
+			modifier = {
+				add = 100
+				dread >= 35
+			}
+			modifier = {
+				add = 250
+				dread >= 70
+			}						
+			
+		}
+		custom_tooltip = darkages_council.05.tt2
+
+		every_councillor = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_wary
+			}
+		}		
+		
+		random_list = {
+			500 = {	#SUCCESS
+			
+				modifier = {
+					add = 1000
+					has_trait = torturer
+				}
+				modifier = {
+					add = 350
+					has_trait = callous
+				}
+				modifier = {
+					add = 350
+					has_trait = sadistic
+				}
+				modifier = {
+					add = 350
+					has_lifestyle = intrigue_lifestyle
+				}				
+				modifier = {
+					add = 350
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = {
+						value = dread
+						multiply = 0.05
+						floor = yes
+						max = 5
+						multiply = 200
+					}
+					dread >= 20
+				}
+				
+				custom_tooltip = darkages_council.05.toastdesc.01
+				
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.05.toast1
+					}
+				}
+				#this should really be a part of the toast \/
+				dynasty = { add_dynasty_prestige = major_dynasty_prestige_gain }
+				
+			}	
+
+			650 = {
+				modifier = {
+					add = 1000
+					has_trait = dull
+				}
+				modifier = {
+					add = 350
+					scope:councillor = { has_trait = brave }
+				}
+				modifier = {
+					add = 350
+					scope:councillor = { has_trait = wrathful }
+				}				
+				modifier = {
+					add = 350
+					scope:councillor = { has_trait = callous }
+				}				
+				modifier = {
+					add = 350
+					scope:councillor = { has_trait = darkages_experienced_politician }
+				}				
+				modifier = {
+					add = 250
+					dread < 15
+				}
+				modifier = {
+					add = 250
+					dread < 10
+				}			
+				modifier = {
+					add = 250
+					dread < 5
+				}							
+
+				custom_tooltip = darkages_council.05.toastdesc.02
+
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:councillor
+						custom_tooltip = darkages_council.05.toast2
+					}
+				}
+				#this should really be a part of the toast \/
+				add_prestige = { -100 -200 }
+				dynasty = { add_dynasty_prestige = -50 }					
+			}
+		}
+		add_dread = 20		
+	}	
+	
+	option = {
+		name = darkages_council.05.optc #Bypass the chance
+		ai_chance = {
+			base = 50
+		
+			modifier = {
+				add = 100
+				has_trait = content
+			}
+			modifier = {
+				add = 100
+				has_trait = humble
+			}			
+			modifier = {
+				add = 250
+				has_trait = lazy
+			}			
+			modifier = {
+				add = 300
+				stress > 70
+				NOT = { has_trait = lazy }				
+			}			
+		}
+		custom_tooltip = darkages_council.05.tt3
+		
+		if = {
+			limit = {
+				NOT = { has_trait = lazy }
+			}
+			
+			stress_impact = {
+				base = 20
+				diligent = 20
+				arrogant = 15
+				just = 10
+				impatient = 15
+				wrathful = 10
+			}
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_trait = arrogant
+					has_trait = just
+					has_trait = impatient
+					has_trait = wrathful				
+				}
+			}
+			
+			add_stress = -20
+		}
+		else = {
+			add_stress = -10
+		}
+		
+	}	
+	
+	after = {
+		add_character_flag = {
+			flag = darkages_council_5
+			years = 20
+		}
+	}
+	
+}
+
+
+

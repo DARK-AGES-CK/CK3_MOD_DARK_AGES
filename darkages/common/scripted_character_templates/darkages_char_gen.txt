@@ -1,0 +1,1642 @@
+darkages_chargen_diplomacy = {
+	age = { 20 55 }
+	gender_female_chance = root_faith_dominant_gender_adjusted_female_chance #because chancellor gender is doctrine dependent
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+	diplomacy = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_diplomacy_1 = { weight = { base = 15 } }
+		education_diplomacy_2 = { weight = { base = 25 } }
+		education_diplomacy_3 = { weight = { base = 35 } }
+		education_diplomacy_4 = { weight = { base = 20 } }
+		education_diplomacy_5 = { weight = { base = 5 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		diplomat = {}
+		family_first = {}
+		august = {}
+		lifestyle_reveler = {}
+		generous = {}
+		just = {}
+		arrogant = {}
+		honest = {}
+		gregarious = {}
+		trusting = {}
+		compassionate = {}
+		fickle = {}
+		forgiving = {}
+		poet = {}
+		tourney_participant = {}
+		lifestyle_traveler = {}
+	}
+	dynasty = generate
+	after_creation = {
+	
+		add_prestige = { -50 300 }
+		add_piety = { -100 100 }	
+
+		random_list = {
+			1 = {
+				add_diplomacy_skill = 1
+			}
+			1 = {
+				add_diplomacy_skill = 2
+			}
+			1 = {
+				add_diplomacy_skill = 3
+			}
+			1 = {
+				add_diplomacy_skill = 4
+			}
+				
+		}	
+	
+		random = {
+			chance = 1
+			
+			add_trait = lifestyle_poet
+			
+			modifier = {
+				add = 15
+				culture = { has_cultural_parameter = poet_trait_more_common }
+			}
+			modifier = {
+				add = 10
+				OR = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+					religion = religion:germanic_religion
+				}
+			}
+		}
+		set_interesting_traits_and_modifiers_effect = yes
+		if = {
+			limit = { has_trait = lifestyle_reveler }
+			add_trait_xp = {
+				trait = lifestyle_reveler
+				value = {
+					integer_range = {
+						min = small_lifestyle_random_xp_low
+						max = small_lifestyle_random_xp_high
+					}
+				}
+			}
+		}
+		add_random_tiered_trait_track_xp_effect = {
+			TRAIT = tourney_participant
+			TRACK = wit
+			LEVEL_1 = yes
+			LEVEL_3 = no
+		}
+	}
+}
+
+darkages_chargen_martial = {
+	age = { 30 55 }
+	gender_female_chance = root_faith_dominant_gender_adjusted_female_chance #because marshal gender is doctrine dependent
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+	martial = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_martial_1 = { weight = { base = 15 } }
+		education_martial_2 = { weight = { base = 25 } }
+		education_martial_3 = { weight = { base = 35 } }
+		education_martial_4 = { weight = { base = 20 } }
+		education_martial_5 = { weight = { base = 5 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		strategist = {}
+		overseer = {}
+		gallant = {}
+		wrathful = {}
+		brave = {}
+		zealous = {}
+		impatient = {}
+		lifestyle_hunter = {}
+		tourney_participant = {}
+	}
+	dynasty = generate
+	after_creation = {
+	
+		add_prestige = { -100 100 }
+		add_piety = { -100 100 }	
+
+		random_list = {
+			1 = {
+				add_martial_skill = 1
+			}
+			1 = {
+				add_martial_skill = 2
+			}
+			1 = {
+				add_martial_skill = 3
+			}
+			1 = {
+				add_martial_skill = 4
+			}
+				
+		}	
+	
+		if = {
+			limit = {
+				OR = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+					religion = religion:germanic_religion
+				}
+			}
+			random_list = {
+				65 = {}
+				15 = {
+					add_trait = varangian
+				}
+				15 = {
+					add_trait = berserker
+				}
+				5 = {
+					add_trait = lifestyle_poet
+				}
+			}
+		}
+		
+		# Cultural Traditions
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = poet_trait_more_common
+				}
+				NOT = {
+					has_trait = poet
+				}
+			}
+			random = {
+				chance = 10
+				add_trait = lifestyle_poet
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = winter_soldier_trait_more_common
+				}
+				NOT = {
+					has_trait = winter_soldier
+				}
+			}
+			random = {
+				chance = 10
+				add_trait = winter_soldier
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = forest_fighter_trait_more_common
+				}
+				NOT = {
+					has_trait = forest_fighter
+				}
+			}
+			random = {
+				chance = 10
+				add_trait = forest_fighter
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = rough_terrain_expert_trait_more_common
+				}
+				NOT = {
+					has_trait = rough_terrain_expert
+				}
+			}
+			random = {
+				chance = 10
+				add_trait = rough_terrain_expert
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = desert_warrior_trait_more_common
+				}
+				NOT = {
+					has_trait = desert_warrior
+				}
+			}
+			random = {
+				chance = 10
+				add_trait = desert_warrior
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = jungle_stalker_trait_more_common
+				}
+				NOT = {
+					has_trait = jungle_stalker
+				}
+			}
+			random = {
+				chance = 10
+				add_trait = jungle_stalker
+			}
+		}
+		set_interesting_traits_and_modifiers_effect = yes
+		add_random_tiered_trait_track_xp_effect = {
+			TRAIT = lifestyle_hunter
+			TRACK = hunter
+			LEVEL_1 = yes
+			LEVEL_3 = no
+		}
+		add_random_tiered_trait_track_xp_effect = {
+			TRAIT = tourney_participant
+			TRACK = wit
+			LEVEL_1 = yes
+			LEVEL_3 = no
+		}
+	}
+}
+
+darkages_chargen_stewardship = {
+	age = { 20 55 }
+	gender_female_chance = root_faith_dominant_gender_adjusted_female_chance #because steward gender is doctrine dependent
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+	stewardship = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_stewardship_1 = { weight = { base = 15 } }
+		education_stewardship_2 = { weight = { base = 25 } }
+		education_stewardship_3 = { weight = { base = 35 } }
+		education_stewardship_4 = { weight = { base = 20 } }
+		education_stewardship_5 = { weight = { base = 5 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		architect = {}
+		administrator = {}
+		avaricious = {}
+		temperate = {}
+		greedy = {}
+		just = {}
+		stubborn = {}
+		ambitious = {}
+		diligent = {}
+	}
+	dynasty = generate
+	after_creation = {
+	
+		add_prestige = { -100 100 }
+		add_piety = { -100 100 }	
+		
+		random_list = {
+			1 = {
+				add_stewardship_skill = 1
+			}
+			1 = {
+				add_stewardship_skill = 2
+			}
+			1 = {
+				add_stewardship_skill = 3
+			}
+			1 = {
+				add_stewardship_skill = 4
+			}
+				
+		}	
+	
+		random = {
+			chance = 1
+			
+			add_trait = lifestyle_poet
+			
+			modifier = {
+				add = 10
+				culture = { has_cultural_parameter = poet_trait_more_common }
+			}
+			modifier = {
+				add = 5
+				OR = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+					religion = religion:germanic_religion
+				}
+			}
+		}
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+}
+
+darkages_chargen_intrigue = {
+	age = { 20 55 }
+	random_traits = yes
+	gender_female_chance = 50 #No gender blocks for spymaster
+	culture = root.culture
+	faith = root.faith
+	intrigue = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_intrigue_1 = { weight = { base = 15 } }
+		education_intrigue_2 = { weight = { base = 25 } }
+		education_intrigue_3 = { weight = { base = 35 } }
+		education_intrigue_4 = { weight = { base = 20 } }
+		education_intrigue_5 = { weight = { base = 5 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		schemer = {}
+		seducer = {}
+		torturer = {}
+		deceitful = {}
+		lustful = {}
+		calm = {}
+		arbitrary = {}
+		paranoid = {}
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		craven = {}
+	}
+	dynasty = generate
+	after_creation = {
+	
+		add_prestige = { -100 100 }
+		add_piety = { -300 50 }	
+		
+		random_list = {
+			1 = {
+				add_intrigue_skill = 1
+			}
+			1 = {
+				add_intrigue_skill = 2
+			}
+			1 = {
+				add_intrigue_skill = 3
+			}
+			1 = {
+				add_intrigue_skill = 4
+			}
+				
+		}	
+	
+		random = {
+			chance = 1
+			
+			add_trait = lifestyle_poet
+			
+			modifier = {
+				add = 10
+				culture = { has_cultural_parameter = poet_trait_more_common }
+			}
+			modifier = {
+				add = 5
+				OR = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+					religion = religion:germanic_religion
+				}
+			}
+		}
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+}
+
+darkages_chargen_learning = {
+	age = { 30 60 }
+	gender_female_chance = 50 #No gender blocks for physicians
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+	learning = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_learning_1 = { weight = { base = 15 } }
+		education_learning_2 = { weight = { base = 25 } }
+		education_learning_3 = { weight = { base = 35 } }
+		education_learning_4 = { weight = { base = 20 } }
+		education_learning_5 = { weight = { base = 5 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		lifestyle_scholar = {}
+		theologian = {}
+		whole_of_body = {}
+		lifestyle_physician = {}
+		lifestyle_mystic = {}
+		lifestyle_herbalist = {}
+		chaste = {}
+		diligent = {}
+		patient = {}
+		humble = {}
+		shy = {}
+		content = {}
+		cynical = {}
+		lazy = {}
+	}
+	dynasty = generate
+	after_creation = {
+	
+		random_list = {
+			1 = {
+				add_learning_skill = 1
+			}
+			1 = {
+				add_learning_skill = 2
+			}
+			1 = {
+				add_learning_skill = 3
+			}
+			1 = {
+				add_learning_skill = 4
+			}
+				
+		}	
+	
+		if = {
+			limit = {
+				faith = {
+					has_doctrine = tenet_monasticism
+				}
+			}
+			random_list = {
+				75 = {}
+				25 = {
+					add_trait = devoted
+				}
+			}
+		}
+		random = {
+			chance = 1
+			
+			add_trait = lifestyle_poet
+			
+			modifier = {
+				add = 10
+				culture = { has_cultural_parameter = poet_trait_more_common }
+			}
+			modifier = {
+				add = 5
+				OR = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+					religion = religion:germanic_religion
+				}
+			}
+		}
+		set_interesting_traits_and_modifiers_effect = yes
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_physician
+			LEVEL_1 = yes
+			LEVEL_3 = yes
+		}
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_mystic
+			LEVEL_1 = yes
+			LEVEL_3 = no
+		}
+	}
+}
+
+
+darkages_chargen_bland_titled_female = {
+	age = { 16 25 }
+	gender_female_chance = 100
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+}
+
+darkages_chargen_bland_titled_male = {
+	age = { 30 40 }
+	gender_female_chance = 0
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+}
+
+###############################################
+#
+#	TALENTED CRIMINALS
+#
+###############################################
+
+darkages_chargen_criminal_dip = {
+	age = { 20 32 }
+	gender_female_chance = 5
+	random_traits = no
+	culture = root.culture
+	faith = root.faith
+	diplomacy = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_diplomacy_4 = { weight = { base = 80 } }
+		education_diplomacy_5 = { weight = { base = 20 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		diplomat = {}
+		family_first = {}
+		august = {}
+	}
+	random_traits_list = {
+		count = 2
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		cynical = {}
+		wrathful = {}
+	}	
+	random_traits_list = {
+		count = 1
+		arbitrary = {}
+		deceitful = {}
+		paranoid = {}
+		brave = {}
+		arrogant = {}
+	}	
+	dynasty = none
+	after_creation = {
+	
+		add_prestige = { -350 -1000 }
+		add_piety = { -500 -1000 }	
+		
+		random_list = {
+			1 = {
+				add_diplomacy_skill = 3
+			}
+			1 = {
+				add_diplomacy_skill = 5
+			}
+			1 = {
+				add_diplomacy_skill = 7
+			}
+			1 = {
+				add_diplomacy_skill = 9
+			}
+				
+		}	
+	
+		random = {
+			chance = 50
+			
+			add_trait = disloyal
+		}
+		
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+}
+
+
+darkages_chargen_criminal_mar = {
+	age = { 20 32 }
+	gender_female_chance = 5
+	random_traits = no
+	culture = root.culture
+	faith = root.faith
+	martial = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_martial_4 = { weight = { base = 80 } }
+		education_martial_5 = { weight = { base = 20 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		strategist = {}
+		overseer = {}
+	}
+	random_traits_list = {
+		count = 2
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		cynical = {}
+		wrathful = {}
+	}	
+	random_traits_list = {
+		count = 1
+		arbitrary = {}
+		deceitful = {}
+		paranoid = {}
+		brave = {}
+		arrogant = {}
+	}	
+	dynasty = none
+	after_creation = {
+	
+		add_prestige = { -500 -1000 }
+		add_piety = { -500 -1000 }	
+		
+		random_list = {
+			1 = {
+				add_martial_skill = 3
+			}
+			1 = {
+				add_martial_skill = 5
+			}
+			1 = {
+				add_martial_skill = 7
+			}
+			1 = {
+				add_martial_skill = 9
+			}
+				
+		}	
+	
+		random = {
+			chance = 50
+			
+			add_trait = disloyal
+		}
+		
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = winter_soldier_trait_more_common
+				}
+				NOT = {
+					has_trait = winter_soldier
+				}
+			}
+			random = {
+				chance = 75
+				add_trait = winter_soldier
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = forest_fighter_trait_more_common
+				}
+				NOT = {
+					has_trait = forest_fighter
+				}
+			}
+			random = {
+				chance = 75
+				add_trait = forest_fighter
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = rough_terrain_expert_trait_more_common
+				}
+				NOT = {
+					has_trait = rough_terrain_expert
+				}
+			}
+			random = {
+				chance = 75
+				add_trait = rough_terrain_expert
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = desert_warrior_trait_more_common
+				}
+				NOT = {
+					has_trait = desert_warrior
+				}
+			}
+			random = {
+				chance = 75
+				add_trait = desert_warrior
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_parameter = jungle_stalker_trait_more_common
+				}
+				NOT = {
+					has_trait = jungle_stalker
+				}
+			}
+			random = {
+				chance = 75
+				add_trait = jungle_stalker
+			}
+		}		
+		
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+}
+
+
+darkages_chargen_criminal_ste = {
+	age = { 20 32 }
+	gender_female_chance = 5
+	random_traits = no
+	culture = root.culture
+	faith = root.faith
+	stewardship = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_stewardship_4 = { weight = { base = 80 } }
+		education_stewardship_5 = { weight = { base = 20 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		architect = {}
+		administrator = {}
+		avaricious = {}
+	}
+	random_traits_list = {
+		count = 2
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		cynical = {}
+		wrathful = {}
+	}	
+	random_traits_list = {
+		count = 1
+		arbitrary = {}
+		deceitful = {}
+		paranoid = {}
+		brave = {}
+		arrogant = {}
+	}	
+	dynasty = none
+	after_creation = {
+	
+		add_prestige = { -350 -1000 }
+		add_piety = { -500 -1000 }	
+		
+		random_list = {
+			1 = {
+				add_stewardship_skill = 3
+			}
+			1 = {
+				add_stewardship_skill = 5
+			}
+			1 = {
+				add_stewardship_skill = 7
+			}
+			1 = {
+				add_stewardship_skill = 9
+			}
+				
+		}	
+	
+		random = {
+			chance = 50
+			
+			add_trait = disloyal
+		}
+		
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+}
+
+darkages_chargen_criminal_int = {
+	age = { 20 32 }
+	gender_female_chance = 5
+	random_traits = no
+	culture = root.culture
+	faith = root.faith
+	intrigue = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_intrigue_4 = { weight = { base = 80 } }
+		education_intrigue_5 = { weight = { base = 20 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		schemer = {}
+		seducer = {}
+		torturer = {}
+	}
+	random_traits_list = {
+		count = 2
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		cynical = {}
+		wrathful = {}
+	}	
+	random_traits_list = {
+		count = 1
+		arbitrary = {}
+		deceitful = {}
+		paranoid = {}
+		brave = {}
+		arrogant = {}
+	}	
+	dynasty = none
+	after_creation = {
+	
+		add_prestige = { -350 -1000 }
+		add_piety = { -500 -1000 }	
+		
+		random_list = {
+			1 = {
+				add_intrigue_skill = 3
+			}
+			1 = {
+				add_intrigue_skill = 5
+			}
+			1 = {
+				add_intrigue_skill = 7
+			}
+			1 = {
+				add_intrigue_skill = 9
+			}
+				
+		}	
+	
+		random = {
+			chance = 50
+			
+			add_trait = disloyal
+		}
+		
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+}
+
+darkages_chargen_criminal_lea = {
+	age = { 20 32 }
+	gender_female_chance = 5
+	random_traits = no
+	culture = root.culture
+	faith = root.faith
+	learning = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_learning_4 = { weight = { base = 80 } }
+		education_learning_5 = { weight = { base = 20 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		lifestyle_scholar = {}
+		theologian = {}
+		whole_of_body = {}
+	}
+	random_traits_list = {
+		count = 2
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		cynical = {}
+		wrathful = {}
+	}	
+	random_traits_list = {
+		count = 1
+		arbitrary = {}
+		deceitful = {}
+		paranoid = {}
+		brave = {}
+		arrogant = {}
+	}	
+	dynasty = none
+	after_creation = {
+	
+		add_prestige = { -350 -1000 }
+		add_piety = { -500 -1000 }	
+		
+		random_list = {
+			1 = {
+				add_learning_skill = 3
+			}
+			1 = {
+				add_learning_skill = 5
+			}
+			1 = {
+				add_learning_skill = 7
+			}
+			1 = {
+				add_learning_skill = 9
+			}
+				
+		}	
+	
+		random = {
+			chance = 50
+			
+			add_trait = disloyal
+		}
+		
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+}
+
+
+#################
+#
+#	GENERATED STARTING COURTIERS FOR LANDLESS
+#
+#################
+
+darkages_chargen_starting_follower = {
+	age = { 16 60 }
+	gender_female_chance = 10
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+
+	random_traits_list = {
+		education_diplomacy_1 = { weight = { base = 30 } }
+		education_diplomacy_2 = { weight = { base = 30 } }
+		education_diplomacy_3 = { weight = { base = 20 } }
+		education_diplomacy_4 = { weight = { base = 15 } }
+		education_diplomacy_5 = { weight = { base = 5 } }
+		
+		education_martial_1 = { weight = { base = 30 } }
+		education_martial_2 = { weight = { base = 30 } }
+		education_martial_3 = { weight = { base = 20 } }
+		education_martial_4 = { weight = { base = 15 } }
+		education_martial_5 = { weight = { base = 5 } }	
+
+		education_stewardship_1 = { weight = { base = 30 } }
+		education_stewardship_2 = { weight = { base = 30 } }
+		education_stewardship_3 = { weight = { base = 20 } }
+		education_stewardship_4 = { weight = { base = 15 } }
+		education_stewardship_5 = { weight = { base = 5 } }		
+
+		education_intrigue_1 = { weight = { base = 30 } }
+		education_intrigue_2 = { weight = { base = 30 } }
+		education_intrigue_3 = { weight = { base = 20 } }
+		education_intrigue_4 = { weight = { base = 15 } }
+		education_intrigue_5 = { weight = { base = 5 } }		
+		
+		education_learning_1 = { weight = { base = 30 } }
+		education_learning_2 = { weight = { base = 30 } }
+		education_learning_3 = { weight = { base = 20 } }
+		education_learning_4 = { weight = { base = 15 } }
+		education_learning_5 = { weight = { base = 5 } }		
+		
+	}
+
+	dynasty = none
+	after_creation = {
+	
+		add_prestige = { -50 50 }
+		add_piety = { -25 25 }	
+
+		random_list = {
+		
+			40 = {}
+		
+			1 = {
+				add_diplomacy_skill = 1
+			}
+			1 = {
+				add_diplomacy_skill = 2
+			}
+			1 = {
+				add_diplomacy_skill = 3
+			}
+			1 = {
+				add_diplomacy_skill = 4
+			}
+
+			1 = {
+				add_martial_skill = 1
+			}
+			1 = {
+				add_martial_skill = 2
+			}
+			1 = {
+				add_martial_skill = 3
+			}
+			1 = {
+				add_martial_skill = 4
+			}
+			
+			1 = {
+				add_stewardship_skill = 1
+			}
+			1 = {
+				add_stewardship_skill = 2
+			}
+			1 = {
+				add_stewardship_skill = 3
+			}
+			1 = {
+				add_stewardship_skill = 4
+			}	
+
+			1 = {
+				add_intrigue_skill = 1
+			}
+			1 = {
+				add_intrigue_skill = 2
+			}
+			1 = {
+				add_intrigue_skill = 3
+			}
+			1 = {
+				add_intrigue_skill = 4
+			}
+
+			1 = {
+				add_learning_skill = 1
+			}
+			1 = {
+				add_learning_skill = 2
+			}
+			1 = {
+				add_learning_skill = 3
+			}
+			1 = {
+				add_learning_skill = 4
+			}			
+			
+		}
+		
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+
+}
+
+
+#################
+#
+#	GENERATED ROMANCE FOR EVENT 31 FOR LANDLESS
+#
+#################
+
+darkages_chargen_lover = {
+	age = { 16 26 }
+	gender_female_chance = 100
+	random_traits = no
+	culture = root.culture
+	faith = root.faith
+
+	random_traits_list = {
+		education_diplomacy_1 = { weight = { base = 30 } }
+		education_diplomacy_2 = { weight = { base = 30 } }
+		education_diplomacy_3 = { weight = { base = 20 } }
+		education_diplomacy_4 = { weight = { base = 15 } }
+		education_diplomacy_5 = { weight = { base = 5 } }
+		
+		education_martial_1 = { weight = { base = 30 } }
+		education_martial_2 = { weight = { base = 30 } }
+		education_martial_3 = { weight = { base = 20 } }
+		education_martial_4 = { weight = { base = 15 } }
+		education_martial_5 = { weight = { base = 5 } }	
+
+		education_stewardship_1 = { weight = { base = 30 } }
+		education_stewardship_2 = { weight = { base = 30 } }
+		education_stewardship_3 = { weight = { base = 20 } }
+		education_stewardship_4 = { weight = { base = 15 } }
+		education_stewardship_5 = { weight = { base = 5 } }		
+
+		education_intrigue_1 = { weight = { base = 30 } }
+		education_intrigue_2 = { weight = { base = 30 } }
+		education_intrigue_3 = { weight = { base = 20 } }
+		education_intrigue_4 = { weight = { base = 15 } }
+		education_intrigue_5 = { weight = { base = 5 } }		
+		
+		education_learning_1 = { weight = { base = 30 } }
+		education_learning_2 = { weight = { base = 30 } }
+		education_learning_3 = { weight = { base = 20 } }
+		education_learning_4 = { weight = { base = 15 } }
+		education_learning_5 = { weight = { base = 5 } }		
+		
+	}
+	
+	random_traits_list = {
+		count = 2
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		cynical = {}
+		wrathful = {}
+		compassionate = {}
+		just = {}
+		honest = {}
+		deceitful = {}
+		eccentric = {}
+		stubborn = {}
+		fickle = {}
+		calm = {}
+		generous = {}
+		greedy = {}
+		arbitrary = {}
+		temperate = {}
+		gluttonous = {}
+		arrogant = {}
+		humble = {}
+		ambitious = {}
+		content = {}
+		diligent = {}
+		lazy = {}
+		forgiving = {}
+		brave = {}
+		craven = {}
+	}
+	
+	random_traits_list = {
+		count = 1
+		lustful = {}
+	}	
+
+	random_traits_list = {
+		count = 1
+		seducer = {}
+	}
+	
+	random_traits_list = {
+		count = { 0 1 }
+		beauty_bad_1 = {}
+		beauty_bad_2 = {}
+		beauty_bad_3 = {}
+	}	
+	
+	dynasty = none
+	after_creation = {
+	
+		add_prestige = { -50 50 }
+		add_piety = { -25 25 }	
+
+		random_list = {
+		
+			40 = {}
+		
+			1 = {
+				add_diplomacy_skill = 1
+			}
+			1 = {
+				add_diplomacy_skill = 2
+			}
+			1 = {
+				add_diplomacy_skill = 3
+			}
+			1 = {
+				add_diplomacy_skill = 4
+			}
+
+			1 = {
+				add_martial_skill = 1
+			}
+			1 = {
+				add_martial_skill = 2
+			}
+			1 = {
+				add_martial_skill = 3
+			}
+			1 = {
+				add_martial_skill = 4
+			}
+			
+			1 = {
+				add_stewardship_skill = 1
+			}
+			1 = {
+				add_stewardship_skill = 2
+			}
+			1 = {
+				add_stewardship_skill = 3
+			}
+			1 = {
+				add_stewardship_skill = 4
+			}	
+
+			1 = {
+				add_intrigue_skill = 1
+			}
+			1 = {
+				add_intrigue_skill = 2
+			}
+			1 = {
+				add_intrigue_skill = 3
+			}
+			1 = {
+				add_intrigue_skill = 4
+			}
+
+			1 = {
+				add_learning_skill = 1
+			}
+			1 = {
+				add_learning_skill = 2
+			}
+			1 = {
+				add_learning_skill = 3
+			}
+			1 = {
+				add_learning_skill = 4
+			}			
+			
+		}	
+	
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+
+}
+
+
+#################
+#
+#	GENERATED RUNAWAY FOR EVENT 32 FOR LANDLESS MEDLEY
+#
+#################
+
+darkages_chargen_runaway = {
+	age = { 23 35 }
+	gender_female_chance = 25
+	random_traits = no
+	culture = root.culture
+	faith = root.faith
+
+	random_traits_list = {
+		education_diplomacy_1 = { weight = { base = 30 } }
+		education_diplomacy_2 = { weight = { base = 30 } }
+		education_diplomacy_3 = { weight = { base = 20 } }
+		education_diplomacy_4 = { weight = { base = 15 } }
+		education_diplomacy_5 = { weight = { base = 5 } }
+		
+		education_martial_1 = { weight = { base = 30 } }
+		education_martial_2 = { weight = { base = 30 } }
+		education_martial_3 = { weight = { base = 20 } }
+		education_martial_4 = { weight = { base = 15 } }
+		education_martial_5 = { weight = { base = 5 } }	
+
+		education_stewardship_1 = { weight = { base = 30 } }
+		education_stewardship_2 = { weight = { base = 30 } }
+		education_stewardship_3 = { weight = { base = 20 } }
+		education_stewardship_4 = { weight = { base = 15 } }
+		education_stewardship_5 = { weight = { base = 5 } }		
+
+		education_intrigue_1 = { weight = { base = 30 } }
+		education_intrigue_2 = { weight = { base = 30 } }
+		education_intrigue_3 = { weight = { base = 20 } }
+		education_intrigue_4 = { weight = { base = 15 } }
+		education_intrigue_5 = { weight = { base = 5 } }		
+		
+		education_learning_1 = { weight = { base = 30 } }
+		education_learning_2 = { weight = { base = 30 } }
+		education_learning_3 = { weight = { base = 20 } }
+		education_learning_4 = { weight = { base = 15 } }
+		education_learning_5 = { weight = { base = 5 } }		
+		
+	}
+	
+	random_traits_list = {
+		count = 2
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		paranoid = {}
+		wrathful = {}
+		deceitful = {}
+		arbitrary = {}
+	}
+	
+	random_traits_list = {
+		count = 1
+		lustful = {}
+		arrogant = {}
+		ambitious = {}
+		brave = {}
+		cynical = {}
+	}
+
+	random_traits_list = {
+		count = { 0 2 }
+		disloyal = {}
+		scarred = {}
+	}	
+
+	
+	dynasty = none
+	after_creation = {
+	
+		add_prestige = { 1000 3000 }
+		add_piety = { -3000 -1000 }
+		
+		add_trait = torturer
+		
+		random_list = {
+			4 = {
+			}
+			1 = {
+				add_prowess_skill = 2
+			}
+			1 = {
+				add_prowess_skill = 4
+			}
+			1 = {
+				add_prowess_skill = 6
+			}
+			1 = {
+				add_prowess_skill = 8
+			}
+		}
+
+		random_list = {
+		
+			4 = {}
+		
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_diplomacy_1
+						has_trait = education_diplomacy_2
+						has_trait = education_diplomacy_3
+						has_trait = education_diplomacy_4
+						has_trait = education_diplomacy_5
+					}
+					
+					factor = 0
+				}
+				add_diplomacy_skill = 1
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_diplomacy_1
+						has_trait = education_diplomacy_2
+						has_trait = education_diplomacy_3
+						has_trait = education_diplomacy_4
+						has_trait = education_diplomacy_5
+					}
+					
+					factor = 0
+				}			
+				add_diplomacy_skill = 2
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_diplomacy_1
+						has_trait = education_diplomacy_2
+						has_trait = education_diplomacy_3
+						has_trait = education_diplomacy_4
+						has_trait = education_diplomacy_5
+					}
+					
+					factor = 0
+				}			
+				add_diplomacy_skill = 3
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_diplomacy_1
+						has_trait = education_diplomacy_2
+						has_trait = education_diplomacy_3
+						has_trait = education_diplomacy_4
+						has_trait = education_diplomacy_5
+					}
+					
+					factor = 0
+				}			
+				add_diplomacy_skill = 4
+			}
+
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_martial_1
+						has_trait = education_martial_2
+						has_trait = education_martial_3
+						has_trait = education_martial_4
+						has_trait = education_martial_5
+					}
+					
+					factor = 0
+				}			
+				add_martial_skill = 1
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_martial_1
+						has_trait = education_martial_2
+						has_trait = education_martial_3
+						has_trait = education_martial_4
+						has_trait = education_martial_5
+					}
+					
+					factor = 0
+				}				
+				add_martial_skill = 2
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_martial_1
+						has_trait = education_martial_2
+						has_trait = education_martial_3
+						has_trait = education_martial_4
+						has_trait = education_martial_5
+					}
+					
+					factor = 0
+				}				
+				add_martial_skill = 3
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_martial_1
+						has_trait = education_martial_2
+						has_trait = education_martial_3
+						has_trait = education_martial_4
+						has_trait = education_martial_5
+					}
+					
+					factor = 0
+				}				
+				add_martial_skill = 4
+			}
+			
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_stewardship_1
+						has_trait = education_stewardship_2
+						has_trait = education_stewardship_3
+						has_trait = education_stewardship_4
+						has_trait = education_stewardship_5
+					}
+					
+					factor = 0
+				}			
+				add_stewardship_skill = 1
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_stewardship_1
+						has_trait = education_stewardship_2
+						has_trait = education_stewardship_3
+						has_trait = education_stewardship_4
+						has_trait = education_stewardship_5
+					}
+					
+					factor = 0
+				}			
+				add_stewardship_skill = 2
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_stewardship_1
+						has_trait = education_stewardship_2
+						has_trait = education_stewardship_3
+						has_trait = education_stewardship_4
+						has_trait = education_stewardship_5
+					}
+					
+					factor = 0
+				}			
+				add_stewardship_skill = 3
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_stewardship_1
+						has_trait = education_stewardship_2
+						has_trait = education_stewardship_3
+						has_trait = education_stewardship_4
+						has_trait = education_stewardship_5
+					}
+					
+					factor = 0
+				}			
+				add_stewardship_skill = 4
+			}	
+
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_intrigue_1
+						has_trait = education_intrigue_2
+						has_trait = education_intrigue_3
+						has_trait = education_intrigue_4
+						has_trait = education_intrigue_5
+					}
+					
+					factor = 0
+				}			
+				add_intrigue_skill = 1
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_intrigue_1
+						has_trait = education_intrigue_2
+						has_trait = education_intrigue_3
+						has_trait = education_intrigue_4
+						has_trait = education_intrigue_5
+					}
+					
+					factor = 0
+				}			
+				add_intrigue_skill = 2
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_intrigue_1
+						has_trait = education_intrigue_2
+						has_trait = education_intrigue_3
+						has_trait = education_intrigue_4
+						has_trait = education_intrigue_5
+					}
+					
+					factor = 0
+				}			
+				add_intrigue_skill = 3
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_intrigue_1
+						has_trait = education_intrigue_2
+						has_trait = education_intrigue_3
+						has_trait = education_intrigue_4
+						has_trait = education_intrigue_5
+					}
+					
+					factor = 0
+				}			
+				add_intrigue_skill = 4
+			}
+
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_learning_1
+						has_trait = education_learning_2
+						has_trait = education_learning_3
+						has_trait = education_learning_4
+						has_trait = education_learning_5
+					}
+					
+					factor = 0
+				}			
+				add_learning_skill = 1
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_learning_1
+						has_trait = education_learning_2
+						has_trait = education_learning_3
+						has_trait = education_learning_4
+						has_trait = education_learning_5
+					}
+					
+					factor = 0
+				}			
+				add_learning_skill = 2
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_learning_1
+						has_trait = education_learning_2
+						has_trait = education_learning_3
+						has_trait = education_learning_4
+						has_trait = education_learning_5
+					}
+					
+					factor = 0
+				}			
+				add_learning_skill = 3
+			}
+			1 = {
+				modifier = {
+					NOR = {
+						has_trait = education_learning_1
+						has_trait = education_learning_2
+						has_trait = education_learning_3
+						has_trait = education_learning_4
+						has_trait = education_learning_5
+					}
+					
+					factor = 0
+				}			
+				add_learning_skill = 4
+			}			
+			
+		}	
+	
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+
+}
+
+
+

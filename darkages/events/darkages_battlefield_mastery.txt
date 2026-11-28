@@ -1,0 +1,110 @@
+namespace = darkages_battlefield_mastery
+
+
+darkages_battlefield_mastery.01 = {
+	type = character_event
+	title = darkages_battlefield_mastery.01.t
+	desc = darkages_battlefield_mastery.01.desc
+	hidden = yes
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	
+	trigger = {
+		is_ruler = yes
+		martial >= 21
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_character_modifier = darkages_battle_mastery
+	}
+	
+
+	
+}
+
+
+
+darkages_battlefield_mastery.02 = {
+	type = character_event
+	title = darkages_battlefield_mastery.02.t
+	desc = darkages_battlefield_mastery.02.desc
+	hidden = yes
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	
+	trigger = {
+		OR = {
+			martial < 21
+			is_ruler = no
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		remove_character_modifier = darkages_battle_mastery
+	}
+
+
+}
+
+
+darkages_battlefield_mastery.03 = {
+	type = character_event
+	title = darkages_battlefield_mastery.03.t
+	desc = darkages_battlefield_mastery.03.desc
+	hidden = yes
+	
+	theme = war
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		remove_character_modifier = darkages_battle_mastery
+	}
+
+
+	
+}

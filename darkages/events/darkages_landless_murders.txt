@@ -1,0 +1,2619 @@
+﻿namespace = darkages_landless_murders
+
+#################################
+#
+# 	FOLLOWERS WITH BAD PERSONALITY TRAITS
+#
+#################################
+
+darkages_landless_murders.01 = {
+	type = character_event
+	title = darkages_bad_traits_courtier.01.t
+	desc = darkages_landless_murders.01.desc
+	
+	theme = murder_scheme
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	right_portrait = {
+		character = scope:killer
+		animation = anger
+	}	
+	
+	cooldown = { years = 10 }
+	
+	trigger = {	
+		is_ai = no
+		
+		any_courtier_or_guest = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			
+			opinion = {
+				target = root
+				value < -29
+			}
+		
+			OR = {	
+				has_trait = wrathful
+				has_trait = paranoid
+				has_trait = callous	
+				has_trait = sadistic
+				has_trait = vengeful			
+			}
+			
+
+			NOR = { 
+				has_trait = compassionate 
+				has_trait = forgiving
+				has_trait = generous
+			}
+			
+			#I would maybe base it on ai_values instead, but whatever
+						
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			has_trait = wrathful 
+		}
+		modifier = {
+			add = 1
+			has_trait = callous 
+		}
+		modifier = {
+			add = 1
+			has_trait = sadistic 
+		}
+		modifier = {
+			add = 1
+			has_trait = vengeful 
+		}
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		# MARKED_FOR_DEATH - this is jank, but the probabilities are just slightly different so i have no clue if i should change that
+		random_list = {
+			1 = { add_character_flag = darkages_a_relation }
+			1 = { add_character_flag = darkages_b_relation }
+			1 = { add_character_flag = darkages_c_relation }
+			1 = { add_character_flag = darkages_d_relation }
+		}
+	
+		random_courtier_or_guest = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no	
+				is_incapable = no				
+				
+				opinion = {
+					target = root
+					value < -29
+				}
+			
+				OR = {	
+					has_trait = wrathful
+					has_trait = paranoid
+					has_trait = callous	
+					has_trait = sadistic
+					has_trait = vengeful			
+				}
+				
+
+				NOR = { 
+					has_trait = compassionate 
+					has_trait = forgiving
+					has_trait = generous
+				}
+			}			
+		
+			save_scope_as = killer
+		}
+			
+		
+	}
+
+	# 
+
+	option = {
+		name = darkages_bad_traits_courtier.01.opta
+		trigger = {
+			has_character_flag = darkages_a_relation
+		}
+		custom_tooltip = darkages_landless_murders.01.tt
+		
+		add_opinion = {
+			target = scope:killer
+			modifier = attempted_murder_me_crime
+			years = 25
+		}
+
+		random = {
+			chance = 60
+			modifier = {
+				add = 3
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -10
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -13
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -17
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 0.75
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				factor = 0.75
+				has_lifestyle = intrigue_lifestyle	
+			}
+
+			scope:killer = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+			
+			death = { 
+				death_reason = death_murder
+				killer = scope:killer
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_bad_traits_courtier.01.opta
+		trigger = {
+			has_character_flag = darkages_b_relation
+		}
+		custom_tooltip = darkages_landless_murders.01.tt
+		
+		add_opinion = {
+			target = scope:killer
+			modifier = attempted_murder_me_crime
+			years = 25
+		}
+		
+		random = {
+			chance = 50
+			modifier = {
+				add = 3
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -10
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -13
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -17
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 0.75
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				factor = 0.75
+				has_lifestyle = intrigue_lifestyle	
+			}
+
+			scope:killer = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+			
+			death = { 
+				death_reason = death_murder
+				killer = scope:killer
+			}
+		}
+
+	}	
+	
+	option = {
+		name = darkages_bad_traits_courtier.01.opta
+		trigger = {
+			has_character_flag = darkages_c_relation
+		}
+		custom_tooltip = darkages_landless_murders.01.tt
+		
+		add_opinion = {
+			target = scope:killer
+			modifier = attempted_murder_me_crime
+			years = 25
+		}	
+		
+		random = {
+			chance = 40
+			modifier = {
+				add = 3
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -5
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -11
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -13
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -11
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -14
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 0.75
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				factor = 0.75
+				has_lifestyle = intrigue_lifestyle	
+			}
+
+			scope:killer = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+			
+			death = { 
+				death_reason = death_murder
+				killer = scope:killer
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_bad_traits_courtier.01.opta
+		trigger = {
+			has_character_flag = darkages_d_relation
+		}
+		custom_tooltip = darkages_landless_murders.01.tt
+		
+		add_opinion = {
+			target = scope:killer
+			modifier = attempted_murder_me_crime
+			years = 25
+		}
+		
+		random = {
+			chance = 30
+			modifier = {
+				add = 5
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 12
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -11
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -8
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -11
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 0.75
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				factor = 0.75
+				has_lifestyle = intrigue_lifestyle	
+			}
+
+			scope:killer = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+			
+			death = { 
+				death_reason = death_murder
+				killer = scope:killer
+			}
+		}
+
+	}	
+
+	after = {
+		remove_character_flag = darkages_a_relation
+		remove_character_flag = darkages_b_relation		
+		remove_character_flag = darkages_c_relation
+		remove_character_flag = darkages_d_relation		
+	}
+	
+}
+
+
+
+
+
+########################################################
+#
+#	RIVAL TRIES TO ASSASSINATE THE PLAYER
+#
+########################################################
+					
+darkages_landless_murders.02 = {
+	type = character_event
+	title = darkages_rivals_bring_death.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}
+				}
+				desc = darkages_landless_murders.02.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+				}
+				desc = darkages_landless_murders.02.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+				}
+				desc = darkages_landless_murders.02.desc3
+			}
+			
+		}
+	}
+
+	
+	theme = murder_scheme
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	right_portrait = {
+		character = scope:target_rival
+		animation = anger
+	}
+
+	cooldown = { years = 5 }	
+	
+	trigger = {
+	
+		any_relation = {
+			type = rival
+			is_adult = yes
+			NOR = {
+				has_trait = compassionate
+				has_trait = forgiving
+				has_trait = generous
+				has_trait = just
+				has_trait = craven
+			}
+			is_imprisoned = no
+			is_incapable = no				
+		}
+			
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			factor = 1.1
+			num_of_relation_rival = 2
+		}
+		modifier = {
+			factor = 1.25
+			num_of_relation_rival = 3
+
+		}
+		modifier = {
+			factor = 1.5
+			num_of_relation_rival >= 4
+		}
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			2 = { add_character_flag = darkages_a_rival }
+			3 = { add_character_flag = darkages_b_rival }
+			3 = { add_character_flag = darkages_c_rival }
+			1 = { add_character_flag = darkages_d_rival }
+		}
+		
+		random_relation = {
+			type = rival
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no						
+				NOR = {
+					has_trait = compassionate
+					has_trait = forgiving
+					has_trait = generous							
+					has_trait = just
+					has_trait = craven
+				}
+			}
+					
+			save_scope_as = target_rival
+		
+		}
+		
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+		}
+			
+	}
+
+	option = {
+		name = darkages_rivals_bring_death.01.opta
+		trigger = {
+			has_character_flag = darkages_a_rival
+		}		
+		
+		custom_tooltip = darkages_rivals_bring_death.01.tt
+		
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder_attempt
+					target = root
+				}
+			}
+		}
+
+		random = {
+			chance = 29
+			modifier = {
+				add = 4
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -11
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -14
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -11
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -14
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+
+			hidden_effect = {
+				scope:target_rival = {
+					add_secret = {
+						type = secret_murder
+						target = root
+					}
+				}
+				
+				scope:target_rival = {
+					add_trait = murderer
+				}					
+				
+				
+			}
+					
+			death = { 
+				death_reason = death_murder
+				killer = scope:target_rival
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 9
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}		
+
+	}	
+
+	option = {
+		name = darkages_rivals_bring_death.01.opta
+		trigger = {
+			has_character_flag = darkages_b_rival
+		}		
+		
+		custom_tooltip = darkages_rivals_bring_death.01.tt
+
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder_attempt
+					target = root
+				}
+			}
+		}
+
+		random = {
+			chance = 39
+			modifier = {
+				add = 3
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 7
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -13
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -17
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -13
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+				
+			hidden_effect = {
+				scope:target_rival = {
+					add_secret = {
+						type = secret_murder
+						target = root
+					}
+					
+					scope:target_rival = {
+						add_trait = murderer
+					}					
+					
+				}
+			}
+				
+			death = { 
+				death_reason = death_murder
+				killer = scope:target_rival
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 23
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	
+	option = {
+		name = darkages_rivals_bring_death.01.opta
+		trigger = {
+			has_character_flag = darkages_c_rival
+		}		
+		
+		custom_tooltip = darkages_rivals_bring_death.01.tt
+
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder_attempt
+					target = root
+				}
+			}
+		}
+
+		random = {
+			chance = 44
+			modifier = {
+				add = 2
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -5
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -8
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -12
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -16
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}	
+
+			hidden_effect = {
+				scope:target_rival = {
+					add_secret = {
+						type = secret_murder
+						target = root
+					}
+				}
+				
+				scope:target_rival = {
+					add_trait = murderer
+				}					
+				
+			}			
+					
+			death = { 
+				death_reason = death_murder
+				killer = scope:target_rival
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 37
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}		
+
+	}
+	
+	option = {
+		name = darkages_rivals_bring_death.01.opta
+		trigger = {
+			has_character_flag = darkages_d_rival
+		}		
+		
+		custom_tooltip = darkages_rivals_bring_death.01.tt
+
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder_attempt
+					target = root
+				}
+			}
+		}
+
+		random = {
+			chance = 55
+			modifier = {
+				add = 15
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 11
+				prowess < 6
+			}
+
+			modifier = {
+				add = -3
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -12
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+
+			hidden_effect = {
+				scope:target_rival = {
+					add_secret = {
+						type = secret_murder
+						target = root
+					}
+				}
+
+				scope:target_rival = {
+					add_trait = murderer
+				}					
+
+
+			}
+					
+			death = { 
+				death_reason = death_murder
+				killer = scope:target_rival
+			}
+			
+			
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 58
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}
+
+	}
+
+	after = {
+		remove_character_flag = darkages_a_rival
+		remove_character_flag = darkages_b_rival	
+		remove_character_flag = darkages_c_rival
+		remove_character_flag = darkages_d_rival
+	}
+}
+
+
+########################################################
+#
+#	NEMESIS TRIES TO ASSASSINATE THE PLAYER
+#
+########################################################
+
+darkages_landless_murders.03 = {
+	type = character_event
+	title = darkages_rivals_bring_death.03.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}	
+				}
+				desc = darkages_landless_murders.02.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+				}
+				desc = darkages_landless_murders.02.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+				}
+				desc = darkages_landless_murders.02.desc3
+			}
+		}
+	}
+
+	theme = murder_scheme
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	right_portrait = {
+		character = scope:target_rival
+		animation = anger
+	}
+
+	cooldown = { years = 5 }	
+	
+	trigger = {
+
+		any_relation = {
+			type = nemesis
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no				
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			add = 1
+			num_of_relation_nemesis > 1
+		}
+		modifier = {
+			add = 1
+			num_of_relation_nemesis > 3
+		}		
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}
+
+	}
+
+	immediate = {
+	
+		random_list = {
+			2 = { add_character_flag = darkages_a_rival }
+			3 = { add_character_flag = darkages_b_rival }
+			3 = { add_character_flag = darkages_c_rival }
+			1 = { add_character_flag = darkages_d_rival }
+		}
+		
+		random_relation = {
+			type = nemesis
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no						
+			}
+					
+			save_scope_as = target_rival
+		}
+		
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+		}
+			
+	}
+
+	option = {
+		name = darkages_rivals_bring_death.01.opta
+		trigger = {
+			has_character_flag = darkages_a_rival
+		}		
+		
+		custom_tooltip = darkages_rivals_bring_death.01.tt2
+		
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder_attempt
+					target = root
+				}
+			}
+		}
+
+		random = {
+			chance = 34
+			modifier = {
+				add = 4
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -11
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -14
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -11
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -14
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+
+			hidden_effect = {
+				scope:target_rival = {
+					add_secret = {
+						type = secret_murder
+						target = root
+					}
+				}
+				
+				scope:target_rival = {
+					add_trait = murderer
+				}					
+				
+				
+			}
+					
+			death = { 
+				death_reason = death_murder
+				killer = scope:target_rival
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 9
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}		
+
+	}	
+
+	option = {
+		name = darkages_rivals_bring_death.01.opta
+		trigger = {
+			has_character_flag = darkages_b_rival
+		}		
+		
+		custom_tooltip = darkages_rivals_bring_death.01.tt2
+
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder_attempt
+					target = root
+				}
+			}
+		}
+
+		random = {
+			chance = 44
+			modifier = {
+				add = 3
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 7
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -13
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -17
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -13
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+				
+			hidden_effect = {
+				scope:target_rival = {
+					add_secret = {
+						type = secret_murder
+						target = root
+					}
+				}
+				
+				scope:target_rival = {
+					add_trait = murderer
+				}					
+				
+				
+			}
+				
+			death = { 
+				death_reason = death_murder
+				killer = scope:target_rival
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 23
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	
+	option = {
+		name = darkages_rivals_bring_death.01.opta
+		trigger = {
+			has_character_flag = darkages_c_rival
+		}		
+		
+		custom_tooltip = darkages_rivals_bring_death.01.tt2
+
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder_attempt
+					target = root
+				}
+			}
+		}
+
+		random = {
+			chance = 49
+			modifier = {
+				add = 2
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -5
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -8
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -12
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -16
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}	
+
+			hidden_effect = {
+				scope:target_rival = {
+					add_secret = {
+						type = secret_murder
+						target = root
+					}
+				}
+
+				scope:target_rival = {
+					add_trait = murderer
+				}					
+
+
+			}			
+					
+			death = { 
+				death_reason = death_murder
+				killer = scope:target_rival
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 37
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}		
+
+	}
+	
+	option = {
+		name = darkages_rivals_bring_death.01.opta
+		trigger = {
+			has_character_flag = darkages_d_rival
+		}		
+		
+		custom_tooltip = darkages_rivals_bring_death.01.tt2
+
+		hidden_effect = {
+			scope:target_rival = {
+				add_secret = {
+					type = secret_murder_attempt
+					target = root
+				}
+			}
+		}
+
+		random = {
+			chance = 59
+			modifier = {
+				add = 15
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 11
+				prowess < 6
+			}
+
+			modifier = {
+				add = -3
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -12
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+
+			hidden_effect = {
+				scope:target_rival = {
+					add_secret = {
+						type = secret_murder
+						target = root
+					}
+				}
+				
+				scope:target_rival = {
+					add_trait = murderer
+				}					
+				
+				
+			}
+					
+			death = { 
+				death_reason = death_murder
+				killer = scope:target_rival
+			}
+			
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 58
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}
+
+	}
+
+	after = {
+		remove_character_flag = darkages_a_rival
+		remove_character_flag = darkages_b_rival	
+		remove_character_flag = darkages_c_rival
+		remove_character_flag = darkages_d_rival
+	}
+}
+
+
+
+
+##############################################
+#
+#Dread risks death
+#
+##############################################
+
+darkages_landless_murders.04 = {
+	type = character_event
+	title = darkages_dread_brings_death.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}
+				}
+				desc = darkages_landless_murders.04.desc
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+				}
+				desc = darkages_landless_murders.04.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+				}
+				desc = darkages_landless_murders.04.desc3
+			}	
+		}
+	}
+
+	
+	theme = murder_scheme	
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+
+	cooldown = { years = 10 }
+	
+	trigger = {
+		dread >= 50
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			factor = 0.2
+			government_has_flag = government_is_nomadic
+		}
+
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}
+
+		#This is awfully irregular, but sure.
+		
+		modifier = {
+			factor = 1.5
+			dread >= 60
+			dread < 80
+		}		
+		modifier = {
+			factor = 1.5
+			dread >= 80
+		}		
+		
+	}
+
+	immediate = {
+	
+		random_list = {
+			4 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1.25
+				}
+			}
+			3 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1.5
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 0.8
+				}
+			}			
+		}	
+	
+	}
+	
+	option = {
+		name = darkages_landless_murders.04.opta
+		custom_tooltip = darkages_landless_murders.04.tt
+
+		random = {
+			chance = 34
+			modifier = {
+				add = 7
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 9
+				prowess < 6
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -13
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -17
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -4
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -9
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -14
+				prowess >= 20
+			}	
+			modifier = {
+				factor = { value = scope:death_roll_chance_multiplier }
+				exists = scope:death_roll_chance_multiplier
+			}
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { death_reason = death_attacked }
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 35
+				modifier = {
+					factor = { value = scope:death_roll_chance_multiplier }
+					exists = scope:death_roll_chance_multiplier
+				}
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}
+	}
+}
+
+
+
+
+
+##############################################
+#
+# OWN BAD TRAITS RISK DEATH
+#
+##############################################
+
+
+darkages_landless_murders.05 = {
+	type = character_event
+	title = darkages_landless_murders.05.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}
+					NOT = { has_character_flag = darkages_save_roll }					
+				}
+				desc = darkages_landless_murders.05.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+					NOT = { has_character_flag = darkages_save_roll }
+				}
+				desc = darkages_landless_murders.05.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+					NOT = { has_character_flag = darkages_save_roll }					
+				}
+				desc = darkages_landless_murders.05.desc3
+			}
+		
+		}
+	}
+	
+	theme = murder_scheme
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	cooldown = { years = 10 }	
+	
+	trigger = {	
+		
+		OR = {
+			has_trait = vengeful
+			has_trait = wrathful
+			has_trait = callous
+			has_trait = sadistic
+			has_trait = deceitful
+			has_trait = paranoid
+			has_trait = arbitrary
+			has_trait = disloyal
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			has_trait = vengeful
+		}
+		modifier = {
+			add = 1
+			has_trait = wrathful
+		}		
+		modifier = {
+			add = 2
+			has_trait = callous
+		}		
+		modifier = {
+			add = 2
+			has_trait = sadistic
+		}
+		modifier = {
+			add = 2
+			has_trait = disloyal
+		}
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+		
+	}
+	
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+	
+	immediate = {
+	
+		random_list = {
+			1 = { add_character_flag = darkages_a_traits }
+			2 = { add_character_flag = darkages_b_traits }
+			2 = { add_character_flag = darkages_c_traits }
+			1 = { add_character_flag = darkages_d_traits }
+		}
+		
+	}
+	
+	option = {
+		name = darkages_landless_murders.05.opta
+		trigger = {
+			has_character_flag = darkages_a_traits
+		}
+		custom_tooltip = darkages_landless_murders.05.tt
+		
+
+		random = {
+			chance = 35
+					
+			modifier = {
+				factor = 2
+				prowess < 6
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -23
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -31
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 39
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_landless_murders.05.opta
+		trigger = {
+			has_character_flag = darkages_b_traits
+		}
+		custom_tooltip = darkages_landless_murders.05.tt
+		
+
+		random = {
+			chance = 25
+					
+			modifier = {
+				factor = 2
+				prowess < 6
+			}
+
+			modifier = {
+				add = -11
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -17
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -23
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 17
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}
+
+	}	
+	
+	option = {
+		name = darkages_landless_murders.05.opta
+		trigger = {
+			has_character_flag = darkages_c_traits
+		}
+		custom_tooltip = darkages_landless_murders.05.tt
+		
+
+		random = {
+			chance = 20
+					
+			modifier = {
+				factor = 2
+				prowess < 6
+			}
+
+			modifier = {
+				add = -9
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -12
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -16
+				prowess >= 20
+			}		
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 10
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}		
+		
+	}	
+	
+	
+	option = {
+		name = darkages_landless_murders.05.opta
+		trigger = {
+			has_character_flag = darkages_d_traits
+		}		
+		custom_tooltip = darkages_landless_murders.05.tt
+		
+
+		random = {
+			chance = 38
+					
+			modifier = {
+				factor = 2
+				prowess < 6
+			}
+
+			modifier = {
+				add = -16
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -27
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -35
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 34
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_landless_murders.05.optb
+		custom_tooltip = darkages_landless_murders.05.tt2
+		
+
+		random = {
+			chance = 35
+			modifier = {
+				factor = 2
+				intrigue < 8
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -8
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -12
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -5
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -10
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 43
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}
+		
+	}
+	after = {
+		remove_character_flag = darkages_a_traits
+		remove_character_flag = darkages_b_traits		
+		remove_character_flag = darkages_c_traits
+		remove_character_flag = darkages_d_traits	
+	}
+	
+}

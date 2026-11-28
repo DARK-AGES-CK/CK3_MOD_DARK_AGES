@@ -1,0 +1,1705 @@
+﻿namespace = darkages_vassals
+
+
+########################################
+#
+# GIFT FROM A VASSAL
+#
+########################################
+
+darkages_vassals.01 = {
+	type = character_event
+	title = darkages_vassals.01.t
+	desc = darkages_vassals.01.desc
+	
+	theme = vassal
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:da_vassal_generic
+		animation = happiness
+	}
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes		
+	
+		NOT = { has_character_flag = darkages_vassal_generic_1 }
+		
+		any_vassal = {
+			is_powerful_vassal = yes
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no			
+			NOT = { has_trait = greedy }
+			
+			opinion = {
+				target = root
+				value >= 1
+			}			
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_vassal_generic_1
+			years = 10
+		}
+		
+		random_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no				
+				NOT = { has_trait = greedy }
+				opinion = {
+					target = root
+					value >= 1
+				}
+			}
+			
+			save_scope_as = da_vassal_generic
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_vassals.01.opta #accept the donation
+		ai_chance = {
+			base = 66
+			
+			modifier = {
+				add = 35
+				has_trait = content
+			}
+			modifier = {
+				add = 35
+				has_trait = just
+			}
+			modifier = {
+				add = 35
+				has_trait = compassionate
+			}			
+		}
+		
+		
+		scope:da_vassal_generic = {
+			pay_short_term_gold = {
+				target = root
+				gold = 50
+			}		
+		}
+		
+		add_opinion = {
+			target = scope:da_vassal_generic
+			modifier = darkages_opinion_grateful
+		}
+
+	}	
+	
+	option = {
+		name = darkages_vassals.01.optb #demand more
+		ai_chance = {
+			base = 17
+			
+			modifier = {
+				add = 15
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 20
+				has_trait = callous
+			}
+			modifier = {
+				add = 30
+				has_trait = greedy
+			}	
+			modifier = {
+				add = 10
+				intrigue > 12
+			}
+			modifier = {
+				add = 10
+				dread > 30
+			}			
+		}		
+		custom_tooltip = darkages_vassals.01.tt1
+		
+		stress_impact = {
+			just = 20
+			generous = 30
+			compassionate = 15
+			humble = 15
+		}
+		
+		hidden_effect = {
+			random_list = {
+				50 = {	#SUCCESS
+					modifier = {
+						add = 20
+						intrigue >= 12
+					}
+					modifier = {
+						add = 25
+						intrigue >= 15
+					}
+					modifier = {
+						add = 25
+						intrigue >= 18
+					}
+					modifier = {
+						add = 25
+						intrigue >= 21
+					}	
+					modifier = {
+						add = 50
+						has_trait = torturer
+					}
+					modifier = {
+						add = 10
+						dread >= 20
+					}
+					modifier = {
+						add = 10
+						dread >= 35
+					}				
+					modifier = {
+						add = 20
+						dread >= 50
+					}				
+					modifier = {
+						add = 25
+						dread >= 75
+					}			
+					modifier = {
+						add = 50
+						dread > 99
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:da_vassal_generic
+						custom_tooltip = darkages_vassals.01.toast1
+					}
+					
+					scope:da_vassal_generic = {
+						pay_short_term_gold = {
+							target = root
+							gold = 125
+						}		
+
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_livid
+						}
+						
+					}
+					
+					if = {
+						limit = {
+							scope:da_vassal_generic = {
+								opinion = {
+									target = root
+									value < 0
+								}
+								NOR = { 
+									has_trait = craven 
+									has_trait = forgiving
+								}
+							}
+						}
+							
+						random = {
+							chance = 25
+							
+							modifier = {
+								add = 10
+								has_trait = brave
+							}
+							modifier = {
+								add = 10
+								has_trait = arrogant
+							}						
+							modifier = {
+								add = 10
+								has_trait = callous
+							}
+							modifier = {
+								add = 20
+								has_trait = vengeful
+							}
+							modifier = {
+								add = -10
+								has_trait = compassionate
+							}
+							modifier = {
+								add = -10
+								has_trait = content
+							}								
+							modifier = {
+								add = 15
+								scope:da_vassal_generic = {
+									opinion = {
+										target = root
+										value < -9
+									}								
+								}									
+							}
+							modifier = {
+								add = 15
+								scope:da_vassal_generic = {
+									opinion = {
+										target = root
+										value < -19
+									}								
+								}									
+							}
+							modifier = {
+								add = 15
+								scope:da_vassal_generic = {
+									opinion = {
+										target = root
+										value < -29
+									}								
+								}									
+							}
+
+							trigger_event = {
+								id = darkages_vassals.02
+								days = { 3 15 }
+							}	
+						}
+							
+					}					
+					
+				}
+				
+				50 = {	#FAILURE
+					modifier = {
+						add = 20
+						intrigue < 8
+					}
+					modifier = {
+						add = 25
+						intrigue < 6
+					}
+					modifier = {
+						add = 25
+						intrigue < 4
+					}
+					modifier = {
+						add = 25
+						intrigue < 2
+					}	
+					modifier = {
+						add = 25
+						dread < 10
+					}
+					modifier = {
+						add = 75
+						dread < 1
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:da_vassal_generic
+						custom_tooltip = darkages_vassals.01.toast2
+					}	
+
+					scope:da_vassal_generic = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_livid
+						}
+					}
+					
+				}
+				
+			}
+			
+		}
+		
+	}
+
+	option = {
+		name = darkages_vassals.01.optc #kindly refuse the offer
+		ai_chance = {
+			base = 17
+			
+			modifier = {
+				add = 35
+				has_trait = generous
+			}
+			modifier = {
+				add = 15
+				dread < 1
+			}			
+		}		
+				
+		add_prestige = 100
+		add_legitimacy = 50
+		
+		stress_impact = {
+			generous = -25
+			just = -20
+			compassionate = -20
+			content = -20
+			humble = -10
+		}
+	
+	}
+}
+
+########################################
+#
+# A NEW RIVAL
+#
+########################################
+
+darkages_vassals.02 = {
+	type = character_event
+	title = darkages_vassals.02.t
+	desc = darkages_vassals.02.desc
+	
+	theme = vassal
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	right_portrait = {
+		character = scope:da_vassal_generic
+		animation = anger
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_vassals.02.opta
+		
+		scope:da_vassal_generic = {
+			set_relation_rival = {
+				target = root
+				reason = darkages_rival_abused_my_generosity
+			}
+		}
+
+	}	
+	
+}
+
+
+########################################
+#
+# VASSALS ORGANIZE POLITICALLY
+#
+########################################
+
+
+darkages_vassals.03 = {
+	type = character_event
+	title = darkages_vassals.03.t
+	desc = darkages_vassals.03.desc
+	
+	theme = vassal
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes		
+	
+		NOT = { has_character_flag = darkages_vassal_generic_2 }	
+		
+		any_vassal = {
+			count > 2
+		}		
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_vassal_generic_2
+			years = 10
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_vassals.03.opta	#Accept the new political body
+		ai_chance = {
+			base = 40
+			
+			modifier = {
+				add = 40
+				has_trait = content
+			}
+			modifier = {
+				add = 40
+				has_trait = lazy
+			}
+			modifier = {
+				add = 20
+				has_trait = humble
+			}			
+			modifier = {
+				add = 15
+				dread < 1
+			}			
+		}		
+
+		add_prestige = { -10 -100 }
+
+		stress_impact = {
+			ambitious = 15
+			arrogant = 25
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_vassal_chamber1
+			years = 10			
+		}
+
+	}
+
+	option = {
+		name = darkages_vassals.03.optb #Forbid the new political body
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = 50
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 20
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 20
+				has_trait = callous
+			}			
+			modifier = {
+				add = 20
+				dread >= 35
+			}			
+		}
+		
+		custom_tooltip = darkages_vassals.03.tt2
+		
+		hidden_effect = {
+			every_vassal = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_outraged
+				}
+			}
+		}
+
+	}	
+
+	option = {
+		name = darkages_vassals.03.optc #Negotiate the structure of the new political body
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = 25
+				has_trait = gregarious
+				diplomacy >= 8
+			}
+			modifier = {
+				add = 25
+				has_trait = eccentric
+				diplomacy >= 8
+			}
+			modifier = {
+				add = 25
+				has_trait = diplomat
+				diplomacy >= 8
+			}			
+			modifier = {
+				add = 25
+				has_trait = darkages_experienced_politician
+				diplomacy >= 8
+			}
+			modifier = {
+				add = 10
+				diplomacy >= 12
+			}
+			modifier = {
+				add = 15
+				diplomacy >= 15
+			}			
+			modifier = {
+				add = 20
+				diplomacy >= 18
+			}			
+			modifier = {
+				add = 30
+				diplomacy >= 21
+			}			
+			
+		}
+		
+		custom_tooltip = darkages_vassals.03.tt1
+		
+		random_list = {
+			35 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					add = 30
+					diplomacy = 12
+				}
+				modifier = {
+					add = 25
+					diplomacy = 15
+				}				
+				modifier = {
+					add = 25
+					diplomacy = 18
+				}				
+				modifier = {
+					add = 25
+					diplomacy = 21
+				}				
+				modifier = {
+					add = 100
+					has_trait = diplomat
+				}		
+				modifier = {
+					add = 35
+					has_trait = gregarious
+				}
+				modifier = {
+					add = 35
+					has_trait = eccentric
+				}
+				modifier = {
+					add = 35
+					has_trait = darkages_experienced_politician
+				}				
+				
+				add_prestige = 75
+				add_legitimacy = 50
+
+				add_character_modifier = {
+					modifier = darkages_vassal_chamber2
+					years = 10			
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_vassals.03.toast1
+					}
+				}
+				
+			}
+			
+			65 = {
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					add = 15
+					diplomacy < 8
+				}
+				modifier = {
+					add = 20
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 25
+					diplomacy < 4
+				}				
+				modifier = {
+					add = 30
+					diplomacy < 2
+				}
+				modifier = {
+					add = 20
+					has_trait = callous
+				}	
+				modifier = {
+					add = 20
+					has_trait = arbitrary
+				}				
+				modifier = {
+					add = 20
+					has_trait = vengeful
+				}
+				modifier = {
+					add = 20
+					has_trait = sadistic
+				}
+
+				add_prestige = -125
+				
+				add_character_modifier = {
+					modifier = darkages_vassal_chamber1
+					years = 10			
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_vassals.03.toast2
+					}
+				}
+
+				
+			}
+		}
+
+	}		
+	
+}
+
+
+
+##################################################
+#
+#	PLAYER MUST CHOOSE SIDES BETWEEN VASSALS
+#
+##################################################
+
+
+darkages_vassals.04 = {
+	type = character_event
+	title = darkages_vassals.04.t
+	desc = darkages_vassals.04.desc
+	
+	theme = vassal
+	
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	right_portrait = {
+		character = scope:da_vassal_abused
+		animation = grief
+	}
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes		
+	
+		NOT = { has_character_flag = darkages_vassal_generic_3 }
+		
+		any_vassal = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no			
+			
+			opinion = {
+				target = root
+				value >= -15
+			}			
+		}
+
+		any_vassal = {
+			count > 2
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_vassal_generic_3
+			years = 10
+		}	
+	
+		random_vassal = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no			
+				
+				opinion = {
+					target = root
+					value >= -15
+				}
+			}
+			
+			add_character_flag = darkages_abused_mark
+			save_scope_as = da_vassal_abused
+			
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_vassals.04.opta #Side with the abused vassal
+		custom_tooltip = darkages_vassals.04.tt1
+
+		stress_impact = {
+			callous = 20
+			sadistic = 20
+			arrogant = 20
+		}
+		
+		scope:da_vassal_abused = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_grateful
+				opinion = 40
+			}
+		}
+		
+		random = {
+			chance = 35
+			
+			modifier = {
+				add = 20
+				scope:da_vassal_abused = {
+					has_trait = just
+				}
+			}
+			modifier = {
+				add = 15
+				scope:da_vassal_abused = {
+					has_trait = humble
+				}
+			}			
+			modifier = {
+				add = 20
+				scope:da_vassal_abused = {
+					has_trait = compassionate
+				}
+			}			
+			modifier = {
+				add = -15
+				scope:da_vassal_abused = {
+					has_trait = arrogant
+				}
+			}			
+			
+			set_relation_friend = {
+				target = scope:da_vassal_abused
+				reason = darkages_friend_protected
+			}
+		}
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					NOT = { has_character_flag = darkages_abused_mark }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_despirited
+				}				
+				
+			}
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_vassals.04.optb	#Side with the majority
+		custom_tooltip = darkages_vassals.04.tt2
+		
+		stress_impact = {
+			just = 20
+			compassionate = 20
+			humble = 20
+		}
+
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					NOT = { has_character_flag = darkages_abused_mark }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_impressed
+				}				
+				
+			}
+		}
+
+		scope:da_vassal_abused = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_hate
+			}
+			
+			add_prestige = -100
+			
+		}		
+
+	}
+
+	option = {
+		name = darkages_vassals.04.optc	#Avoid the situation
+		trigger = {
+			NOT = { has_trait = shrewd }
+		}
+		custom_tooltip = darkages_vassals.04.tt3
+		
+		stress_impact = {
+			diligent = 20
+			ambitious = 20
+		}
+		
+		add_prestige = { -20 -100 }
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					NOT = { has_character_flag = darkages_abused_mark }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_unimpressed
+				}				
+				
+			}
+		}		
+
+	}
+
+	option = {
+		name = darkages_vassals.04.optd	#Deftly avoid the situation
+		trigger = {
+			has_trait = shrewd
+		}
+		custom_tooltip = darkages_vassals.04.tt4
+
+		stress_impact = {
+			diligent = 20
+			ambitious = 20
+		}		
+
+	}
+
+	after = {
+		every_vassal = {
+			remove_character_flag = darkages_abused_mark
+		}
+	}
+	
+}
+
+
+###################################################################
+#############################################
+#
+#	VASSALS PRESENT A PLAN FOR A GREAT INCREASE IN LEVIES
+#
+##############################################
+###################################################################
+
+
+darkages_vassals.05 = {
+	type = character_event
+	title = darkages_vassals.05.t
+	desc = darkages_vassals.05.desc
+
+	theme = vassal
+	override_background = { reference = bedchamber }
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes		
+	
+		NOR = { 
+			has_character_flag = darkages_vassal_generic_4 
+			has_character_modifier = darkages_vassals_levy_improvements1
+			has_character_modifier = darkages_vassals_levy_improvements2
+		}
+
+		any_vassal = {
+			count > 2
+		}
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_vassal_generic_4
+			years = 10
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_vassals.05.opta	#ACCEPT THE PROPOSAL
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 15 25 }
+			
+			hidden_effect = {
+				every_vassal = {
+					add_gold = { 3 6 }						
+				}
+			}			
+			
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 35 50 }
+			
+			hidden_effect = {
+				every_vassal = {
+					add_gold = { 5 8 }						
+				}
+			}			
+			
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 60 80 }
+			
+			hidden_effect = {
+				every_vassal = {
+					add_gold = { 8 11 }						
+				}
+			}			
+			
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 90 120 }
+			
+			hidden_effect = {
+				every_vassal = {
+					add_gold = { 11 16 }						
+				}
+			}			
+			
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 135 150 }
+			
+			hidden_effect = {
+				every_vassal = {
+					add_gold = { 15 25 }						
+				}
+			}			
+			
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 175 200 }
+			
+			hidden_effect = {
+				every_vassal = {
+					add_gold = { 20 30 }						
+				}
+			}			
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_vassals_levy_improvements1
+			years = 15			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_vassals.05.optb #Negotiate the proposal
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			custom_tooltip = darkages_vassals.05.tt1
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			custom_tooltip = darkages_vassals.05.tt2
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			custom_tooltip = darkages_vassals.05.tt3
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			custom_tooltip = darkages_vassals.05.tt4
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			custom_tooltip = darkages_vassals.05.tt5
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			custom_tooltip = darkages_vassals.05.tt6
+		}
+		
+		
+		hidden_effect = {
+			random_list = {
+				35 = { #SUCCESS
+					modifier = {
+						add = 30
+						diplomacy >= 12
+					}
+					modifier = {
+						add = 25
+						diplomacy >= 15
+					}
+					modifier = {
+						add = 25
+						diplomacy >= 18
+					}				
+					modifier = {
+						add = 35
+						diplomacy >= 21
+					}
+					modifier = {
+						add = 35
+						has_trait = diplomat
+					}
+					modifier = {
+						add = 25
+						has_trait = shrewd
+					}
+					modifier = {
+						add = 25
+						has_trait = gregarious
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_vassals.05.toast1
+					}
+					
+					if = {
+						limit = {
+							monthly_character_income < 2
+						}
+						remove_short_term_gold = { 5 10 }
+						
+						hidden_effect = {
+							every_vassal = {
+								add_gold = { 2 4 }						
+							}
+						}						
+						
+					}
+					if = {
+						limit = {
+							monthly_character_income >= 2
+							monthly_character_income < 3
+						}
+						remove_short_term_gold = { 15 25 }
+						
+						hidden_effect = {
+							every_vassal = {
+								add_gold = { 4 6 }						
+							}
+						}						
+						
+					}
+					if = {
+						limit = {
+							monthly_character_income >= 3
+							monthly_character_income < 5
+						}
+						remove_short_term_gold = { 30 40 }
+						
+						hidden_effect = {
+							every_vassal = {
+								add_gold = { 6 8 }						
+							}
+						}						
+						
+					}
+					if = {
+						limit = {
+							monthly_character_income >= 5
+							monthly_character_income < 8
+						}
+						remove_short_term_gold = { 55 65 }
+						
+						hidden_effect = {
+							every_vassal = {
+								add_gold = { 8 10 }						
+							}
+						}						
+						
+					}
+					if = {
+						limit = {
+							monthly_character_income >= 8
+							monthly_character_income < 10
+						}
+						remove_short_term_gold = { 75 90 }
+						
+						hidden_effect = {
+							every_vassal = {
+								add_gold = { 10 12 }						
+							}
+						}						
+						
+					}
+					if = {
+						limit = {
+							monthly_character_income >= 10
+						}
+						remove_short_term_gold = { 110 135 }
+						
+						hidden_effect = {
+							every_vassal = {
+								add_gold = { 12 14 }						
+							}
+						}						
+						
+					}
+					
+					add_character_modifier = {
+						modifier = darkages_vassals_levy_improvements2
+						years = 10		
+					}					
+					
+				}
+				65 = { #FAILURE
+					modifier = {
+						add = 25
+						diplomacy < 8
+					}
+					modifier = {
+						add = 30
+						diplomacy < 6
+					}
+					modifier = {
+						add = 35
+						diplomacy < 4
+					}				
+					modifier = {
+						add = 40
+						diplomacy < 2
+					}				
+				
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_vassals.05.toast2
+					}
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_crestfallen
+						}
+					}
+					
+
+				}
+
+			}
+
+		}
+
+
+	}	
+	
+	option = {
+		name = darkages_vassals.05.optc #Intimidate the vassals
+		trigger = {
+			dread >= 20
+		}
+		custom_tooltip = darkages_vassals.05.tt7
+
+		hidden_effect = {
+			random_list = {
+				35 = { #SUCCESS
+					modifier = {
+						add = 30
+						intrigue >= 12
+					}
+					modifier = {
+						add = 25
+						intrigue >= 15
+					}
+					modifier = {
+						add = 25
+						intrigue >= 18
+					}				
+					modifier = {
+						add = 35
+						intrigue >= 21
+					}
+					modifier = {
+						add = 35
+						has_trait = torturer
+					}
+					modifier = {
+						add = 25
+						has_trait = vengeful
+					}
+					modifier = {
+						add = 25
+						has_trait = callous
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_vassals.05.toast3
+					}
+					
+					add_character_modifier = {
+						modifier = darkages_vassals_levy_improvements2
+						years = 15		
+					}					
+					
+				}
+				65 = { #FAILURE
+					modifier = {
+						add = 25
+						intrigue < 8
+					}
+					modifier = {
+						add = 30
+						intrigue < 6
+					}
+					modifier = {
+						add = 35
+						intrigue < 4
+					}				
+					modifier = {
+						add = 40
+						intrigue < 2
+					}
+					modifier = {
+						add = 25
+						has_trait = compassionate
+					}
+					modifier = {
+						add = 25
+						has_trait = honest
+					}					
+					modifier = {
+						add = 25
+						has_trait = just
+					}					
+				
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_vassals.05.toast4
+					}
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_enraged
+						}
+					}
+					
+					add_prestige = { -50 -100 }
+					add_dread = { -10 -25 }
+					
+					random = {
+						chance = 33
+						
+						trigger_event = {
+							id = darkages_vassals.06
+							days = { 5 15 }							
+						}
+					}
+					
+
+				}
+
+			}
+
+		}
+
+
+	}		
+	
+	option = {
+		name = darkages_vassals.05.optd #Refuse the proposal
+
+		add_piety = { 25 75 }
+		
+		stress_impact = {
+			greedy = -20
+		}
+
+	}		
+	
+}
+
+
+######################################
+#
+# PLAYER ENDS UP ASSAULTED!
+#
+######################################
+
+darkages_vassals.06 = {
+	type = character_event
+	title = darkages_vassals.06.t
+	desc = darkages_vassals.06.desc
+	
+	theme = murder_scheme
+	override_background = { reference = ep2_dog_kennels }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_vassals.06.opta
+		
+		add_trait = wounded_2
+		
+		add_prestige = -100
+
+	}	
+	
+}
+
+
+#################################################
+#
+#
+#	Vassal proposes a major economic plan for the realm
+#
+#
+#################################################
+
+darkages_vassals.07 = {
+	type = character_event
+	title = darkages_vassals.07.t
+	desc = darkages_vassals.07.desc
+	
+	theme = vassal
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:da_vassal_planner
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes		
+	
+		NOT = { has_character_flag = darkages_vassal_generic_5 }
+		
+		any_vassal = {
+			stewardship >= 8
+		}
+		
+		any_vassal = {
+			count > 2
+		}
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_vassal_generic_5
+			years = 10
+		}
+		
+		random_vassal = {
+			limit = {
+				stewardship >= 8
+			}
+			
+			save_scope_as = da_vassal_planner
+		}
+		
+	}
+	
+	option = {
+		name = darkages_vassals.07.opta	#ACCEPT THE PLAN
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				add = 50
+				has_trait = diligent
+			}
+			modifier = {
+				add = 50
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 50
+				has_trait = architect
+			}
+			modifier = {
+				add = 50
+				has_trait = administrator
+			}			
+			modifier = {
+				add = 25
+				has_trait = education_stewardship_1
+			}	
+			modifier = {
+				add = 35
+				has_trait = education_stewardship_2
+			}
+			modifier = {
+				add = 45
+				has_trait = education_stewardship_3
+			}
+			modifier = {
+				add = 55
+				has_trait = education_stewardship_4
+			}
+			modifier = {
+				add = 70
+				has_trait = education_stewardship_5
+			}			
+		}
+		
+		scope:da_vassal_planner = {
+			add_prestige = 100		
+		}
+		
+		add_prestige = { -25 -125 }
+		add_legitimacy = -50
+		
+		stress_impact = {
+			arrogant = 20
+		}
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 10 30 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 15 50 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 35 90 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 55 120 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 80 160 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 100 250 }
+			}				
+			
+			
+		}		
+		
+		every_sub_realm_county = {
+			add_county_modifier = {
+				modifier = darkages_vassal_economic_plan
+				years = 5			
+			}
+		}
+
+	}	
+	
+	option = {
+		name = darkages_vassals.07.optb	#REFUSE THE PLAN	
+		ai_chance = {
+			base = 65
+			
+			modifier = {
+				add = 75
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 75
+				has_trait = greedy
+			}			
+			
+		}
+			
+		stress_impact = {
+			ambitious = 15
+			diligent = 15
+			architect = 20
+			administrator = 25
+			education_stewardship_1 = 15
+			education_stewardship_2 = 20
+			education_stewardship_3 = 25
+			education_stewardship_4 = 30
+			education_stewardship_5 = 35
+		}
+
+		stress_impact = {
+			greedy = -25
+		}
+	
+	}
+	
+}

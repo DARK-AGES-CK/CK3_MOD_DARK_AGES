@@ -1,0 +1,261 @@
+﻿namespace = darkages_stress_lunacy
+
+##########################################
+#
+#	EVENT THAT MIGHT BE CALLED WHEN GOING UP IN STRESS LEVEL (onactions on_stress_level_x)
+#
+##########################################
+
+darkages_stress_lunacy.01 = {
+	type = character_event
+	title = {
+		desc = {
+			first_valid = {	
+				triggered_desc = {
+					trigger = {
+						has_character_flag = darkages_stress_hit
+					}
+					desc = darkages_stress_lunacy.01.t1
+				}
+				triggered_desc = {
+					trigger = {
+						has_character_flag = darkages_stress_save
+					}
+					desc = darkages_stress_lunacy.01.t2
+				}				
+			}
+		}
+	
+	}
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_stress_hit
+				}
+				desc = darkages_stress_lunacy.01.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_stress_save
+				}
+				desc = darkages_stress_lunacy.01.desc2
+			}
+		}
+	}
+	
+	
+	theme = mental_health
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		is_ai = no
+		has_game_rule = darkages_dangerous_stress_thresholds_yes
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+		gui = "event_window_widget_stress"
+		container = "custom_widgets_container"
+	}
+	
+	immediate = {
+		root = { save_scope_as = stress_character } # For stress widget
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_stress_hit
+			}
+			19 = {
+				add_character_flag = darkages_stress_save
+			}			
+		}
+	}
+
+	option = {
+		name = darkages_stress_lunacy.01.opta
+		trigger = {
+			has_character_flag = darkages_stress_hit
+		}
+		custom_tooltip = darkages_stress_lunacy.01.tt
+		
+		random_list = {
+			
+			50 = {
+				death = { 
+					death_reason = death_stress
+				}		
+			}	
+				
+			50 = {
+				
+				add_prowess_skill = { -1 -10 }
+				add_martial_skill = { -1 -5 }
+				add_diplomacy_skill = { -1 -5 }
+				add_stewardship_skill = { -1 -5 }
+				add_intrigue_skill = { -1 -5 }
+				add_learning_skill = { -1 -5 }
+				
+				if = {
+					limit = { 
+						NOT = { has_trait = infirm }
+					}
+					add_trait = infirm
+				}
+		
+			}
+			
+		}	
+
+	}
+	
+	option = {
+		name = darkages_stress_lunacy.01.optb
+		trigger = {
+			has_character_flag = darkages_stress_save
+		}
+		custom_tooltip = darkages_stress_lunacy.01.tt2
+		
+	}	
+	
+
+
+	after = {
+	
+		remove_character_flag = darkages_stress_hit
+		remove_character_flag = darkages_stress_save
+
+	}
+}
+
+
+##########################################
+#
+#	EVENT THAT MIGHT BE CALLED WHEN STRESS >= 100 (on_action darkages_high_stress }
+#
+##########################################
+
+darkages_stress_lunacy.02 = {
+	type = character_event
+	title = darkages_stress_lunacy.02.t
+	desc = darkages_stress_lunacy.02.desc
+	
+	theme = mental_health
+	
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	
+	trigger = {
+		#Defined in on_action darkages_high_stress
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			stress >= 200
+			stress < 300
+		}
+		
+		modifier = {
+			add = 2
+			stress >= 300
+		}
+		
+	}
+
+	widget = {
+		gui = "event_window_widget_stress"
+		container = "custom_widgets_container"
+	}
+	
+	immediate = {
+		root = { save_scope_as = stress_character } # For stress widget
+		
+		add_character_flag = {
+			flag = darkages_stress_save
+			years = 5
+		}
+	}
+
+	option = {
+		name = darkages_stress_lunacy.02.opta
+		custom_tooltip = darkages_stress_lunacy.02.tt1
+
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_trait = lunatic_1 }
+					NOT = { has_trait = depressed_1 }
+					NOT = { has_trait = infirm }
+				}
+			}
+		
+			random_list = {
+				
+				25 = {
+					modifier = {
+						factor = 0
+						has_trait = lunatic_1
+					}
+					add_trait = lunatic_1
+				}	
+					
+				25 = {
+					modifier = {
+						factor = 0
+						has_trait = depressed_1
+					}			
+					add_trait = depressed_1
+					
+					add_character_flag = {
+						flag = darkages_depression_suicide
+						months = 6
+					}
+				}
+				
+				25 = {
+					modifier = {
+						factor = 0
+						has_trait = infirm
+					}						
+					add_trait = infirm
+				}
+				
+				25 = {
+					
+				}
+				
+			}	
+		}
+		else = {
+			add_martial_skill = { 0 -3 }
+			add_diplomacy_skill = { 0 -3 }
+			add_stewardship_skill = { 0 -3 }
+			add_intrigue_skill = { 0 -3 }
+			add_learning_skill = { 0 -3 }			
+		}
+		
+		
+	}
+	
+
+
+	after = {
+
+	}
+}
+
+
+

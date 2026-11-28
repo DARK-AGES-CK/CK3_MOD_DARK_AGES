@@ -1,0 +1,2580 @@
+﻿namespace = darkages_genetic_traits
+
+
+###############################################
+#
+#	BIRTH EVENT TO MULTIPLEX IT ALL
+#
+###############################################
+
+
+darkages_genetic_traits.01 = {
+	type = character_event
+	title = darkages_genetic_traits.01.t
+	desc = darkages_genetic_traits.01.desc
+	hidden = yes
+	
+	theme = intrigue_temptation_focus
+	
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+
+	
+	trigger = {
+		
+		has_game_rule = darkages_rule_genetics_yes
+		
+	}
+
+	immediate = {
+	
+		
+		if = {
+			limit = { has_trait = infertile }
+		
+			remove_trait = infertile
+			add_character_flag = darkages_infertile_flag	#Infertility is taken care solely through Dark Ages events (Check darkages_infertility)
+			
+		}
+	
+		if = {
+			limit = { has_trait = depressed_genetic }
+		
+			remove_trait = depressed_genetic
+			trigger_event = {
+				id = darkages_genetic_traits.02
+				days = { 1825 3650 }
+			}			
+		}
+		
+		if = {
+			limit = { has_trait = lunatic_genetic }
+		
+			remove_trait = lunatic_genetic
+			trigger_event = {
+				id = darkages_genetic_traits.03
+				days = { 1825 3650 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = possessed_genetic }
+		
+			remove_trait = possessed_genetic
+			trigger_event = {
+				id = darkages_genetic_traits.04
+				days = { 1825 3650 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = beauty_bad_1 }
+		
+			remove_trait = beauty_bad_1
+			trigger_event = {
+				id = darkages_genetic_traits.05
+				days = { 2190 5110 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = beauty_bad_2 }
+		
+			remove_trait = beauty_bad_2
+			trigger_event = {
+				id = darkages_genetic_traits.06
+				days = { 2190 5110 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = beauty_bad_3 }
+		
+			remove_trait = beauty_bad_3
+			trigger_event = {
+				id = darkages_genetic_traits.07
+				days = { 2190 5110 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = beauty_good_1 }
+		
+			remove_trait = beauty_good_1
+			trigger_event = {
+				id = darkages_genetic_traits.08
+				days = { 2190 5110 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = beauty_good_2 }
+		
+			remove_trait = beauty_good_2
+			trigger_event = {
+				id = darkages_genetic_traits.09
+				days = { 2190 5110 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = beauty_good_3 }
+		
+			remove_trait = beauty_good_3
+			trigger_event = {
+				id = darkages_genetic_traits.10
+				days = { 2190 5110 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = intellect_bad_1 }
+		
+			remove_trait = intellect_bad_1
+			trigger_event = {
+				id = darkages_genetic_traits.11
+				days = { 1095 3650 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = intellect_bad_2 }
+		
+			remove_trait = intellect_bad_2
+			trigger_event = {
+				id = darkages_genetic_traits.12
+				days = { 1095 3650 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = intellect_bad_3 }
+		
+			remove_trait = intellect_bad_3
+			trigger_event = {
+				id = darkages_genetic_traits.13
+				days = { 1095 3650 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = intellect_good_1 }
+		
+			remove_trait = intellect_good_1
+			trigger_event = {
+				id = darkages_genetic_traits.14
+				days = { 1095 3650 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = intellect_good_2 }
+		
+			remove_trait = intellect_good_2
+			trigger_event = {
+				id = darkages_genetic_traits.15
+				days = { 1095 3650 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = intellect_good_3 }
+		
+			remove_trait = intellect_good_3
+			trigger_event = {
+				id = darkages_genetic_traits.16
+				days = { 1095 3650 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = physique_bad_1 }
+		
+			remove_trait = physique_bad_1
+			trigger_event = {
+				id = darkages_genetic_traits.17
+				days = { 1095 3650 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = physique_bad_2 }
+		
+			remove_trait = physique_bad_2
+			trigger_event = {
+				id = darkages_genetic_traits.18
+				days = { 1095 3650 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = physique_bad_3 }
+		
+			remove_trait = physique_bad_3
+			trigger_event = {
+				id = darkages_genetic_traits.19
+				days = { 1095 3650 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = physique_good_1 }
+		
+			remove_trait = physique_good_1
+			trigger_event = {
+				id = darkages_genetic_traits.20
+				days = { 1095 3650 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = physique_good_2 }
+		
+			remove_trait = physique_good_2
+			trigger_event = {
+				id = darkages_genetic_traits.21
+				days = { 1095 3650 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = physique_good_3 }
+		
+			remove_trait = physique_good_3
+			trigger_event = {
+				id = darkages_genetic_traits.22
+				days = { 1095 3650 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = hunchbacked }
+		
+			remove_trait = hunchbacked
+			trigger_event = {
+				id = darkages_genetic_traits.23
+				days = { 2555 5110 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = lisping }
+		
+			remove_trait = lisping
+			trigger_event = {
+				id = darkages_genetic_traits.24
+				days = { 1095 2190 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = stuttering }
+		
+			remove_trait = stuttering
+			trigger_event = {
+				id = darkages_genetic_traits.25
+				days = { 1095 1825 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = dwarf }
+		
+			remove_trait = dwarf
+			trigger_event = {
+				id = darkages_genetic_traits.26
+				days = { 1 1095 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = giant }
+		
+			remove_trait = giant
+			trigger_event = {
+				id = darkages_genetic_traits.27
+				days = { 1825 3650 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = spindly }
+		
+			remove_trait = spindly
+			trigger_event = {
+				id = darkages_genetic_traits.28
+				days = { 1 1825 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = wheezing }
+		
+			remove_trait = wheezing
+			trigger_event = {
+				id = darkages_genetic_traits.29
+				days = { 1095 2920 }
+			}			
+		}		
+		
+		if = {
+			limit = { has_trait = bleeder }
+		
+			remove_trait = bleeder
+			trigger_event = {
+				id = darkages_genetic_traits.30
+				days = { 365 1095 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = blind }
+		
+			remove_trait = blind
+			trigger_event = {
+				id = darkages_genetic_traits.31
+				days = { 100 365 }
+			}			
+		}
+
+		if = {
+			limit = { has_trait = fecund }
+		
+			remove_trait = fecund
+			add_character_flag = darkages_fecund_flag
+			
+			trigger_event = {
+				id = darkages_genetic_traits.32
+				days = { 4380 5475 }
+			}			
+		}	
+
+		if = {
+			limit = { has_trait = scaly }
+		
+			remove_trait = scaly
+			trigger_event = {
+				id = darkages_genetic_traits.33
+				days = { 1095 2555 }
+			}			
+		}		
+		
+	}
+	
+}
+
+
+############################################
+#
+#	DEPRESSED
+#
+############################################
+
+darkages_genetic_traits.02 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.02.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_1
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = depressed_genetic
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	LUNATIC
+#
+############################################
+
+darkages_genetic_traits.03 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.03.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_2
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = lunatic_genetic
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	POSSESSED
+#
+############################################
+
+darkages_genetic_traits.04 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.04.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_3
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = possessed_genetic
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+############################################
+#
+#	BEAUTY BAD 1
+#
+############################################
+
+darkages_genetic_traits.05 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.05.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_4
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = beauty_bad_1
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	BEAUTY BAD 2
+#
+############################################
+
+darkages_genetic_traits.06 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.06.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_5
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = beauty_bad_2
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	BEAUTY BAD 3
+#
+############################################
+
+darkages_genetic_traits.07 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.07.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_6
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = beauty_bad_3
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	BEAUTY GOOD 1
+#
+############################################
+
+darkages_genetic_traits.08 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.08.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_7
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = beauty_good_1
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	BEAUTY GOOD 2
+#
+############################################
+
+darkages_genetic_traits.09 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					is_male = yes
+				}
+				desc = darkages_genetic_traits.09.desc1
+			}
+			triggered_desc = {
+				trigger = { 				
+					is_female = yes
+				}
+				desc = darkages_genetic_traits.09.desc2
+			}
+		}
+	}
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_8
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = beauty_good_2
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	BEAUTY GOOD 3
+#
+############################################
+
+darkages_genetic_traits.10 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.10.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_9
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = beauty_good_3
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+############################################
+#
+#	INTELLECT BAD 1
+#
+############################################
+
+darkages_genetic_traits.11 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.11.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_10
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = intellect_bad_1
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	INTELLECT BAD 2
+#
+############################################
+
+darkages_genetic_traits.12 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.12.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_11
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = intellect_bad_2
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	INTELLECT BAD 3
+#
+############################################
+
+darkages_genetic_traits.13 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.13.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_12
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = intellect_bad_3
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	INTELLECT GOOD 1
+#
+############################################
+
+darkages_genetic_traits.14 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.14.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_13
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = intellect_good_1
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	INTELLECT GOOD 2
+#
+############################################
+
+darkages_genetic_traits.15 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.15.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_14
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = intellect_good_2
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	INTELLECT GOOD 3
+#
+############################################
+
+darkages_genetic_traits.16 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.16.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_15
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = intellect_good_3
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+
+
+############################################
+#
+#	PHYSIQUE BAD 1
+#
+############################################
+
+darkages_genetic_traits.17 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.17.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_16
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = physique_bad_1
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	PHYSIQUE BAD 2
+#
+############################################
+
+darkages_genetic_traits.18 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.18.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_17
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = physique_bad_2
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	PHYSIQUE BAD 3
+#
+############################################
+
+darkages_genetic_traits.19 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.19.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_18
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = physique_bad_3
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	PHYSIQUE GOOD 1
+#
+############################################
+
+darkages_genetic_traits.20 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.20.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_19
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = physique_good_1
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	PHYSIQUE GOOD 2
+#
+############################################
+
+darkages_genetic_traits.21 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.21.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_20
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = physique_good_2
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	PHYSIQUE GOOD 3
+#
+############################################
+
+darkages_genetic_traits.22 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					is_male = yes
+				}
+				desc = darkages_genetic_traits.22.desc1
+			}
+			triggered_desc = {
+				trigger = { 				
+					is_female = yes
+				}
+				desc = darkages_genetic_traits.22.desc2
+			}			
+
+		}
+	}
+
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		
+		if = {
+			limit = {
+				is_male = yes
+			}
+				add_character_flag = darkages_genetic_21_1
+		}
+		else = {
+			add_character_flag = darkages_genetic_21_2
+		}
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = physique_good_3
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	HUNCHBACKED
+#
+############################################
+
+darkages_genetic_traits.23 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.23.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_22
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = hunchbacked
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	LISPING
+#
+############################################
+
+darkages_genetic_traits.24 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.24.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_23
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = lisping
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	STUTTERING
+#
+############################################
+
+darkages_genetic_traits.25 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.25.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_24
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = stuttering
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	DWARF
+#
+############################################
+
+darkages_genetic_traits.26 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.26.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_25
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = dwarf
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	GIANT
+#
+############################################
+
+darkages_genetic_traits.27 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.27.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_26
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = giant
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	SPINDLY
+#
+############################################
+
+darkages_genetic_traits.28 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.28.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_27
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = spindly
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+
+############################################
+#
+#	WHEEZING
+#
+############################################
+
+darkages_genetic_traits.29 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.29.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_28
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = wheezing
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+
+############################################
+#
+#	BLEEDER
+#
+############################################
+
+darkages_genetic_traits.30 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.30.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_29
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = bleeder
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	BLIND
+#
+############################################
+
+darkages_genetic_traits.31 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.31.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_30
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = blind
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	FECUND
+#
+############################################
+
+darkages_genetic_traits.32 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.32.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_31
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = fecund
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	SCALY
+#
+############################################
+
+darkages_genetic_traits.33 = {
+	type = character_event
+	title = darkages_genetic_traits.02.t
+	desc = darkages_genetic_traits.33.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_child_genetic
+		add_character_flag = darkages_genetic_32
+	}
+	
+	option = {
+		name = darkages_genetic_traits.02.opta
+		
+		add_trait = scaly
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_genetic_traits.100
+			}
+			mother = {
+				trigger_event = darkages_genetic_traits.100
+			}			
+		}
+
+	}	
+	
+}
+
+
+############################################
+#
+#	NOTIFICATION TO PARENTS
+#
+############################################
+
+darkages_genetic_traits.100 = {
+	type = character_event
+	title = darkages_genetic_traits.100.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_1
+					}
+				}
+				desc = darkages_genetic_traits.100.desc1
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_2
+					}
+				}
+				desc = darkages_genetic_traits.100.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_3
+					}
+				}
+				desc = darkages_genetic_traits.100.desc3
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_4
+					}
+				}
+				desc = darkages_genetic_traits.100.desc4
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_5
+					}
+				}
+				desc = darkages_genetic_traits.100.desc5
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_6
+					}
+				}
+				desc = darkages_genetic_traits.100.desc6
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_7
+					}
+				}
+				desc = darkages_genetic_traits.100.desc7
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_8
+					}
+				}
+				desc = darkages_genetic_traits.100.desc8
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_9
+					}
+				}
+				desc = darkages_genetic_traits.100.desc9
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_10
+					}
+				}
+				desc = darkages_genetic_traits.100.desc10
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_11
+					}
+				}
+				desc = darkages_genetic_traits.100.desc11
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_12
+					}
+				}
+				desc = darkages_genetic_traits.100.desc12
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_13
+					}
+				}
+				desc = darkages_genetic_traits.100.desc13
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_14
+					}
+				}
+				desc = darkages_genetic_traits.100.desc14
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_15
+					}
+				}
+				desc = darkages_genetic_traits.100.desc15
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_16
+					}
+				}
+				desc = darkages_genetic_traits.100.desc16
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_17
+					}
+				}
+				desc = darkages_genetic_traits.100.desc17
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_18
+					}
+				}
+				desc = darkages_genetic_traits.100.desc18
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_19
+					}
+				}
+				desc = darkages_genetic_traits.100.desc19
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_20
+					}
+				}
+				desc = darkages_genetic_traits.100.desc20
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_21_1
+					}
+				}
+				desc = darkages_genetic_traits.100.desc21_1
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_21_2
+					}
+				}
+				desc = darkages_genetic_traits.100.desc21_2
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_22
+					}
+				}
+				desc = darkages_genetic_traits.100.desc22
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_23
+					}
+				}
+				desc = darkages_genetic_traits.100.desc23
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_24
+					}
+				}
+				desc = darkages_genetic_traits.100.desc24
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_25
+					}
+				}
+				desc = darkages_genetic_traits.100.desc25
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_26
+					}
+				}
+				desc = darkages_genetic_traits.100.desc26
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_27
+					}
+				}
+				desc = darkages_genetic_traits.100.desc27
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_28
+					}
+				}
+				desc = darkages_genetic_traits.100.desc28
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_29
+					}
+				}
+				desc = darkages_genetic_traits.100.desc29
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_30
+					}
+				}
+				desc = darkages_genetic_traits.100.desc30
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_31
+					}
+				}
+				desc = darkages_genetic_traits.100.desc31
+			}
+			triggered_desc = {
+				trigger = { 				
+					scope:darkages_child_genetic = {
+						has_character_flag = darkages_genetic_32
+					}
+				}
+				desc = darkages_genetic_traits.100.desc32
+			}			
+			
+		}
+	}	
+
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+
+	right_portrait = {
+		character = scope:darkages_child_genetic
+		animation = personality_compassionate
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_genetic_traits.100.opta
+		
+
+
+	}
+
+}
+
+############################################
+#
+#	CLEAN UP EVENT
+#
+############################################
+
+
+darkages_genetic_traits.101 = {
+	type = character_event
+	title = darkages_startup.02.t
+	desc = darkages_startup.02.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+		has_game_rule = darkages_rule_genetics_yes
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		remove_character_flag = darkages_genetic_1
+		remove_character_flag = darkages_genetic_2
+		remove_character_flag = darkages_genetic_3
+		remove_character_flag = darkages_genetic_4
+		remove_character_flag = darkages_genetic_5
+		remove_character_flag = darkages_genetic_6
+		remove_character_flag = darkages_genetic_7
+		remove_character_flag = darkages_genetic_8
+		remove_character_flag = darkages_genetic_9
+		remove_character_flag = darkages_genetic_10
+		remove_character_flag = darkages_genetic_11
+		remove_character_flag = darkages_genetic_12
+		remove_character_flag = darkages_genetic_13
+		remove_character_flag = darkages_genetic_14
+		remove_character_flag = darkages_genetic_15
+		remove_character_flag = darkages_genetic_16
+		remove_character_flag = darkages_genetic_17
+		remove_character_flag = darkages_genetic_18
+		remove_character_flag = darkages_genetic_19
+		remove_character_flag = darkages_genetic_20
+		remove_character_flag = darkages_genetic_21_1
+		remove_character_flag = darkages_genetic_21_2
+		remove_character_flag = darkages_genetic_22
+		remove_character_flag = darkages_genetic_23
+		remove_character_flag = darkages_genetic_24
+		remove_character_flag = darkages_genetic_25
+		remove_character_flag = darkages_genetic_26
+		remove_character_flag = darkages_genetic_27
+		remove_character_flag = darkages_genetic_28
+		remove_character_flag = darkages_genetic_29
+		remove_character_flag = darkages_genetic_30
+		remove_character_flag = darkages_genetic_31
+		remove_character_flag = darkages_genetic_32		
+		
+	}
+	
+	
+}
+
+############################################
+#
+#	EVENT TO SET UP NECESSARY FLAGS FOR INFERTILITY IF PLAYER OPT OUT OF DELAYED GENETICS
+#
+############################################
+
+
+darkages_genetic_traits.1000 = {
+	type = character_event
+	title = darkages_startup.02.t
+	desc = darkages_startup.02.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+		has_game_rule = darkages_rule_genetics_no
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		if = {
+			limit = { has_trait = infertile }
+			
+			add_character_flag = darkages_infertile_flag
+			
+		}
+		
+		if = {
+			limit = { has_trait = fecund }
+			
+			add_character_flag = darkages_fecund_flag
+			
+		}		
+		
+	}
+	
+	
+}
+

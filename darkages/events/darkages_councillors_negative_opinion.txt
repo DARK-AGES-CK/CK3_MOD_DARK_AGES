@@ -1,0 +1,1922 @@
+﻿namespace = darkages_councillors_negative_opinion
+
+
+
+##############################################################
+#
+#	COUNCILLOR SPEAKS BAD ABOUT LIEGE
+#
+##############################################################
+
+
+darkages_councillors_negative_opinion.01 = {
+	type = character_event
+	title = darkages_councillors_negative_opinion.01.t
+	desc = darkages_councillors_negative_opinion.01.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	right_portrait = {
+		character = scope:councillor_prey
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		is_ai = no
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_councillors_negative_01 }	
+		NOT = { has_character_flag = darkages_councillors_negative_general }		
+	
+		any_councillor = {
+			opinion = {
+				target = root
+				value < 0
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+
+			any_councillor = {
+				count = 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}
+		
+		modifier = {
+			add = 2
+
+			any_councillor = {
+				count > 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_councillors_negative_01
+			days = 3650
+		}	
+		
+		add_character_flag = {
+			flag = darkages_councillors_negative_general
+			days = 1825
+		}		
+	
+		random_councillor = {
+			limit = {
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+			
+			save_scope_as = councillor
+			
+		}	
+
+		random_councillor = {
+			
+			save_scope_as = councillor_prey
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.01.opta
+		custom_tooltip = darkages_councillors_negative_opinion.01.tt1
+		
+		add_prestige = { -60 -120 }
+
+		stress_impact = {
+			diligent = 25
+			ambitious = 30
+			gregarious = 15
+			brave = 15
+			wrathful = 35
+			callous = 20
+		}
+
+
+		hidden_effect = {
+	
+			every_courtier_or_guest = {
+				limit = {
+					OR = {
+						has_trait = vengeful
+						has_trait = sadistic
+						has_trait = callous
+						has_trait = wrathful
+						has_trait = ambitious
+						has_trait = deceitful
+						has_trait = schemer
+						has_trait = torturer
+						intrigue >= 12
+					}
+				}
+			
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_disgusted
+				}
+			
+			}
+			
+			every_vassal = {
+				limit = {
+					OR = {
+						has_trait = vengeful
+						has_trait = sadistic
+						has_trait = callous
+						has_trait = wrathful
+						has_trait = ambitious
+						has_trait = deceitful
+						has_trait = schemer
+						has_trait = torturer
+						intrigue >= 12
+					}
+				}
+			
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_disgusted
+				}
+			
+			}			
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.01.optb
+		trigger = {
+			OR = {
+				has_trait = gregarious
+				has_trait = diplomat
+				has_trait = diligent
+				has_trait = ambitious
+				diplomacy >= 12
+			}
+		}
+		skill = diplomacy
+		custom_tooltip = darkages_councillors_negative_opinion.01.tt2
+		
+		
+		random = {
+		
+			chance = 66
+			modifier = {
+				add = -20
+				diplomacy >= 15
+			}
+			modifier = {
+				add = -15
+				diplomacy >= 18
+			}
+			modifier = {
+				add = -10
+				diplomacy >= 21
+			}			
+			modifier = {
+				add = -10
+				has_education_diplomacy_trigger = yes
+			}
+
+			add_prestige = { -75 -150 }
+				
+			stress_impact = {
+				lazy = 25
+				content = 20
+				shy = 15
+				craven = 15
+			}
+
+
+			hidden_effect = {
+		
+				every_courtier_or_guest = {
+					limit = {
+						OR = {
+							has_trait = vengeful
+							has_trait = sadistic
+							has_trait = callous
+							has_trait = wrathful
+							has_trait = ambitious
+							has_trait = deceitful
+							has_trait = schemer
+							has_trait = torturer
+							intrigue >= 12
+						}
+					}
+				
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_disgusted
+					}
+				
+				}
+				
+				every_vassal = {
+					limit = {
+						OR = {
+							has_trait = vengeful
+							has_trait = sadistic
+							has_trait = callous
+							has_trait = wrathful
+							has_trait = ambitious
+							has_trait = deceitful
+							has_trait = schemer
+							has_trait = torturer
+							intrigue >= 12
+						}
+					}
+				
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_disgusted
+					}
+				
+				}			
+				
+			}
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_councillors_negative_opinion.01.optc
+		trigger = {
+			OR = {
+				has_trait = vengeful
+				has_trait = wrathful
+				has_trait = schemer
+				has_trait = callous
+				intrigue >= 12
+			}
+		}
+		skill = intrigue
+		custom_tooltip = darkages_councillors_negative_opinion.01.tt3
+		
+		add_prestige = { -25 -75 }
+
+		stress_impact = {
+			compassionate = 25
+			lazy = 30
+			humble = 10
+		}
+
+		hidden_effect = {
+	
+			every_courtier_or_guest = {
+				limit = {
+					OR = {
+						has_trait = vengeful
+						has_trait = sadistic
+						has_trait = callous
+						has_trait = wrathful
+						has_trait = ambitious
+						has_trait = deceitful
+						has_trait = schemer
+						has_trait = torturer
+						intrigue >= 12
+					}
+				}
+			
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_disgusted
+				}
+			
+			}
+			
+			every_vassal = {
+				limit = {
+					OR = {
+						has_trait = vengeful
+						has_trait = sadistic
+						has_trait = callous
+						has_trait = wrathful
+						has_trait = ambitious
+						has_trait = deceitful
+						has_trait = schemer
+						has_trait = torturer
+						intrigue >= 12
+					}
+				}
+			
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_disgusted
+				}
+			
+			}
+			
+			random_list = {
+				
+				35 = {
+					modifier = {
+						add = 30
+						intrigue >= 15
+					}
+					modifier = {
+						add = 25
+						intrigue >= 18
+					}
+					modifier = {
+						add = 20
+						intrigue >= 21
+					}
+					modifier = {
+						add = 10
+						dread > 15
+					}
+					modifier = {
+						add = 10
+						dread > 30
+					}
+					modifier = {
+						add = 10
+						dread > 50
+					}				
+					modifier = {
+						add = 10
+						dread > 75
+					}				
+					modifier = {
+						add = 10
+						dread > 99
+					}					
+					modifier = {
+						add = 15
+						has_education_intrigue_trigger = yes
+					}
+
+					trigger_event = {
+						id = darkages_councillors_negative_opinion.02
+						days = { 45 100 }
+					}
+					
+				}
+				
+				65 = {
+					modifier = {
+						add = 35
+						has_trait = lazy
+					}
+					modifier = {
+						add = 20
+						has_trait = compassionate
+					}
+					modifier = {
+						add = 30
+						has_trait = trusting
+					}					
+					modifier = {
+						add = 10
+						dread < 10
+					}	
+					modifier = {
+						add = 10
+						dread < 1
+					}	
+
+					trigger_event = {
+						id = darkages_councillors_negative_opinion.03
+						days = { 45 100 }
+					}
+					
+				}
+			
+			}
+			
+		}
+	
+	}	
+	
+}
+
+############################
+#	DISCOVER!
+############################
+
+
+darkages_councillors_negative_opinion.02 = {
+	type = character_event
+	title = darkages_councillors_negative_opinion.02.t
+	desc = darkages_councillors_negative_opinion.02.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+
+	right_portrait = {
+		character = scope:councillor
+		animation = fear
+	}
+	
+	trigger = {
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 37
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 50
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 71
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 82
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 98
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 119
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 128
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 140
+				}
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.02.opta
+		
+		add_prestige = { 150 200 }
+		
+		scope:councillor = {
+			add_prestige = -250
+
+			pay_short_term_gold = {
+				target = root
+				gold = scope:gold_to_pay
+			}
+			
+		}
+	}
+}
+
+
+
+############################
+#	FAILURE...
+############################
+
+
+darkages_councillors_negative_opinion.03 = {
+	type = character_event
+	title = darkages_councillors_negative_opinion.03.t
+	desc = darkages_councillors_negative_opinion.03.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	
+	trigger = {
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.03.opta
+		
+		add_prestige = { -75 -150 }
+	}	
+}
+
+
+
+			
+				
+##############################################################
+#
+#	COUNCILLOR SPENDS MUCH MORE THAN WHAT IS EXPECTED
+#
+##############################################################
+
+
+
+
+darkages_councillors_negative_opinion.04 = {
+	type = character_event
+	title = darkages_councillors_negative_opinion.04.t
+	desc = darkages_councillors_negative_opinion.04.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	right_portrait = {
+		character = scope:councillor
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		is_ai = no
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_councillors_negative_02 }
+		NOT = { has_character_flag = darkages_councillors_negative_general }
+	
+		any_councillor = {
+			opinion = {
+				target = root
+				value < 0
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+
+			any_councillor = {
+				count = 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}
+		
+		modifier = {
+			add = 2
+
+			any_councillor = {
+				count > 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_councillors_negative_02
+			days = 3650
+		}	
+		
+		add_character_flag = {
+			flag = darkages_councillors_negative_general
+			days = 1825
+		}		
+	
+		random_councillor = {
+			limit = {
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+			
+			save_scope_as = councillor
+			
+		}	
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_remove_tier
+					value = 1
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_remove_tier
+					value = 2
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_remove_tier
+					value = 3
+				}
+			}
+			2 = {
+				modifier = {
+					factor = 0
+					gold < 200
+				}		
+				save_scope_value_as = {
+					name = gold_to_remove_tier
+					value = 4
+				}
+			}
+			2 = {
+				modifier = {
+					factor = 0
+					gold < 200
+				}		
+				save_scope_value_as = {
+					name = gold_to_remove_tier
+					value = 5
+				}
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					gold < 200
+				}		
+				save_scope_value_as = {
+					name = gold_to_remove_tier
+					value = 6
+				}
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					gold < 250
+				}
+				save_scope_value_as = {
+					name = gold_to_remove_tier
+					value = 7
+				}
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					gold < 250
+				}
+				save_scope_value_as = {
+					name = gold_to_remove_tier
+					value = 8
+				}
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.04.opta
+		custom_tooltip = darkages_councillors_negative_opinion.04.tt1
+		
+		stress_impact = {
+			diligent = 20
+			ambitious = 25
+			administrator = 30
+			greedy = 40
+			callous = 20
+		}
+
+		#I hate this, but i had to keep it.
+		if = {
+			limit = {
+				scope:gold_to_remove_tier = 1
+			}
+
+			remove_short_term_gold = { 15 25 }			
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 2
+			}
+
+			remove_short_term_gold = { 25 45 }
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 3
+			}
+
+			remove_short_term_gold = { 45 75 }	
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 4
+			}
+
+			remove_short_term_gold = { 75 110 }			
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 5
+			}
+
+			remove_short_term_gold = { 110 130 }			
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 6
+			}
+
+			remove_short_term_gold = { 130 155 }
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 7
+			}
+
+			remove_short_term_gold = { 155 180 }		
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 8
+			}
+
+			remove_short_term_gold = { 180 200 }		
+		}
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.04.optb
+		trigger = {
+			OR = {
+				has_trait = administrator
+				has_trait = greedy
+				has_trait = diligent
+				stewardship >= 12
+			}
+		}
+		skill = stewardship
+		custom_tooltip = darkages_councillors_negative_opinion.04.tt2
+		
+		stress_impact = {
+			lazy = 25
+			content = 20
+		}	
+
+		add_prestige = { -50 -100 }
+
+		if = {
+			limit = {
+				scope:gold_to_remove_tier = 1
+			}
+
+			remove_short_term_gold = { 5 15 }			
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 2
+			}
+
+			remove_short_term_gold = { 15 24 }
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 3
+			}
+
+			remove_short_term_gold = { 24 37 }	
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 4
+			}
+
+			remove_short_term_gold = { 37 58 }			
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 5
+			}
+
+			remove_short_term_gold = { 58 68 }			
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 6
+			}
+
+			remove_short_term_gold = { 68 80 }
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 7
+			}
+
+			remove_short_term_gold = { 80 95 }		
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 8
+			}
+
+			remove_short_term_gold = { 95 110 }		
+		}		
+
+		
+	}	
+	
+	option = {
+		name = darkages_councillors_negative_opinion.04.optc
+		trigger = {
+			OR = {
+				has_trait = vengeful
+				has_trait = arbitrary
+				has_trait = callous
+				has_trait = deceitful
+				has_trait = paranoid
+			}
+		}
+		custom_tooltip = darkages_councillors_negative_opinion.04.tt3
+		
+
+		stress_impact = {
+			just = 50
+			honest = 40
+			trusting = 25
+			compassionate = 45
+			forgiving = 30
+		}
+
+		add_prestige = { 50 100 }
+		add_dread = 10
+		add_tyranny = 10
+		
+		if = {
+			limit = {
+				scope:gold_to_remove_tier = 1
+			}
+
+			remove_short_term_gold = { 10 20 }
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 2
+			}
+
+			remove_short_term_gold = { 20 38 }
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 3
+			}
+
+			remove_short_term_gold = { 38 55 }
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 4
+			}
+
+			remove_short_term_gold = { 55 76 }
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 5
+			}
+
+			remove_short_term_gold = { 76 90 }			
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 6
+			}
+
+			remove_short_term_gold = { 90 108 }
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 7
+			}
+
+			remove_short_term_gold = { 108 125 }		
+		}
+		else_if = {
+			limit = {
+				scope:gold_to_remove_tier = 8
+			}
+
+			remove_short_term_gold = { 125 135 }		
+		}
+
+		imprison_character_effect = { 
+			TARGET = scope:councillor
+			IMPRISONER = root
+		}
+	}
+}				
+
+
+##############################################################
+#
+#	COUNCILLOR MAKES RULER LOSE PRESTIGE
+#
+##############################################################
+
+
+
+
+darkages_councillors_negative_opinion.05 = {
+	type = character_event
+	title = darkages_councillors_negative_opinion.05.t
+	desc = darkages_councillors_negative_opinion.05.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	right_portrait = {
+		character = scope:councillor
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		is_ai = no
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_councillors_negative_03 }
+		NOT = { has_character_flag = darkages_councillors_negative_general }
+	
+		any_councillor = {
+			opinion = {
+				target = root
+				value < 0
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+
+			any_councillor = {
+				count = 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}
+		
+		modifier = {
+			add = 2
+
+			any_councillor = {
+				count > 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_councillors_negative_03
+			days = 3650
+		}	
+		
+		add_character_flag = {
+			flag = darkages_councillors_negative_general
+			days = 1825
+		}		
+	
+		random_councillor = {
+			limit = {
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+			
+			save_scope_as = councillor
+			
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.05.opta
+		custom_tooltip = darkages_councillors_negative_opinion.05.tt1
+		
+		stress_impact = {
+			diligent = 15
+			ambitious = 20
+			diplomat = 25
+			gregarious = 30
+			wrathful = 15
+		}
+
+		add_prestige = { -50 -150 }
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_county
+			}
+
+			add_legitimacy = { -25 -50 }
+		}
+		else_if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+			}
+
+			add_legitimacy = { -50 -75 }
+		}
+		else_if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+			}
+
+			add_legitimacy = { -75 -100 }
+		}
+		else_if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+			}
+			
+			add_legitimacy = { -100 -125 }
+					
+		}		
+		
+	
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.05.optb
+		trigger = {
+			OR = {
+				has_trait = gregarious
+				has_trait = diplomat
+				has_trait = diligent
+				diplomacy >= 12
+			}
+		}
+		skill = diplomacy
+		custom_tooltip = darkages_councillors_negative_opinion.05.tt2
+		
+		stress_impact = {
+			lazy = 25
+			impatient = 20
+			wrathful = 20
+			stubborn = 20
+			shy = 15
+		}	
+
+		random_list = {
+			50 = {
+				modifier = {
+					add = 40
+					diplomacy >= 15
+				}
+				modifier = {
+					add = 45
+					diplomacy >= 18
+				}				
+				modifier = {
+					add = 50
+					diplomacy >= 21
+				}				
+				modifier = {
+					add = 40
+					has_trait = patient
+				}
+				modifier = {
+					add = 40
+					has_trait = calm
+				}	
+				modifier = {
+					add = 40
+					has_education_diplomacy_trigger = yes
+				}				
+
+				custom_tooltip = darkages_councillors_negative_opinion.05.tt4
+				
+			}
+			50 = {
+				modifier = {
+					add = 40
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 40
+					has_trait = impatient
+				}
+				modifier = {
+					add = 40
+					has_trait = shy
+				}				
+
+				add_prestige = -250
+				
+				if = {
+					limit = {
+						highest_held_title_tier = tier_county
+					}
+
+					add_legitimacy = { -75 -100 }
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier = tier_duchy
+					}
+
+					add_legitimacy = { -100 -130 }
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier = tier_kingdom
+					}
+
+					add_legitimacy = { -130 -150 }
+				}
+				else_if = {
+					limit = {
+						highest_held_title_tier >= tier_empire
+					}
+
+					add_legitimacy = { -150 -200 }
+				}
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_councillors_negative_opinion.05.optc
+		trigger = {
+			OR = {
+				has_trait = vengeful
+				has_trait = arbitrary
+				has_trait = callous
+				has_trait = deceitful
+				has_trait = paranoid
+			}
+		}		
+		custom_tooltip = darkages_councillors_negative_opinion.05.tt3
+		
+
+		stress_impact = {
+			just = 35
+			honest = 30
+			trusting = 25
+			compassionate = 35
+			forgiving = 30
+		}
+
+		add_dread = 20		
+		
+		add_prestige = { -25 -75 }
+
+		imprison_character_effect = { 
+			TARGET = scope:councillor
+			IMPRISONER = root
+		}
+		
+
+	}		
+}				
+
+
+
+##############################################################
+#
+#	COUNCILLOR MAKES RULER LOSE PIETY
+#
+##############################################################
+
+
+
+
+darkages_councillors_negative_opinion.06 = {
+	type = character_event
+	title = darkages_councillors_negative_opinion.06.t
+	desc = darkages_councillors_negative_opinion.06.desc
+	
+	theme = faith
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	right_portrait = {
+		character = scope:councillor
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		is_ai = no
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_councillors_negative_04 }	
+		NOT = { has_character_flag = darkages_councillors_negative_general }
+	
+		any_councillor = {
+			opinion = {
+				target = root
+				value < 0
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+
+			any_councillor = {
+				count = 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}
+		
+		modifier = {
+			add = 2
+
+			any_councillor = {
+				count > 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_character_flag = {
+			flag = darkages_councillors_negative_04
+			days = 3650
+		}
+
+		add_character_flag = {
+			flag = darkages_councillors_negative_general
+			days = 1825
+		}		
+	
+		random_councillor = {
+			limit = {
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+			save_scope_as = councillor
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.06.opta
+		custom_tooltip = darkages_councillors_negative_opinion.06.tt1
+		
+		stress_impact = {
+			diligent = 20
+			ambitious = 25
+			theologian = 30
+			zealous = 40
+			wrathful = 20
+		}
+		
+		add_piety = { -125 -175	}
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.06.optb
+		trigger = {
+			OR = {
+				has_trait = zealous
+				has_trait = theologian
+				has_trait = diligent
+				learning >= 12
+			}
+		}
+		custom_tooltip = darkages_councillors_negative_opinion.06.tt2
+		
+		stress_impact = {
+			content = 20
+			lazy = 25
+			humble = 15
+			cynical = 15
+		}	
+
+		random_list = {
+			50 = {
+				modifier = {
+					add = 40
+					learning >= 15
+				}
+				modifier = {
+					add = 45
+					learning >= 18
+				}				
+				modifier = {
+					add = 50
+					learning >= 21
+				}				
+				modifier = {
+					add = 40
+					has_trait = patient
+				}
+				modifier = {
+					add = 40
+					has_trait = calm
+				}
+				modifier = {
+					add = 40
+					has_trait = zealous
+				}				
+				modifier = {
+					add = 40
+					has_education_learning_trigger = yes
+				}				
+
+				custom_tooltip = darkages_councillors_negative_opinion.06.tt4
+			}
+			50 = {
+				modifier = {
+					add = 40
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 40
+					has_trait = impatient
+				}
+				modifier = {
+					add = 40
+					has_trait = cynical
+				}
+				
+				add_piety_level = -1
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_councillors_negative_opinion.06.optc
+		trigger = {
+			OR = {
+				has_trait = vengeful
+				has_trait = arbitrary
+				has_trait = callous
+				has_trait = deceitful
+				has_trait = paranoid
+				dread >= 20
+			}
+		}
+		reason = dread 		#this is the closest approximation
+		custom_tooltip = darkages_councillors_negative_opinion.06.tt3
+		
+		stress_impact = {
+			just = 50
+			honest = 40
+			trusting = 25
+			compassionate = 45
+			forgiving = 30
+		}
+
+		add_dread = 20
+		add_piety = { -25 -125 }
+		
+		imprison_character_effect = { 
+			TARGET = scope:councillor
+			IMPRISONER = root
+		}
+	}
+}	
+
+
+
+##############################################################
+#
+#	COUNCILLOR MAKES RULER LOSE RENOWN
+#
+##############################################################
+
+
+
+
+darkages_councillors_negative_opinion.07 = {
+	type = character_event
+	title = darkages_councillors_negative_opinion.07.t
+	desc = darkages_councillors_negative_opinion.07.desc
+	
+	theme = dynasty
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	right_portrait = {
+		character = scope:councillor
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		is_ai = no
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_councillors_negative_05 }	
+		NOT = { has_character_flag = darkages_councillors_negative_general }		
+	
+		any_councillor = {
+			opinion = {
+				target = root
+				value < 0
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+
+			any_councillor = {
+				count = 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}
+		
+		modifier = {
+			add = 2
+
+			any_councillor = {
+				count > 2
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_councillors_negative_05
+			days = 3650
+		}
+
+		add_character_flag = {
+			flag = darkages_councillors_negative_general
+			days = 1825
+		}		
+	
+		random_councillor = {
+			limit = {
+				opinion = {
+					target = root
+					value < 0
+				}
+			}
+			
+			save_scope_as = councillor
+		}
+		#Why is there no pattern that mathes those 2? Why isnt the lower amount like, idk, 70% of the higher one?
+		#That would make my life a lot easier.
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_remove
+					value = -38
+				}
+				save_scope_value_as = {
+					name = renown_to_remove_light
+					value = -21
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_remove
+					value = -47
+				}
+				save_scope_value_as = {
+					name = renown_to_remove_light
+					value = -26
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_remove
+					value = -60
+				}
+				save_scope_value_as = {
+					name = renown_to_remove_light
+					value = -33
+				}
+			}
+			2 = {	
+				save_scope_value_as = {
+					name = renown_to_remove
+					value = -71
+				}
+				save_scope_value_as = {
+					name = renown_to_remove_light
+					value = -39
+				}
+			}
+			2 = {	
+				save_scope_value_as = {
+					name = renown_to_remove
+					value = -83
+				}
+				save_scope_value_as = {
+					name = renown_to_remove_light
+					value = -46
+				}
+			}
+			1 = {		
+				save_scope_value_as = {
+					name = renown_to_remove
+					value = -92
+				}
+				save_scope_value_as = {
+					name = renown_to_remove_light
+					value = -52
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_remove
+					value = -106
+				}
+				save_scope_value_as = {
+					name = renown_to_remove_light
+					value = -59
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_remove
+					value = -119
+				}
+				save_scope_value_as = {
+					name = renown_to_remove_light
+					value = -65
+				}
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.07.opta
+		custom_tooltip = darkages_councillors_negative_opinion.07.tt1
+		
+		stress_impact = {
+			diligent = 20
+			ambitious = 25
+			august = 30
+			arrogant = 40
+			wrathful = 20
+		}
+
+		dynasty = { add_dynasty_prestige = scope:renown_to_remove }
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.07.optb
+		trigger = {
+			OR = {
+				has_trait = arrogant
+				has_trait = august
+				has_trait = diligent
+				diplomacy >= 12
+			}
+		}
+		custom_tooltip = darkages_councillors_negative_opinion.07.tt2
+		
+		stress_impact = {
+			humble = 20
+			lazy = 30
+			arrogant = 40
+			wrathful = 20
+		}	
+
+		random_list = {
+			50 = {
+				modifier = {
+					add = 40
+					diplomacy >= 15
+				}
+				modifier = {
+					add = 45
+					diplomacy >= 18
+				}				
+				modifier = {
+					add = 50
+					diplomacy >= 21
+				}				
+				modifier = {
+					add = 40
+					has_trait = patient
+				}
+				modifier = {
+					add = 40
+					has_trait = calm
+				}
+				modifier = {
+					add = 40
+					has_trait = humble
+				}				
+				modifier = {
+					add = 40
+					has_education_diplomacy_trigger = yes
+				}				
+
+				custom_tooltip = darkages_councillors_negative_opinion.07.tt4
+				
+			}
+			50 = {
+				modifier = {
+					add = 40
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 40
+					has_trait = impatient
+				}
+				modifier = {
+					add = 40
+					has_trait = arrogant
+				}
+				
+				dynasty = { add_dynasty_prestige = -125 }
+				
+			}
+		}
+
+		
+	}	
+	
+	option = {
+		name = darkages_councillors_negative_opinion.07.optc
+		trigger = {
+			OR = {
+				has_trait = vengeful
+				has_trait = arbitrary
+				has_trait = callous
+				has_trait = deceitful
+				has_trait = paranoid
+			}
+		}		
+		custom_tooltip = darkages_councillors_negative_opinion.07.tt3
+		
+
+		stress_impact = {
+			just = 50
+			honest = 40
+			trusting = 25
+			compassionate = 45
+			forgiving = 30
+		}
+
+		add_dread = 20		
+		
+		dynasty = { add_dynasty_prestige = scope:renown_to_remove_light }
+		
+		imprison_character_effect = { 
+			TARGET = scope:councillor
+			IMPRISONER = root
+		}
+		
+		scope:councillor = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_enraged			
+			}
+		}
+	}
+}
+
+
+###########################################################
+#
+#	SPYMASTER WARNS ABOUT NEGATIVE OPINION OF COUNCILLORS
+#
+###########################################################
+
+darkages_councillors_negative_opinion.08 = {
+	type = character_event
+	title = darkages_councillors_negative_opinion.08.t
+	desc = darkages_councillors_negative_opinion.08.desc
+	
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}	
+
+	
+	trigger = {
+		
+		is_ai = no
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes	
+
+		NOT = { has_character_flag = darkages_spymaster_warning_councillor_opinion }		
+		
+		exists = cp:councillor_spymaster
+		
+		cp:councillor_spymaster = {
+			opinion = {
+				target = root
+				value >= 0			
+			}
+		}
+		
+		any_councillor = {
+			opinion = {
+				target = root
+				value < 0			
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			cp:councillor_spymaster = {
+				intrigue >= 12
+			}
+		}
+		
+		modifier = {
+			add = 3
+			cp:councillor_spymaster = {
+				intrigue >= 15
+			}
+		}
+		modifier = {
+			add = 5
+			cp:councillor_spymaster = {
+				intrigue >= 18
+			}
+		}		
+		modifier = {
+			add = 7
+			cp:councillor_spymaster = {
+				intrigue >= 21
+			}
+		}
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_councillors_negative_opinion.08.opta
+
+
+	
+	}
+	
+	after = {
+
+		add_character_flag = {
+			flag = darkages_spymaster_warning_councillor_opinion
+			days = 1825
+		}
+
+	}
+	
+}

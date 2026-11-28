@@ -1,0 +1,585 @@
+﻿namespace = darkages_train_combat
+
+darkages_train_combat.01 = {
+	type = character_event
+	title = darkages_train_combat.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = da_blademaster_15				
+				}
+				desc = darkages_train_combat.01.desc1
+			}
+			
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = da_blademaster_20				
+				}
+				desc = darkages_train_combat.01.desc2
+			}			
+			
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = da_blademaster_25				
+				}
+				desc = darkages_train_combat.01.desc3
+			}
+
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = da_blademaster_30			
+				}
+				desc = darkages_train_combat.01.desc4
+			}
+		}
+	}
+	
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+			
+				NOR = {
+					has_character_flag = da_blademaster_30
+					has_character_flag = da_blademaster_25
+					has_character_flag = da_blademaster_20
+					has_character_flag = da_blademaster_15
+				}
+			
+			}
+			
+			random_list = {
+			
+				4 = {
+					add_character_flag = da_blademaster_15
+				}
+
+				3 = {
+					add_character_flag = da_blademaster_20
+				}
+
+				2 = {
+					add_character_flag = da_blademaster_25
+				}
+
+				1 = {
+					add_character_flag = da_blademaster_30
+				}				
+			
+			}
+		
+		}
+		
+		random_list = {
+		
+			10 = {
+				modifier = {
+					has_education_learning_trigger = yes
+					add = 3
+				}			
+				modifier = {
+					has_trait = dull
+					add = 5
+				}
+				modifier = {
+					has_trait = physique_bad_1
+					add = 3
+				}
+				modifier = {
+					has_trait = physique_bad_2
+					add = 5
+				}
+				modifier = {
+					has_trait = physique_bad_3
+					add = 7
+				}				
+				add_prowess_skill = 1
+			}
+			
+			10 = {
+				modifier = {
+					has_education_martial_trigger = yes
+					add = 2
+				}
+				modifier = {
+					has_trait = physique_good_1
+					add = 2
+				}	
+				modifier = {
+					has_trait = physique_good_2
+					add = 2
+				}
+				modifier = {
+					has_trait = physique_good_3
+					add = 2
+				}
+				modifier = {
+					has_trait = athletic
+					add = 4
+				}				
+				
+				add_prowess_skill = 2
+			}
+			
+			8 = {
+				modifier = {
+					has_education_martial_trigger = yes
+					add = 2
+				}
+				modifier = {
+					has_trait = physique_good_1
+					add = 2
+				}	
+				modifier = {
+					has_trait = physique_good_2
+					add = 3
+				}
+				modifier = {
+					has_trait = physique_good_3
+					add = 4
+				}
+				modifier = {
+					has_trait = athletic
+					add = 6
+				}				
+				
+				add_prowess_skill = 4
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_train_combat.01.opta
+		trigger= {
+			prowess < 15
+			has_character_flag = da_blademaster_15
+			age < 40
+			is_imprisoned = no
+			is_incapable = no			
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				is_at_war = yes
+				add = -10
+			}
+			modifier = {
+				gold < 200
+				add = -10
+			}
+			modifier = {
+				gold < 125
+				factor = 0
+			}
+		
+		}		
+		custom_tooltip = darkages_train_combat.01.tt
+		
+		remove_short_term_gold = { 65 85 }
+
+		if = {
+			limit = {
+				has_trait = lifestyle_blademaster
+			}
+			
+			random = {
+				chance = 25
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 10
+				}
+			}			
+		
+		}
+		
+		if = {
+			limit = {
+				prowess >= 12
+				NOT = { has_trait = lifestyle_blademaster }
+			}
+			
+			random = {
+				chance = 25
+				add_trait = lifestyle_blademaster
+			}			
+		
+		}
+		
+		trigger_event = {
+			id = darkages_train_combat.01
+			days = { 700 760 }
+		}		
+
+		hidden_effect = {
+		
+			random = {
+				chance = 15
+				
+				modifier = {
+					factor = 0
+					has_trait = wounded
+				}
+				
+				trigger_event = {
+					id = darkages_train_combat.03
+					days = { 10 60 }
+				}				
+				
+			}
+		
+		}
+
+	
+	}
+	
+	option = {
+		name = darkages_train_combat.01.opta
+		trigger= {
+			prowess < 20
+			has_character_flag = da_blademaster_20
+			age < 40
+			is_imprisoned = no
+			is_incapable = no
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				is_at_war = yes
+				add = -10
+			}
+			modifier = {
+				gold < 200
+				add = -10
+			}
+			modifier = {
+				gold < 125
+				factor = 0
+			}			
+		}		
+		custom_tooltip = darkages_train_combat.01.tt
+		
+		remove_short_term_gold = { 65 85 }
+
+		if = {
+			limit = {
+				has_trait = lifestyle_blademaster
+			}
+			
+			random = {
+				chance = 35
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 15
+				}
+			}			
+		
+		}
+		
+		if = {
+			limit = {
+				prowess >= 12
+				NOT = { has_trait = lifestyle_blademaster }
+			}
+			
+			random = {
+				chance = 35
+				add_trait = lifestyle_blademaster
+			}			
+		
+		}
+		
+		trigger_event = {
+			id = darkages_train_combat.01
+			days = { 700 760 }
+		}
+
+		hidden_effect = {
+		
+			random = {
+				chance = 15
+				
+				modifier = {
+					factor = 0
+					has_trait = wounded
+				}
+				
+				trigger_event = {
+					id = darkages_train_combat.03
+					days = { 10 60 }
+				}				
+				
+			}		
+		
+		}		
+
+	
+	}
+	
+	option = {
+		name = darkages_train_combat.01.opta
+		trigger= {
+			prowess < 25
+			has_character_flag = da_blademaster_25
+			age < 40
+			is_imprisoned = no
+			is_incapable = no
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				is_at_war = yes
+				add = -10
+			}
+			modifier = {
+				gold < 200
+				add = -10
+			}
+			modifier = {
+				gold < 125
+				factor = 0
+			}			
+		}		
+		custom_tooltip = darkages_train_combat.01.tt
+		
+		remove_short_term_gold = { 65 85 }
+
+		if = {
+			limit = {
+				has_trait = lifestyle_blademaster
+			}
+			
+			random = {
+				chance = 45
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 20
+				}
+			}			
+		
+		}
+		
+		if = {
+			limit = {
+				prowess >= 12
+				NOT = { has_trait = lifestyle_blademaster }
+			}
+			
+			random = {
+				chance = 45
+				add_trait = lifestyle_blademaster
+			}			
+		
+		}
+		
+		trigger_event = {
+			id = darkages_train_combat.01
+			days = { 700 760 }
+		}
+
+		hidden_effect = {
+		
+			random = {
+				chance = 15
+				
+				modifier = {
+					factor = 0
+					has_trait = wounded
+				}
+				
+				trigger_event = {
+					id = darkages_train_combat.03
+					days = { 10 60 }
+				}				
+				
+			}		
+		
+		}		
+
+	
+	}	
+	
+	option = {
+		name = darkages_train_combat.01.opta
+		trigger= {
+			prowess < 30
+			has_character_flag = da_blademaster_30
+			age < 40
+			is_imprisoned = no
+			is_incapable = no
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				is_at_war = yes
+				add = -10
+			}
+			modifier = {
+				gold < 200
+				add = -10
+			}
+			modifier = {
+				gold < 125
+				factor = 0
+			}			
+		}		
+		custom_tooltip = darkages_train_combat.01.tt
+		
+		remove_short_term_gold = { 65 85 }
+
+		if = {
+			limit = {
+				has_trait = lifestyle_blademaster
+			}
+			
+			random = {
+				chance = 55
+				add_trait_xp = {
+					trait = lifestyle_blademaster
+					value = 25
+				}
+			}			
+		
+		}
+		
+		if = {
+			limit = {
+				prowess >= 12
+				NOT = { has_trait = lifestyle_blademaster }
+			}
+			
+			random = {
+				chance = 55
+				add_trait = lifestyle_blademaster
+			}			
+		
+		}
+		
+		trigger_event = {
+			id = darkages_train_combat.01
+			days = { 700 760 }
+		}	
+		
+		hidden_effect = {
+		
+			random = {
+				chance = 15
+				
+				modifier = {
+					factor = 0
+					has_trait = wounded
+				}
+				
+				trigger_event = {
+					id = darkages_train_combat.03
+					days = { 10 60 }
+				}				
+				
+			}		
+		
+
+		}
+
+	
+	}	
+	
+	option = {
+		name = darkages_train_combat.01.optb
+		ai_chance = {
+			base = 10
+		}
+		custom_tooltip = darkages_train_combat.01.tt2	
+		
+		remove_character_flag = da_blademaster_15
+		remove_character_flag = da_blademaster_20
+		remove_character_flag = da_blademaster_25
+		remove_character_flag = da_blademaster_30
+	}
+
+}
+
+######################################
+#
+# .02 NOT USED ANYMORE. EFFECT IN .01 AND darkages_train_combat_decision
+#
+######################################
+
+######################################
+#
+# CHARACTER IS WOUNDED
+#
+######################################
+
+darkages_train_combat.03 = {
+	type = character_event
+	title = darkages_train_combat.03.t
+	desc = darkages_train_combat.03.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	
+	trigger = {
+	
+		NOR = {
+			has_trait = wounded_1
+			has_trait = wounded_2
+			has_trait = wounded_3
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_train_combat.03.opta
+	
+		random_list = {
+		
+			4 = {
+				add_trait = wounded_1
+			}
+			1 = {
+				add_trait = wounded_2
+			}
+		}
+	
+	}
+	
+	
+}

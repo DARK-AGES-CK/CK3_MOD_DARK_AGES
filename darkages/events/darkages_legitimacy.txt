@@ -1,0 +1,4759 @@
+﻿namespace = darkages_legitimacy
+
+###############################################
+#
+# LEGITIMACY GROWS ALONG THE TIME DEPENDING ON PERSONALITY TRAITS
+#
+###############################################
+
+darkages_legitimacy.01 = = {
+	type = character_event
+	title = darkages_legitimacy.01.t
+	desc = darkages_legitimacy.01.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+		#In on_action darkages_legitimacy_increase_player
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_legitimacy_yearly_increase
+			days = 365			
+		}
+		
+		######################
+
+
+		
+		if = {
+			limit = {
+				has_trait = lustful
+			}
+			add_legitimacy = { -4 -8 }
+		}
+		if = {
+			limit = {
+				has_trait = chaste
+			}
+			add_legitimacy = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = gluttonous
+			}
+			add_legitimacy = { -4 -8 }
+		}
+		if = {
+			limit = {
+				has_trait = temperate
+			}
+			add_legitimacy = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = greedy
+			}
+			add_legitimacy = { -4 4 }
+		}
+		if = {
+			limit = {
+				has_trait = generous
+			}
+			add_legitimacy = { -4 4 }
+		}
+		if = {
+			limit = {
+				has_trait = lazy
+			}
+			add_legitimacy = { -4 -8 }
+		}	
+		if = {
+			limit = {
+				has_trait = diligent
+			}
+			add_legitimacy = { 4 8 }
+		}	
+		if = {
+			limit = {
+				has_trait = wrathful
+			}
+			add_legitimacy = { -4 -8 }
+		}	
+		if = {
+			limit = {
+				has_trait = calm
+			}
+			add_legitimacy = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = patient
+			}
+			add_legitimacy = { -4 4 }
+		}		
+		if = {
+			limit = {
+				has_trait = impatient
+			}
+			add_legitimacy = { -4 4 }
+		}
+		if = {
+			limit = {
+				has_trait = arrogant
+			}
+			add_legitimacy = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = humble
+			}
+			add_legitimacy = { -4 -8 }
+		}
+		if = {
+			limit = {
+				has_trait = deceitful
+			}
+			add_legitimacy = { -4 -8 }
+		}
+		if = {
+			limit = {
+				has_trait = honest
+			}
+			add_legitimacy = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = craven
+			}
+			add_legitimacy = { -4 -8 }
+		}				
+		if = {
+			limit = {
+				has_trait = brave
+			}
+			add_legitimacy = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = shy
+			}
+			add_legitimacy = { -4 4 }
+		}				
+		if = {
+			limit = {
+				has_trait = gregarious
+			}
+			add_legitimacy = { -4 4 }
+		}
+		if = {
+			limit = {
+				has_trait = ambitious
+			}
+			add_legitimacy = { -4 4 }
+		}				
+		if = {
+			limit = {
+				has_trait = content
+			}
+			add_legitimacy = { -4 4 }
+		}				
+		if = {
+			limit = {
+				has_trait = arbitrary
+			}
+			add_legitimacy = { -4 -8 }
+		}
+		if = {
+			limit = {
+				has_trait = just
+			}
+			add_legitimacy = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = cynical
+			}
+			add_legitimacy = { -4 -8 }
+		}				
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			add_legitimacy = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = paranoid
+			}
+			add_legitimacy = { -4 -8 }
+		}				
+		if = {
+			limit = {
+				has_trait = trusting
+			}
+			add_legitimacy = { 4 8 }
+		}				
+		if = {
+			limit = {
+				has_trait = compassionate
+			}
+			add_legitimacy = { -4 4 }
+		}
+		if = {
+			limit = {
+				has_trait = callous
+			}
+			add_legitimacy = { -4 4 }
+		}
+		if = {
+			limit = {
+				has_trait = sadistic
+			}
+			add_legitimacy = { -4 4 }
+		}
+		if = {
+			limit = {
+				has_trait = stubborn
+			}
+			add_legitimacy = { -4 4 }
+		}
+		if = {
+			limit = {
+				has_trait = fickle
+			}
+			add_legitimacy = { -4 4 }
+		}
+		if = {
+			limit = {
+				has_trait = vengeful
+			}
+			add_legitimacy = { -4 -8 }
+		}				
+		if = {
+			limit = {
+				has_trait = forgiving
+			}
+			add_legitimacy = { 4 8 }
+		}
+		if = {
+			limit = {
+				has_trait = eccentric
+			}
+			add_legitimacy = { -4 4 }
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.01.opta
+		
+		
+		
+
+	}	
+	
+}
+
+
+###################################################
+#
+# LEGITIMACY MEDLEY 1 (BUILD COURTS across the realm)
+#
+###################################################
+
+darkages_legitimacy.02 = {
+	type = character_event
+	title = darkages_legitimacy.02.t
+	desc = darkages_legitimacy.02.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_legitimacy_01 }		
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_legitimacy_01
+			days = 3650
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.02.opta
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 25
+				has_trait = generous
+			}
+			modifier = {
+				add = 50
+				has_trait = just
+			}
+			modifier = {
+				add = 25
+				has_trait = honest
+			}
+			modifier = {
+				add = 25
+				has_trait = diligent
+			}			
+		}		
+		custom_tooltip = darkages_legitimacy.02.tt3
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 5 40 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 15 80 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 25 120 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 35 200 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 50 300 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 75 500 }
+			}
+		}
+
+		####################################
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { 10 35 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { 20 60 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { 50 120 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { 100 200 }
+					
+		}		
+
+
+		every_held_county = {
+			change_county_control = 15
+		}
+		
+		hidden_effect = {
+			every_vassal = {
+				every_held_county = {
+					change_county_control = 15
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_impressed
+				}				
+				
+			}
+		}
+
+	}	
+	
+	option = {
+		name = darkages_legitimacy.02.optb
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 50
+				has_trait = greedy
+			}
+			modifier = {
+				add = 25
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 25
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 25
+				has_trait = lazy
+			}			
+		}
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { -25 -50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { -50 -75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { -75 -100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { -100 -125 }
+					
+		}
+		
+		hidden_effect = {
+			every_vassal = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_unimpressed
+				}				
+				
+			}		
+		}
+		
+	}
+
+	option = {
+		name = darkages_legitimacy.02.optc
+		trigger = {
+			dread >= 25
+		}
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 25
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 50
+				has_trait = callous
+			}
+			modifier = {
+				add = 25
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 25
+				has_trait = impatient
+			}			
+		}		
+		custom_tooltip = darkages_legitimacy.02.tt1
+		
+		add_dread = { 10 25 }
+		
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = brave
+					has_trait = just
+					has_trait = honest
+					has_trait = compassionate
+					has_trait = disloyal
+				}
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}			
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_legitimacy.02.optd
+		trigger = {
+			OR = {
+				has_trait = diplomat
+				has_trait = schemer
+				has_trait = deceitful
+				has_trait = gregarious
+				has_trait = darkages_experienced_politician
+			}
+		}
+		ai_chance = {
+			base = 0
+			
+			modifier = {
+				add = 25
+				has_trait = diplomat
+			}
+			modifier = {
+				add = 25
+				has_trait = schemer
+			}
+			modifier = {
+				add = 25
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 25
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 25
+				has_trait = darkages_experienced_politician
+			}			
+			
+		}		
+		custom_tooltip = darkages_legitimacy.02.tt2
+		
+		
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = shrewd
+					has_trait = schemer
+					has_trait = cynical
+					has_trait = deceitful
+					has_trait = disloyal
+					has_trait = darkages_experienced_politician
+				}
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}			
+			
+		}
+	
+	}	
+	
+}
+
+
+###################################################
+#
+# LEGITIMACY MEDLEY 2 (Disavows spouse behaviour)
+#
+###################################################
+
+
+
+darkages_legitimacy.03 = {
+	type = character_event
+	title = darkages_legitimacy.03.t
+	desc = darkages_legitimacy.03.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:darkages_spouse_023
+		animation = anger
+	}	
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_legitimacy_02 }
+
+		is_married = yes
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		primary_spouse = {
+			save_scope_as = darkages_spouse_023
+		}
+		
+		add_character_flag = {
+			flag = darkages_legitimacy_02
+			days = 3650
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.03.opta #IGNORES THE ISSUE
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 50
+				has_trait = humble
+			}
+			modifier = {
+				add = 33
+				has_trait = content
+			}
+			modifier = {
+				add = 33
+				has_trait = patient
+			}
+			modifier = {
+				add = 33
+				has_trait = calm
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = arrogant
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = ambitious
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = diligent
+			}			
+		}		
+		custom_tooltip = darkages_legitimacy.03.tt1
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { -25 -50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { -50 -75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { -75 -100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { -100 -125 }
+					
+		}
+
+		stress_impact = {
+			ambitious = 15
+			diligent = 15
+			arrogant = 15
+			impatient = 10
+			stubborn = 15
+			wrathful = 10
+		}
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					NOT = { has_trait = loyal }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_enraged
+				}
+				
+			}
+			
+			scope:darkages_spouse_023 = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_happy
+				}			
+			}			
+			
+		}
+
+	}	
+	
+	option = {
+		name = darkages_legitimacy.03.optb	#Disavows spouse
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 50
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 33
+				has_trait = diligent
+			}
+			modifier = {
+				add = 33
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 33
+				has_trait = wrathful
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = humble
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = content
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = lazy
+			}			
+		}
+		
+		custom_tooltip = darkages_legitimacy.03.tt2
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { 25 50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { 50 75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { 75 100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { 100 125 }
+					
+		}
+
+		stress_impact = {
+			content = 15
+			lazy = 15
+			humble = 15
+			patient = 10
+			fickle = 15
+			calm = 10
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_spouse_angry
+			years = 3
+		}
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					NOT = { has_trait = disloyal }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_approval
+				}
+				
+			}
+			
+			scope:darkages_spouse_023 = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_enraged
+				}			
+			}			
+			
+		}		
+		
+
+	}
+
+	option = {
+		name = darkages_legitimacy.03.optc	#Instill fear in everyone
+		trigger = {
+			dread >= 25
+		}
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 50
+				has_trait = callous
+			}
+			modifier = {
+				add = 33
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 33
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 33
+				has_trait = wrathful
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = compassionate
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = just
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = temperate
+			}			
+		}
+		custom_tooltip = darkages_legitimacy.03.tt3
+		
+		
+		add_dread = { 10 30 }
+		
+		stress_impact = {
+			compassionate = 30
+			just = 20
+			temperate = 15
+		}		
+		
+		hidden_effect = {
+			every_vassal = {
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_wary
+				}
+				
+			}
+			
+			scope:darkages_spouse_023 = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_wary
+				}			
+			}
+		}		
+	
+	}
+	
+}
+
+
+
+#######################################
+#
+#	Player must deliver a Speech that will give or take Legitimacy
+#
+#######################################
+
+
+darkages_legitimacy.04 = {
+	type = character_event
+	title = darkages_legitimacy.04.t
+	desc = darkages_legitimacy.04.desc
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}	
+
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_legitimacy_03 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_legitimacy_03
+			days = 3650
+		}
+	
+		random_list = {
+			1 = { add_character_flag = darkages_00_d }
+			1 = { add_character_flag = darkages_00_m }
+			1 = { add_character_flag = darkages_00_s }
+			1 = { add_character_flag = darkages_00_i }
+			1 = { add_character_flag = darkages_00_l }
+		}
+
+		random_list = {
+			1 = { 
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_00_d
+				}
+				add_character_flag = darkages_00_d 
+			}
+			1 = { 
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_00_m
+				}			
+				add_character_flag = darkages_00_m 
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_00_s
+				}			
+				add_character_flag = darkages_00_s 
+			}
+			1 = { 
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_00_i
+				}			
+				add_character_flag = darkages_00_i 
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_00_l
+				}			
+				add_character_flag = darkages_00_l 
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.04.opta	#Diplomacy
+		trigger = {
+			has_character_flag = darkages_00_d
+		}
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				add = 15
+				diplomacy >= 12
+			}
+			modifier = {
+				add = 15
+				diplomacy >= 15
+			}
+			modifier = {
+				add = 15
+				diplomacy >= 18
+			}
+			modifier = {
+				add = 15
+				diplomacy >= 21
+			}
+
+			modifier = {
+				factor = 0.66
+				diplomacy < 8
+			}
+			modifier = {
+				factor = 0.66
+				diplomacy < 6
+			}
+			modifier = {
+				factor = 0.66
+				diplomacy < 4
+			}
+			modifier = {
+				factor = 0.66
+				diplomacy < 2
+			}
+			
+			modifier = {
+				factor = 0.2
+				has_trait = eccentric
+			}
+
+		}		
+		custom_tooltip = darkages_legitimacy.04.tt1
+		
+		hidden_effect = {
+		
+			random_list = {
+				400 = {	#SUCCESS
+					modifier = {
+						add = 300
+						diplomacy >= 12
+					}
+					modifier = {
+						add = 300
+						diplomacy >= 15
+					}				
+					modifier = {
+						add = 300
+						diplomacy >= 18
+					}				
+					modifier = {
+						add = 300
+						diplomacy >= 21
+					}				
+					modifier = {
+						add = 500
+						has_trait = lifestyle_poet
+					}
+					modifier = {
+						add = 500
+						has_trait = darkages_experienced_politician
+					}
+					modifier = {
+						add = 500
+						has_trait = gregarious
+					}
+
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast1
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = { 25 50 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = { 50 75 }
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = { 75 100 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = { 100 125 }
+								
+					}
+					
+					add_prestige = 100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}				
+					}
+
+
+					
+				}
+				600 = {	#FAILURE
+					modifier = {
+						add = 300
+						diplomacy < 8
+					}
+					modifier = {
+						add = 300
+						diplomacy < 6
+					}				
+					modifier = {
+						add = 300
+						diplomacy < 4
+					}				
+					modifier = {
+						add = 300
+						diplomacy < 2
+					}
+					modifier = {
+						add = 50
+						has_education_diplomacy_trigger = no
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast2
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = -50
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = -75
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = -100
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = -125
+								
+					}
+
+					add_prestige = -100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}				
+					}				
+					
+				}
+			}
+			
+		}
+
+	}
+	
+
+	option = {
+		name = darkages_legitimacy.04.optb	#Martial
+		trigger = {
+			has_character_flag = darkages_00_m
+		}
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				add = 15
+				martial >= 12
+			}
+			modifier = {
+				add = 15
+				martial >= 15
+			}
+			modifier = {
+				add = 15
+				martial >= 18
+			}
+			modifier = {
+				add = 15
+				martial >= 21
+			}
+
+			modifier = {
+				factor = 0.66
+				martial < 8
+			}
+			modifier = {
+				factor = 0.66
+				martial < 6
+			}
+			modifier = {
+				factor = 0.66
+				martial < 4
+			}
+			modifier = {
+				factor = 0.66
+				martial < 2
+			}
+			
+			modifier = {
+				factor = 0.2
+				has_trait = eccentric
+			}
+
+		}				
+		custom_tooltip = darkages_legitimacy.04.tt2
+		
+		hidden_effect = {
+		
+			random_list = {		
+				400 = {	#SUCCESS
+					modifier = {
+						add = 300
+						martial >= 12
+					}
+					modifier = {
+						add = 300
+						martial >= 15
+					}				
+					modifier = {
+						add = 300
+						martial >= 18
+					}				
+					modifier = {
+						add = 300
+						martial >= 21
+					}				
+					modifier = {
+						add = 500
+						has_trait = lifestyle_poet
+					}
+					modifier = {
+						add = 500
+						has_trait = darkages_experienced_politician
+					}
+					modifier = {
+						add = 500
+						has_trait = arrogant
+					}
+
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast1
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = { 25 50 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = { 50 75 }
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = { 75 100 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = { 100 125 }
+								
+					}
+					
+					add_prestige = 100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}				
+					}
+
+
+					
+				}
+				600 = {	#FAILURE
+					modifier = {
+						add = 300
+						martial < 8
+					}
+					modifier = {
+						add = 300
+						martial < 6
+					}				
+					modifier = {
+						add = 300
+						martial < 4
+					}				
+					modifier = {
+						add = 300
+						martial < 2
+					}
+					modifier = {
+						add = 50
+						has_education_martial_trigger = no
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast2
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = -50
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = -75
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = -100
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = -125
+								
+					}
+
+					add_prestige = -100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}				
+					}				
+					
+				}
+			}
+		}
+
+	}
+
+	option = {
+		name = darkages_legitimacy.04.optc	#Stewardship
+		trigger = {
+			has_character_flag = darkages_00_s
+		}
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				add = 15
+				stewardship >= 12
+			}
+			modifier = {
+				add = 15
+				stewardship >= 15
+			}
+			modifier = {
+				add = 15
+				stewardship >= 18
+			}
+			modifier = {
+				add = 15
+				stewardship >= 21
+			}
+
+			modifier = {
+				factor = 0.66
+				stewardship < 8
+			}
+			modifier = {
+				factor = 0.66
+				stewardship < 6
+			}
+			modifier = {
+				factor = 0.66
+				stewardship < 4
+			}
+			modifier = {
+				factor = 0.66
+				stewardship < 2
+			}
+			
+			modifier = {
+				factor = 0.2
+				has_trait = eccentric
+			}
+
+		}		
+		custom_tooltip = darkages_legitimacy.04.tt3
+		
+		hidden_effect = {
+		
+			random_list = {		
+				400 = {	#SUCCESS
+					modifier = {
+						add = 300
+						stewardship >= 12
+					}
+					modifier = {
+						add = 300
+						stewardship >= 15
+					}				
+					modifier = {
+						add = 300
+						stewardship >= 18
+					}				
+					modifier = {
+						add = 300
+						stewardship >= 21
+					}				
+					modifier = {
+						add = 500
+						has_trait = lifestyle_poet
+					}
+					modifier = {
+						add = 500
+						has_trait = darkages_experienced_politician
+					}
+					modifier = {
+						add = 500
+						has_trait = diligent
+					}
+
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast1
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = { 25 50 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = { 50 75 }
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = { 75 100 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = { 100 125 }
+								
+					}
+					
+					add_prestige = 100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}				
+					}
+
+
+					
+				}
+				600 = {	#FAILURE
+					modifier = {
+						add = 300
+						stewardship < 8
+					}
+					modifier = {
+						add = 300
+						stewardship < 6
+					}				
+					modifier = {
+						add = 300
+						stewardship < 4
+					}				
+					modifier = {
+						add = 300
+						stewardship < 2
+					}
+					modifier = {
+						add = 50
+						has_education_stewardship_trigger = no
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast2
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = -50
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = -75
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = -100
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = -125
+								
+					}
+
+					add_prestige = -100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}				
+					}				
+					
+				}
+			}
+		}
+
+	}
+
+	option = {
+		name = darkages_legitimacy.04.optd	#Intrigue
+		trigger = {
+			has_character_flag = darkages_00_i
+		}
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				add = 15
+				intrigue >= 12
+			}
+			modifier = {
+				add = 15
+				intrigue >= 15
+			}
+			modifier = {
+				add = 15
+				intrigue >= 18
+			}
+			modifier = {
+				add = 15
+				intrigue >= 21
+			}
+
+			modifier = {
+				factor = 0.66
+				intrigue < 8
+			}
+			modifier = {
+				factor = 0.66
+				intrigue < 6
+			}
+			modifier = {
+				factor = 0.66
+				intrigue < 4
+			}
+			modifier = {
+				factor = 0.66
+				intrigue < 2
+			}
+			
+			modifier = {
+				factor = 0.2
+				has_trait = eccentric
+			}
+
+		}		
+		custom_tooltip = darkages_legitimacy.04.tt4
+		
+		hidden_effect = {
+		
+			random_list = {
+				400 = {	#SUCCESS
+					modifier = {
+						add = 300
+						intrigue >= 12
+					}
+					modifier = {
+						add = 300
+						intrigue >= 15
+					}				
+					modifier = {
+						add = 300
+						intrigue >= 18
+					}				
+					modifier = {
+						add = 300
+						intrigue >= 21
+					}				
+					modifier = {
+						add = 500
+						has_trait = lifestyle_poet
+					}
+					modifier = {
+						add = 500
+						has_trait = darkages_experienced_politician
+					}
+					modifier = {
+						add = 500
+						has_trait = deceitful
+					}
+
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast1
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = { 25 50 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = { 50 75 }
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = { 75 100 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = { 100 125 }
+								
+					}
+					
+					add_prestige = 100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}				
+					}
+
+
+					
+				}
+				600 = {	#FAILURE
+					modifier = {
+						add = 300
+						intrigue < 8
+					}
+					modifier = {
+						add = 300
+						intrigue < 6
+					}				
+					modifier = {
+						add = 300
+						intrigue < 4
+					}				
+					modifier = {
+						add = 300
+						intrigue < 2
+					}
+					modifier = {
+						add = 50
+						has_education_intrigue_trigger = no
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast2
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = -50
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = -75
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = -100
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = -125
+								
+					}
+
+					add_prestige = -100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}				
+					}				
+					
+				}
+			}
+		}
+
+	}
+
+	option = {
+		name = darkages_legitimacy.04.opte	#Learning
+		trigger = {
+			has_character_flag = darkages_00_l
+		}
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				add = 15
+				learning >= 12
+			}
+			modifier = {
+				add = 15
+				learning >= 15
+			}
+			modifier = {
+				add = 15
+				learning >= 18
+			}
+			modifier = {
+				add = 15
+				learning >= 21
+			}
+
+			modifier = {
+				factor = 0.66
+				learning < 8
+			}
+			modifier = {
+				factor = 0.66
+				learning < 6
+			}
+			modifier = {
+				factor = 0.66
+				learning < 4
+			}
+			modifier = {
+				factor = 0.66
+				learning < 2
+			}
+			
+			modifier = {
+				factor = 0.2
+				has_trait = eccentric
+			}
+
+		}
+		custom_tooltip = darkages_legitimacy.04.tt5
+		
+		hidden_effect = {
+		
+			random_list = {	
+				400 = {	#SUCCESS
+					modifier = {
+						add = 300
+						learning >= 12
+					}
+					modifier = {
+						add = 300
+						learning >= 15
+					}				
+					modifier = {
+						add = 300
+						learning >= 18
+					}				
+					modifier = {
+						add = 300
+						learning >= 21
+					}				
+					modifier = {
+						add = 500
+						has_trait = lifestyle_poet
+					}
+					modifier = {
+						add = 500
+						has_trait = darkages_experienced_politician
+					}
+					modifier = {
+						add = 500
+						has_trait = zealous
+					}
+
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast1
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = { 25 50 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = { 50 75 }
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = { 75 100 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = { 100 125 }
+								
+					}
+					
+					add_prestige = 100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}				
+					}
+
+
+					
+				}
+				600 = {	#FAILURE
+					modifier = {
+						add = 300
+						learning < 8
+					}
+					modifier = {
+						add = 300
+						learning < 6
+					}				
+					modifier = {
+						add = 300
+						learning < 4
+					}				
+					modifier = {
+						add = 300
+						learning < 2
+					}
+					modifier = {
+						add = 50
+						has_education_learning_trigger = no
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast2
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = -50
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = -75
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = -100
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = -125
+								
+					}
+
+					add_prestige = -100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}				
+					}				
+					
+				}
+			}
+		}
+
+	}
+
+	option = {
+		name = darkages_legitimacy.04.optf	#Improvise something
+		trigger = {
+			has_trait = eccentric
+		}
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 15
+				diplomacy >= 15
+			}
+			modifier = {
+				add = 15
+				martial >= 15
+			}
+			modifier = {
+				add = 15
+				stewardship >= 15
+			}
+			modifier = {
+				add = 15
+				intrigue >= 15
+			}
+			modifier = {
+				add = 15
+				learning >= 15
+			}	
+
+			modifier = {
+				factor = 0.66
+				diplomacy < 8
+			}
+			modifier = {
+				factor = 0.66
+				martial < 8
+			}
+			modifier = {
+				factor = 0.66
+				stewardship < 8
+			}
+			modifier = {
+				factor = 0.66
+				intrigue < 8
+			}
+			modifier = {
+				factor = 0.66
+				learning < 8
+			}			
+			
+		}		
+		custom_tooltip = darkages_legitimacy.04.tt6
+		
+		hidden_effect = {
+		
+			random_list = {		
+				650 = {	#SUCCESS
+					modifier = {
+						add = 150
+						diplomacy >= 15
+					}
+					modifier = {
+						add = 150
+						martial >= 15
+					}				
+					modifier = {
+						add = 150
+						stewardship >= 15
+					}				
+					modifier = {
+						add = 150
+						intrigue >= 15
+					}
+					modifier = {
+						add = 150
+						learning >= 15
+					}				
+					modifier = {
+						add = 650
+						has_trait = lifestyle_poet
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast1
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = { 25 50 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = { 50 75 }
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = { 75 100 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = { 100 125 }
+								
+					}
+					
+					add_prestige = 100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_impressed						
+						}				
+					}
+
+
+					
+				}
+				350 = {	#FAILURE
+					modifier = {
+						add = 150
+						diplomacy < 8
+					}
+					modifier = {
+						add = 150
+						martial < 8
+					}				
+					modifier = {
+						add = 150
+						stewardship < 8
+					}				
+					modifier = {
+						add = 150
+						intrigue < 8
+					}
+					modifier = {
+						add = 150
+						learning < 8
+					}				
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.04.toast2
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = -50
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+								
+
+						add_legitimacy = -75
+							
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+								
+						add_legitimacy = -100
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+								
+
+						add_legitimacy = -125
+								
+					}
+
+					add_prestige = -100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}				
+					}				
+					
+				}
+			}
+		}		
+		
+	}
+
+	option = {
+		name = darkages_legitimacy.04.optg	#Reduce the speech to some awkward platitudes
+		ai_chance = {
+			base = 20
+			
+			modifier = {
+				add = 50
+				has_trait = lazy 
+			}
+			modifier = {
+				add = 30
+				has_trait = shy
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = diligent
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 30
+				has_character_flag = darkages_00_d
+				diplomacy < 8
+			}
+			modifier = {
+				add = 30
+				has_character_flag = darkages_00_m
+				martial < 8
+			}
+			modifier = {
+				add = 30
+				has_character_flag = darkages_00_s
+				stewardship < 8
+			}
+			modifier = {
+				add = 30
+				has_character_flag = darkages_00_i
+				intrigue < 8
+			}
+			modifier = {
+				add = 30
+				has_character_flag = darkages_00_l
+				learning < 8
+			}			
+			
+		}
+		custom_tooltip = darkages_legitimacy.04.tt7
+
+		stress_impact = {
+			lazy = -20
+			shy = -30
+		}
+		
+		stress_impact = {
+			diligent = 20
+			ambitious = 20
+		}		
+
+	
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = -25
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+			add_legitimacy = -50
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = -75
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+			add_legitimacy = -100
+							
+		}
+
+
+		hidden_effect = {
+			every_vassal = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_disappointed
+				}
+			}
+				
+			every_courtier = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_disappointed
+				}				
+			}		
+		}
+	
+	}
+
+	after = {
+		remove_character_flag = darkages_00_d
+		remove_character_flag = darkages_00_m
+		remove_character_flag = darkages_00_s
+		remove_character_flag = darkages_00_i
+		remove_character_flag = darkages_00_l
+	}
+	
+}
+
+#########################################
+#
+#	A Respected commoner much cherished by everybody in the realm is finally retiring. How is the player dealing with the situation
+#
+#########################################
+
+darkages_legitimacy.05 = {
+	type = character_event
+	title = darkages_legitimacy.05.t
+	desc = darkages_legitimacy.05.desc
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	
+	right_portrait = {
+		character = scope:da_servant
+		animation = admiration
+	}	
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_legitimacy_04 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_legitimacy_04
+			days = 3650
+		}
+		
+		create_character = {
+			age = { 73 79 }
+			random_traits = yes
+
+			gender = male
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 25 100 }
+				add_piety = { 50 150 }
+
+				add_trait = shrewd
+				add_trait = intellect_good_2
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_utterly_loyal	
+				}
+			
+				save_scope_as = da_servant
+				
+			}
+
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.05.opta	#Organize a farewell grand party
+		ai_chance = {
+			base = 60
+			
+			modifier = {
+				add = 15
+				diplomacy >= 12
+			}			
+			modifier = {
+				add = 20
+				diplomacy >= 15
+			}
+			modifier = {
+				add = 30
+				diplomacy >= 18
+			}
+			modifier = {
+				add = 40
+				diplomacy >= 21
+			}
+			modifier = {
+				factor = 0.5
+				diplomacy < 6
+			}			
+		}		
+		custom_tooltip = darkages_legitimacy.05.tt1
+
+		stress_impact = {
+			greedy = 25
+			arrogant = 20
+		}
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+				is_ai = no
+			}
+			remove_short_term_gold = { 20 30 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+				is_ai = no
+			}
+			remove_short_term_gold = { 25 45 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+				is_ai = no
+			}
+			remove_short_term_gold = { 40 65 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+				is_ai = no
+			}
+			remove_short_term_gold = { 55 90 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+				is_ai = no
+			}
+			remove_short_term_gold = { 90 125 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+				is_ai = no
+			}
+			remove_short_term_gold = { 120 175 }
+		}
+
+		hidden_effect = {
+
+			scope:da_servant = {
+				death = { death_reason = death_vanished }
+			}
+		
+			random_list = {
+				500 = {	#SUCCESS
+					modifier = {
+						add = 250
+						diplomacy >= 12
+					}
+					modifier = {
+						add = 250
+						diplomacy >= 15
+					}				
+					modifier = {
+						add = 250
+						diplomacy >= 18
+					}				
+					modifier = {
+						add = 250
+						diplomacy >= 21
+					}				
+					modifier = {
+						add = 250
+						has_trait = gregarious
+					}
+					modifier = {
+						add = 500
+						has_trait = diplomat
+					}					
+					modifier = {
+						add = 100
+						has_education_diplomacy_trigger = yes
+					}					
+
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.05.toast1
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+											
+						add_legitimacy = { 25 50 }
+										
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+											
+						add_legitimacy = { 50 75 }
+										
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+											
+						add_legitimacy = { 75 100 }
+											
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+											
+						add_legitimacy = { 100 125 }
+											
+					}						
+					
+				}
+				500 = {	#FAILURE
+					modifier = {
+						add = 250
+						diplomacy < 8
+					}
+					modifier = {
+						add = 250
+						diplomacy < 6
+					}				
+					modifier = {
+						add = 250
+						diplomacy < 4
+					}				
+					modifier = {
+						add = 250
+						diplomacy < 2
+					}
+					modifier = {
+						add = 250
+						has_trait = callous
+					}
+					modifier = {
+						add = 250
+						has_trait = sadistic
+					}
+					
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.05.toast2
+					}
+					
+					add_prestige = -100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}				
+					}				
+					
+				}
+			}
+			
+		}
+
+	}
+
+
+	option = {
+		name = darkages_legitimacy.05.optb	#Offer him a court position
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				factor = 0.5
+				has_trait = arrogant
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = callous
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = sadistic
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = greedy
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = avaricious
+			}
+			modifier = {
+				add = 15
+				stewardship >= 12
+			}			
+			modifier = {
+				add = 20
+				stewardship >= 15
+			}
+			modifier = {
+				add = 30
+				stewardship >= 18
+			}
+			modifier = {
+				add = 40
+				stewardship >= 21
+			}
+			modifier = {
+				factor = 0.25
+				stewardship < 8
+			}			
+		}
+		custom_tooltip = darkages_legitimacy.05.tt2
+		
+		add_courtier = scope:da_servant
+
+		appoint_court_position = {
+			recipient = scope:da_servant
+			court_position = seneschal_court_position
+		}		
+
+		hidden_effect = {
+		
+			random_list = {
+				250 = {	#SUCCESS
+					modifier = {
+						add = 250
+						stewardship >= 12
+					}
+					modifier = {
+						add = 250
+						stewardship >= 15
+					}				
+					modifier = {
+						add = 250
+						stewardship >= 18
+					}				
+					modifier = {
+						add = 250
+						stewardship >= 21
+					}				
+					modifier = {
+						add = 250
+						has_trait = diligent
+					}
+					modifier = {
+						add = 500
+						has_trait = administrator
+					}					
+					modifier = {
+						add = 100
+						has_education_stewardship_trigger = yes
+					}					
+
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.05.toast3
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+											
+						add_legitimacy = { 25 50 }
+										
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+											
+						add_legitimacy = { 50 75 }
+										
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+											
+						add_legitimacy = { 75 100 }
+											
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+											
+						add_legitimacy = { 100 125 }
+											
+					}					
+					
+				}
+				750 = {	#FAILURE
+					modifier = {
+						add = 250
+						stewardship < 8
+					}
+					modifier = {
+						add = 250
+						stewardship < 6
+					}				
+					modifier = {
+						add = 250
+						stewardship < 4
+					}				
+					modifier = {
+						add = 250
+						stewardship < 2
+					}
+					modifier = {
+						add = 250
+						has_trait = arrogant
+					}
+					modifier = {
+						add = 250
+						has_trait = vengeful
+					}
+					
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_legitimacy.05.toast4
+					}
+					
+					add_prestige = -100
+
+					every_vassal = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}
+					}
+					
+					every_courtier = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disappointed
+						}				
+					}				
+					
+				}
+			}
+			
+		}
+
+	}
+
+	option = {
+		name = darkages_legitimacy.05.optc	#Refuse any honours
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				add = 30
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 30
+				has_trait = callous
+			}
+			modifier = {
+				add = 30
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 30
+				has_trait = greedy
+			}
+			modifier = {
+				add = 30
+				has_trait = avaricious
+			}
+			modifier = {
+				factor = 0.25
+				OR = {
+					has_trait = compassionate
+					has_trait = just
+					has_trait = honest
+					has_trait = generous
+					has_trait = diligent
+				}
+			}			
+		}
+		custom_tooltip = darkages_legitimacy.05.tt3
+
+		stress_impact = {
+			arrogant = -25
+			callous = -20
+			sadistic = -20
+			greedy = -20
+			avaricious = -30
+		}
+
+		if = {
+			limit = {
+				is_ai = no
+			}
+
+			stress_impact = {
+				compassionate = 25
+				just = 20
+				honest = 15
+				generous = 25
+				diligent = 20
+			}
+		}
+
+		add_character_modifier = {
+			modifier = darkages_unhappy_servants
+			years = 5
+		}
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+								
+			add_legitimacy = { -25 -50 }
+							
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+								
+			add_legitimacy = { -50 -75 }
+							
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+								
+			add_legitimacy = { -75 -100 }
+								
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+								
+			add_legitimacy = { -100 -125 }
+								
+		}
+
+		hidden_effect = {
+			scope:da_servant = {
+				death = { death_reason = death_vanished }
+			}		
+		}
+		
+	}
+	
+}
+
+
+#########################################
+#
+#	Someone whom the player had criticised for a long time can be recruited to one's own court. Will the player hire him and lose Legitimacy or not?
+#
+#########################################
+
+darkages_legitimacy.06 = {
+	type = character_event
+	title = darkages_legitimacy.06.t
+	desc = darkages_legitimacy.06.desc
+	
+	theme = court
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:darkages_critic
+		animation = scheme
+	}	
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_legitimacy_05 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+	
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_legitimacy_05
+			days = 3650
+		}	
+	
+		create_character = {
+			age = { 35 55 }
+			random_traits = yes
+
+			gender = male
+			dynasty = generate
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { -100 100 }
+				add_piety = { -50 50}
+
+				add_trait = shrewd
+				add_trait = darkages_experienced_politician
+				add_diplomacy_skill = { 1 5 }
+				add_martial_skill = { 1 5 }
+				add_stewardship_skill = { 1 5 }
+				add_intrigue_skill = { 1 5 }
+				add_learning_skill = { 1 5 }
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_contempt
+				}
+			
+				save_scope_as = darkages_critic
+				
+			}
+
+		}
+
+		add_opinion = {
+			target = scope:darkages_critic
+			modifier = darkages_opinion_contempt
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.06.opta	#ACCEPT THE CRITIC IN COURT
+		ai_chance = {
+			base = 50
+		
+			modifier = {
+				factor = 0.25
+				has_trait = impatient
+			}
+			modifier = {
+				factor = 0.1
+				has_trait = vengeful
+			}	
+			modifier = {
+				factor = 0.5
+				has_trait = wrathful
+			}
+			modifier = {
+				factor = 0.05
+				has_trait = arrogant
+			}			
+		}
+		custom_tooltip = darkages_legitimacy.06.tt1
+		
+		stress_impact = {
+			vengeful = 35
+			wrathful = 25
+			impatient = 15
+			arrogant = 30
+		}
+		
+		add_courtier = scope:darkages_critic
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { -25 -50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+						
+			add_legitimacy = { -50 -75 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+						
+			add_legitimacy = { -75 -100 }
+						
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+
+			add_legitimacy = { -100 -125 }
+						
+		}
+
+		every_councillor = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}			
+		}
+
+	}	
+	
+	option = {
+		name = darkages_legitimacy.06.optb	#FIND A GOOD EXCUSE TO DISMISS THE NOTION
+		custom_tooltip = darkages_legitimacy.06.tt2
+		ai_chance = {
+			base = 50
+		
+			modifier = {
+				factor = 0.1
+				has_trait = honest
+			}
+			
+		}		
+		stress_impact = {
+			honest = 30
+		}
+		
+		hidden_effect = {
+		
+			scope:darkages_critic = {
+				death = { death_reason = death_vanished }
+			}
+		
+			random_list = {
+				40 = {
+					modifier = {
+						add = 25
+						intrigue >= 12
+					}
+					modifier = {
+						add = 30
+						intrigue >= 15
+					}
+					modifier = {
+						add = 35
+						intrigue >= 18
+					}
+					modifier = {
+						add = 40
+						intrigue >= 21
+					}
+					modifier = {
+						add = 50
+						has_trait = deceitful
+					}
+					modifier = {
+						add = 50
+						has_trait = schemer
+					}
+					modifier = {
+						add = 50
+						has_trait = darkages_experienced_politician
+					}
+					modifier = {
+						add = 25
+						has_education_intrigue_trigger = yes
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_critic
+						custom_tooltip = darkages_legitimacy.06.toast1
+					}
+					
+					add_prestige = { 25 75 }
+					
+				}
+				60 = {
+					modifier = {
+						add = 25
+						intrigue < 8
+					}
+					modifier = {
+						add = 25
+						intrigue < 6
+					}
+					modifier = {
+						add = 50
+						intrigue < 4
+					}
+					modifier = {
+						add = 50
+						intrigue < 2
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_critic
+						custom_tooltip = darkages_legitimacy.06.toast2
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = { -25 -50 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+									
+						add_legitimacy = { -50 -75 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+									
+						add_legitimacy = { -75 -100 }
+									
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+
+						add_legitimacy = { -100 -125 }
+
+					}
+					
+					every_councillor = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_unimpressed
+						}			
+					}					
+					
+				}
+			}
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_legitimacy.06.optc	#COME UP WITH A CREATIVE EXCUSE
+		trigger = {
+			has_trait = eccentric
+		}
+		ai_chance = {
+			base = 100
+		
+			modifier = {
+				factor = 0.25
+				has_trait = temperate
+			}
+			
+		}		
+		custom_tooltip = darkages_legitimacy.06.tt3
+		
+		stress_impact = {
+			temperate = 15
+		}
+		
+		hidden_effect = {
+		
+			scope:darkages_critic = {
+				death = { death_reason = death_vanished }
+			}		
+		
+			random_list = {
+				60 = {
+					modifier = {
+						add = 25
+						diplomacy >= 12
+					}
+					modifier = {
+						add = 25
+						diplomacy >= 15
+					}
+					modifier = {
+						add = 25
+						diplomacy >= 18
+					}
+					modifier = {
+						add = 25
+						diplomacy >= 21
+					}
+					modifier = {
+						add = 50
+						has_trait = gregarious
+					}
+					modifier = {
+						add = 50
+						has_trait = diplomat
+					}
+					modifier = {
+						add = 50
+						has_trait = darkages_experienced_politician
+					}
+					modifier = {
+						add = 25
+						has_education_diplomacy_trigger = yes
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_critic
+						custom_tooltip = darkages_legitimacy.06.toast3
+					}
+					
+					add_prestige = { 25 75 }
+					
+				}
+				40 = {
+					modifier = {
+						add = 25
+						diplomacy < 8
+					}
+					modifier = {
+						add = 25
+						diplomacy < 6
+					}
+					modifier = {
+						add = 50
+						diplomacy < 4
+					}
+					modifier = {
+						add = 50
+						diplomacy < 2
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_critic
+						custom_tooltip = darkages_legitimacy.06.toast4
+					}
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = { -25 -50 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+									
+						add_legitimacy = { -50 -75 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+									
+						add_legitimacy = { -75 -100 }
+									
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+
+						add_legitimacy = { -100 -125 }
+
+					}
+					
+					every_councillor = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_unimpressed
+						}			
+					}					
+					
+				}
+			}
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_legitimacy.06.optd	#THREATEN THESE FEEBLE ATTEMPTS AT MANIPULATING ME
+		trigger = {
+			dread >= 15
+		}
+		ai_chance = {
+			base = 50
+		
+			modifier = {
+				factor = 0.4
+				has_trait = compassionate
+			}
+			modifier = {
+				factor = 0.25
+				has_trait = just
+			}	
+			modifier = {
+				factor = 0.4
+				has_trait = temperate
+			}
+			modifier = {
+				factor = 0.50
+				has_trait = humble
+			}
+			modifier = {
+				factor = 1.25
+				has_trait = arrogant
+			}			
+			modifier = {
+				factor = 1.25
+				has_trait = callous
+			}
+			modifier = {
+				factor = 1.25
+				has_trait = vengeful
+			}			
+		}		
+		if = {
+			limit = { has_trait = eccentric }
+			custom_tooltip = darkages_legitimacy.06.tt4
+		}
+		else = {
+			custom_tooltip = darkages_legitimacy.06.tt41
+		}
+		
+		stress_impact = {
+			compassionate = 15
+			just = 20
+			temperate = 15
+			humble = 10
+		}
+		
+		add_dread = { 5 20 }
+		
+		every_councillor = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_wary
+			}			
+		}		
+		
+		hidden_effect = {
+		
+			scope:darkages_critic = {
+				death = { death_reason = death_vanished }
+			}		
+		
+			random_list = {
+				50 = {
+					modifier = {
+						add = 35
+						dread >= 25
+					}
+					modifier = {
+						add = 40
+						dread >= 40
+					}
+					modifier = {
+						add = 50
+						dread >= 60
+					}
+					modifier = {
+						add = 50
+						dread >= 80
+					}
+					modifier = {
+						add = 50
+						has_trait = callous
+					}
+					modifier = {
+						add = 50
+						has_trait = torturer
+					}
+					modifier = {
+						add = 50
+						has_trait = vengeful
+					}
+					modifier = {
+						add = 25
+						has_trait = sadistic
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_critic
+						custom_tooltip = darkages_legitimacy.06.toast5
+					}
+					
+					add_prestige = { 25 75 }
+					
+				}
+				50 = {
+					modifier = {
+						add = 35
+						has_trait = compassionate
+					}
+					modifier = {
+						add = 35
+						has_trait = just
+					}
+					modifier = {
+						add = 35
+						has_trait = temperate
+					}
+					modifier = {
+						add = 35
+						has_trait = humble
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_critic
+						custom_tooltip = darkages_legitimacy.06.toast6
+					}
+					
+					add_dread = -20
+					
+					if = {
+						limit = {
+							primary_title.tier = tier_county
+						}
+								
+						add_legitimacy = { -25 -50 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_duchy
+						}
+									
+						add_legitimacy = { -50 -75 }
+								
+					}
+
+					if = {
+						limit = {
+							primary_title.tier = tier_kingdom
+						}
+									
+						add_legitimacy = { -75 -100 }
+									
+					}
+
+					if = {
+						limit = {
+							primary_title.tier >= tier_empire
+						}
+
+						add_legitimacy = { -100 -125 }
+
+					}
+					
+					every_councillor = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_unimpressed
+						}			
+					}					
+					
+				}
+			}
+		}
+		
+	}		
+	
+}
+
+#######################################
+####
+#### TWO EVENTS ARE NOTIFICATIONS
+####
+#######################################
+
+#### POSITIVE EVENT ####
+
+darkages_legitimacy.07 = {
+	hidden = yes
+
+	trigger = {
+
+		exists = cp:councillor_chancellor
+
+		cp:councillor_chancellor = {
+			diplomacy >= 12
+		}
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_legitimacy_06 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_legitimacy_06
+			years = 10
+		}
+	
+		cp:councillor_chancellor = {
+			save_scope_as = da_councillor
+		}
+
+		send_interface_message = {
+			type = event_generic_good_text
+			title = darkages_legitimacy.07.t
+			desc = {
+				triggered_desc = {
+					trigger = {
+						scope:da_councillor = { diplomacy < 15 }
+					}
+					desc = darkages_legitimacy.07.desc1
+				}
+				triggered_desc = {
+					trigger = {
+						scope:da_councillor = { diplomacy >= 15 }
+					}
+					desc = darkages_legitimacy.07.desc2
+				}
+			}
+			
+			left_icon = root
+			right_icon = scope:da_councillor
+			#tooltip = darkages_legitimacy.07.tt1
+			
+			if = {
+				limit = {
+					primary_title.tier = tier_county
+				}
+						
+				add_legitimacy = { 25 50 }
+						
+			}
+
+			if = {
+				limit = {
+					primary_title.tier = tier_duchy
+				}
+						
+
+				add_legitimacy = { 50 75 }
+					
+			}
+
+			if = {
+				limit = {
+					primary_title.tier = tier_kingdom
+				}
+						
+				add_legitimacy = { 75 100 }
+						
+			}
+
+			if = {
+				limit = {
+					primary_title.tier >= tier_empire
+				}
+						
+
+				add_legitimacy = { 100 125 }
+						
+			}			
+			
+		}
+	}
+}
+
+
+### NEGATIVE EVENT ####
+
+darkages_legitimacy.08 = {
+	hidden = yes
+
+	trigger = {
+
+		exists = cp:councillor_chancellor
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_legitimacy_07 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_legitimacy_07
+			years = 10
+		}
+		
+		cp:councillor_chancellor = {
+			save_scope_as = da_councillor
+		}
+
+		send_interface_message = {
+			type = event_generic_bad_text
+			title = darkages_legitimacy.08.t
+			desc = {
+				triggered_desc = {
+					trigger = {
+						scope:da_councillor = { diplomacy < 15 }
+					}
+					desc = darkages_legitimacy.08.desc1
+				}
+				triggered_desc = {
+					trigger = {
+						scope:da_councillor = { diplomacy >= 15 }
+					}
+					desc = darkages_legitimacy.08.desc2
+				}
+			}
+			
+			left_icon = root
+			right_icon = scope:da_councillor
+			#tooltip = darkages_legitimacy.07.tt1
+			
+			if = {
+				limit = {
+					primary_title.tier = tier_county
+				}
+						
+				add_legitimacy = { -25 -50 }
+						
+			}
+
+			if = {
+				limit = {
+					primary_title.tier = tier_duchy
+				}
+						
+
+				add_legitimacy = { -50 -75 }
+					
+			}
+
+			if = {
+				limit = {
+					primary_title.tier = tier_kingdom
+				}
+						
+				add_legitimacy = { -75 -100 }
+						
+			}
+
+			if = {
+				limit = {
+					primary_title.tier >= tier_empire
+				}
+						
+
+				add_legitimacy = { -100 -125 }
+						
+			}			
+			
+		}
+	}
+}
+
+
+##############################################
+#
+# FAMILY HERITAGE AT RISK
+#
+##############################################
+
+darkages_legitimacy.09 = {
+	type = character_event
+	title = darkages_legitimacy.09.t
+	desc = darkages_legitimacy.09.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_legitimacy_09 }		
+	
+	}
+	
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+
+	immediate = {
+		add_character_flag = {
+			flag = darkages_legitimacy_09
+			years = 10
+		}
+	}	
+
+	
+	option = {
+		name = darkages_legitimacy.09.opta	#Do nothing
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 30
+				has_trait = content
+			}
+			modifier = {
+				add = 30
+				has_trait = cynical
+			}
+			modifier = {
+				add = 50
+				has_trait = lazy
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = ambitious
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = diligent
+			}			
+		}
+		
+		stress_impact = {
+			content = -15
+			cynical = -15
+			lazy = -25
+		}
+		
+		stress_impact = {
+			diligent = 20
+			ambitious = 15
+		}		
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { -25 -50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { -50 -75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { -75 -100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { -100 -125 }
+					
+		}		
+
+	}	
+	
+	option = {
+		name = darkages_legitimacy.09.optb	#Attempt to refute the accusations
+		ai_chance = {
+			base = 60
+			
+			modifier = {
+				add = 30
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 50
+				has_trait = lifestyle_scholar
+			}
+			modifier = {
+				add = 50
+				has_trait = diplomat
+			}
+			modifier = {
+				add = 25
+				learning >= 12
+			}
+			modifier = {
+				add = 25
+				learning >= 15
+			}
+			modifier = {
+				add = 30
+				learning >= 18
+			}
+			modifier = {
+				add = 40
+				learning >= 21
+			}
+			modifier = {
+				factor = 0.33
+				learning < 8
+			}			
+			
+		}		
+		custom_tooltip = darkages_legitimacy.09.tt1
+		
+		hidden_effect = {
+		
+			random_list = {
+				50 = {
+					modifier = {
+						add = 30
+						learning = 12
+					}
+					modifier = {
+						add = 30
+						learning = 15
+					}
+					modifier = {
+						add = 30
+						learning = 18
+					}
+					modifier = {
+						add = 30
+						learning = 21
+					}
+					modifier = {
+						add = 30
+						diplomacy = 12
+					}
+					modifier = {
+						add = 30
+						diplomacy = 15
+					}
+					modifier = {
+						add = 30
+						diplomacy = 18
+					}
+					modifier = {
+						add = 30
+						diplomacy = 21
+					}					
+					modifier = {
+						add = 50
+						has_trait = lifestyle_scholar
+					}			
+					modifier = {
+						add = 50
+						has_trait = diplomat
+					}
+					modifier = {
+						add = 50
+						has_trait = darkages_experienced_politician
+					}					
+				
+					trigger_event = {
+						id = darkages_legitimacy.10
+						days = { 30 60 }
+					}
+					
+				}
+				50 = {
+					modifier = {
+						add = 30
+						learning < 8
+					}
+					modifier = {
+						add = 30
+						learning < 6
+					}
+					modifier = {
+						add = 30
+						learning < 4
+					}
+					modifier = {
+						add = 30
+						learning < 2
+					}
+					modifier = {
+						add = 30
+						diplomacy < 8
+					}
+					modifier = {
+						add = 30
+						diplomacy < 6
+					}
+					modifier = {
+						add = 30
+						diplomacy < 4
+					}
+					modifier = {
+						add = 30
+						diplomacy < 2
+					}
+
+					trigger_event = {
+						id = darkages_legitimacy.11
+						days = { 30 60 }
+					}
+					
+				}
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_legitimacy.09.optc	#Order an assassination attempt
+		ai_chance = {
+			base = 15
+			
+			modifier = {
+				add = 30
+				has_trait = callous
+			}
+			modifier = {
+				add = 30
+				has_trait = sadistic
+			}			
+			modifier = {
+				add = 60
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 40
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 25
+				intrigue >= 12
+			}
+			modifier = {
+				add = 25
+				intrigue >= 15
+			}
+			modifier = {
+				add = 30
+				intrigue >= 18
+			}
+			modifier = {
+				add = 40
+				intrigue >= 21
+			}
+			modifier = {
+				factor = 0.33
+				intrigue < 8
+			}			
+			
+		}		
+		custom_tooltip = darkages_legitimacy.09.tt2
+		
+		hidden_effect = {
+		
+			random_list = {
+				40 = {
+					modifier = {
+						add = 30
+						intrigue = 12
+					}
+					modifier = {
+						add = 30
+						intrigue = 15
+					}
+					modifier = {
+						add = 30
+						intrigue = 18
+					}
+					modifier = {
+						add = 30
+						intrigue = 21
+					}
+					modifier = {
+						add = 30
+						martial = 12
+					}
+					modifier = {
+						add = 30
+						martial = 15
+					}
+					modifier = {
+						add = 30
+						martial = 18
+					}
+					modifier = {
+						add = 30
+						martial = 21
+					}					
+					modifier = {
+						add = 50
+						has_trait = deceitful
+					}
+					modifier = {
+						add = 50
+						has_trait = brave
+					}					
+					modifier = {
+						add = 50
+						has_trait = strategist
+					}
+					modifier = {
+						add = 50
+						has_trait = schemer
+					}					
+				
+					trigger_event = {
+						id = darkages_legitimacy.12
+						days = { 30 60 }
+					}
+					
+				}
+				50 = {
+					modifier = {
+						add = 30
+						intrigue < 8
+					}
+					modifier = {
+						add = 30
+						intrigue < 6
+					}
+					modifier = {
+						add = 30
+						intrigue < 4
+					}
+					modifier = {
+						add = 30
+						intrigue < 2
+					}
+					modifier = {
+						add = 30
+						martial < 8
+					}
+					modifier = {
+						add = 30
+						martial < 6
+					}
+					modifier = {
+						add = 30
+						martial < 4
+					}
+					modifier = {
+						add = 30
+						martial < 2
+					}
+
+					trigger_event = {
+						id = darkages_legitimacy.13
+						days = { 30 60 }
+					}
+					
+				}
+			}
+		
+		}
+
+
+	}	
+	
+}
+
+########SUCCESS#######
+
+darkages_legitimacy.10 = {
+	type = character_event
+	title =darkages_legitimacy.10.t
+	desc = darkages_legitimacy.10.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.10.opta
+		
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level < 1 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 60 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 1 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 3 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 90 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 3 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 5 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 125 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 5 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 8 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 200 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 8 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 300 }
+		}
+		
+		add_prestige = { 75 150 }
+
+	}	
+	
+}
+
+
+########FAILURE#######
+
+darkages_legitimacy.11 = {
+	type = character_event
+	title = darkages_legitimacy.11.t
+	desc = darkages_legitimacy.11.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.11.opta
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { -25 -50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { -50 -75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { -75 -100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { -100 -125 }
+					
+		}
+
+	}	
+	
+}
+
+
+########SUCCESS#######
+
+darkages_legitimacy.12 = {
+	type = character_event
+	title = darkages_legitimacy.12.t
+	desc = darkages_legitimacy.12.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.12.opta
+		
+		add_dread = { 10 25 }
+		add_prestige = { 75 150 }
+
+	}	
+	
+}
+
+
+########FAILURE#######
+
+darkages_legitimacy.13 = {
+	type = character_event
+	title = darkages_legitimacy.13.t
+	desc = darkages_legitimacy.13.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_legitimacy.13.opta
+		
+		add_prestige = { -75 -150 }
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { -25 -50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { -50 -75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { -75 -100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { -100 -125 }
+					
+		}
+
+	}	
+	
+}

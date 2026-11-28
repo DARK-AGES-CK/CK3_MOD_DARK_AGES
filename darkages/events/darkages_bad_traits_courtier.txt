@@ -1,0 +1,658 @@
+﻿namespace = darkages_bad_traits_courtier
+
+darkages_bad_traits_courtier.01 = {
+	type = character_event
+	title = darkages_bad_traits_courtier.01.t
+	desc = darkages_bad_traits_courtier.01.desc
+	
+	theme = murder_scheme	#skull death realm rival_relation unfriendly war
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	right_portrait = {
+		character = scope:killer
+		animation = anger
+	}	
+	
+	trigger = {	
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		
+		NOT = { has_character_flag = darkages_purge_saveroll }
+		
+		any_courtier_or_guest = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			
+			opinion = {
+				target = root
+				value < -29
+			}
+		
+			OR = {	
+				has_trait = wrathful
+				has_trait = paranoid
+				has_trait = callous	
+				has_trait = sadistic
+				has_trait = vengeful			
+			}
+			
+
+			NOR = { 
+				has_trait = compassionate 
+				has_trait = forgiving
+				has_trait = generous
+			}
+			
+			#I would maybe base it on ai_values instead, but whatever
+						
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			has_trait = wrathful 
+		}
+		modifier = {
+			add = 1
+			has_trait = callous 
+		}
+		modifier = {
+			add = 1
+			has_trait = sadistic 
+		}
+		modifier = {
+			add = 1
+			has_trait = vengeful 
+		}
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		# MARKED_FOR_DEATH - this is jank, but the probabilities are just slightly different so i have no clue if i should change that
+		random_list = {
+			1 = { add_character_flag = darkages_a_relation }
+			1 = { add_character_flag = darkages_b_relation }
+			1 = { add_character_flag = darkages_c_relation }
+			1 = { add_character_flag = darkages_d_relation }
+		}
+	
+		random_courtier_or_guest = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no	
+				is_incapable = no				
+				
+				opinion = {
+					target = root
+					value < -29
+				}
+			
+				OR = {	
+					has_trait = wrathful
+					has_trait = paranoid
+					has_trait = callous	
+					has_trait = sadistic
+					has_trait = vengeful			
+				}
+				
+
+				NOR = { 
+					has_trait = compassionate 
+					has_trait = forgiving
+					has_trait = generous
+				}
+			}			
+		
+			save_scope_as = killer
+		}
+			
+		
+	}
+
+	# 
+
+	option = {
+		name = darkages_bad_traits_courtier.01.opta
+		trigger = {
+			has_character_flag = darkages_a_relation
+		}
+		custom_tooltip = darkages_bad_traits_courtier.01.tt
+		
+		add_opinion = {
+			target = scope:killer
+			modifier = attempted_murder_me_crime
+			years = 25
+		}
+
+		random = {
+			chance = 60
+			modifier = {
+				add = 3
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -10
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -13
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -17
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 0.75
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				factor = 0.75
+				has_lifestyle = intrigue_lifestyle	
+			}
+
+			scope:killer = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+			
+			death = { 
+				death_reason = death_murder
+				killer = scope:killer
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_bad_traits_courtier.01.opta
+		trigger = {
+			has_character_flag = darkages_b_relation
+		}
+		custom_tooltip = darkages_bad_traits_courtier.01.tt
+		
+		add_opinion = {
+			target = scope:killer
+			modifier = attempted_murder_me_crime
+			years = 25
+		}
+		
+		random = {
+			chance = 50
+			modifier = {
+				add = 3
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -10
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -13
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -17
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 0.75
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				factor = 0.75
+				has_lifestyle = intrigue_lifestyle	
+			}
+
+			scope:killer = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+			
+			death = { 
+				death_reason = death_murder
+				killer = scope:killer
+			}
+		}
+
+	}	
+	
+	option = {
+		name = darkages_bad_traits_courtier.01.opta
+		trigger = {
+			has_character_flag = darkages_c_relation
+		}
+		custom_tooltip = darkages_bad_traits_courtier.01.tt
+		
+		add_opinion = {
+			target = scope:killer
+			modifier = attempted_murder_me_crime
+			years = 25
+		}	
+		
+		random = {
+			chance = 40
+			modifier = {
+				add = 3
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -5
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -11
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -13
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -11
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -14
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 0.75
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				factor = 0.75
+				has_lifestyle = intrigue_lifestyle	
+			}
+
+			scope:killer = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+			
+			death = { 
+				death_reason = death_murder
+				killer = scope:killer
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_bad_traits_courtier.01.opta
+		trigger = {
+			has_character_flag = darkages_d_relation
+		}
+		custom_tooltip = darkages_bad_traits_courtier.01.tt
+		
+		add_opinion = {
+			target = scope:killer
+			modifier = attempted_murder_me_crime
+			years = 25
+		}
+		
+		random = {
+			chance = 30
+			modifier = {
+				add = 5
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 12
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -11
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -8
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -11
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 0.75
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				factor = 0.75
+				has_lifestyle = intrigue_lifestyle	
+			}
+
+			scope:killer = {
+				add_secret = {
+					type = secret_murder
+					target = root
+				}
+			}
+			
+			death = { 
+				death_reason = death_murder
+				killer = scope:killer
+			}
+		}
+
+	}	
+
+	after = {
+		remove_character_flag = darkages_a_relation
+		remove_character_flag = darkages_b_relation		
+		remove_character_flag = darkages_c_relation
+		remove_character_flag = darkages_d_relation		
+	}
+	
+}
+
+
+darkages_bad_traits_courtier.02 = {
+	type = character_event
+	title = darkages_bad_traits_courtier.02.t
+	desc = darkages_bad_traits_courtier.02.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}	
+	
+	trigger = {	
+
+		has_game_rule = darkages_murder_warnings_yes
+		NOT = { has_game_rule = darkages_murders_no }
+
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		exists = cp:councillor_spymaster
+		
+		NOT = { has_character_flag = darkages_spymaster_warning_courtier_traits }
+		
+		
+		any_courtier_or_guest = {
+			NOT = { has_council_position = councillor_spymaster }
+			is_adult = yes
+			is_imprisoned = no	
+			is_incapable = no			
+			
+			opinion = {
+				target = root
+				value < -29
+			}
+		
+			OR = {	
+				has_trait = wrathful
+				has_trait = paranoid
+				has_trait = callous	
+				has_trait = sadistic
+				has_trait = vengeful			
+			}
+			
+
+			NOR = { 
+				has_trait = compassionate 
+				has_trait = forgiving
+				has_trait = generous
+			}
+			
+			NOT = { has_relation_rival = root }
+			NOT = { has_relation_nemesis = root }
+						
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			add = 1
+			cp:councillor_spymaster = {
+				intrigue >= 12
+			}
+		}
+		
+		modifier = {
+			add = 3
+			cp:councillor_spymaster = {
+				intrigue >= 15
+			}
+		}
+		modifier = {
+			add = 5
+			cp:councillor_spymaster = {
+				intrigue >= 18
+			}
+		}		
+		modifier = {
+			add = 7
+			cp:councillor_spymaster = {
+				intrigue >= 21
+			}
+		}
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+	
+		random_courtier_or_guest = {
+			limit = {
+				NOT = { has_council_position = councillor_spymaster }			
+				is_adult = yes
+				is_imprisoned = no			
+				opinion = {
+					target = root
+					value < -29
+				}
+			
+				OR = {	
+					has_trait = wrathful
+					has_trait = paranoid
+					has_trait = callous	
+					has_trait = sadistic
+					has_trait = vengeful			
+				}
+				
+
+				NOR = { 
+					has_trait = compassionate 
+					has_trait = forgiving
+					has_trait = generous
+				}
+				
+				NOT = { has_relation_rival = root }
+				NOT = { has_relation_nemesis = root }
+			}			
+		
+			save_scope_as = potential_killer
+		}
+			
+		
+	}
+
+	# 
+
+	option = {
+		name = darkages_bad_traits_courtier.02.opta
+		
+		add_opinion = {
+			target = cp:councillor_spymaster
+			modifier = darkages_opinion_grateful
+		}
+	}
+	
+	after = {
+
+		add_character_flag = {
+			flag = darkages_spymaster_warning_courtier_traits
+			days = 1825
+		}
+	
+	}
+	
+}	

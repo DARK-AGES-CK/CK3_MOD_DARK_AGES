@@ -1,0 +1,707 @@
+﻿namespace = darkages_check_development
+
+#######################################
+#
+#	PAY FOR DEVELOPMENT THRESOLDS
+#
+#######################################
+
+darkages_check_development.01 = {
+	type = character_event
+	title = darkages_check_development.01.t
+	desc = darkages_check_development.01.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+		#This is still kind of jank but much better than iterating through all the counties 9 times
+		any_held_county = {
+			NOT = { has_county_modifier = darkages_development_penalty }
+			development_level > 9
+			OR = {
+				AND = {
+					NOT = { has_county_modifier = darkages_development_10 }
+					development_level < 19
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_20 }
+					development_level > 19
+					development_level <= 29
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_30 }
+					development_level > 29
+					development_level <= 39
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_40 }
+					development_level > 39
+					development_level <= 49
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_50 }
+					development_level > 49
+					development_level <= 59
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_60 }
+					development_level > 59
+					development_level <= 69
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_70 }
+					development_level > 69
+					development_level <= 79
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_80 }
+					development_level > 79
+					development_level <= 89
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_90 }
+					development_level > 89
+				}
+			}
+		}		
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+	
+	immediate = {
+
+		random_held_county = {
+			limit = {
+				#Moved those here because early-out is a thing.
+				NOT = { has_county_modifier = darkages_development_penalty }
+				development_level > 9
+				OR = {
+					AND = {
+						NOT = { has_county_modifier = darkages_development_10 }
+						development_level < 19
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_20 }
+						development_level > 19
+						development_level <= 29
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_30 }
+						development_level > 29
+						development_level <= 39
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_40 }
+						development_level > 39
+						development_level <= 49
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_50 }
+						development_level > 49
+						development_level <= 59
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_60 }
+						development_level > 59
+						development_level <= 69
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_70 }
+						development_level > 69
+						development_level <= 79
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_80 }
+						development_level > 79
+						development_level <= 89
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_90 }
+						development_level > 89
+					}
+				}
+			}
+			
+			save_scope_as = my_county
+			
+		}
+		save_scope_value_as = {
+			name = county_dev_level_div_10
+			value = {
+				add = scope:my_county.development_level
+				multiply = 0.1
+				floor = yes
+				max = 9		#coz i use it in other places and we dont treat 100 dev any different from 90
+			}
+		}
+		save_scope_value_as = {
+			name = gold_to_pay
+			value = {
+				add = scope:my_county.development_level
+				multiply = 0.1
+				floor = yes
+				multiply = 50
+				max = 350
+				if = {
+					limit = { scope:my_county.development_level > 89 }
+					add = 650
+				}
+				else_if = {
+					limit = { scope:my_county.development_level > 79 }
+					add = 150
+				}
+			}
+		}
+		#Im sorry but i WILL simplify the conditions here, they're insane! 
+		save_scope_value_as = {
+			name = gold_for_option_to_show
+			value = {
+				value = scope:gold_to_pay
+				divide = 2
+				floor = yes
+			}
+		}
+		#And im sorry again but i will simplify this too.
+		save_scope_value_as = {
+			name = gold_to_pay_special
+			value = {
+				value = scope:gold_to_pay
+				divide = 2
+				floor = yes
+			}
+		}
+		save_scope_value_as = {
+			name = gold_for_special_option_to_show
+			value = {
+				value = scope:gold_to_pay_special
+				divide = 2
+				floor = yes
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_check_development.01.opta
+		trigger = {
+			NOR = {
+				has_trait = architect
+				stewardship >= 21
+			}		
+			OR = {
+				is_ai = yes
+				trigger_if = {
+					limit = { has_treasury = yes }
+					treasury > scope:gold_for_option_to_show
+				}
+				trigger_else = {
+					gold > scope:gold_for_option_to_show
+				}
+			}
+		}
+		ai_chance = {
+			base = 90
+			modifier = {
+				add = {
+					value = scope:county_dev_level_div_10				#assuming say 80 dev
+					max = 5												#this caps it at 5
+					add = {
+						value = scope:county_dev_level_div_10			#we add 8
+						subtract = 5									#we subtract 5, 3 remains
+						min = 0											#this is here so county_dev_level_div_10 doesnt screw anything
+						multiply = 0.5									#now it's 1.5
+					}													#now it's 6.5
+					multiply = -10										#-65, so the chance is 25
+				}														#THIS IS THE LENGTH I WENT FOR TO PRESERVE ORIGINAL AI_CHANCE!
+				always = yes
+			}
+			modifier = {
+				add = {
+					value = -12
+					add = stewardship
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 20
+				}
+				stewardship >= 12
+			}
+			modifier = {
+				add = 20
+				has_education_stewardship_trigger = yes
+			}
+			modifier = {
+				add = 50
+				has_trait = diligent
+			}			
+			modifier = {
+				add = 20
+				has_trait = ambitious
+			}
+		}
+		switch = {
+			trigger = scope:county_dev_level_div_10
+			1 = { custom_tooltip = darkages_check_development.01.tt1 }
+			2 = { custom_tooltip = darkages_check_development.01.tt2 }
+			3 = { custom_tooltip = darkages_check_development.01.tt3 }
+			4 = { custom_tooltip = darkages_check_development.01.tt4 }
+			5 = { custom_tooltip = darkages_check_development.01.tt5 }
+			6 = { custom_tooltip = darkages_check_development.01.tt6 }
+			7 = { custom_tooltip = darkages_check_development.01.tt7 }
+			8 = { custom_tooltip = darkages_check_development.01.tt8 }
+			9 = { custom_tooltip = darkages_check_development.01.tt9 }
+			fallback = { }
+		}
+		
+		if = {
+			limit = { is_ai = no }
+			remove_treasury_or_gold = scope:gold_to_pay
+		}
+		
+		scope:my_county = {
+		
+			hidden_effect = {
+				remove_county_modifier = darkages_development_10
+				remove_county_modifier = darkages_development_20
+				remove_county_modifier = darkages_development_30
+				remove_county_modifier = darkages_development_40
+				remove_county_modifier = darkages_development_50
+				remove_county_modifier = darkages_development_60
+				remove_county_modifier = darkages_development_70
+				remove_county_modifier = darkages_development_80
+				remove_county_modifier = darkages_development_90
+			}		
+		
+			switch = {
+				trigger = scope:county_dev_level_div_10
+				1 = { add_county_modifier = { modifier = darkages_development_10 } }
+				2 = { add_county_modifier = { modifier = darkages_development_20 } }
+				3 = { add_county_modifier = { modifier = darkages_development_30 } }
+				4 = { add_county_modifier = { modifier = darkages_development_40 } }
+				5 = { add_county_modifier = { modifier = darkages_development_50 } }
+				6 = { add_county_modifier = { modifier = darkages_development_60 } }
+				7 = { add_county_modifier = { modifier = darkages_development_70 } }
+				8 = { add_county_modifier = { modifier = darkages_development_80 } }
+				9 = { add_county_modifier = { modifier = darkages_development_90 } }
+				fallback = { }
+			}
+		
+		}
+		
+	}
+	
+	#SPECIAL OPTIONS FOR ARCHTECTS OR STEWARDSHIP > 21
+
+
+	option = {
+		name = darkages_check_development.01.optc
+		trigger = {
+			OR = {
+				has_trait = architect
+				stewardship >= 21
+			}	
+			OR = {
+				is_ai = yes
+				trigger_if = {
+					limit = { has_treasury = yes }
+					treasury > scope:gold_for_option_to_show
+				}
+				trigger_else = {
+					gold > scope:gold_for_option_to_show
+				}
+			}
+		}
+		skill = stewardship
+		ai_chance = {
+			base = 100
+			modifier = {
+				#Ok here i give up, i wont preserve the original chances because they're way too complicated
+				add = {
+					value = scope:county_dev_level_div_10
+					max = 3
+					add = {
+						value = scope:county_dev_level_div_10
+						subtract = 3
+						min = 0
+						multiply = 0.5
+					}
+					multiply = -10
+				}
+				always = yes
+			}
+			
+			modifier = {
+				add = {
+					value = -12
+					add = stewardship
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 20
+				}
+				stewardship >= 12
+			}
+			modifier = {
+				add = 20
+				has_education_stewardship_trigger = yes
+			}
+			modifier = {
+				add = 50
+				has_trait = diligent
+			}			
+			modifier = {
+				add = 20
+				has_trait = ambitious
+			}
+			
+		}
+		switch = {
+			trigger = scope:county_dev_level_div_10
+			1 = { custom_tooltip = darkages_check_development.01.tt1_special }
+			2 = { custom_tooltip = darkages_check_development.01.tt2_special }
+			3 = { custom_tooltip = darkages_check_development.01.tt3_special }
+			4 = { custom_tooltip = darkages_check_development.01.tt4_special }
+			5 = { custom_tooltip = darkages_check_development.01.tt5_special }
+			6 = { custom_tooltip = darkages_check_development.01.tt6_special }
+			7 = { custom_tooltip = darkages_check_development.01.tt7_special }
+			8 = { custom_tooltip = darkages_check_development.01.tt8_special }
+			9 = { custom_tooltip = darkages_check_development.01.tt9_special }
+			fallback = { }
+		}
+		
+		if = {
+			limit = { is_ai = no }
+			remove_treasury_or_gold = scope:gold_to_pay_special
+		}
+		
+		scope:my_county = {
+		
+			hidden_effect = {
+				remove_county_modifier = darkages_development_10
+				remove_county_modifier = darkages_development_20
+				remove_county_modifier = darkages_development_30
+				remove_county_modifier = darkages_development_40
+				remove_county_modifier = darkages_development_50
+				remove_county_modifier = darkages_development_60
+				remove_county_modifier = darkages_development_70
+				remove_county_modifier = darkages_development_80
+				remove_county_modifier = darkages_development_90
+			}		
+		
+			switch = {
+				trigger = scope:county_dev_level_div_10
+				1 = { add_county_modifier = { modifier = darkages_development_10 } }
+				2 = { add_county_modifier = { modifier = darkages_development_20 } }
+				3 = { add_county_modifier = { modifier = darkages_development_30 } }
+				4 = { add_county_modifier = { modifier = darkages_development_40 } }
+				5 = { add_county_modifier = { modifier = darkages_development_50 } }
+				6 = { add_county_modifier = { modifier = darkages_development_60 } }
+				7 = { add_county_modifier = { modifier = darkages_development_70 } }
+				8 = { add_county_modifier = { modifier = darkages_development_80 } }
+				9 = { add_county_modifier = { modifier = darkages_development_90 } }
+				fallback = { }
+			}
+		
+		}
+		
+	}
+
+	# REFUSAL TO UPGRADE
+	
+	option = {
+		name = darkages_check_development.01.optb	#REFUSE TO UPGRADE
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = {
+					value = 7
+					subtract = stewardship
+					divide = 2
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 20
+				}
+				stewardship < 8
+			}
+			modifier = {
+				add = 20
+				has_trait = dull
+			}
+			modifier = {
+				add = 100
+				has_trait = lazy
+			}			
+			modifier = {
+				add = 20
+				has_trait = content
+			}			
+		}		
+		custom_tooltip = darkages_check_development.01.tt10
+		
+		hidden_effect = {
+		
+			scope:my_county = {
+
+				remove_county_modifier = darkages_development_10
+				remove_county_modifier = darkages_development_20
+				remove_county_modifier = darkages_development_30
+				remove_county_modifier = darkages_development_40
+				remove_county_modifier = darkages_development_50
+				remove_county_modifier = darkages_development_60
+				remove_county_modifier = darkages_development_70
+				remove_county_modifier = darkages_development_80
+				remove_county_modifier = darkages_development_90
+			}
+		
+		}
+
+		
+		scope:my_county = {
+			add_county_modifier = {
+				modifier = darkages_development_penalty
+				years = 10
+			}
+		
+		}
+		
+		if = {
+			limit = { is_ai = no }
+			stress_impact = {
+				diligent = 20
+				ambitious = 15
+				impatient = 10
+				greedy = -10
+				lazy = -15
+				content = -10
+				education_stewardship_1 = 15
+				education_stewardship_2 = 15
+				education_stewardship_3 = 15
+				education_stewardship_4 = 15
+				education_stewardship_5 = 15				
+			}
+		}
+		
+	}	
+	
+}
+
+
+#######################################
+#
+#	DECREASE DEVELOPMENT IN PROVINCE
+#
+#######################################
+
+
+darkages_check_development.04 = {
+	type = character_event
+	title = darkages_check_development.04.t
+	desc = darkages_check_development.04.desc
+	hidden = yes
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	
+	trigger = {
+		#This is still kind of jank but much better than iterating through all the counties 9 times
+		any_held_county = {
+			has_county_modifier = darkages_development_penalty
+			development_level > 9
+			OR = {
+				AND = {
+					NOT = { has_county_modifier = darkages_development_10 }
+					development_level < 19
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_20 }
+					development_level > 19
+					development_level <= 29
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_30 }
+					development_level > 29
+					development_level <= 39
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_40 }
+					development_level > 39
+					development_level <= 49
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_50 }
+					development_level > 49
+					development_level <= 59
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_60 }
+					development_level > 59
+					development_level <= 69
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_70 }
+					development_level > 69
+					development_level <= 79
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_80 }
+					development_level > 79
+					development_level <= 89
+				}
+				AND = {
+					NOT = { has_county_modifier = darkages_development_90 }
+					development_level > 89
+				}
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_held_county = {
+			limit = {
+				#Moved those here because early-out is a thing.
+				has_county_modifier = darkages_development_penalty
+				development_level > 9
+				OR = {
+					AND = {
+						NOT = { has_county_modifier = darkages_development_10 }
+						development_level < 19
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_20 }
+						development_level > 19
+						development_level <= 29
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_30 }
+						development_level > 29
+						development_level <= 39
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_40 }
+						development_level > 39
+						development_level <= 49
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_50 }
+						development_level > 49
+						development_level <= 59
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_60 }
+						development_level > 59
+						development_level <= 69
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_70 }
+						development_level > 69
+						development_level <= 79
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_80 }
+						development_level > 79
+						development_level <= 89
+					}
+					AND = {
+						NOT = { has_county_modifier = darkages_development_90 }
+						development_level > 89
+					}
+				}
+			}
+			
+			save_scope_as = my_county
+		}
+	}
+	
+	option = {
+		name = darkages_check_development.04.opta
+
+		custom_tooltip = darkages_check_development.04.tt1
+		
+		scope:my_county = {
+			change_development_level = -1
+		}
+		
+	}
+	
+}
+
+#########################################################
+#
+#	STEWARD WARNS AND INFORMS ABOUT PROVINCE NEEDS DEVELOPMENT IMPROVEMENTS
+#
+#########################################################
+
+
+darkages_check_development.05 = {
+	type = character_event
+	title = darkages_check_development.05.t
+	desc = darkages_check_development.05.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_steward
+		animation = scheme
+	}
+	
+	trigger = {	
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		cp:councillor_steward = {
+			save_scope_as = steward
+		}	
+	}
+	
+	option = {
+		name = darkages_check_development.05.opta
+		
+		add_character_flag = darkages_steward_warning_development
+	}
+	
+	option = {
+		name = darkages_check_development.05.optb
+		
+		set_global_variable = { name = darkages_gv_development_warning value = yes }
+	}	
+}

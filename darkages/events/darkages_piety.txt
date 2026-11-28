@@ -1,0 +1,4683 @@
+﻿namespace = darkages_piety
+
+##########################################################
+#
+#	Fund Monastry
+#
+##########################################################
+
+
+
+
+darkages_piety.01 = {
+	type = character_event
+	title = darkages_piety.01.t
+	desc = darkages_piety.01.desc
+
+	
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+		is_ai = no
+		piety > 249
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		NOT = { has_character_flag = darkages_piety_1 }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag =  {
+			flag = darkages_piety_1
+			years = 20
+		}
+		
+		random_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			save_scope_as = target_title
+		}
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = chaplain
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.01.opta
+		custom_tooltip = darkages_piety.01.tt3
+		
+		remove_short_term_gold = { 75 150 }
+		add_piety = { 100 150 }
+		
+		scope:target_title = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_peaceful
+				years = 10
+			}			
+		}
+
+		if = {
+			limit = {
+				exists =  cp:councillor_court_chaplain
+			}
+			
+			cp:councillor_court_chaplain = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_happy
+				}
+			}
+		}
+	
+	}	
+	
+	option = {
+		name = darkages_piety.01.optb
+		trigger = {
+			has_trait = zealous
+		}
+		custom_tooltip = darkages_piety.01.tt1
+		
+		
+		remove_short_term_gold = { 150 250 }
+		add_piety = { 150 250 }
+		
+		scope:target_title = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_abbey
+				years = 10
+			}			
+		}
+
+		if = {
+			limit = {
+				exists =  cp:councillor_court_chaplain
+			}
+				
+			cp:councillor_court_chaplain = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_happy
+				}
+			}
+		}
+
+		every_courtier = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+				
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_happy
+			}
+			
+		}		
+		
+		if = {
+			limit = {
+				exists = faith.religious_head
+				NOT = { faith.religious_head = root }
+			}
+			
+			add_piety_level = 1
+			
+			faith.religious_head = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_grateful
+				}
+			}
+		}
+	
+	}	
+
+	option = {
+		name = darkages_piety.01.optc
+		custom_tooltip = darkages_piety.01.tt2
+		if = {
+			limit = {
+				NOT = { has_trait = zealous }
+			}
+			
+			add_piety = { -125 -175 }
+			
+			if = {
+				limit = {
+					exists =  cp:councillor_court_chaplain
+				}
+				
+				cp:councillor_court_chaplain = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_disappointed
+					}
+				}
+			}
+			
+		}
+		else = {
+			add_piety = { -175 -250 }
+			add_stress = 50
+			add_piety_level = -1
+			
+				
+			if = {
+				limit = {
+					exists = faith.religious_head
+					NOT = { faith.religious_head = root }
+				}
+				
+				faith.religious_head = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_contempt
+					}
+				}
+			}			
+			
+			if = {
+				limit = {
+					exists =  cp:councillor_court_chaplain
+				}
+				
+				cp:councillor_court_chaplain = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_contempt
+					}
+				}
+			}
+			
+			every_courtier = {
+				limit = {
+					has_trait = zealous
+					NOT = { has_council_position = councillor_court_chaplain }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_contempt
+				}
+				
+			}
+			
+		}
+	}
+}
+
+
+
+
+
+###########################################################
+#
+#	Religious Head asks for something
+#
+###########################################################
+
+
+
+
+
+darkages_piety.02 = {
+	type = character_event
+	title = darkages_piety.02.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_piety_piety }
+				desc = darkages_piety.02.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_piety_gold }
+				desc = darkages_piety.02.desc2
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_piety_prestige }
+				desc = darkages_piety.02.desc3
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_piety_renown }
+				desc = darkages_piety.02.desc4
+			}
+		}
+	}
+	
+	theme = learning_theology_focus
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	right_portrait = {
+		character = faith.religious_head
+		animation = scheme
+	}
+	
+	trigger = {
+
+		is_ai = no
+		piety > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+	
+		exists = faith.religious_head
+		NOT = { faith.religious_head = root }
+
+		NOT = { has_character_flag = darkages_piety_2 }		
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag =  {
+			flag = darkages_piety_2
+			years = 20
+		}
+		
+		faith.religious_head = {
+			save_scope_as = pope
+		}
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piety_piety
+			}
+			1 = {
+				add_character_flag = darkages_piety_gold
+			}
+			1 = {
+				add_character_flag = darkages_piety_prestige
+			}
+			1 = {
+				add_character_flag = darkages_piety_renown
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.02.opta
+		trigger = {
+			has_character_flag = darkages_piety_piety
+		}
+		custom_tooltip = darkages_piety.02.tt1
+		
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 8 20 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 25 50 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 50 60 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 60 75 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 75 90 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 90 120 }
+		}		
+		
+		trigger_event = {
+			id = darkages_piety.03
+			days = { 53 105 }
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.02.optb
+		trigger = {
+			has_character_flag = darkages_piety_gold
+		}
+		custom_tooltip = darkages_piety.02.tt2
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 25 40 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 60 75 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 75 90 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 95 115 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 120 150 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 160 200 }
+		}		
+		
+		trigger_event = {
+			id = darkages_piety.04
+			days = { 53 105 }
+		}
+	}
+
+	option = {
+		name = darkages_piety.02.optc
+		trigger = {
+			has_character_flag = darkages_piety_prestige
+		}
+		custom_tooltip = darkages_piety.02.tt3
+		
+		add_prestige = { -80 -120 }
+		
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			
+			change_county_control = -20
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_religious_purge
+				years = 5
+			}			
+			
+		}		
+		
+		trigger_event = {
+			id = darkages_piety.05
+			days = { 53 105 }
+		}
+	}
+
+	option = {
+		name = darkages_piety.02.optd
+		trigger = {
+			has_character_flag = darkages_piety_renown
+		}
+		custom_tooltip = darkages_piety.02.tt4
+		
+		trigger_event = {
+			id = darkages_piety.6
+			days = { 53 105 }
+		}
+		
+	}
+
+	option = {
+		name = darkages_piety.02.opte
+		custom_tooltip = darkages_piety.02.tt5
+
+		random_list = {
+
+			80 = {
+				modifier = {
+					add = 80
+					faith.religious_head = {
+						has_trait = zealous
+					}				
+				}
+				modifier = {
+					add = 20
+					faith.religious_head = {
+						piety >= 2500
+					}				
+				}
+				modifier = {
+					add = 20
+					faith.religious_head = {
+						piety >= 4000
+					}				
+				}			
+				
+				add_piety = { -450 -550 }
+				
+				faith.religious_head = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_unimpressed
+					}
+				}
+			}
+			
+			20 = {
+				modifier = {
+					add = 15
+					diplomacy = 12
+				}		
+				modifier = {
+					add = 20
+					diplomacy = 15
+				}
+				modifier = {
+					add = 25
+					diplomacy = 18
+				}
+				modifier = {
+					add = 30
+					diplomacy = 21
+				}			
+			}
+		}
+	}	
+	
+	after = {
+	
+		remove_character_flag = darkages_piety_prestige
+		remove_character_flag = darkages_piety_gold
+		remove_character_flag = darkages_piety_renown
+		remove_character_flag = darkages_piety_piety
+	
+	}	
+	
+}
+
+darkages_piety.03 = {
+	type = character_event
+	title = darkages_piety.03.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_failure }
+				desc = darkages_piety.03.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_success }
+				desc = darkages_piety.03.desc2
+			}
+
+		}
+	}
+	
+	theme = learning_theology_focus
+	
+	left_portrait = {
+		character = root
+		animation = beg
+	}
+
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_list = {
+			60 = {
+				modifier = {
+					add = -5
+					intrigue < 8
+				}
+				modifier = {
+					add = -10
+					intrigue < 6
+				}			
+				modifier = {
+					add = -15
+					intrigue < 4
+				}			
+				modifier = {
+					add = -20
+					intrigue < 2
+				}				
+			
+				add_character_flag = darkages_a 
+			}
+			
+			40 = {
+			
+				modifier = {
+					add = -5
+					intrigue >= 12
+				}			
+				
+				modifier = {
+					add = -5
+					intrigue >= 15
+				}
+				
+				modifier = {
+					add = -10
+					intrigue >= 18
+				}				
+				
+				modifier = {
+					add = -10
+					intrigue >= 20
+				}				
+			
+			
+			}
+		}
+		
+		random_list = {
+		
+			50 = {
+				modifier = {
+					add = 10
+					diplomacy < 8
+				}
+				modifier = {
+					add = 15
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 20
+					diplomacy < 4
+				}			
+				modifier = {
+					add = 25
+					diplomacy < 2
+				}				
+				modifier = {
+					add = 10
+					learning < 8
+				}
+				modifier = {
+					add = 15
+					learning < 6
+				}				
+				modifier = {
+					add = 20
+					learning < 4
+				}			
+				modifier = {
+					add = 25
+					learning < 2
+				}
+				modifier = {
+					add = 50
+					has_trait = cynical
+				}	
+				modifier = {
+					add = 25
+					num_sinful_traits >= 1
+				}
+				modifier = {
+					add = 25
+					num_sinful_traits >= 2
+				}				
+				modifier = {
+					add = 50
+					num_sinful_traits >= 3
+				}
+
+				add_character_flag = darkages_failure
+				
+			}
+			
+			50 = {
+				modifier = {
+					add = 10
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 15
+					diplomacy >= 15
+				}				
+				modifier = {
+					add = 20
+					diplomacy >= 18
+				}			
+				modifier = {
+					add = 25
+					diplomacy >= 21
+				}				
+				modifier = {
+					add = 10
+					learning >= 12
+				}
+				modifier = {
+					add = 15
+					learning >= 15
+				}				
+				modifier = {
+					add = 20
+					learning >= 18
+				}			
+				modifier = {
+					add = 25
+					learning >= 21
+				}
+				modifier = {
+					add = 50
+					has_trait = zealous
+				}	
+				modifier = {
+					add = 25
+					num_virtuous_traits >= 1
+				}
+				modifier = {
+					add = 25
+					num_virtuous_traits >= 2
+				}				
+				modifier = {
+					add = 50
+					num_virtuous_traits >= 3
+				}	
+
+				add_character_flag = darkages_success
+				
+			}
+		
+		
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.03.opta
+		trigger = {
+			has_character_flag = darkages_success
+		}
+	
+		add_piety = { 220 280 }
+		
+	}
+	
+	option = {
+		name = darkages_piety.03.optb
+		trigger = {
+			has_character_flag = darkages_failure
+		}
+		custom_tooltip = darkages_piety.03.tt1
+
+		faith.religious_head = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}		
+		
+		add_piety = { -220 -280 }
+		
+		random = {
+			chance = 33
+			
+			modifier = {
+				add = 12
+				learning < 8
+			}
+			modifier = {
+				add = 9
+				has_trait = cynical
+			}
+			modifier = {
+				add = 16
+				num_sinful_traits >= 1
+			}
+			modifier = {
+				add = 25
+				faith.religious_head = {
+					has_trait = zealous
+				}
+			}
+			add_piety_level = -1
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_piety.03.optc
+		trigger = {
+			has_character_flag = darkages_failure
+		}
+		custom_tooltip = darkages_piety.03.tt1
+		
+		faith.religious_head = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}		
+		
+		remove_short_term_gold = { 225 275 }
+		
+		add_piety = { -60 -90 }
+		
+		random = {
+			chance = 5
+			
+			modifier = {
+				add = 12
+				learning < 8
+			}
+			modifier = {
+				add = 9
+				has_trait = cynical
+			}
+			modifier = {
+				add = 16
+				num_sinful_traits >= 1
+			}
+
+			modifier = {
+				add = 25
+				faith.religious_head = {
+					has_trait = zealous
+				}
+			}
+			add_piety_level = -1
+			
+		}
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_success
+		remove_character_flag = darkages_failure
+		remove_character_flag = darkages_a
+	}
+	
+}
+
+
+darkages_piety.04 = {
+	type = character_event
+	title = darkages_piety.04.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_failure }
+				desc = darkages_piety.04.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_success }
+				desc = darkages_piety.04.desc2
+			}
+
+		}
+	}
+	
+	theme = learning_theology_focus
+	
+	left_portrait = {
+		character = root
+		animation = beg
+	}
+
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			60 = {
+				modifier = {
+					add = -5
+					intrigue < 8
+				}
+				modifier = {
+					add = -10
+					intrigue < 6
+				}			
+				modifier = {
+					add = -15
+					intrigue < 4
+				}			
+				modifier = {
+					add = -20
+					intrigue < 2
+				}				
+			
+				add_character_flag = darkages_a 
+			}
+			
+			40 = {
+			
+				modifier = {
+					add = -5
+					intrigue >= 12
+				}			
+				
+				modifier = {
+					add = -5
+					intrigue >= 15
+				}
+				
+				modifier = {
+					add = -10
+					intrigue >= 18
+				}				
+				
+				modifier = {
+					add = -10
+					intrigue >= 21
+				}				
+			
+			
+			}
+		}
+	
+		random_list = {
+		
+			50 = {
+				modifier = {
+					add = 10
+					diplomacy < 8
+				}
+				modifier = {
+					add = 15
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 20
+					diplomacy < 4
+				}			
+				modifier = {
+					add = 25
+					diplomacy < 2
+				}				
+				modifier = {
+					add = 10
+					learning < 8
+				}
+				modifier = {
+					add = 15
+					learning < 6
+				}				
+				modifier = {
+					add = 20
+					learning < 4
+				}			
+				modifier = {
+					add = 25
+					learning < 2
+				}
+				modifier = {
+					add = 50
+					has_trait = cynical
+				}	
+				modifier = {
+					add = 25
+					num_sinful_traits >= 1
+				}
+				modifier = {
+					add = 25
+					num_sinful_traits >= 2
+				}				
+				modifier = {
+					add = 50
+					num_sinful_traits >= 3
+				}
+
+				add_character_flag = darkages_failure
+				
+			}
+			
+			50 = {
+				modifier = {
+					add = 10
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 15
+					diplomacy >= 15
+				}				
+				modifier = {
+					add = 20
+					diplomacy >= 18
+				}			
+				modifier = {
+					add = 25
+					diplomacy >= 21
+				}				
+				modifier = {
+					add = 10
+					learning >= 12
+				}
+				modifier = {
+					add = 15
+					learning >= 15
+				}				
+				modifier = {
+					add = 20
+					learning >= 18
+				}			
+				modifier = {
+					add = 25
+					learning >= 21
+				}
+				modifier = {
+					add = 50
+					has_trait = zealous
+				}	
+				modifier = {
+					add = 25
+					num_virtuous_traits >= 1
+				}
+				modifier = {
+					add = 25
+					num_virtuous_traits >= 2
+				}				
+				modifier = {
+					add = 50
+					num_virtuous_traits >= 3
+				}	
+
+				add_character_flag = darkages_success
+				
+			}
+		
+		
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.04.opta
+		trigger = {
+			has_character_flag = darkages_success
+		}
+	
+		add_piety = { 220 280 }
+		
+	}
+	
+	option = {
+		name = darkages_piety.04.optb
+		trigger = {
+			has_character_flag = darkages_failure
+		}
+		custom_tooltip = darkages_piety.04.tt1
+
+		faith.religious_head = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}		
+		
+		add_piety = { -220 -280 }
+		
+		random = {
+			chance = 33
+			
+			modifier = {
+				add = 12
+				learning < 8
+			}
+			modifier = {
+				add = 9
+				has_trait = cynical
+			}
+			modifier = {
+				add = 16
+				num_sinful_traits >= 1
+			}
+			modifier = {
+				add = 25
+				faith.religious_head = {
+					has_trait = zealous
+				}
+			}
+			add_prestige_level = -1
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_piety.04.optc
+		trigger = {
+			has_character_flag = darkages_failure
+			has_character_flag = darkages_a
+		}
+		custom_tooltip = darkages_piety.04.tt1
+		
+		faith.religious_head = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}		
+		
+		remove_short_term_gold = { 225 275 }
+		
+		add_piety = { -60 -90 }
+		
+		random = {
+			chance = 5
+			
+			modifier = {
+				add = 12
+				learning < 8
+			}
+			modifier = {
+				add = 9
+				has_trait = cynical
+			}
+			modifier = {
+				add = 16
+				num_sinful_traits >= 1
+			}
+
+			modifier = {
+				add = 25
+				faith.religious_head = {
+					has_trait = zealous
+				}
+			}
+			add_prestige_level = -1
+			
+		}
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_success
+		remove_character_flag = darkages_failure
+		remove_character_flag = darkages_a
+	}
+	
+}
+
+
+darkages_piety.05 = {
+	type = character_event
+	title = darkages_piety.05.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_failure }
+				desc = darkages_piety.05.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_success }
+				desc = darkages_piety.05.desc2
+			}
+
+		}
+	}
+	
+	theme = learning_theology_focus
+	
+	left_portrait = {
+		character = root
+		animation = beg
+	}
+
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			60 = {
+				modifier = {
+					add = -5
+					intrigue < 8
+				}
+				modifier = {
+					add = -10
+					intrigue < 6
+				}			
+				modifier = {
+					add = -15
+					intrigue < 4
+				}			
+				modifier = {
+					add = -20
+					intrigue < 2
+				}				
+			
+				add_character_flag = darkages_a 
+			}
+			
+			40 = {
+			
+				modifier = {
+					add = -5
+					intrigue >= 12
+				}			
+				
+				modifier = {
+					add = -5
+					intrigue >= 15
+				}
+				
+				modifier = {
+					add = -10
+					intrigue >= 18
+				}				
+				
+				modifier = {
+					add = -10
+					intrigue >= 21
+				}				
+			
+			
+			}
+		}
+	
+		random_list = {
+		
+			50 = {
+				modifier = {
+					add = 10
+					diplomacy < 8
+				}
+				modifier = {
+					add = 15
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 20
+					diplomacy < 4
+				}			
+				modifier = {
+					add = 25
+					diplomacy < 2
+				}				
+				modifier = {
+					add = 10
+					learning < 8
+				}
+				modifier = {
+					add = 15
+					learning < 6
+				}				
+				modifier = {
+					add = 20
+					learning < 4
+				}			
+				modifier = {
+					add = 25
+					learning < 2
+				}
+				modifier = {
+					add = 50
+					has_trait = cynical
+				}	
+				modifier = {
+					add = 25
+					num_sinful_traits >= 1
+				}
+				modifier = {
+					add = 25
+					num_sinful_traits >= 2
+				}				
+				modifier = {
+					add = 50
+					num_sinful_traits >= 3
+				}
+
+				add_character_flag = darkages_failure
+				
+			}
+			
+			50 = {
+				modifier = {
+					add = 10
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 15
+					diplomacy >= 15
+				}				
+				modifier = {
+					add = 20
+					diplomacy >= 18
+				}			
+				modifier = {
+					add = 25
+					diplomacy >= 21
+				}				
+				modifier = {
+					add = 10
+					learning >= 12
+				}
+				modifier = {
+					add = 15
+					learning >= 15
+				}				
+				modifier = {
+					add = 20
+					learning >= 18
+				}			
+				modifier = {
+					add = 25
+					learning >= 21
+				}
+				modifier = {
+					add = 50
+					has_trait = zealous
+				}	
+				modifier = {
+					add = 25
+					num_virtuous_traits >= 1
+				}
+				modifier = {
+					add = 25
+					num_virtuous_traits >= 2
+				}				
+				modifier = {
+					add = 50
+					num_virtuous_traits >= 3
+				}	
+
+				add_character_flag = darkages_success
+				
+			}
+		
+		
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.05.opta
+		trigger = {
+			has_character_flag = darkages_success
+		}
+	
+		add_piety_level = 1
+		
+	}
+	
+	option = {
+		name = darkages_piety.05.optb
+		trigger = {
+			has_character_flag = darkages_failure
+		}
+		custom_tooltip = darkages_piety.05.tt1
+
+		faith.religious_head = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}		
+		
+		add_piety = { -225 -275 }
+		
+		random = {
+			chance = 33
+			
+			modifier = {
+				add = 12
+				learning < 8
+			}
+			modifier = {
+				add = 9
+				has_trait = cynical
+			}
+			modifier = {
+				add = 16
+				num_sinful_traits >= 1
+			}
+			modifier = {
+				add = 25
+				faith.religious_head = {
+					has_trait = zealous
+				}
+			}
+			add_piety_level = -1
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_piety.05.optc
+		trigger = {
+			has_character_flag = darkages_failure
+			has_character_flag = darkages_a
+		}
+		custom_tooltip = darkages_piety.05.tt1
+		
+		faith.religious_head = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}		
+		
+		remove_short_term_gold = { 225 275 }
+		
+		add_piety = { -60 -90 } 
+		
+		random = {
+			chance = 5
+			
+			modifier = {
+				add = 12
+				learning < 8
+			}
+			modifier = {
+				add = 9
+				has_trait = cynical
+			}
+			modifier = {
+				add = 16
+				num_sinful_traits >= 1
+			}
+
+			modifier = {
+				add = 25
+				faith.religious_head = {
+					has_trait = zealous
+				}
+			}
+			add_piety_level = -1
+			
+		}
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_success
+		remove_character_flag = darkages_failure
+		remove_character_flag = darkages_a
+	}
+	
+}
+
+
+
+darkages_piety.06 = {
+	type = character_event
+	title = darkages_piety.06.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_failure }
+				desc = darkages_piety.06.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_success }
+				desc = darkages_piety.06.desc2
+			}
+
+		}
+	}
+	
+	theme = learning_theology_focus
+	
+	left_portrait = {
+		character = root
+		animation = beg
+	}
+
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			60 = {
+				modifier = {
+					add = -5
+					intrigue < 8
+				}
+				modifier = {
+					add = -10
+					intrigue < 6
+				}			
+				modifier = {
+					add = -15
+					intrigue < 4
+				}			
+				modifier = {
+					add = -20
+					intrigue < 2
+				}				
+			
+				add_character_flag = darkages_a 
+			}
+			
+			40 = {
+			
+				modifier = {
+					add = -5
+					intrigue >= 12
+				}			
+				
+				modifier = {
+					add = -5
+					intrigue >= 15
+				}
+				
+				modifier = {
+					add = -10
+					intrigue >= 18
+				}				
+				
+				modifier = {
+					add = -10
+					intrigue >= 21
+				}				
+			
+			
+			}
+		}
+	
+		random_list = {
+		
+			50 = {
+				modifier = {
+					add = 10
+					diplomacy < 8
+				}
+				modifier = {
+					add = 15
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 20
+					diplomacy < 4
+				}			
+				modifier = {
+					add = 25
+					diplomacy < 2
+				}				
+				modifier = {
+					add = 10
+					learning < 8
+				}
+				modifier = {
+					add = 15
+					learning < 6
+				}				
+				modifier = {
+					add = 20
+					learning < 4
+				}			
+				modifier = {
+					add = 25
+					learning < 2
+				}
+				modifier = {
+					add = 50
+					has_trait = cynical
+				}	
+				modifier = {
+					add = 25
+					num_sinful_traits >= 1
+				}
+				modifier = {
+					add = 25
+					num_sinful_traits >= 2
+				}				
+				modifier = {
+					add = 50
+					num_sinful_traits >= 3
+				}
+
+				add_character_flag = darkages_failure
+				
+			}
+			
+			50 = {
+				modifier = {
+					add = 10
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 15
+					diplomacy >= 15
+				}				
+				modifier = {
+					add = 20
+					diplomacy >= 18
+				}			
+				modifier = {
+					add = 25
+					diplomacy >= 21
+				}				
+				modifier = {
+					add = 10
+					learning >= 12
+				}
+				modifier = {
+					add = 15
+					learning >= 15
+				}				
+				modifier = {
+					add = 20
+					learning >= 18
+				}			
+				modifier = {
+					add = 25
+					learning >= 21
+				}
+				modifier = {
+					add = 50
+					has_trait = zealous
+				}	
+				modifier = {
+					add = 25
+					num_virtuous_traits >= 1
+				}
+				modifier = {
+					add = 25
+					num_virtuous_traits >= 2
+				}				
+				modifier = {
+					add = 50
+					num_virtuous_traits >= 3
+				}	
+
+				add_character_flag = darkages_success
+				
+			}
+		
+		
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.06.opta
+		trigger = {
+			has_character_flag = darkages_success
+		}
+	
+		dynasty = { add_dynasty_prestige = 250 }
+		
+	}
+	
+	option = {
+		name = darkages_piety.06.optb
+		trigger = {
+			has_character_flag = darkages_failure
+		}
+		custom_tooltip = darkages_piety.06.tt1
+
+		faith.religious_head = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}		
+		
+		dynasty = { add_dynasty_prestige = -250 }
+		
+		random = {
+			chance = 33
+			
+			modifier = {
+				add = 12
+				learning < 8
+			}
+			modifier = {
+				add = 9
+				has_trait = cynical
+			}
+			modifier = {
+				add = 16
+				num_sinful_traits >= 1
+			}
+			modifier = {
+				add = 25
+				faith.religious_head = {
+					has_trait = zealous
+				}
+			}
+			
+			add_piety_level = -1
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_piety.06.optc
+		trigger = {
+			has_character_flag = darkages_failure
+			has_character_flag = darkages_a
+		}
+		custom_tooltip = darkages_piety.06.tt1
+		
+		faith.religious_head = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}		
+		
+		remove_short_term_gold = { 225 275 }
+		
+		dynasty = { add_dynasty_prestige = -75 }
+		
+		random = {
+			chance = 5
+			
+			modifier = {
+				add = 12
+				learning < 8
+			}
+			modifier = {
+				add = 9
+				has_trait = cynical
+			}
+			modifier = {
+				add = 16
+				num_sinful_traits >= 1
+			}
+
+			modifier = {
+				add = 25
+				faith.religious_head = {
+					has_trait = zealous
+				}
+			}
+			add_piety_level = -1
+			
+		}
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_success
+		remove_character_flag = darkages_failure
+		remove_character_flag = darkages_a
+	}
+	
+}
+
+
+
+
+
+###########################################################
+#
+#	Religious Head Demands an Audience
+#
+###########################################################
+
+
+darkages_piety.07 = {
+	type = character_event
+	title = darkages_piety.07.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_diplomacy }
+				desc = darkages_piety.07.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_martial }
+				desc = darkages_piety.07.desc2
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_stewardship }
+				desc = darkages_piety.07.desc3
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_intrigue }
+				desc = darkages_piety.07.desc4
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_learning }
+				desc = darkages_piety.07.desc5
+			}			
+		}
+	}
+	
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+		is_ai = no
+		piety > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		exists = faith.religious_head
+		NOT = { faith.religious_head = root }
+		
+		NOT = { has_character_flag = darkages_piety_3 }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag =  {
+			flag = darkages_piety_3
+			years = 20
+		}
+		
+		random_list = {
+			
+			1 = {
+				add_character_flag = darkages_diplomacy
+			}
+
+			1 = {
+				add_character_flag = darkages_martial
+			}
+
+			1 = {
+				add_character_flag = darkages_stewardship
+			}
+
+			1 = {
+				add_character_flag = darkages_intrigue
+			}			
+			
+			1 = {
+				add_character_flag = darkages_learning
+			}
+			
+		}
+		
+		faith.religious_head = {
+			save_scope_as = pope
+		}		
+
+	}
+	
+	option = {
+		name = darkages_piety.07.opta
+		trigger = {
+			has_character_flag = darkages_diplomacy
+		}
+		custom_tooltip = darkages_piety.07.tt1
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 20 40 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 40 65 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 65 95 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 95 115 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 115 140 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 140 200 }
+		}			
+
+		trigger_event = {
+			id = darkages_piety.08
+			days = { 60 120 }
+		}
+	}
+	
+	option = {
+		name = darkages_piety.07.opta
+		trigger = {
+			has_character_flag = darkages_martial
+		}
+		custom_tooltip = darkages_piety.07.tt1
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 20 40 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 40 65 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 65 95 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 95 115 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 115 140 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 140 200 }
+		}
+
+		trigger_event = {
+			id = darkages_piety.09
+			days = { 60 120 }
+		}
+	}
+
+	option = {
+		name = darkages_piety.07.opta
+		trigger = {
+			has_character_flag = darkages_stewardship
+		}
+		custom_tooltip = darkages_piety.07.tt1
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 20 40 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 40 65 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 65 95 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 95 115 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 115 140 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 140 200 }
+		}
+
+		trigger_event = {
+			id = darkages_piety.10
+			days = { 60 120 }
+		}
+	}	
+	
+	option = {
+		name = darkages_piety.07.opta
+		trigger = {
+			has_character_flag = darkages_intrigue
+		}
+		custom_tooltip = darkages_piety.07.tt1
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 20 40 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 40 65 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 65 95 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 95 115 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 115 140 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 140 200 }
+		}
+
+		trigger_event = {
+			id = darkages_piety.11
+			days = { 60 120 }
+		}
+	}
+
+	option = {
+		name = darkages_piety.07.opta
+		trigger = {
+			has_character_flag = darkages_learning
+		}
+		custom_tooltip = darkages_piety.07.tt1
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 20 40 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 40 65 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 65 95 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 95 115 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 115 140 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 140 200 }
+		}
+
+		trigger_event = {
+			id = darkages_piety.12
+			days = { 60 120 }
+		}
+	}	
+	
+	option = {
+		name = darkages_piety.07.optb
+		custom_tooltip = darkages_piety.07.tt2
+
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+		
+			add_piety = { -450 -550 }
+			add_stress = 25
+		
+		}
+		else = {
+		
+			add_piety = { -220 -280 }
+			
+		}
+		
+	}
+	
+	after = {
+		remove_character_flag = darkages_diplomacy
+		remove_character_flag = darkages_martial
+		remove_character_flag = darkages_stewardship
+		remove_character_flag = darkages_intrigue
+		remove_character_flag = darkages_learning
+	}
+
+}
+
+
+darkages_piety.08 = {
+	type = character_event
+	title = darkages_piety.08.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_success }
+				desc = darkages_piety.08.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_failure }
+				desc = darkages_piety.08.desc2
+			}
+		}
+	}
+
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			500 = {
+				modifier = {
+					add = 250
+					diplomacy >= 12
+				}
+				
+				modifier = {
+					add = 250
+					diplomacy >= 15
+				}				
+				
+				modifier = {
+					add = 250
+					diplomacy >= 18
+				}				
+				
+				modifier = {
+					add = 500
+					diplomacy >= 21
+				}
+				
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						diplomacy < 8
+					}
+				}
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						diplomacy < 6
+					}
+				}	
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						diplomacy < 4
+					}
+				}				
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						diplomacy < 2
+					}
+				}				
+
+				modifier = {
+					add = 250
+					has_trait = gregarious
+				}
+				
+				modifier = {
+					add = 500
+					has_trait = diplomat
+				}	
+				
+				modifier = {
+					add = 750
+					has_trait = shrewd
+				}				
+
+				modifier = {
+					add = 250
+					has_lifestyle = diplomacy_lifestyle
+				}
+
+				add_character_flag = darkages_success
+				
+			}
+			
+			500 = {
+			
+				modifier = {
+					add = 125
+					diplomacy < 8
+				}
+				
+				modifier = {
+					add = 125
+					diplomacy < 6
+				}				
+				
+				modifier = {
+					add = 125
+					diplomacy < 4
+				}				
+				
+				modifier = {
+					add = 250
+					diplomacy < 2
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						diplomacy >= 12
+					}
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						diplomacy >= 15
+					}
+				}	
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						diplomacy >= 18
+					}
+				}				
+				
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						diplomacy >= 21
+					}
+				}
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_trait = gregarious
+					}
+				}					
+
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						has_trait = diplomat
+					}
+				}	
+				
+				modifier = {
+					add = 750
+					faith.religious_head = {
+						has_trait = shrewd
+					}
+				}				
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_lifestyle = diplomacy_lifestyle
+					}
+				}
+
+				add_character_flag = darkages_failure
+			
+			}
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.08.opta
+		trigger = {
+			has_character_flag = darkages_success
+		}
+		custom_tooltip = darkages_piety.08.tt1
+		
+		add_piety = { 600 900 }
+		add_prestige = { 220 280 }
+		
+	}
+	
+	option = {
+		name = darkages_piety.08.optb
+		trigger = {
+			has_character_flag = darkages_failure
+		}		
+		custom_tooltip = darkages_piety.08.tt1
+		
+		add_piety_level = -1
+		add_prestige_level = -1
+		
+		add_piety = { -275 -425 }
+		add_prestige = { -100 -150 }
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_success
+		remove_character_flag = darkages_failure
+	}
+	
+	
+}
+
+
+darkages_piety.09 = {
+	type = character_event
+	title = darkages_piety.09.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_success }
+				desc = darkages_piety.09.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_failure }
+				desc = darkages_piety.09.desc2
+			}
+		}
+	}
+
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			500 = {
+				modifier = {
+					add = 250
+					martial >= 12
+				}
+				
+				modifier = {
+					add = 250
+					martial >= 15
+				}				
+				
+				modifier = {
+					add = 250
+					martial >= 18
+				}				
+				
+				modifier = {
+					add = 500
+					martial >= 21
+				}
+				
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						martial < 8
+					}
+				}
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						martial < 6
+					}
+				}	
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						martial < 4
+					}
+				}				
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						martial < 2
+					}
+				}				
+
+				modifier = {
+					add = 250
+					has_trait = brave
+				}
+				
+				modifier = {
+					add = 500
+					has_trait = strategist
+				}	
+				
+				modifier = {
+					add = 750
+					has_trait = shrewd
+				}				
+
+				modifier = {
+					add = 250
+					has_lifestyle = martial_lifestyle
+				}
+
+				add_character_flag = darkages_success
+				
+			}
+			
+			500 = {
+			
+				modifier = {
+					add = 125
+					martial < 8
+				}
+				
+				modifier = {
+					add = 125
+					martial < 6
+				}				
+				
+				modifier = {
+					add = 125
+					martial < 4
+				}				
+				
+				modifier = {
+					add = 250
+					martial < 2
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						martial >= 12
+					}
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						martial >= 15
+					}
+				}	
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						martial >= 18
+					}
+				}				
+				
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						martial >= 21
+					}
+				}
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_trait = brave
+					}
+				}					
+
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						has_trait = strategist
+					}
+				}	
+				
+				modifier = {
+					add = 750
+					faith.religious_head = {
+						has_trait = shrewd
+					}
+				}				
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_lifestyle = martial_lifestyle
+					}
+				}
+
+				add_character_flag = darkages_failure
+			
+			}
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.09.opta
+		trigger = {
+			has_character_flag = darkages_success
+		}
+		custom_tooltip = darkages_piety.09.tt1
+		
+		add_piety = { 600 900 }
+		add_prestige = { 220 280 }
+		
+	}
+	
+	option = {
+		name = darkages_piety.09.optb
+		trigger = {
+			has_character_flag = darkages_failure
+		}		
+		custom_tooltip = darkages_piety.09.tt1
+		
+		add_piety_level = -1
+		add_prestige_level = -1
+		
+		add_piety = { -275 -425 }
+		add_prestige = { -100 -150 }
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_success
+		remove_character_flag = darkages_failure
+	}
+	
+	
+}
+
+
+darkages_piety.10 = {
+	type = character_event
+	title = darkages_piety.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_success }
+				desc = darkages_piety.10.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_failure }
+				desc = darkages_piety.10.desc2
+			}
+		}
+	}
+
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			500 = {
+				modifier = {
+					add = 250
+					stewardship >= 12
+				}
+				
+				modifier = {
+					add = 250
+					stewardship >= 15
+				}				
+				
+				modifier = {
+					add = 250
+					stewardship >= 18
+				}				
+				
+				modifier = {
+					add = 500
+					stewardship >= 21
+				}
+				
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						stewardship < 8
+					}
+				}
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						stewardship < 6
+					}
+				}	
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						stewardship < 4
+					}
+				}				
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						stewardship < 2
+					}
+				}				
+
+				modifier = {
+					add = 250
+					has_trait = diligent
+				}
+				
+				modifier = {
+					add = 500
+					has_trait = administrator
+				}	
+				
+				modifier = {
+					add = 750
+					has_trait = shrewd
+				}				
+
+				modifier = {
+					add = 250
+					has_lifestyle = stewardship_lifestyle
+				}
+
+				add_character_flag = darkages_success
+				
+			}
+			
+			500 = {
+			
+				modifier = {
+					add = 125
+					stewardship < 8
+				}
+				
+				modifier = {
+					add = 125
+					stewardship < 6
+				}				
+				
+				modifier = {
+					add = 125
+					stewardship < 4
+				}				
+				
+				modifier = {
+					add = 250
+					stewardship < 2
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						stewardship >= 12
+					}
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						stewardship >= 15
+					}
+				}	
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						stewardship >= 18
+					}
+				}				
+				
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						stewardship >= 21
+					}
+				}
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_trait = diligent
+					}
+				}					
+
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						has_trait = administrator
+					}
+				}	
+				
+				modifier = {
+					add = 750
+					faith.religious_head = {
+						has_trait = shrewd
+					}
+				}				
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_lifestyle = stewardship_lifestyle
+					}
+				}
+
+				add_character_flag = darkages_failure
+			
+			}
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.10.opta
+		trigger = {
+			has_character_flag = darkages_success
+		}
+		custom_tooltip = darkages_piety.10.tt1
+		
+		add_piety = { 600 900 }
+		add_prestige = { 220 280 }
+		
+	}
+	
+	option = {
+		name = darkages_piety.10.optb
+		trigger = {
+			has_character_flag = darkages_failure
+		}		
+		custom_tooltip = darkages_piety.10.tt1
+		
+		add_piety_level = -1
+		add_prestige_level = -1
+		
+		add_piety = { -275 -425 }
+		add_prestige = { -100 -150 }
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_success
+		remove_character_flag = darkages_failure
+	}
+	
+	
+}
+
+
+darkages_piety.11 = {
+	type = character_event
+	title = darkages_piety.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_success }
+				desc = darkages_piety.11.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_failure }
+				desc = darkages_piety.11.desc2
+			}
+		}
+	}
+
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			500 = {
+				modifier = {
+					add = 250
+					intrigue >= 12
+				}
+				
+				modifier = {
+					add = 250
+					intrigue >= 15
+				}				
+				
+				modifier = {
+					add = 250
+					intrigue >= 18
+				}				
+				
+				modifier = {
+					add = 500
+					intrigue >= 21
+				}
+				
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						intrigue < 8
+					}
+				}
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						intrigue < 6
+					}
+				}	
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						intrigue < 4
+					}
+				}				
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						intrigue < 2
+					}
+				}				
+
+				modifier = {
+					add = 250
+					has_trait = deceitful
+				}
+				
+				modifier = {
+					add = 500
+					has_trait = schemer
+				}	
+				
+				modifier = {
+					add = 750
+					has_trait = shrewd
+				}				
+
+				modifier = {
+					add = 250
+					has_lifestyle = intrigue_lifestyle
+				}
+
+				add_character_flag = darkages_success
+				
+			}
+			
+			500 = {
+			
+				modifier = {
+					add = 125
+					intrigue < 8
+				}
+				
+				modifier = {
+					add = 125
+					intrigue < 6
+				}				
+				
+				modifier = {
+					add = 125
+					intrigue < 4
+				}				
+				
+				modifier = {
+					add = 250
+					intrigue < 2
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						intrigue >= 12
+					}
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						intrigue >= 15
+					}
+				}	
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						intrigue >= 18
+					}
+				}				
+				
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						intrigue >= 21
+					}
+				}
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_trait = deceitful
+					}
+				}					
+
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						has_trait = schemer
+					}
+				}	
+				
+				modifier = {
+					add = 750
+					faith.religious_head = {
+						has_trait = shrewd
+					}
+				}				
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_lifestyle = intrigue_lifestyle
+					}
+				}
+
+				add_character_flag = darkages_failure
+			
+			}
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.11.opta
+		trigger = {
+			has_character_flag = darkages_success
+		}
+		custom_tooltip = darkages_piety.12.tt1
+		
+		add_piety = { 600 900 }
+		add_prestige = { 220 280 }
+		
+	}
+	
+	option = {
+		name = darkages_piety.11.optb
+		trigger = {
+			has_character_flag = darkages_failure
+		}		
+		custom_tooltip = darkages_piety.12.tt1
+		
+		add_piety_level = -1
+		add_prestige_level = -1
+		
+		add_piety = { -275 -425 }
+		add_prestige = { -100 -150 }
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_success
+		remove_character_flag = darkages_failure
+	}
+	
+	
+}
+
+
+
+darkages_piety.12 = {
+	type = character_event
+	title = darkages_piety.12.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_success }
+				desc = darkages_piety.12.desc1
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = darkages_failure }
+				desc = darkages_piety.12.desc2
+			}
+		}
+	}
+
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			500 = {
+				modifier = {
+					add = 250
+					learning >= 12
+				}
+				
+				modifier = {
+					add = 250
+					learning >= 15
+				}				
+				
+				modifier = {
+					add = 250
+					learning >= 18
+				}				
+				
+				modifier = {
+					add = 500
+					learning >= 21
+				}
+				
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						learning < 8
+					}
+				}
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						learning < 6
+					}
+				}	
+
+				modifier = {
+					add = 125
+					faith.religious_head = {
+						learning < 4
+					}
+				}				
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						learning < 2
+					}
+				}				
+
+				modifier = {
+					add = 250
+					has_trait = zealous
+				}
+				
+				modifier = {
+					add = 500
+					has_trait = theologian
+				}	
+				
+				modifier = {
+					add = 750
+					has_trait = shrewd
+				}				
+
+				modifier = {
+					add = 250
+					has_lifestyle = learning_lifestyle
+				}
+
+				add_character_flag = darkages_success
+				
+			}
+			
+			500 = {
+			
+				modifier = {
+					add = 125
+					learning < 8
+				}
+				
+				modifier = {
+					add = 125
+					learning < 6
+				}				
+				
+				modifier = {
+					add = 125
+					learning < 4
+				}				
+				
+				modifier = {
+					add = 250
+					learning < 2
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						learning >= 12
+					}
+				}
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						learning >= 15
+					}
+				}	
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						learning >= 18
+					}
+				}				
+				
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						learning >= 21
+					}
+				}
+				
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_trait = zealous
+					}
+				}					
+
+				modifier = {
+					add = 500
+					faith.religious_head = {
+						has_trait = theologian
+					}
+				}	
+				
+				modifier = {
+					add = 750
+					faith.religious_head = {
+						has_trait = shrewd
+					}
+				}				
+
+				modifier = {
+					add = 250
+					faith.religious_head = {
+						has_lifestyle = learning_lifestyle
+					}
+				}
+
+				add_character_flag = darkages_failure
+			
+			}
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_piety.12.opta
+		trigger = {
+			has_character_flag = darkages_success
+		}
+		custom_tooltip = darkages_piety.12.tt1
+		
+		add_piety = { 690 810 }
+		add_prestige = { 220 280 }
+		
+	}
+	
+	option = {
+		name = darkages_piety.12.optb
+		trigger = {
+			has_character_flag = darkages_failure
+		}		
+		custom_tooltip = darkages_piety.12.tt1
+		
+		add_piety_level = -1
+		add_prestige_level = -1
+		
+		add_piety = { -275 -425 }
+		add_prestige = { -100 -150 }
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_success
+		remove_character_flag = darkages_failure
+	}
+	
+	
+}
+
+###############################################################################
+#
+#	RELIGIOUS ENTITIES ASK FOR SIGNIFICANT FUNDING
+#
+###############################################################################
+
+
+darkages_piety.13 = {
+	type = character_event
+	title = darkages_piety.13.t
+	desc = darkages_piety.13.desc
+	
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	
+	trigger = {
+	
+		is_ai = no
+		piety > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		NOT = { has_character_flag = darkages_piety_4 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag =  {
+			flag = darkages_piety_4
+			years = 20
+		}
+	
+		random_list = {
+			1 = {
+				modifier = {
+					add = 4
+					monthly_character_income < 2
+				}
+				
+				add_character_flag = darkages_a
+			}
+			
+			2 = {
+				modifier = {
+					add = 3
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				
+				add_character_flag = darkages_b
+			}			
+			
+			2 = {
+				modifier = {
+					add = 3
+					monthly_character_income > 6
+				}			
+				add_character_flag = darkages_c
+			}			
+			
+			1 = {
+				modifier = {
+					add = 4
+					monthly_character_income > 8
+				}						
+				add_character_flag = darkages_d
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piety.13.opta
+		trigger = {
+			has_character_flag = darkages_a
+		}
+		custom_tooltip = darkages_piety.13.tt1
+		
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 75 125 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 125 175 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 175 225 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 225 300 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 300 400 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 400 500 }
+		}		
+		
+		add_piety = { 260 340 }
+		
+		every_courtier_or_guest = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}			
+			
+		}
+		
+		every_vassal = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}		
+		}
+		
+		cp:councillor_court_chaplain = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}		
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_piety.13.opta
+		trigger = {
+			has_character_flag = darkages_b
+		}
+		custom_tooltip = darkages_piety.13.tt1
+		
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 125 175 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 175 225 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 225 300 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 300 375 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 375 475 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 475 600 }
+		}
+		
+		add_piety = { 330 470 }
+		
+		every_courtier_or_guest = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}			
+			
+		}
+		
+		every_vassal = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}		
+		}
+		
+		cp:councillor_court_chaplain = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}		
+		}		
+		
+	}	
+	
+	option = {
+		name = darkages_piety.13.opta
+		trigger = {
+			has_character_flag = darkages_c
+		}
+		custom_tooltip = darkages_piety.13.tt1
+		
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 175 225 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 225 275 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 275 350 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 350 425 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 425 525 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 525 650 }
+		}
+		
+		add_piety = { 450 550 }
+		
+		random = {
+			chance = 40
+			
+			add_piety_level = 1
+			
+		}
+		
+		every_courtier_or_guest = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}			
+			
+		}
+		
+		every_vassal = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}		
+		}
+		
+		cp:councillor_court_chaplain = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}		
+		}		
+		
+	}
+
+	option = {
+		name = darkages_piety.13.opta
+		trigger = {
+			has_character_flag = darkages_d
+		}
+		custom_tooltip = darkages_piety.13.tt1
+		
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 250 300 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 300 375 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 375 450 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 450 525 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 525 625 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 625 750 }
+		}
+		
+		add_piety = { 540 660 }
+		
+		every_courtier_or_guest = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}			
+			
+		}
+		
+		every_vassal = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}		
+		}
+		
+		cp:councillor_court_chaplain = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}		
+		}
+		
+	}
+
+	option = {
+		name = darkages_piety.13.optb
+		custom_tooltip = darkages_piety.13.tt2
+	
+		add_piety = { -450 -550 }
+		
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			
+			add_stress = 30
+		}
+		
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				religion = root.religion
+			}
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_religious_refuse
+				years = 5
+			}			
+			
+		}		
+		
+		every_courtier_or_guest = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}			
+			
+		}
+		
+		every_vassal = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}		
+		}	
+
+		cp:councillor_court_chaplain = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}		
+		}		
+		
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_a
+		remove_character_flag = darkages_b
+		remove_character_flag = darkages_c
+		remove_character_flag = darkages_d		
+	
+	}
+	
+}
+
+#######################################################
+#
+#	RELIGIOUS GATHERING OF CHURCH DIGNITARIES
+#
+#######################################################
+
+darkages_piety.14 = {
+	type = character_event
+	title = darkages_piety.14.t
+	desc = darkages_piety.14.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	
+	trigger = {
+	
+		is_ai = no
+		piety > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		NOT = { has_character_flag = darkages_piety_5 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag =  {
+			flag = darkages_piety_5
+			years = 20
+		}
+		
+		random_list = {
+			1 = {
+				modifier = {
+					add = 4
+					monthly_character_income < 2
+				}
+				
+				add_character_flag = darkages_a
+			}
+			
+			2 = {
+				modifier = {
+					add = 3
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				
+				add_character_flag = darkages_b
+			}			
+			
+			2 = {
+				modifier = {
+					add = 3
+					monthly_character_income > 6
+				}			
+				add_character_flag = darkages_c
+			}			
+			
+			1 = {
+				modifier = {
+					add = 4
+					monthly_character_income > 8
+				}						
+				add_character_flag = darkages_d
+			}			
+		}
+
+		
+	}
+	
+	option = {
+		name = darkages_piety.14.opta
+		trigger = {
+			has_character_flag = darkages_a
+		}
+		custom_tooltip = darkages_piety.14.tt1
+	
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 75 125 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 125 175 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 175 225 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 225 300 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 300 400 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 400 500 }
+		}
+	
+		add_learning_lifestyle_xp = 1000
+		add_piety = { 200 280 }
+		add_prestige = { 100 150 }
+		
+		hidden_effect = {
+		
+			every_courtier_or_guest = {
+				limit = {
+					NOT = { has_trait = zealous }
+					NOT = { has_council_position = councillor_court_chaplain }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_spendthrift
+				}			
+				
+			}
+			
+			every_vassal = {
+				limit = {
+					NOT = { has_trait = zealous }
+					NOT = { has_council_position = councillor_court_chaplain }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_spendthrift
+				}
+				
+			}
+		}
+		
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_religious_spendthrift
+				years = 10
+			}			
+			
+		}		
+		
+	
+	}
+	
+	option = {
+		name = darkages_piety.14.opta
+		trigger = {
+			has_character_flag = darkages_b
+		}
+		custom_tooltip = darkages_piety.14.tt1
+	
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 125 175 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 175 225 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 225 300 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 300 375 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 375 475 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 475 600 }
+		}
+	
+		add_learning_lifestyle_xp = 1000
+		add_piety = { 225 275 }
+		add_prestige = { 110 140 }
+		
+		hidden_effect = {
+		
+			every_courtier_or_guest = {
+				limit = {
+					NOT = { has_trait = zealous }
+					NOT = { has_council_position = councillor_court_chaplain }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_spendthrift
+				}			
+				
+			}
+			
+			every_vassal = {
+				limit = {
+					NOT = { has_trait = zealous }
+					NOT = { has_council_position = councillor_court_chaplain }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_spendthrift
+				}
+				
+			}
+		}
+		
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_religious_spendthrift
+				years = 10
+			}			
+			
+		}		
+		
+	
+	}	
+	
+	option = {
+		name = darkages_piety.14.opta
+		trigger = {
+			has_character_flag = darkages_c
+		}
+		custom_tooltip = darkages_piety.14.tt1
+	
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 175 225 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 225 275 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 275 350 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 350 425 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 425 525 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 525 650 }
+		}
+	
+		add_learning_lifestyle_xp = 1000
+		add_piety = { 220 280 }
+		add_prestige = { 110 140 }
+		
+		hidden_effect = {
+		
+			every_courtier_or_guest = {
+				limit = {
+					NOT = { has_trait = zealous }
+					NOT = { has_council_position = councillor_court_chaplain }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_spendthrift
+				}			
+				
+			}
+			
+			every_vassal = {
+				limit = {
+					NOT = { has_trait = zealous }
+					NOT = { has_council_position = councillor_court_chaplain }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_spendthrift
+				}
+				
+			}
+		}
+		
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_religious_spendthrift
+				years = 10
+			}			
+			
+		}		
+		
+	
+	}	
+
+	option = {
+		name = darkages_piety.14.opta
+		trigger = {
+			has_character_flag = darkages_d
+		}
+		custom_tooltip = darkages_piety.14.tt1
+	
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 250 300 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 300 375 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 375 450 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 450 525 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 525 625 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 625 750 }
+		}
+	
+		add_learning_lifestyle_xp = 1000
+		add_piety = { 225 275 }
+		add_prestige = { 110 140 }
+		
+		hidden_effect = {
+		
+			every_courtier_or_guest = {
+				limit = {
+					NOT = { has_trait = zealous }
+					NOT = { has_council_position = councillor_court_chaplain }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_spendthrift
+				}			
+				
+			}
+			
+			every_vassal = {
+				limit = {
+					NOT = { has_trait = zealous }
+					NOT = { has_council_position = councillor_court_chaplain }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_spendthrift
+				}
+				
+			}
+		}
+		
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_religious_spendthrift
+				years = 10
+			}			
+			
+		}		
+		
+	
+	}
+	
+	option = {
+		name = darkages_piety.14.optb
+		custom_tooltip = darkages_piety.14.tt2
+		
+		add_piety = { -450 -550 }
+		
+		every_courtier_or_guest = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}			
+			
+		}
+		
+		every_vassal = {
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}		
+		}	
+
+		cp:councillor_court_chaplain = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}		
+		}		
+	
+	}
+
+	
+	after = {
+	
+		remove_character_flag = darkages_a
+		remove_character_flag = darkages_b
+		remove_character_flag = darkages_c
+		remove_character_flag = darkages_d		
+	
+	}	
+	
+}
+
+
+############################################################
+#
+#	Next two events substitute the events where having a religious head was a condition + player not being religious head. In this way everybody gets 5 piety events
+#
+############################################################
+
+darkages_piety.15 = {
+	type = character_event
+	title = darkages_piety.15.t
+	desc = darkages_piety.15.desc
+	
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		is_ai = no
+		piety > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+	
+		OR = {
+			NOT = { exists = faith.religious_head }
+			faith.religious_head = root
+		}
+		
+		NOT = { has_character_flag = darkages_piety_6 }	
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag =  {
+			flag = darkages_piety_6
+			years = 20
+		}
+		
+		random_list = {
+			4 = {
+			}
+			
+			1 = {
+				modifier = {
+					factor = 0
+					diplomacy < 12
+				}			
+				modifier = {
+					add = 2
+					diplomacy >= 15
+				}
+				modifier = {
+					add = 3
+					diplomacy >= 18
+				}
+				modifier = {
+					add = 4
+					diplomacy >= 21
+				}
+				
+				add_character_flag = darkages_optc
+			
+			}
+			
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piety.15.opta #Side with the radicals
+		custom_tooltip = darkages_piety.15.tt1
+		
+		add_piety = { 225 275 }
+		add_dread = 10
+		
+		stress_impact = {
+			cynical = 25
+			compassionate = 25
+			zealous = -25
+			callous = -25
+		}		
+	
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			
+			change_county_control = -35
+		
+		}		
+	
+	}
+	
+	option = {
+		name = darkages_piety.15.optb
+		custom_tooltip = darkages_piety.15.tt2
+		
+		add_piety = { -225 -275 }
+		
+		if = {
+			limit = { has_trait = zealous }
+			add_piety_level = -1
+		}
+		
+		stress_impact = {
+			cynical = -25
+			compassionate = -25
+			zealous = 25
+			callous = 25
+		}
+	
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_religious_tolerance
+				years = 10
+			}
+		
+		}		
+	
+	}	
+	
+	option = {
+		name = darkages_piety.15.optc
+		trigger = {
+			has_character_flag = darkages_optc
+		}
+		custom_tooltip = darkages_piety.15.tt3
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_optc
+	
+	}
+	
+}
+
+
+darkages_piety.16 = {
+	type = character_event
+	title = darkages_piety.16.t
+	desc = darkages_piety.16.desc
+	
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		is_ai = no
+		piety > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+	
+		OR = {
+			NOT = { exists = faith.religious_head }
+			faith.religious_head = root
+		}
+		
+		NOT = { has_character_flag = darkages_piety_7 }	
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag =  {
+			flag = darkages_piety_7
+			years = 20
+		}
+		
+		random_list = {
+			4 = {
+			}
+			
+			1 = {
+				modifier = {
+					factor = 0
+					intrigue < 12
+				}			
+				modifier = {
+					add = 2
+					intrigue >= 15
+				}
+				modifier = {
+					add = 3
+					intrigue >= 18
+				}
+				modifier = {
+					add = 4
+					intrigue >= 21
+				}
+				
+				add_character_flag = darkages_optc
+			
+			}
+			
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piety.16.opta #Support the clerics
+		custom_tooltip = darkages_piety.16.tt1
+		
+		add_character_modifier = {
+			modifier = darkages_manipulated_by_clerics
+			years = 10
+		}
+		add_piety = { 225 275 }
+		
+	}
+	
+	option = {
+		name = darkages_piety.16.optb #Snub the clerics
+		custom_tooltip = darkages_piety.16.tt2
+		
+		dynasty = { add_dynasty_prestige = 250 }
+		add_piety = { -450 -550 }
+		
+		if = {
+			limit = { has_trait = zealous }
+			add_piety_level = -1
+		}	
+
+		cp:councillor_court_chaplain = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}
+		}
+
+		
+	}
+	
+	option = {
+		name = darkages_piety.16.optc #Manipulate the clerics
+		trigger = {
+			has_character_flag = darkages_optc
+		}
+		custom_tooltip = darkages_piety.16.tt3
+		
+	}	
+	
+	after = {
+	
+		remove_character_flag = darkages_optc
+	
+	}
+
+}	

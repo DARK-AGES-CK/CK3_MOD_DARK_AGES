@@ -1,0 +1,2679 @@
+﻿namespace = darkages_prestige
+
+
+
+##########################
+##########################
+# PRESTIGE CHALLENGE
+##########################
+##########################
+
+
+darkages_prestige.01 = {
+	type = character_event
+	title = darkages_prestige.01.t
+	desc = darkages_prestige.01.desc
+
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	
+	right_portrait = {
+		character = scope:target_prestige
+		animation = anger
+	}	
+
+	
+	trigger = {
+		is_ai = no
+		prestige > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		any_ruler = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no	
+			is_landed_or_landless_administrative = yes
+			
+			prestige > 999
+
+			in_diplomatic_range = root
+
+			NOT = { has_relation_best_friend = root }
+			NOT = { has_relation_friend = root }
+			NOT = { has_relation_rival = root }
+			NOT = { has_relation_lover = root }
+			NOT = { has_relation_soulmate = root }
+			NOT = { has_relation_nemesis = root }
+
+			is_ai = yes			
+		}
+		
+		NOT = { has_character_flag = darkages_prestige1_timer }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_prestige1_timer
+			years = 20
+		}
+		
+		random_ruler = {
+			limit = {
+				prestige > 999
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no
+				in_diplomatic_range = root
+				is_landed_or_landless_administrative = yes
+
+				NOT = { has_relation_best_friend = root }
+				NOT = { has_relation_friend = root }
+				NOT = { has_relation_rival = root }
+				NOT = { has_relation_lover = root }
+				NOT = { has_relation_soulmate = root }
+				NOT = { has_relation_nemesis = root }
+
+				is_ai = yes
+			}
+			
+			save_scope_as = target_prestige
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_prestige.01.opta
+		custom_tooltip = darkages_prestige.01.tt1
+		
+		add_prestige = -250
+		add_dread = -25
+
+		if = {
+			limit = {
+				NOR = {
+					has_trait = just
+					has_trait = wrathful
+					has_trait = humble
+					has_trait = content
+					has_trait = vengeful
+					has_trait = arrogant
+					has_trait = impatient
+				}
+			}
+			
+			add_stress = 10
+			
+		}
+		else = {
+			stress_impact = {
+				just = 15
+				wrathful = 30
+				impatient = 25
+				arrogant = 20
+				vengeful = 25
+				humble = -15
+				content = -5
+			}
+		}
+
+		every_courtier_or_guest = {
+			limit = {
+				OR = {
+					has_trait = just
+					has_trait = content
+					has_trait = forgiving
+					has_trait = compassionate
+					has_trait = lazy
+				}
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}
+		
+		}
+		
+		scope:target_prestige = {
+			add_prestige = 250
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_prestige.01.optb
+		custom_tooltip = darkages_prestige.01.tt2
+		
+		
+		add_prestige = -125
+		add_dread = 10
+		
+		scope:target_prestige = {
+			add_prestige = -125
+		}
+		
+		random = {
+			chance = 50
+			
+			scope:target_prestige = {
+				set_relation_rival = {
+					target = root
+					reason = darkages_rival_offended
+				}
+			}			
+			
+		
+		}
+		
+	}
+
+	option = {
+		name = darkages_prestige.01.optc
+		custom_tooltip = darkages_prestige.01.tt3
+		trigger = {
+			scope:target_prestige = {
+				diplomacy < 12
+			}
+		
+			OR = {
+				diplomacy >= 21
+				has_perk = open_minded_perk
+				has_perk = defensive_negotiations_perk
+			}
+		
+		}
+		
+		add_prestige = 125
+
+		scope:target_prestige = {
+			add_prestige = -125		
+
+			set_relation_rival = {
+				target = root
+				reason = darkages_rival_offended
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_prestige.01.optd
+		custom_tooltip = darkages_prestige.01.tt4
+		trigger = {
+		
+			scope:target_prestige = {
+				learning < 12
+			}
+			
+			OR = {
+				learning >= 21
+				has_trait = wrathful
+				has_trait = callous
+				has_trait = vengeful
+			}
+	
+		}
+		
+		add_prestige = 250
+		add_dread = 10
+		
+		scope:target_prestige = {
+			add_prestige = -250
+			set_relation_nemesis = {
+				target = root
+				reason = darkages_nemesis_offended
+			}
+		}
+		
+	}
+	
+}
+
+
+
+##########################
+##########################
+### SPEECH
+##########################
+##########################
+
+
+
+darkages_prestige.02 = {
+	type = character_event
+	title = darkages_prestige.02.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_prestige2_diplomacy
+				}
+				desc = darkages_prestige.02.desc1
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_prestige2_martial
+				}
+				desc = darkages_prestige.02.desc2
+			}			
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_prestige2_stewardship
+				}
+				desc = darkages_prestige.02.desc3
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_prestige2_intrigue
+				}
+				desc = darkages_prestige.02.desc4
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_prestige2_learning
+				}
+				desc = darkages_prestige.02.desc5
+			}
+			
+		}
+		
+	}
+
+
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+		prestige > 999
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		NOT = { has_character_flag = darkages_prestige2_timer }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_prestige2_timer
+			years = 20
+		}	
+	
+		random_list = {
+			1 = {
+				add_character_flag = darkages_prestige2_diplomacy
+			}
+			1 = {
+				add_character_flag = darkages_prestige2_martial
+			}
+			1 = {
+				add_character_flag = darkages_prestige2_stewardship
+			}
+			1 = {
+				add_character_flag = darkages_prestige2_intrigue
+			}
+			1 = {
+				add_character_flag = darkages_prestige2_learning
+			}
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_prestige.02.opta
+		custom_tooltip = darkages_prestige.02.tt1
+
+		hidden_effect = {
+			if = {
+				limit = { has_character_flag = darkages_prestige2_diplomacy }
+				random_list = {
+				
+					50 = {					#SUCCESS
+						modifier = {
+							has_trait = gregarious
+							add = 33
+						}					
+						modifier = {
+							diplomacy >= 12
+							add = 25
+						}
+						modifier = {
+							diplomacy >= 15
+							add = 25
+						}
+						modifier = {
+							diplomacy >= 18
+							add = 25
+						}
+						modifier = {
+							diplomacy >= 21
+							add = 25
+						}
+						
+						modifier = {
+							learning >= 12
+							add = 12
+						}
+						modifier = {
+							learning >= 15
+							add = 12
+						}
+						modifier = {
+							learning >= 18
+							add = 12
+						}
+						modifier = {
+							learning >= 21
+							add = 12
+						}						
+						
+						trigger_event = {	#SUCCESS
+							id = darkages_prestige.03
+							days = { 25 65 }
+						}	
+					}
+					
+					50 = {		#FAILURE
+						modifier = {
+							has_trait = shy
+							add = 33
+						}					
+						modifier = {
+							diplomacy < 8
+							add = 25
+						}
+						modifier = {
+							diplomacy < 6
+							add = 25
+						}
+						modifier = {
+							diplomacy < 4
+							add = 25
+						}
+						modifier = {
+							diplomacy < 2
+							add = 25
+						}
+						
+						modifier = {
+							learning < 8
+							add = 12
+						}
+						modifier = {
+							learning < 6
+							add = 12
+						}
+						modifier = {
+							learning < 4
+							add = 12
+						}
+						modifier = {
+							learning < 2
+							add = 12
+						}						
+						trigger_event = {	#FAILURE
+							id = darkages_prestige.04
+							days = { 25 65 }
+						}	
+					}
+
+				}
+			}
+			
+			if = {
+				limit = { has_character_flag = darkages_prestige2_martial }
+				random_list = {
+				
+					50 = {					#SUCCESS
+						modifier = {
+							has_trait = gregarious
+							add = 33
+						}					
+						modifier = {
+							martial >= 12
+							add = 25
+						}
+						modifier = {
+							martial >= 15
+							add = 25
+						}
+						modifier = {
+							martial >= 18
+							add = 25
+						}
+						modifier = {
+							martial >= 21
+							add = 25
+						}
+						
+						modifier = {
+							learning >= 12
+							add = 12
+						}
+						modifier = {
+							learning >= 15
+							add = 12
+						}
+						modifier = {
+							learning >= 18
+							add = 12
+						}
+						modifier = {
+							learning >= 21
+							add = 12
+						}						
+						
+						trigger_event = {	#SUCCESS
+							id = darkages_prestige.03
+							days = { 25 65 }
+						}	
+					}
+					
+					50 = {		#FAILURE
+						modifier = {
+							has_trait = shy
+							add = 33
+						}					
+						modifier = {
+							martial < 8
+							add = 25
+						}
+						modifier = {
+							martial < 6
+							add = 25
+						}
+						modifier = {
+							martial < 4
+							add = 25
+						}
+						modifier = {
+							martial < 2
+							add = 25
+						}
+						
+						modifier = {
+							learning < 8
+							add = 12
+						}
+						modifier = {
+							learning < 6
+							add = 12
+						}
+						modifier = {
+							learning < 4
+							add = 12
+						}
+						modifier = {
+							learning < 2
+							add = 12
+						}						
+						trigger_event = {	#FAILURE
+							id = darkages_prestige.04
+							days = { 25 65 }
+						}	
+					}
+
+				}
+			}
+
+			if = {
+				limit = { has_character_flag = darkages_prestige2_stewardship }
+				random_list = {
+				
+					50 = {					#SUCCESS
+						modifier = {
+							has_trait = gregarious
+							add = 33
+						}					
+						modifier = {
+							stewardship >= 12
+							add = 25
+						}
+						modifier = {
+							stewardship >= 15
+							add = 25
+						}
+						modifier = {
+							stewardship >= 18
+							add = 25
+						}
+						modifier = {
+							stewardship >= 21
+							add = 25
+						}
+						
+						modifier = {
+							learning >= 12
+							add = 12
+						}
+						modifier = {
+							learning >= 15
+							add = 12
+						}
+						modifier = {
+							learning >= 18
+							add = 12
+						}
+						modifier = {
+							learning >= 21
+							add = 12
+						}						
+						
+						trigger_event = {	#SUCCESS
+							id = darkages_prestige.03
+							days = { 25 65 }
+						}	
+					}
+					
+					50 = {		#FAILURE
+						modifier = {
+							has_trait = shy
+							add = 33
+						}					
+						modifier = {
+							stewardship < 8
+							add = 25
+						}
+						modifier = {
+							stewardship < 6
+							add = 25
+						}
+						modifier = {
+							stewardship < 4
+							add = 25
+						}
+						modifier = {
+							stewardship < 2
+							add = 25
+						}
+						
+						modifier = {
+							learning < 8
+							add = 12
+						}
+						modifier = {
+							learning < 6
+							add = 12
+						}
+						modifier = {
+							learning < 4
+							add = 12
+						}
+						modifier = {
+							learning < 2
+							add = 12
+						}						
+						trigger_event = {	#FAILURE
+							id = darkages_prestige.04
+							days = { 25 65 }
+						}	
+					}
+
+				}
+			}
+
+			if = {
+				limit = { has_character_flag = darkages_prestige2_intrigue }
+				random_list = {
+				
+					50 = {					#SUCCESS
+						modifier = {
+							has_trait = gregarious
+							add = 33
+						}					
+						modifier = {
+							intrigue >= 12
+							add = 25
+						}
+						modifier = {
+							intrigue >= 15
+							add = 25
+						}
+						modifier = {
+							intrigue >= 18
+							add = 25
+						}
+						modifier = {
+							intrigue >= 21
+							add = 25
+						}
+						
+						modifier = {
+							learning >= 12
+							add = 12
+						}
+						modifier = {
+							learning >= 15
+							add = 12
+						}
+						modifier = {
+							learning >= 18
+							add = 12
+						}
+						modifier = {
+							learning >= 21
+							add = 12
+						}						
+						
+						trigger_event = {	#SUCCESS
+							id = darkages_prestige.03
+							days = { 25 65 }
+						}	
+					}
+					
+					50 = {		#FAILURE
+						modifier = {
+							has_trait = shy
+							add = 33
+						}					
+						modifier = {
+							intrigue < 8
+							add = 25
+						}
+						modifier = {
+							intrigue < 6
+							add = 25
+						}
+						modifier = {
+							intrigue < 4
+							add = 25
+						}
+						modifier = {
+							intrigue < 2
+							add = 25
+						}
+						
+						modifier = {
+							learning < 8
+							add = 12
+						}
+						modifier = {
+							learning < 6
+							add = 12
+						}
+						modifier = {
+							learning < 4
+							add = 12
+						}
+						modifier = {
+							learning < 2
+							add = 12
+						}						
+						trigger_event = {	#FAILURE
+							id = darkages_prestige.04
+							days = { 25 65 }
+						}	
+					}
+
+				}
+			}
+
+			if = {
+				limit = { has_character_flag = darkages_prestige2_learning }
+				random_list = {
+				
+					50 = {					#SUCCESS
+						modifier = {
+							has_trait = gregarious
+							add = 33
+						}					
+						modifier = {
+							learning >= 12
+							add = 33
+						}
+						modifier = {
+							learning >= 15
+							add = 33
+						}
+						modifier = {
+							learning >= 18
+							add = 33
+						}
+						modifier = {
+							learning >= 21
+							add = 33
+						}
+						
+						trigger_event = {	#SUCCESS
+							id = darkages_prestige.03
+							days = { 25 65 }
+						}	
+					}
+					
+					50 = {		#FAILURE
+						modifier = {
+							has_trait = shy
+							add = 33
+						}					
+						modifier = {
+							learning < 8
+							add = 33
+						}
+						modifier = {
+							learning < 6
+							add = 33
+						}
+						modifier = {
+							learning < 4
+							add = 33
+						}
+						modifier = {
+							learning < 2
+							add = 33
+						}
+						
+						trigger_event = {	#FAILURE
+							id = darkages_prestige.04
+							days = { 25 65 }
+						}	
+					}
+
+				}
+			}			
+			
+		}
+	}
+	
+	option = {
+		name = darkages_prestige.02.optb
+		custom_tooltip = darkages_prestige.02.tt2
+		
+		add_prestige = -150
+		
+		every_vassal = {
+			limit = {
+				NOT = { has_trait = shy }
+			}
+
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_disappointed
+			}			
+			
+		}
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_prestige2_learning
+		remove_character_flag = darkages_prestige2_intrigue
+		remove_character_flag = darkages_prestige2_stewardship
+		remove_character_flag = darkages_prestige2_martial
+		remove_character_flag = darkages_prestige2_diplomacy		
+	}
+	
+}
+
+darkages_prestige.03 = {
+	type = character_event
+	title = darkages_prestige.03.t
+	desc = darkages_prestige.03.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.03.opta
+		
+		add_prestige = { 450 550 }
+		add_gold = { 60 90 }
+		
+	}
+	
+}
+
+
+darkages_prestige.04 = {
+	type = character_event
+	title = darkages_prestige.04.t
+	desc = darkages_prestige.04.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.04.opta
+		custom_tooltip = darkages_prestige.04.tt1
+		
+		add_stress = 30
+		add_prestige = -500
+		
+		every_vassal ={
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_shamed
+			}	
+		}
+	}
+	
+}
+
+
+
+##########################
+##########################
+#### TOURNAMENT
+##########################
+##########################
+
+
+
+darkages_prestige.05 = {
+	type = character_event
+	title = darkages_prestige.05.t
+	desc = darkages_prestige.05.desc
+	
+	theme = martial_authority_focus
+	
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	
+	trigger = {
+		is_ai = no
+		prestige > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+
+		any_ruler = {
+			age < 55
+			in_diplomatic_range = root	
+			is_adult = yes
+			is_male = yes
+			is_imprisoned = no
+			is_incapable = no
+			is_ai = yes
+			is_landed_or_landless_administrative = yes
+		}
+				
+		NOT = { has_character_flag = darkages_prestige3_timer }		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		hidden_effect = {
+			random_ruler = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+					is_incapable = no
+					is_male = yes
+					is_ai = yes
+					in_diplomatic_range = root
+					age < 55
+					is_landed_or_landless_administrative = yes
+				}
+				
+				save_scope_as = target_champion
+				add_prowess_skill = 15
+			}
+		}
+		
+		add_character_flag = {
+			flag = darkages_prestige3_timer
+			years = 20
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_prestige.05.opta
+		custom_tooltip = darkages_prestige.05.tt1
+		
+		remove_short_term_gold = { 75 125 }
+		
+		hidden_effect = {
+		
+			random_list = {
+				25 = {	#WIN!
+					modifier = {
+						prowess >= 20
+						add = 100
+					}
+					modifier = {
+						has_trait = brave
+						add = 50
+					}
+					modifier = {
+						has_trait = gallant
+						add = 100
+					}					
+					trigger_event = {	
+						id = darkages_prestige.06
+						days = { 25 65 }
+					}					
+					
+				}
+				
+				25 = {	#SECOND PLACE!
+					modifier = {
+						prowess >= 15
+						prowess < 20
+						add = 100
+					}
+					modifier = {
+						has_trait = brave
+						add = 50
+					}
+					modifier = {
+						has_trait = gallant
+						add = 50
+					}					
+					trigger_event = {	
+						id = darkages_prestige.07
+						days = { 25 65 }
+					}					
+					
+				}				
+	
+				25 = {	#THIRD PLACE!
+					modifier = {
+						prowess >= 10
+						prowess < 15
+						add = 100
+					}
+					modifier = {
+						has_trait = brave
+						add = 50
+					}
+					modifier = {
+						has_trait = gallant
+						add = 25
+					}					
+					trigger_event = {	
+						id = darkages_prestige.08
+						days = { 25 65 }
+					}					
+					
+				}	
+				
+				100 = {	#LOSE...
+
+					trigger_event = {	
+						id = darkages_prestige.09
+						days = { 25 65 }
+					}					
+					
+				}
+				
+				200 = {	#COWARD!
+					modifier = {
+						NOT = { has_trait = craven }
+						factor = 0
+					}
+
+					trigger_event = {	
+						id = darkages_prestige.10
+						days = { 25 65 }
+					}					
+					
+				}				
+			
+			}
+		
+		}
+
+	}
+	
+	option = {
+		name = darkages_prestige.05.optb
+		custom_tooltip = darkages_prestige.05.tt2
+		
+		add_prestige = { -50 -100 }
+		
+	
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+			
+			add_legitimacy = { -25 -45 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+			
+			add_legitimacy = { -40 -60 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+			
+			add_legitimacy = { -50 -90 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+			
+			add_legitimacy = { -60 -110 }
+			
+		}		
+		
+		
+
+		stress_impact = {
+			base = 15
+			
+			brave = 15
+			ambitious = 15
+			athletic = 15
+			diligent = 10
+			gregarious = 10
+		}
+
+	}	
+	
+}
+
+darkages_prestige.06 = {
+	type = character_event
+	title = darkages_prestige.06.t
+	desc = darkages_prestige.06.desc
+	
+	theme = martial_authority_focus
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.06.opta
+		custom_tooltip = darkages_prestige.06.tt		
+		
+		add_prestige = { 150 250 }
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+			
+			add_legitimacy = { 25 45 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+			
+			add_legitimacy = { 40 60 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+			
+			add_legitimacy = { 50 90 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+			
+			add_legitimacy = { 60 110 }
+			
+		}
+		
+		add_gold = { 75 125 }
+		
+		if = {
+			limit = {
+				has_any_nickname = no
+			}
+			give_nickname = darkages_nick_the_champion
+		}
+		
+		every_vassal ={
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_proud
+			}	
+		}
+	}
+	
+}
+
+darkages_prestige.07 = {
+	type = character_event
+	title = darkages_prestige.07.t
+	desc = darkages_prestige.07.desc
+	
+	theme = martial_authority_focus
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.07.opta
+		
+		add_prestige = { 100 150 }
+		add_gold = { 50 75 }
+
+
+		hidden_effect = {
+			scope:target_champion = {
+				trigger_event = {	
+					id = darkages_prestige.11 #Removal of the Prowess when the player is opening the character up after reading who was the winner
+					days = { 125 250 }
+				}				
+			}
+		}		
+
+	}
+	
+}
+
+darkages_prestige.08 = {
+	type = character_event
+	title = darkages_prestige.08.t
+	desc = darkages_prestige.08.desc
+	
+	theme = martial_authority_focus
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.08.opta
+		
+		add_prestige = { 50 75 }
+		add_gold = { 25 50 }
+
+		random = {
+			chance = 25 
+			
+			add_trait = wounded_1
+		}		
+		
+		hidden_effect = {
+			scope:target_champion = {
+				trigger_event = {	
+					id = darkages_prestige.11 #Removal of the Prowess when the player is opening the character up after reading who was the winner
+					days = { 125 250 }
+				}				
+			}
+		}
+
+	}
+	
+}
+
+darkages_prestige.09 = {	#UNSUCCESSFUL
+	type = character_event
+	title = darkages_prestige.09.t
+	desc = darkages_prestige.09.desc
+	
+	theme = martial_authority_focus
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.09.opta
+		
+		add_prestige = { -75 -125 }
+		
+		add_trait = wounded_1
+
+
+		
+		hidden_effect = {
+			scope:target_champion = {
+				trigger_event = {	
+					id = darkages_prestige.11 #Removal of the Prowess when the player is opening the character up after reading who was the winner
+					days = { 125 250 }
+				}				
+			}
+		}
+
+	}
+	
+}
+
+darkages_prestige.10 = {	#CRAVEN
+	type = character_event
+	title = darkages_prestige.10.t
+	desc = darkages_prestige.10.desc
+	
+	theme = martial_authority_focus
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.10.opta
+		custom_tooltip = darkages_prestige.10.tt
+		add_prestige = { -125 -250 }
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+			
+			add_legitimacy = { -25 -45 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+			
+			add_legitimacy = { -40 -60 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+			
+			add_legitimacy = { -50 -90 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+			
+			add_legitimacy = { -60 -110 }
+			
+		}		
+		
+		add_trait = wounded_2
+
+
+		
+		hidden_effect = {
+			scope:target_champion = {
+				trigger_event = {	
+					id = darkages_prestige.11 #Removal of the Prowess when the player is opening the character up after reading who was the winner
+					days = { 125 250 }
+				}				
+			}
+		}
+
+	}
+	
+}
+
+darkages_prestige.11 = {	#REMOVE EXTRA PROWESS FROM CHAMPION
+	type = character_event
+	title = darkages_prestige.10.t
+	desc = darkages_prestige.10.desc
+	hidden = yes
+	
+	theme = martial_authority_focus
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_prowess_skill = -15
+	}
+	
+}
+
+###########################################
+###########################################
+#	THE SPECIAL PARTY
+###########################################
+###########################################
+
+darkages_prestige.12 = {	
+	type = character_event
+	title = darkages_prestige.12.t
+	desc = darkages_prestige.12.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:target_party
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		is_ai = no
+		prestige > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		any_ruler = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			is_landed_or_landless_administrative = yes			
+			
+			prestige > 999
+
+			in_diplomatic_range = root
+
+			NOT = { has_relation_best_friend = root }
+			NOT = { has_relation_friend = root }
+			NOT = { has_relation_rival = root }
+			NOT = { has_relation_lover = root }
+			NOT = { has_relation_soulmate = root }
+			NOT = { has_relation_nemesis = root }
+
+			is_ai = yes			
+		}
+		
+		NOT = { has_character_flag = darkages_prestige4_timer }	
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_prestige4_timer
+			years = 20
+		}
+
+		random_ruler = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no	
+				is_landed_or_landless_administrative = yes
+				
+				prestige > 999
+
+				in_diplomatic_range = root
+
+				NOT = { has_relation_best_friend = root }
+				NOT = { has_relation_friend = root }
+				NOT = { has_relation_rival = root }
+				NOT = { has_relation_lover = root }
+				NOT = { has_relation_soulmate = root }
+				NOT = { has_relation_nemesis = root }
+
+				is_ai = yes
+			}
+			
+			save_scope_as = target_party
+			
+		}		
+
+	}
+	
+	option = {
+		name = darkages_prestige.12.opta
+		custom_tooltip = darkages_prestige.12.tt1
+		
+		if = {
+			limit = {
+				has_trait = shy
+			}
+			custom_tooltip = darkages_prestige.12.tt2
+			add_stress = 20
+		}
+		
+		hidden_effect = {
+		
+			random_list = {
+			
+				50 = { #SUCCESS
+					modifier = {
+						diplomacy >= 12
+						add = 40
+					}
+					modifier = {
+						diplomacy >= 15
+						add = 40
+					}
+					modifier = {
+						diplomacy >= 18
+						add = 40
+					}
+					modifier = {
+						diplomacy >= 21
+						add = 40
+					}
+					modifier = {
+						has_trait = gregarious
+						add = 65
+					}				
+					modifier = {
+						has_trait = lifestyle_reveler
+						add = 95
+					}
+					
+					trigger_event = {	#SUCCESS
+						id = darkages_prestige.13
+						days = { 25 65 }
+					}				
+
+					
+				}
+				
+				50 = { #FAILURE
+
+					modifier = {
+						diplomacy < 8
+						add = 40
+					}
+					modifier = {
+						diplomacy < 6
+						add = 40
+					}
+					modifier = {
+						diplomacy < 4
+						add = 40
+					}
+					modifier = {
+						diplomacy < 2
+						add = 40
+					}
+					modifier = {
+						has_trait = shy
+						add = 90
+					}				
+					
+					trigger_event = {	#FAILURE
+						id = darkages_prestige.14
+						days = { 25 65 }
+					}	
+				
+				}
+				
+				75 = { #So-So
+
+					trigger_event = {	#SO-SO
+						id = darkages_prestige.15
+						days = { 25 65 }
+					}	
+				
+				}			
+			}
+		}
+
+
+
+	}
+	
+	option = {
+		name = darkages_prestige.12.optb
+		custom_tooltip = darkages_prestige.12.tt3
+
+		add_prestige = -125
+		
+	}
+}
+
+darkages_prestige.13 = {	#SUCCESS
+	type = character_event
+	title = darkages_prestige.13.t
+	desc = darkages_prestige.13.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	
+	right_portrait = {
+		character = scope:target_party
+		animation = happiness
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.13.opta
+
+		add_prestige = 500
+		
+		scope:target_party = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_impressed
+			}		
+		}
+		every_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				prestige > 999
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_impressed
+			}
+		}
+
+	}
+	
+}
+
+darkages_prestige.14 = {	#FAILURE
+	type = character_event
+	title = darkages_prestige.14.t
+	desc = darkages_prestige.14.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	
+	right_portrait = {
+		character = scope:target_party
+		animation = schadenfreude
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.14.opta
+
+		add_prestige = -500
+		add_stress = 25
+		
+		scope:target_party = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}		
+		}
+		every_neighboring_and_across_water_top_liege_realm_owner = {
+			limit = {
+				prestige > 999
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}
+
+	}
+	
+}
+
+darkages_prestige.15 = {	#SO-SO
+	type = character_event
+	title = darkages_prestige.15.t
+	desc = darkages_prestige.15.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:target_party
+		animation = idle
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_prestige.15.opta
+
+		add_prestige = -25
+		
+	}
+	
+}
+
+
+
+
+#################################################
+#################################################
+#	Artifacts Exposition
+#################################################
+#################################################
+
+
+
+
+darkages_prestige.16 = {	#STARTUP
+	type = character_event
+	title = darkages_prestige.16.t
+	desc = darkages_prestige.16.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	
+	right_portrait = {
+		character = scope:target_chaplain
+		animation = happiness
+	}	
+
+	lower_left_portrait = scope:target_spymaster
+	
+	trigger = {
+		is_ai = no
+		prestige > 999
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+
+		exists = cp:councillor_spymaster
+		exists = cp:councillor_court_chaplain
+		
+		any_ruler = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			is_landed_or_landless_administrative = yes
+			
+			in_diplomatic_range = root
+		}
+		
+		NOT = { has_character_flag = darkages_prestige5_timer }		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		cp:councillor_court_chaplain = { save_scope_as = target_chaplain }
+		cp:councillor_spymaster = { save_scope_as = target_spymaster }
+		
+		random_ruler = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no
+				is_landed_or_landless_administrative = yes
+				
+				in_diplomatic_range = root
+			}
+			
+			save_scope_as = target_robbed
+		}
+		
+		add_character_flag = {
+			flag = darkages_prestige5_timer
+			years = 20
+		}
+	}
+	
+	option = {
+		name = darkages_prestige.16.opta
+		custom_tooltip = darkages_prestige.16.tt1
+		
+		remove_short_term_gold = { 60 100 }
+
+		add_opinion = {
+			target = scope:target_spymaster
+			modifier = darkages_opinion_happy
+		}
+
+		add_opinion = {
+			target = scope:target_chaplain
+			modifier = darkages_opinion_happy
+		}
+		
+		hidden_effect = {
+			random_list = {
+				50 = {	#Success
+					modifier = {
+						learning >= 12
+						add = 25
+					}
+					modifier = {
+						learning >= 15
+						add = 25
+					}
+					modifier = {
+						learning >= 18
+						add = 25
+					}
+					modifier = {
+						learning >= 21
+						add = 25
+					}
+					modifier = {
+						has_trait = lifestyle_scholar
+						add = 100
+					}
+					modifier = {
+						has_education_learning_trigger = yes
+						add = 25
+					}
+
+					trigger_event = {	#SUCCESS
+						id = darkages_prestige.17
+						days = { 25 65 }
+					}
+					
+				}
+
+				50 = {	#Failure
+					modifier = {
+						learning < 8
+						add = 25
+					}
+					modifier = {
+						learning < 6
+						add = 25
+					}
+					modifier = {
+						learning < 4
+						add = 25
+					}
+					modifier = {
+						learning < 2
+						add = 25
+					}
+
+					trigger_event = {	#FAILURE
+						id = darkages_prestige.18
+						days = { 25 65 }
+					}
+					
+				}
+
+				100 = {	#Stolen!
+					modifier = {
+						intrigue >= 12
+						add = -10
+					}
+					modifier = {
+						intrigue >= 15
+						add = -10
+					}
+					modifier = {
+						intrigue >= 18
+						add = -10
+					}
+					modifier = {
+						intrigue >= 21
+						add = -10
+					}	
+
+					modifier = {
+						intrigue < 8
+						add = 5
+					}
+					modifier = {
+						intrigue < 6
+						add = 5
+					}
+					modifier = {
+						intrigue < 4
+						add = 5
+					}
+					modifier = {
+						intrigue < 2 
+						add = 5
+					}
+					modifier = {
+						has_trait = schemer
+						add = -25
+					}
+
+					trigger_event = {	#SUCCESS
+						id = darkages_prestige.19
+						days = { 25 65 }
+					}
+					
+				}			
+			
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_prestige.16.optb
+		custom_tooltip = darkages_prestige.16.tt2
+		
+		remove_short_term_gold = { 110 160 }
+
+		add_opinion = {
+			target = scope:target_spymaster
+			modifier = darkages_opinion_happy
+		}
+
+		add_opinion = {
+			target = scope:target_chaplain
+			modifier = darkages_opinion_happy
+		}
+		
+		hidden_effect = {
+			random_list = {
+				50 = {	#Success
+					modifier = {
+						learning >= 12
+						add = 25
+					}
+					modifier = {
+						learning >= 15
+						add = 25
+					}
+					modifier = {
+						learning >= 18
+						add = 25
+					}
+					modifier = {
+						learning >= 21
+						add = 25
+					}
+					modifier = {
+						has_trait = lifestyle_scholar
+						add = 100
+					}
+					modifier = {
+						has_education_learning_trigger = yes
+						add = 25
+					}
+
+					trigger_event = {	#SUCCESS
+						id = darkages_prestige.17
+						days = { 25 65 }
+					}
+					
+				}
+
+				50 = {	#Failure
+					modifier = {
+						learning < 8
+						add = 25
+					}
+					modifier = {
+						learning < 6
+						add = 25
+					}
+					modifier = {
+						learning < 4
+						add = 25
+					}
+					modifier = {
+						learning < 2
+						add = 25
+					}
+
+					trigger_event = {	#FAILURE
+						id = darkages_prestige.18
+						days = { 25 65 }
+					}
+					
+				}
+
+				75 = {	#Stolen!
+					modifier = {
+						intrigue >= 12
+						add = -10
+					}
+					modifier = {
+						intrigue >= 15
+						add = -10
+					}
+					modifier = {
+						intrigue >= 18
+						add = -10
+					}
+					modifier = {
+						intrigue >= 21
+						add = -10
+					}	
+
+					modifier = {
+						intrigue < 8
+						add = 5
+					}
+					modifier = {
+						intrigue < 6
+						add = 5
+					}
+					modifier = {
+						intrigue < 4
+						add = 5
+					}
+					modifier = {
+						intrigue < 2 
+						add = 5
+					}
+					modifier = {
+						has_trait = schemer
+						add = -25
+					}
+
+					trigger_event = {	#SUCCESS
+						id = darkages_prestige.19
+						days = { 25 65 }
+					}
+					
+				}			
+			
+			}
+		}
+	}
+
+	option = {
+		name = darkages_prestige.16.optc
+		custom_tooltip = darkages_prestige.16.tt3
+		
+		remove_short_term_gold = { 175 300 }
+
+		add_opinion = {
+			target = scope:target_spymaster
+			modifier = darkages_opinion_happy
+		}
+
+		add_opinion = {
+			target = scope:target_chaplain
+			modifier = darkages_opinion_happy
+		}
+		
+		hidden_effect = {
+			random_list = {
+				50 = {	#Success
+					modifier = {
+						learning >= 12
+						add = 25
+					}
+					modifier = {
+						learning >= 15
+						add = 25
+					}
+					modifier = {
+						learning >= 18
+						add = 25
+					}
+					modifier = {
+						learning >= 21
+						add = 25
+					}
+					modifier = {
+						has_trait = lifestyle_scholar
+						add = 100
+					}
+					modifier = {
+						has_education_learning_trigger = yes
+						add = 25
+					}
+
+					trigger_event = {	#SUCCESS
+						id = darkages_prestige.17
+						days = { 25 65 }
+					}
+					
+				}
+
+				50 = {	#Failure
+					modifier = {
+						learning < 8
+						add = 25
+					}
+					modifier = {
+						learning < 6
+						add = 25
+					}
+					modifier = {
+						learning < 4
+						add = 25
+					}
+					modifier = {
+						learning < 2
+						add = 25
+					}
+
+					trigger_event = {	#FAILURE
+						id = darkages_prestige.18
+						days = { 25 65 }
+					}
+					
+				}
+
+				50 = {	#Stolen!
+					modifier = {
+						intrigue >= 12
+						add = -10
+					}
+					modifier = {
+						intrigue >= 15
+						add = -10
+					}
+					modifier = {
+						intrigue >= 18
+						add = -10
+					}
+					modifier = {
+						intrigue >= 21
+						add = -10
+					}	
+
+					modifier = {
+						intrigue < 8
+						add = 5
+					}
+					modifier = {
+						intrigue < 6
+						add = 5
+					}
+					modifier = {
+						intrigue < 4
+						add = 5
+					}
+					modifier = {
+						intrigue < 2 
+						add = 5
+					}
+					modifier = {
+						has_trait = schemer
+						add = -25
+					}
+
+					trigger_event = {	#STOLEN!
+						id = darkages_prestige.19
+						days = { 25 65 }
+					}
+					
+				}			
+			
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_prestige.16.optd
+		custom_tooltip = darkages_prestige.16.tt4
+		
+		add_prestige = -250
+		
+		add_opinion = {
+			target = scope:target_spymaster
+			modifier = darkages_opinion_enraged
+		}
+
+		add_opinion = {
+			target = scope:target_chaplain
+			modifier = darkages_opinion_enraged
+		}		
+		
+		every_councillor = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_enraged
+			}			
+		}
+		
+		every_vassal = {
+			limit = {
+				is_councillor = no
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_enraged
+			}			
+			
+		}
+		
+		every_neighboring_top_liege_realm_owner = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}		
+		}
+	
+	}
+	
+}
+
+
+
+
+darkages_prestige.17 = {	#Success!
+	type = character_event
+	title = darkages_prestige.17.t
+	desc = darkages_prestige.17.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			3 = {
+				add_character_flag = da_opta
+			}
+			1 = {
+				add_character_flag = da_optb
+			}
+		}
+
+	}
+	
+	option = {
+		name = darkages_prestige.17.opta
+		trigger = {
+			has_character_flag = da_opta
+		}
+
+		add_prestige = 500
+		add_prestige_level = 1
+		
+		remove_opinion = {
+			target = scope:target_spymaster
+			modifier = darkages_opinion_enraged
+		}
+
+		remove_opinion = {
+			target = scope:target_chaplain
+			modifier = darkages_opinion_enraged
+		}	
+
+		add_opinion = {
+			target = scope:target_spymaster
+			modifier = darkages_opinion_impressed
+		}
+
+		add_opinion = {
+			target = scope:target_chaplain
+			modifier = darkages_opinion_impressed
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_prestige.17.optb
+		trigger = {
+			has_character_flag = da_optb
+		}
+		custom_tooltip = darkages_prestige.17.tt1
+		
+		add_gold = { 60 90 }
+		add_prestige = { 450 550 }
+		add_prestige_level = 1
+		
+		remove_opinion = {
+			target = scope:target_spymaster
+			modifier = darkages_opinion_enraged
+		}
+
+		remove_opinion = {
+			target = scope:target_chaplain
+			modifier = darkages_opinion_enraged
+		}	
+
+		add_opinion = {
+			target = scope:target_spymaster
+			modifier = darkages_opinion_impressed
+		}
+
+		add_opinion = {
+			target = scope:target_chaplain
+			modifier = darkages_opinion_impressed
+		}		
+		
+	}
+
+	after = {
+		remove_character_flag = da_opta
+		remove_character_flag = da_optb
+	}
+	
+}
+
+darkages_prestige.18 = {	#FAILURE
+	type = character_event
+	title = darkages_prestige.18.t
+	desc = darkages_prestige.18.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_prestige.18.opta
+
+		add_prestige = -500
+		add_prestige_level = -1
+		
+	}
+	
+	option = {
+		name = darkages_prestige.18.optb
+		trigger = {
+		
+			NOR = {
+				has_trait = generous
+				has_trait = compassionate
+				has_trait = forgiving
+			}
+			
+			OR = {
+				dread > 29
+				has_trait = deceitful
+				has_trait = paranoid
+				has_trait = wrathful
+				has_trait = vengeful
+				has_trait = sadistic
+				has_trait = callous
+			}
+		
+		}
+		custom_tooltip = darkages_prestige.18.tt
+		
+		add_dread = 40
+		
+		scope:target_chaplain = {
+			death = {
+				death_reason = death_execution
+				killer = root
+			}			
+		}
+		
+		
+		if = {
+			limit = {
+				exists = root.faith.religious_head
+				NOT = { root = root.faith.religious_head }
+			}
+			
+			add_piety_level = -1			
+			
+			root.faith.religious_head = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_incensed
+				}
+			}
+		}
+		
+		every_courtier_or_guest = {
+			limit = {
+				opinion = { target = scope:target_chaplain value > 0 }
+			}
+
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_crestfallen
+			}			
+		}
+		
+	}	
+	
+}
+
+darkages_prestige.19 = {	#Robbed!
+	type = character_event
+	title = darkages_prestige.19.t
+	desc = darkages_prestige.19.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_prestige.19.opta
+		
+		remove_short_term_gold = { 235 265 }
+		add_prestige = -500
+		add_prestige_level = -1
+		
+	}
+	
+	option = {
+		name = darkages_prestige.19.optb
+		trigger = {
+		
+			NOR = {
+				has_trait = generous
+				has_trait = compassionate
+				has_trait = forgiving
+			}
+			
+			OR = {
+				dread > 29
+				has_trait = deceitful
+				has_trait = paranoid
+				has_trait = wrathful
+				has_trait = vengeful
+				has_trait = sadistic
+				has_trait = callous
+			}
+		
+		}
+		custom_tooltip = darkages_prestige.19.tt
+		
+		add_dread = 40
+		add_prestige = -75
+		
+		scope:target_spymaster = {
+			death = {
+				death_reason = death_execution
+				killer = root
+			}			
+		}
+		
+		
+		every_courtier_or_guest = {
+			limit = {
+				opinion = { target = scope:target_spymaster value > 0 }
+			}
+
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_crestfallen
+			}			
+		}
+		
+	}	
+	
+}

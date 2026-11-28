@@ -1,0 +1,1883 @@
+﻿on_game_start_after_lobby = {
+	on_actions = {
+		darkages_adm_maa
+        darkages_startup
+    }
+}
+
+quarterly_playable_pulse = {
+
+	on_actions = {
+		delay = { days = { 2 5 } }
+		da_diseases_2
+		delay = { days = { 1 3 } }
+		darkages_wound_consequences
+		delay = { days = { 4 8 } }
+		darkages_stress_reduction_player_character
+		delay = { days = { 2 14 } }
+		darkages_increased_stress_aggressive_warfare
+		delay = { days = { 5 8 } }
+		darkages_onaction_bankrupt
+		darkages_legitimacy_maintenance_player
+		darkages_landless_provisions_upkeep
+		darkages_vassal_taxes
+		darkages_ruthless_taxes_maintenance #Also in yearly everyone pulse for below Counts
+		darkages_quarterly_harsh_rule_domicile
+		darkages_remove_battlefield_mastery
+
+	}
+	
+	events = {
+		darkages_celestial_fix.03	#Huge Sums Gold
+		darkages_celestial_fix.04	#Huge Sums Treasury
+		darkages_dread_opinion.01
+		darkages_harsh_rule.01
+		darkages_harsh_rule.03
+		darkages_piracy.01
+		darkages_piracy.31
+		darkages_war.12
+		darkages_war.14
+	}
+
+}
+
+random_yearly_playable_pulse = {
+
+	on_actions = {
+		delay = { days = { 3 15 } }	
+		da_lunacy_effects_on_action
+		delay = { days = { 15 45 } }		
+		da_death_events
+		delay = { days = { 60 120 } }		
+		da_piracy_events
+		delay = { days = { 3 5 } }		
+		da_war_events1
+		delay = { days = { 1 2 } }		
+		da_war_events2
+		delay = { days = { 8 50 } }		
+		da_spymaster_warnings
+		delay = { days = { 2 10 } }
+		darkages_vassal_rival	
+		delay = { days = { 4 8 } }
+		darkages_councillors_negative_op
+		delay = { days = { 2 5 } }
+		darkages_estates_of_the_realm_request
+		darkages_ai_stress_fix_traits
+		darkages_vassal_range
+		delay = { days = { 3 13 } }
+		darkages_steward_warning1
+		delay = { days = { 12 21 } }
+		darkages_steward_warning2		
+		delay = { days = { 10 14 } }
+		darkages_steward_warning3
+		delay = { days = { 5 16 } }
+		darkages_marshal_warning1
+		delay = { days = { 7 20 } }
+		darkages_onaction_long_term_focus
+		delay = { days = { 1 4 } }
+		darkages_high_stress
+		delay = { days = { 1 8 } }
+		darkages_onaction_medley_1
+		darkages_marriage_fix
+		darkages_marriage_fix_2
+		delay = { days = { 7 23 } }
+		darkages_corruption
+		darkages_yearly_harsh_rule_stress
+		delay = { days = { 3 17 } }
+		darkages_landless_medley
+		delay = { days = { 10 25 } }
+		darkages_landless_death		
+	}
+	
+	events = {
+		darkages_celestial_fix.01	#Reasonable Sums Gold
+		darkages_celestial_fix.02	#Reasonable Sums Treasury	
+		darkages_dread_opinion.01
+		darkages_harsh_rule.01
+		darkages_harsh_rule.03
+		darkages_piracy.01
+		darkages_piracy.31
+		darkages_war.12
+		darkages_war.14
+	}	
+	
+}
+
+random_yearly_everyone_pulse = {
+
+	on_actions = {
+		delay = { days = { 2 5 } }
+		da_malnourishment_on_action
+		da_less_warfare_women
+		delay = { days = { 7 12 } }
+		da_diseases_1
+		delay = { days = { 4 10 } }
+		da_deviant_sexparty
+		darkages_prestige_fix_ai
+		delay = { days = { 2 15 } }
+		darkages_more_illnesses_on_action
+		delay = { days = { 5 35 } }
+		darkages_infrastructure_uplift_normal
+		delay = { days = { 11 21 } }
+		darkages_infrastructure_penalty
+		delay = { days = { 1 8 } }
+		darkages_wound_consequences
+		darkages_fix_traits_minus
+		darkages_fix_traits_plus
+		darkages_genius_lunatic_fix_on_action
+		delay = { days = { 15 21 } }
+		da_add_not_genetic_traits	#Dull, Shrewd, Strong, Weak, Loyal, Disloyal
+		delay = { days = { 8 14 } }
+		darkages_add_experienced_politician_trait
+		delay = { days = { 23 41 } }
+		darkages_personality_traits_change
+		darkages_ai_stress_fix
+		darkages_fertility_chance
+		darkages_oa_sodomites
+		darkages_ruthless_taxes_maintenance #Also in quarter pulse for Kings and above
+		darkages_clear_genetic_flags
+		darkages_dynasties_uplift
+	}
+	
+}
+
+three_year_playable_pulse = {
+
+	on_actions = {
+		delay = { days = { 4 11 } }
+		darkages_onaction_hooks
+		delay = { days = { 1 365 } }
+		darkages_onaction_medley_2
+		delay = { days = { 3 27 } }
+		darkages_minor_nobles
+		delay = { days = { 6 17 } }
+		darkages_celibacy_temptation
+		delay = { days = { 3 11 } }
+		da_deviant_invitation
+		delay = { days = { 28 72 } }
+		darkages_steward_warning4
+		delay = { days = { 3 13 } }
+		darkages_zud_complications
+		delay = { days = { 14 41 } }
+		darkages_nomads_more_culling
+		delay = { days = { 4 8 } }
+		darkages_ai_alliances		
+	}
+
+}
+
+five_year_everyone_pulse = {
+
+	on_actions = {
+		delay = { days = { 1 2 } }
+		da_add_deviant
+		delay = { days = { 2 6 } }
+		darkages_hero
+		delay = { days = { 1 9 } }
+		darkages_apply_infertile
+		delay = { days = { 4 8 } }
+		da_guardians_change_culture_religion
+	}
+	
+}
+
+five_year_playable_pulse = {
+
+	on_actions = {
+		delay = { days = { 8 13 } }
+		darkages_low_stats
+		delay = { days = { 4 15 } }
+		darkages_framed_player
+		delay = { days = { 1 365 } }
+		darkages_onaction_medley_3
+		darkages_influence_bonus
+		delay = { days = { 2 22 } }
+		darkages_influence_medley
+		delay = { days = { 5 19 } }
+		darkages_ruthless_taxes
+		darkages_byzantium_nerf
+	}
+	
+	events = {
+		darkages_benefits.01
+	}
+
+}
+
+
+
+#############################################################
+#############################################################
+#############################################################
+######                                                 ######
+######                    GROUPS                       ######   
+######                                                 ######
+#############################################################
+#############################################################
+#############################################################
+
+darkages_adm_maa = {
+	effect = {
+		every_ruler = {
+			trigger_event = darkages_adm_maa_fixes.01
+        }
+    }
+}
+
+darkages_startup = {
+	effect = {
+	
+		every_player = {
+			trigger_event = darkages_startup.01
+        }
+    }
+}
+
+da_malnourishment_on_action = {
+
+	random_events = {
+		90 = 0
+		10 = darkages_lunacy_effects.06
+	}
+
+}
+
+da_lunacy_effects_on_action = {
+
+	random_events = {
+	
+		chance_to_happen = 25
+
+		40 = 0
+		10 = darkages_lunacy_effects.01
+		10 = darkages_lunacy_effects.02		
+		10 = darkages_lunacy_effects.03
+		20 = darkages_lunacy_effects.04
+		10 = darkages_lunacy_effects.05	
+	}
+
+}
+
+da_less_warfare_women = {
+	trigger = {
+		NOT = { has_character_flag = darkages_womennomartial_female }
+		is_adult = yes
+		is_female = yes	
+		is_ai = yes			
+
+		OR = {
+			has_trait = education_martial_1
+			has_trait = education_martial_2
+			has_trait = education_martial_3
+			has_trait = education_martial_4
+			has_trait = education_martial_5
+		}
+		
+		NOR = {
+			culture = { has_cultural_pillar = ethos_egalitarian }
+			culture = { has_cultural_pillar = ethos_bellicose }
+			has_game_rule = full_gender_equality
+			has_game_rule = inversed_gender_equality
+			has_trait = shieldmaiden
+			
+			father ?= {
+				is_ai = no
+			}
+			
+			mother ?= {
+				is_ai = no
+			}			
+			
+		}
+	
+	}
+
+	events = {
+		darkages_less_warfare_women.01
+	}
+}
+
+da_death_events = {
+	trigger = {
+		is_ai = no
+		is_landed = yes
+		NOT = { has_game_rule = darkages_murders_no }
+	}
+	random_events = {
+	
+	   900 = 0
+		# 15 = darkages_dread_brings_death.01		#DREAD
+		25 = darkages_rivals_bring_death.01		#FOR RIVALS
+		40 = darkages_rivals_bring_death.03		#FOR NEMESIS
+		 8 = darkages_control_brings_death.01	#CONTROL
+		 8 = darkages_control_brings_death.02	#POPULAR OPINION
+		30 = darkages_culture_change_brings_death.01	#
+		10 = darkages_relation_brings_death.01			#
+		30 = darkages_religious_change_brings_death.01	#
+		50 = darkages_fabricate_claim_brings_death.01	#
+		8 = darkages_traits_bring_death.01		#PERSONALITY TRAITS
+		15 = darkages_dread_brings_death.02		#TYRANNY
+		30 = darkages_depression_brings_death.01	#Depressive don't grant bonus for bodyguards (SUICIDE)
+		15 = darkages_lunacy_brings_death.01	#Lunatics SUICIDE
+		15 = darkages_lunacy_brings_death.02	#Lunatics/Possessed don't grant bonus for bodyguards nor Prowess
+		60 = darkages_prison_brings_death.01	#Prison don't grant bonus for bodyguards
+		 7 = darkages_bad_traits_courtier.01	#Courtiers don't grant bonus for bodyguards
+		 5 = darkages_ruthless_taxation.08	#Murder attempt from enacting ruthless taxes (must have a base weight multiplier of 7)
+	}
+
+}
+
+da_spymaster_warnings = {
+	trigger = {
+		is_ai = no
+		exists = cp:councillor_spymaster
+	}
+	random_events = {
+	
+		#chance_to_happen = 25
+		
+		600 = 0
+		 20 = darkages_bad_traits_courtier.02	#Courtier Traits & Poor Relation
+		 20 = darkages_relation_brings_death.02	#Vassal's Relation
+		 20 = darkages_rivals_bring_death.02	#Nemesis or Rivals
+		 20 = darkages_dread_brings_death.03 #Dread
+		 20 = darkages_dread_brings_death.04 #Tyranny
+		 20 = darkages_traits_bring_death.02	#Character Traits
+		 20 = darkages_control_brings_death.03 #County Control
+		 20 = darkages_control_brings_death.04	#County Opinion
+		 20 = darkages_estates_of_the_realm.05	#Assemble the Estates of the Realm
+		 20 = darkages_councillors_negative_opinion.08 #Low Opinion Councillors
+	
+	}
+
+}
+
+
+da_war_events1 = {
+	trigger = {
+		is_at_war = yes
+		highest_held_title_tier >= tier_county
+		
+		any_held_county = {
+			count >= 1
+		}
+	}
+	
+	random_events = {
+	
+		#chance_to_happen = 75
+
+		18 = 0						
+		 1 = darkages_war.01
+		 1 = darkages_war.06
+		 1 = darkages_war.07
+		 1 = darkages_war.08
+		 1 = darkages_war.09
+		 1 = darkages_war.10
+	}
+	
+}
+
+da_war_events2 = {
+	trigger = {
+		is_ai = no
+		is_at_war = yes
+		highest_held_title_tier >= tier_county
+		
+		any_held_county = {
+			count >= 1
+		}
+	}
+	
+	random_events = {
+	
+		chance_to_happen = 20
+
+		6 = 0						
+		2 = darkages_war.11
+		2 = darkages_war.13
+		6 = darkages_war.15
+	}
+	
+}
+
+da_piracy_events = {
+
+	random_events = {
+	
+		chance_to_happen = 66
+
+		309 = darkages_piracy.02
+		 10 = darkages_piracy.03
+		 10 = darkages_piracy.04
+		 10 = darkages_piracy.05
+		 10 = darkages_piracy.06
+		 20 = darkages_piracy.09
+		 10 = darkages_piracy.10
+		 10 = darkages_piracy.12
+		 10 = darkages_piracy.13
+		 10 = darkages_piracy.14
+		 10 = darkages_piracy.19
+		 40 = darkages_piracy.23
+		 10 = darkages_piracy.24
+		 70 = darkages_piracy.25
+		 10 = darkages_piracy.26
+		 10 = darkages_piracy.27
+		 10 = darkages_piracy.28
+		 70 = darkages_piracy.29
+		 10 = darkages_piracy.30
+	}
+}
+
+da_diseases_1 = {
+
+	trigger = {
+		age < 1000 #To make it compatible with AGOT		
+		
+		OR = {
+			has_trait = cancer
+			has_trait = consumption
+			has_trait = leper
+			has_trait = gout_ridden
+			has_trait = early_great_pox #both in the same event
+			has_trait = great_pox #both in the same event
+			has_trait = sickly
+		}
+	
+	}
+	
+	random_events = {
+	
+	   1000 = 0
+		 72 = darkages_diseases_bring_death.09
+		100 = darkages_diseases_bring_death.04
+		140 = darkages_diseases_bring_death.06
+		 50 = darkages_diseases_bring_death.08
+		 50 = darkages_diseases_bring_death.07
+		200 = darkages_sickly_child_dies.02
+	}
+
+}
+
+da_add_deviant = {
+	trigger = {
+		age < 26
+		is_adult = yes
+				
+		NOR = { 
+			has_trait = chaste
+			has_trait = celibate
+		}
+		
+		NOT = {
+			any_secret = {
+				secret_type = secret_deviant
+			}
+		}	
+	}
+	
+	random_events = {
+	
+	   975 = 0
+		25 = darkages_add_deviant.01
+	}
+
+}
+
+da_deviant_sexparty = {
+
+	random_events = {
+	
+		chance_to_happen = 10
+	
+		1 = 0
+		1 = darkages_add_deviant.02
+	}
+
+}
+
+da_deviant_invitation = {
+	trigger = {
+		OR = {
+		
+			any_secret = {
+				secret_type = secret_deviant
+			}
+			
+			has_trait = deviant
+		}
+	}
+	random_events = {
+	
+		3 = 0
+		1 = darkages_add_deviant.03
+	}
+
+}
+
+
+da_diseases_2 = {
+
+	trigger = {
+	
+		age < 1000 #To make it compatible with AGOT		
+	
+		OR = {
+			has_trait = bubonic_plague
+			has_trait = smallpox
+			has_trait = typhus
+			has_trait = pneumonic
+			has_trait = ill
+		}
+	
+	}
+
+	random_events = {
+
+		1000 = 0
+		 500 = darkages_diseases_bring_death.01
+		  50 = darkages_diseases_bring_death.10
+		  50 = darkages_diseases_bring_death.05
+		 500 = darkages_diseases_bring_death.02
+		 330 = darkages_diseases_bring_death.03
+	}
+
+}
+
+da_add_not_genetic_traits = {	#MOVE THEM TO BIRTH EVENTS? - TO DO
+
+
+	random_events = {
+
+		388 = 0
+		  2 = darkages_add_shrewd_dull.01	#SHREWD
+		  2 = darkages_add_shrewd_dull.02	#DULL
+		  2 = darkages_add_shrewd_dull.03	#STRONG
+		  2 = darkages_add_shrewd_dull.04	#WEAK
+		  2 = darkages_loyal_disloyal.01	#LOYAL
+		  2 = darkages_loyal_disloyal.02	#DISLOYAL
+	}
+
+}
+
+da_guardians_change_culture_religion = {
+
+	trigger = {
+		age > 5
+		is_adult = no
+		NOT = { has_game_rule = darkages_education_rule_no }	#change to has_game_rule = darkages_education_rule_yes on 11/24
+	}
+
+	random_events = {
+		
+		850 = 0
+		175 = darkages_guardian_changes_culture_religion.01
+		175 = darkages_guardian_changes_culture_religion.03
+	
+	}
+
+}
+
+darkages_hero = {
+
+	trigger = {
+		is_adult = yes
+		NOR = { 
+			has_trait = craven 
+			has_trait = darkages_hero 
+		}
+	}
+
+	random_events = {
+	
+		chance_to_happen = 1
+
+		15 = 0
+		 5 = darkages_hero.01
+	
+	}
+
+}
+
+darkages_framed_player = {
+	trigger = {
+		is_ai = no
+		highest_held_title_tier >= tier_county
+		
+		any_held_county = {
+			count >= 1
+		}
+	}
+	random_events = {
+	
+	  199 = 0
+	    1 = darkages_spymaster.18
+	
+	}
+
+}
+
+darkages_ai_stress_fix = {
+	trigger = {
+		stress > 0
+		NOT = { has_character_flag = darkages_stress_fix_end }
+		is_ai = yes
+	}
+	
+	random_events = {
+	
+		4 = 0
+		1 = darkages_ai_stress_fix.01
+	
+	}
+
+}
+
+darkages_ai_stress_fix_traits = {
+	trigger = {
+		
+		#trigger fully declared here instead inside the relevant event
+		
+		NOT = { has_character_flag = darkages_stress_fix_end }
+		
+		OR = {
+			has_trait = drunkard
+			has_trait = hashishiyah
+			has_trait = rakish
+			has_trait = reclusive
+			has_trait = irritable
+			has_trait = flagellant
+			has_trait = profligate
+			has_trait = improvident
+			has_trait = contrite
+			has_trait = comfort_eater
+			has_trait = inappetetic
+			has_trait = journaller
+			has_trait = confider
+			has_trait = athletic		
+		}
+
+		is_ai = yes
+	
+	}
+	
+	events = {
+		darkages_ai_stress_fix.02	
+	}
+
+}
+
+darkages_more_illnesses_on_action = {
+	trigger = {
+
+		age < 1000 #To make it compatible with AGOT	
+
+		has_game_rule = darkages_illnesses_yes 
+		
+		is_adult = yes
+		
+		NOT = { has_character_flag = darkages_illness_cooldown }
+	
+		NOR = {
+			has_trait = ill
+			has_trait = smallpox
+			has_trait = sickly
+			has_trait = pneumonic
+			has_trait = great_pox
+			has_trait = early_great_pox
+			has_trait = lovers_pox
+			has_trait = leper
+			has_trait = gout_ridden
+			has_trait = consumption
+			has_trait = cancer
+			has_trait = bubonic_plague
+			has_trait = typhus
+			has_trait = measles
+			has_trait = dysentery
+			has_trait = ergotism
+		}
+		
+		NOT = { has_trait = return_to_hell } #To make DA compatible with Sappho's Daughter.
+		NOT = { has_trait = dragon } #To make DA compatible with AGOT.
+
+	}
+	
+	random_events = {
+	   90 = 0
+	   10 = darkages_more_illnesses.01
+	}
+}
+
+darkages_vassal_rival = {
+	trigger = {
+		is_ai = no
+		NOT = { has_global_variable = darkages_startup_gp }
+	}	
+	random_events = {
+	 1400 = 0
+	  100 = darkages_vassals_turn_rivals.01
+	}
+
+}
+
+darkages_infrastructure_uplift_normal = {	#DEVELOPMENT OF COUNTIES HAVE A COST AT CERTAIN THRESHOLDS
+	trigger = {
+		primary_title.tier >= tier_county	
+	}
+
+	events = {
+		darkages_check_development.01
+	}
+}
+
+darkages_infrastructure_penalty = { #COUNTIES THE PLAYER DECIDED TO NOT PAY THE UPGRADE COST WILL BE ELEGIBLE TO DROP INFRASTRUCTURE
+	trigger = {
+		primary_title.tier >= tier_county	
+	}
+	
+	events = {
+		darkages_check_development.04
+	}
+}
+
+darkages_wound_consequences = {
+	trigger = {
+		
+		age < 1000 #To make it compatible with AGOT		
+		
+		has_game_rule = darkages_wr_yes
+	
+		OR = { 
+			has_trait = wounded_1
+			has_trait = wounded_2
+			has_trait = wounded_3
+		}
+	}
+	
+	events = {
+		darkages_wound_recovery.01
+	}
+}
+
+darkages_councillors_negative_op = {
+	trigger = {
+		is_ai = no
+		highest_held_title_tier >= tier_county
+		
+		any_held_county = {
+			count >= 1
+		}
+		NOT = { has_global_variable = darkages_startup_gp }
+		
+	}
+
+	random_events = {
+	  1500 = 0
+		50 = darkages_councillors_negative_opinion.01
+		50 = darkages_councillors_negative_opinion.04
+		50 = darkages_councillors_negative_opinion.05
+		50 = darkages_councillors_negative_opinion.06
+		50 = darkages_councillors_negative_opinion.07
+	}
+}
+
+darkages_prestige_fix_ai = {
+	trigger = {
+		OR = {
+			is_landed = yes
+			faith.religious_head = root
+		}
+		
+		NOT = { has_character_flag = darkages_prestige_fix_nullified }		
+	}
+	
+	random_events = {
+		3 = 0
+		1 = darkages_prestige_fix.01
+	}
+}
+
+darkages_estates_of_the_realm_request = {
+	trigger = {
+		highest_held_title_tier >= tier_duchy
+		
+		any_held_county = {
+			count >= 1
+		}		
+		
+	}
+	
+	random_events = {
+	    9 = 0
+		1 = darkages_estates_of_the_realm.01
+	}	
+}
+
+darkages_fix_traits_minus = {
+	trigger = {
+		number_of_personality_traits < 3
+		is_adult = yes
+		NOT = { has_trait = dragon }
+	}
+	
+	events = {
+		darkages_add_traits.01
+		darkages_add_traits.03
+	}
+}
+
+darkages_fix_traits_plus = {
+	trigger = {
+		number_of_personality_traits > 3
+		is_adult = yes
+		has_game_rule = darkages_traits_limit_yes
+	}
+	
+	events = {
+		darkages_add_traits.02
+	}
+}
+
+darkages_fertility_chance = {
+	trigger = {
+		NOT = { has_character_flag = darkages_barren_event }
+		has_game_rule = darkages_infertility_rule_default
+	}
+	
+	events = {
+		darkages_infertility.01
+	}
+}
+
+darkages_apply_infertile = {
+	trigger = {
+		has_character_modifier = darkages_barren1
+		NOT = { has_trait = infertile }
+	}
+	
+	random_events = {
+		1 = darkages_infertility.03
+		4 = 0
+	}
+}
+
+darkages_genius_lunatic_fix_on_action = {
+	trigger = {
+	
+		has_trait = intellect_good_3
+
+		OR = {
+			has_trait = lunatic_1
+			has_trait = lunatic_genetic
+		}
+	
+		NOT = { has_character_flag = darkages_genius_lunacy_fixed }
+
+		is_ai = yes
+
+	}
+
+	events = {
+		darkages_genius_lunacy_fix.01
+	}
+}
+
+darkages_vassal_range = {
+	trigger = {
+		is_ai = no
+		has_game_rule = darkages_vassal_distance_on
+	}
+
+	events = {
+		darkages_distance_effects.01
+	}
+}
+
+darkages_steward_warning1 = {
+	trigger = {
+		is_ai = no
+		NOT = { has_character_flag = darkages_steward_warning_development }
+		NOT = { has_global_variable = darkages_gv_development_warning }
+		is_adult = yes
+		is_imprisoned = no
+		exists = cp:councillor_steward
+	}
+
+	events = {
+		darkages_check_development.05
+	}	
+	
+}
+
+darkages_steward_warning2 = {
+
+	trigger = {
+	
+		is_ai = no
+	
+		NOT = { has_character_flag = darkages_stew_warning1 }
+		
+		exists = cp:councillor_steward
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no	
+	
+		OR = {
+			AND = {
+				has_character_flag = darkages_loan_value_100
+				gold > 124
+			}
+			AND = {
+				has_character_flag = darkages_loan_value_250
+				gold > 311
+			}
+			AND = {
+				has_character_flag = darkages_loan_value_500
+				gold > 649
+			}
+			AND = {
+				has_character_flag = darkages_loan_value_1000
+				gold > 1249
+			}			
+		}
+	}
+	
+	events = {
+		darkages_loans.07
+	}
+
+}
+
+darkages_steward_warning3 = {
+
+	trigger = {
+		is_ai = no
+		exists = cp:councillor_steward
+		
+		NOR = {
+			has_character_flag = darkages_steward_warn_1016
+			has_character_flag = darkages_refuse_financial_warning
+		}
+
+		OR = {
+			AND = {
+				monthly_character_income < 2
+				gold < 50
+			}
+			AND = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+				gold < 75
+			}
+			AND = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+				gold < 100
+			}
+			AND = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+				gold < 150
+			}
+			AND = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+				gold < 250
+			}
+			AND = {
+				monthly_character_income >= 10
+				gold < 350
+			}			
+		}
+		
+	}
+	
+	events = {
+		darkages_steward.12
+	}
+
+}
+
+darkages_steward_warning4 = {
+
+	trigger = {
+		is_ai = no
+		exists = cp:councillor_steward
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no		
+		
+		NOT = {
+			has_global_variable = darkages_refuse_warn_harsh_taxes
+		}
+
+	}
+	
+	random_events = {
+		1 = 0
+		1 = darkages_ruthless_taxation.10
+	}
+
+}
+
+darkages_marshal_warning1 = {
+
+	trigger = {
+		is_ai = no
+		exists = cp:councillor_marshal
+	}
+	
+	random_events = { 
+		4 = 0
+		1 = darkages_border_raids.05
+	}
+
+}
+
+darkages_add_experienced_politician_trait = {
+	trigger = {
+	
+		is_councillor = yes
+
+
+		NOR = { 
+			has_character_flag = darkages_no_politician
+			has_trait = darkages_experienced_politician
+		}
+
+	}
+	
+	random_events = {
+		9 = 0
+		1 = darkages_experienced_politician.01
+	}	
+
+
+}
+
+darkages_stress_reduction_player_character = {
+	trigger = {
+		is_ai = no
+		is_at_war = no
+		NOT = { has_character_flag = darkages_stress_reduction_timer }
+		stress > 0
+	}
+
+	events = {
+		darkages_stress_reduction_player.01
+	}
+}
+
+darkages_increased_stress_aggressive_warfare = {
+	trigger = {
+		is_ai = no
+		#has_raised_armies = yes
+		#is_at_war_as_attacker = yes #Check condition below that better defines it 24/09/2026
+		
+		any_character_war = {
+			primary_attacker = root
+		}
+
+		NOT = { has_character_flag = darkages_stress_increase_timer }
+		has_game_rule = darkages_warfare_stress_yes
+	}
+
+	events = {
+		darkages_war.16
+	}
+}
+
+darkages_personality_traits_change = {
+	trigger = {
+		is_ai = no
+		age > 25
+		NOT = { has_character_flag = darkages_swap_traits_timer }
+	}
+	
+	random_events = {
+	
+		chance_to_happen = 1
+		
+		1 = darkages_swap_traits.01 #Lustful
+		1 = darkages_swap_traits.02 #Chaste
+		1 = darkages_swap_traits.03 #Gluttonous
+		1 = darkages_swap_traits.04 #Temperate
+		1 = darkages_swap_traits.05 #Greedy
+		1 = darkages_swap_traits.06 #Generous
+		1 = darkages_swap_traits.07 #Lazy
+		1 = darkages_swap_traits.08 #Diligent
+		1 = darkages_swap_traits.09 #Wrathful
+		1 = darkages_swap_traits.10 #Calm
+		1 = darkages_swap_traits.11 #Patient
+		1 = darkages_swap_traits.12 #Impatient	
+		1 = darkages_swap_traits.13 #Arrogant
+		1 = darkages_swap_traits.14 #Humble	
+		1 = darkages_swap_traits.15 #Deceitful
+		1 = darkages_swap_traits.16 #Honest
+		1 = darkages_swap_traits.17 #Craven
+		1 = darkages_swap_traits.18 #Brave	
+		1 = darkages_swap_traits.19 #Shy
+		1 = darkages_swap_traits.20 #Gregarious	
+		1 = darkages_swap_traits.21 #Ambitious
+		1 = darkages_swap_traits.22 #Content
+		1 = darkages_swap_traits.23 #Arbitrary
+		1 = darkages_swap_traits.24 #Just
+		1 = darkages_swap_traits.25 #Paranoid
+		1 = darkages_swap_traits.26 #Trusting	
+		1 = darkages_swap_traits.27 #Compassionate->Callous
+		1 = darkages_swap_traits.28 #Callous
+		1 = darkages_swap_traits.29 #Sadistic
+		1 = darkages_swap_traits.30 #Compassionate->Sadistic (this one has the same description as .27)
+		1 = darkages_swap_traits.31 #Cynical
+		1 = darkages_swap_traits.32 #Zealous
+		1 = darkages_swap_traits.33 #Stubborn
+		1 = darkages_swap_traits.34 #Fickle	
+		1 = darkages_swap_traits.35 #Vengeful
+		1 = darkages_swap_traits.36 #Forgiving	
+		1 = darkages_swap_traits.37 #Eccentric
+	}
+	
+}
+
+darkages_ai_alliances = {
+	trigger = {
+		any_ally = {
+			count < 1
+		}
+		is_at_war = no
+		is_ai = yes
+		is_landed = yes
+		
+	}
+	
+	random_events = {
+	
+	  400 = 0
+	  100 = darkages_create_alliance.01
+		
+	}
+	
+}
+
+darkages_onaction_bankrupt = {
+	trigger = {
+		is_ai = no
+		is_landed = yes
+		NOT = { has_character_flag = darkages_bankruptcy_control }
+		#PART OF THE TRIGGER IS IN bankruptcy events
+		NOT = { has_global_variable = darkages_startup_gp }
+	}
+	
+	random_events = {
+		
+		chance_to_happen = 25
+		
+		1 = darkages_bankrupt.01
+		1 = darkages_bankrupt.02
+		1 = darkages_bankrupt.03
+		1 = darkages_bankrupt.04
+		1 = darkages_bankrupt.05
+	}
+
+}
+
+darkages_onaction_long_term_focus = {
+	trigger = {
+		is_landed = yes
+	}
+	
+	events = {
+		darkages_focus.01
+	}
+	
+}
+
+darkages_onaction_medley_1 = {
+	trigger = {
+		is_landed = yes
+		age < 1000 #To make it compatible with AGOT	
+	}
+
+	random_events = {
+	
+		chance_to_happen = 13
+
+		100 = darkages_chancellor.01	
+		100 = darkages_chancellor.02	
+		100 = darkages_chancellor.06	
+		100 = darkages_chancellor.10	
+		100 = darkages_chancellor.15	
+		 20 = darkages_chancellor.18	
+	
+		100 = darkages_spymaster.01		
+		100 = darkages_spymaster.05		
+		100 = darkages_spymaster.13		
+		100 = darkages_spymaster.14		
+		100 = darkages_spymaster.15		
+		 20 = darkages_spymaster.22		
+	
+		100 = darkages_marshal.01		
+		100 = darkages_marshal.04		
+		100 = darkages_marshal.07		
+		100 = darkages_marshal.08		
+		100 = darkages_marshal.10		
+		 20 = darkages_marshal.11		
+		
+		100 = darkages_steward.01		
+		100 = darkages_steward.06		
+		100 = darkages_steward.07		
+		100 = darkages_steward.09		
+		100 = darkages_steward.10		
+		 20 = darkages_steward.11		
+		
+		100 = darkages_court_chaplain.01	
+		100 = darkages_court_chaplain.02	
+		100 = darkages_court_chaplain.03	
+		100 = darkages_court_chaplain.06	
+		100 = darkages_court_chaplain.07	
+		 20 = darkages_court_chaplain.08	
+		 
+		100 = darkages_legitimacy.02
+		100 = darkages_legitimacy.03
+		100 = darkages_legitimacy.04
+
+		100 = darkages_vassals.01	#VASSAL EVENT POOL IS SPLITTED AMONG THE MEDLEYS
+		100 = darkages_vassals.03
+		
+	}
+}
+
+darkages_onaction_medley_2 = {
+	trigger = {
+		is_landed = yes
+		age < 1000 #To make it compatible with AGOT	
+	}
+
+	random_events = {
+	
+		chance_to_happen = 39
+		
+		100 = darkages_prestige.01
+		100 = darkages_prestige.02
+		100 = darkages_prestige.05	
+		100 = darkages_prestige.12
+		100 = darkages_prestige.16	
+
+		100 = darkages_dread.01
+		100 = darkages_dread.02
+		100 = darkages_dread.03
+		100 = darkages_dread.06
+		100 = darkages_dread.07
+		
+		100 = darkages_tyranny.01
+		100 = darkages_tyranny.02
+		100 = darkages_tyranny.03
+		100 = darkages_tyranny.04
+		100 = darkages_tyranny.05
+		
+		100 = darkages_piety.01		
+		100 = darkages_piety.02		
+		100 = darkages_piety.07		
+		100 = darkages_piety.13		
+		100 = darkages_piety.14		
+		100 = darkages_piety.15 	#used to substitute the 2 events that require either an head of faith or the player not being the faith leader. In this way everybody gets 5 different Piety events.
+		100 = darkages_piety.16		#used to substitute the 2 events that require either an head of faith or the player not being the faith leader. In this way everybody gets 5 different Piety events.		
+
+		100 = darkages_renown.01	
+		100 = darkages_renown.04	
+		100 = darkages_renown.05	
+		100 = darkages_renown.08	
+		100 = darkages_renown.11
+		
+		100 = darkages_spouse.01	
+		100 = darkages_spouse.04	
+		100 = darkages_spouse.05	
+		100 = darkages_spouse.06	
+		100 = darkages_spouse.07	
+		 20 = darkages_spouse.08
+
+		100 = darkages_legitimacy.08
+		100 = darkages_legitimacy.09
+
+		100 = darkages_vassals.04	#VASSAL EVENT POOL IS SPLITTED AMONG THE MEDLEYS
+		100 = darkages_vassals.05		
+		
+	}
+	
+}
+
+darkages_onaction_medley_3 = {
+	trigger = {
+		is_landed = yes
+		age < 1000 #To make it compatible with AGOT	
+	}
+
+	random_events = {
+	
+		chance_to_happen = 66
+		
+		50 = darkages_friends.01
+		50 = darkages_friends.02
+		50 = darkages_friends.03
+		50 = darkages_friends.04
+		50 = darkages_friends.06 #hidden event to setup the scene, calls darkages_friends.05
+
+		50 = darkages_trade.01
+		50 = darkages_trade.05
+		50 = darkages_trade.06
+		50 = darkages_trade.10		
+		50 = darkages_trade.11
+
+		50 = darkages_provinces.01
+		50 = darkages_provinces.04
+		50 = darkages_provinces.05
+		50 = darkages_provinces.06
+		50 = darkages_provinces.07
+		
+		50 = darkages_enemies.01
+		50 = darkages_enemies.02
+		50 = darkages_enemies.03
+		50 = darkages_enemies.04
+		50 = darkages_enemies.05
+		
+		50 = darkages_council.01
+		50 = darkages_council.02
+		50 = darkages_council.03
+		50 = darkages_council.04
+		50 = darkages_council.05
+		
+		50 = darkages_county_penalty_control.01
+		50 = darkages_county_penalty_control.02	
+
+		50 = darkages_legitimacy.05
+		50 = darkages_legitimacy.06
+		50 = darkages_legitimacy.07
+
+		100 = darkages_vassals.07	#VASSAL EVENT POOL IS SPLITTED AMONG THE MEDLEYS		
+		
+
+	}
+	
+}
+
+darkages_high_stress = {
+	trigger = {
+		is_ai = no
+		stress >= 100
+		NOT = { has_character_flag = darkages_stress_save }
+		has_game_rule = darkages_high_stress_risk_yes
+	}
+	
+	random_events = {
+		19 = 0
+		 1 = darkages_stress_lunacy.02
+	}
+	
+}
+
+darkages_low_stats = {
+	trigger = {
+		NOT = { has_global_variable = darkages_startup_gp }
+		is_landed = yes
+		age < 1000 #To make it compatible with AGOT	
+	}
+
+	random_events = {
+	
+		chance_to_happen = 33
+		
+		1 = darkages_low_diplomacy.01
+		1 = darkages_low_diplomacy.02
+		1 = darkages_low_diplomacy.04
+		1 = darkages_low_diplomacy.05
+		1 = darkages_low_diplomacy.06
+		  
+		1 = darkages_low_martial.01
+		1 = darkages_low_martial.02
+		1 = darkages_low_martial.04
+		1 = darkages_low_martial.05
+		1 = darkages_low_martial.06	
+
+		1 = darkages_low_stewardship.01
+		1 = darkages_low_stewardship.02
+		1 = darkages_low_stewardship.04
+		1 = darkages_low_stewardship.05
+		1 = darkages_low_stewardship.06	
+
+		1 = darkages_low_intrigue.01
+		1 = darkages_low_intrigue.02
+		1 = darkages_low_intrigue.04
+		1 = darkages_low_intrigue.05
+		1 = darkages_low_intrigue.06		  
+		 
+		1 = darkages_low_learning.01
+		1 = darkages_low_learning.02
+		1 = darkages_low_learning.04
+		1 = darkages_low_learning.05
+		1 = darkages_low_learning.06			  
+	}
+	
+}
+
+darkages_onaction_hooks = {
+	trigger = {
+		is_ai = no
+		is_landed = yes
+		NOT = { has_global_variable = darkages_startup_gp }		
+	}
+	
+	random_events = {
+		140 = 0
+		 20 = darkages_hooks.01
+		 20 = darkages_hooks.02
+		 20 = darkages_hooks.03
+		 10 = darkages_hooks.04
+	}
+	
+}
+
+darkages_legitimacy_maintenance_player = {
+	trigger = {
+		is_ai = no
+		NOT = { has_character_flag = darkages_legitimacy_yearly_increase }
+	}
+	
+	events = {
+		darkages_legitimacy.01
+	}
+	
+}
+
+darkages_oa_sodomites = {
+	trigger = {
+		has_trait = sodomite
+		
+		OR = {
+			has_sexuality = heterosexual
+			has_sexuality = asexual
+		}
+	}
+	
+	events = {
+		darkages_sexuality.01
+	}
+	
+}
+
+darkages_minor_nobles = {
+	trigger = {
+		is_ai = no
+		highest_held_title_tier >= tier_county
+	}
+	
+	random_events = {
+		 12 = 0
+		  4 = darkages_minor_nobles.01
+		  2 = darkages_minor_nobles.18
+		  2 = darkages_minor_nobles.19
+	}	
+	
+}
+
+darkages_landless_provisions_upkeep = {
+	trigger = {
+		is_ai = no
+		has_government = landless_adventurer_government
+	}
+	
+	events = {
+		darkages_landless_upkeep.01
+		darkages_landless_upkeep.02
+		darkages_landless_upkeep.03
+		darkages_landless_upkeep.04
+		darkages_landless_upkeep.05
+	}	
+	
+}
+
+darkages_celibacy_temptation = {
+	trigger = {
+		is_ai = no
+		has_trait = celibate
+		NOT = { has_trait = chaste }
+		NOT = { has_character_flag = darkages_temptation_delay }
+	}
+	
+	random_events = {
+		 100 = 0
+		   3 = darkages_celibacy_loophole.01
+	}	
+	
+}
+
+darkages_marriage_fix = {
+	trigger = {
+		highest_held_title_tier >= tier_county
+
+		OR = {
+			AND = {
+				is_male = yes
+				age > 25
+			}
+			AND = {
+				is_female = yes
+				age > 19
+			}			
+		}
+
+		is_married = no
+		is_adult = yes
+		
+		NOR = {
+			has_trait = devoted
+			has_trait = nightswatch
+			any_held_title = { is_head_of_faith = yes }
+			AND = {
+				age > 55
+				is_female = yes
+			}
+		}
+		
+		is_ai = yes
+	}
+	
+	random_events = {
+		 19 = 0
+		  1 = darkages_fix_marriages.01
+	}	
+	
+}
+
+######################
+#
+#	FIX OFFSPRING FOR ADMINISTRATIVE FAMILIES
+#
+#######################
+
+darkages_marriage_fix_2 = {
+	trigger = {
+		highest_held_title_tier >= tier_county
+		government_has_flag = government_is_administrative
+		is_ai = yes
+		
+		any_child = {
+			is_adult = yes
+			is_male = yes
+			is_married = no
+			is_ai = yes
+		}
+		
+	}
+	
+	random_events = {
+		  5 = 0
+		  1 = darkages_fix_marriages.02
+	}	
+	
+}
+
+darkages_influence_bonus = {
+	trigger = {
+
+		OR = {
+			has_game_rule = darkages_influence_small
+			has_game_rule = darkages_influence_medium
+			has_game_rule = darkages_influence_large
+		}
+		
+		government_has_flag = government_is_administrative
+		is_ai = yes
+	}
+	
+	events = {
+		darkages_influence.99
+	}	
+	
+}
+
+darkages_influence_medley = {
+	trigger = {
+		is_ai = no
+		government_has_flag = government_has_influence
+	}
+
+	random_events = {
+	
+		chance_to_happen = 60
+
+		1 = darkages_influence.01
+		1 = darkages_influence.02
+		1 = darkages_influence.03
+		1 = darkages_influence.04
+		1 = darkages_influence.05
+	}
+
+}
+
+darkages_vassal_taxes = {
+	trigger = {
+	
+		any_vassal = {
+			count > 9
+		}
+	
+		OR = {
+			AND = {
+				is_ai = no
+				has_game_rule = darkages_vassal_taxes_rule_player
+			}
+			AND = {
+				has_game_rule = darkages_vassal_taxes_rule_everyone
+			}			
+		}
+	}
+
+	events = {
+		darkages_vassal_bureaucracy.01
+	}
+
+}
+
+darkages_ruthless_taxes = {
+	trigger = {
+		has_character_modifier = darkages_raise_taxes
+		highest_held_title_tier < tier_kingdom
+		highest_held_title_tier > tier_barony	
+	}
+	
+	random_events = {
+
+		30 = 0
+		1 = darkages_ruthless_taxation.01
+		1 = darkages_ruthless_taxation.02
+		1 = darkages_ruthless_taxation.03
+		1 = darkages_ruthless_taxation.04
+		1 = darkages_ruthless_taxation.05
+		1 = darkages_ruthless_taxation.06
+		1 = darkages_ruthless_taxation.07
+		
+	}
+
+}
+
+darkages_ruthless_taxes_maintenance = {
+	trigger = {
+		has_character_modifier = darkages_raise_taxes
+		OR = {
+			highest_held_title_tier >= tier_kingdom
+			highest_held_title_tier < tier_county
+			has_government = landless_adventurer_government
+		}
+	}
+	
+	events = {
+		darkages_ruthless_taxation.09
+	}
+	
+}
+
+darkages_clear_genetic_flags = {
+	trigger = { age = 16 }
+	
+	events = {
+		darkages_genetic_traits.101
+	}
+}
+
+darkages_corruption = {
+	trigger = { 
+
+		is_landed = yes
+
+		OR = {
+			has_character_modifier = darkages_corrupt1
+			has_character_modifier = darkages_corrupt2
+			has_character_modifier = darkages_corrupt3
+			has_character_modifier = darkages_corrupt4
+		}
+
+	}
+	
+	random_events = {
+
+		250 = 0
+		1 = darkages_corruption.07	# *10
+		1 = darkages_corruption.08	# *10
+		1 = darkages_corruption.09	# *10
+		1 = darkages_corruption.10	# *10
+		1 = darkages_corruption.11	# *10
+	}
+}
+
+darkages_dynasties_uplift = {
+	trigger = {
+		has_character_flag = darkages_special_dynasty_marker
+	}
+	
+	events = {
+		darkages_dynasties.01
+	}
+}
+
+darkages_herd_complications = {	#NOMADS STUFF
+	trigger = {
+		government_has_flag = government_is_nomadic
+		has_game_rule = darkages_herd_control_activated
+	}
+
+	random_events = {
+	
+		1000 = 0
+		300 = darkages_nomads.01
+	}	
+	
+}
+
+darkages_zud_complications = {	#NOMADS HERD CULLING
+	trigger = {
+		government_has_flag = government_is_nomadic
+		NOT = { has_character_flag = darkages_nomads_zud }
+		has_game_rule = darkages_herd_control_enabled
+	}
+
+	random_events = {
+	
+		900 = 0
+		  3 = darkages_nomads.01 #Has normal 100 weight, thus 300
+	}	
+	
+}
+
+darkages_nomads_more_culling = {	#NOMADS STUFF
+	trigger = {
+		government_has_flag = government_is_nomadic
+		has_game_rule = darkages_herd_control_enabled
+	}
+
+	random_events = {
+	
+		850 = 0
+		150 = darkages_nomads.02
+	}	
+	
+}
+
+darkages_yearly_harsh_rule_stress = {
+	trigger = {
+		is_ai = no
+		has_character_flag = darkages_harsh_rule_enacted
+
+		NOR = {
+			has_trait = sadistic
+			has_trait = callous
+			has_trait = vengeful
+		}
+	}
+
+	events = {
+		darkages_harsh_rule.04
+	}
+}
+
+### FIXES VANILLA BUG WHERE DOMICILES TRIGGER COUNTY MODIFIERS
+
+darkages_quarterly_harsh_rule_domicile = {
+	trigger = {
+
+		any_held_county = {
+			has_county_modifier = darkages_opinion_county_harsh_rule
+		}
+		
+		NOT = { has_character_flag = darkages_harsh_rule_enacted }
+	}
+
+	events = {
+		darkages_harsh_rule.05
+	}
+}
+
+
+darkages_landless_medley = {
+	trigger = {
+		has_government = landless_adventurer_government
+	}
+	
+	chance_to_happen = 35
+	
+	random_events = {
+		
+		1 = darkages_landless_medley.01
+		1 = darkages_landless_medley.05
+		1 = darkages_landless_medley.08
+		1 = darkages_landless_medley.09
+		1 = darkages_landless_medley.13
+		1 = darkages_landless_medley.14
+		1 = darkages_landless_medley.15		
+		1 = darkages_landless_medley.17
+		1 = darkages_landless_medley.18
+		1 = darkages_landless_medley.19
+		1 = darkages_landless_medley.22
+		1 = darkages_landless_medley.28
+		1 = darkages_landless_medley.31
+		1 = darkages_landless_medley.32
+		1 = darkages_landless_medley.37
+		1 = darkages_landless_medley.39
+		1 = darkages_landless_medley.43
+		1 = darkages_landless_medley.47
+		1 = darkages_landless_medley.51
+		
+	}
+}
+
+darkages_landless_death = {
+	trigger = {
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no		
+		has_government = landless_adventurer_government
+		NOT = { has_game_rule = darkages_murders_no }		
+	}
+
+	random_events = {
+	
+	   900 = 0
+		 7 = darkages_landless_murders.01	#Courtiers with bad personality don't grant bonus for bodyguards
+		25 = darkages_landless_murders.02		#FOR RIVALS
+		40 = darkages_landless_murders.03		#FOR NEMESIS
+		15 = darkages_landless_murders.04		#DREAD
+		8 = darkages_landless_murders.05		#PERSONALITY TRAITS
+		
+		30 = darkages_depression_brings_death.01	#Depressive don't grant bonus for bodyguards (SUICIDE)
+		15 = darkages_lunacy_brings_death.01	#Lunatics SUICIDE
+	}	
+	
+	
+}
+
+
+darkages_byzantium_nerf = {
+	trigger = {
+		has_game_rule = darkages_AI_Byz_nerf_enabled
+		NOT = { has_global_variable = darkages_byz_nerf_control }
+		is_ai = yes
+		has_title = title:e_byzantium
+		
+		realm_size > 40
+	}
+
+	events = {
+		darkages_byz_nerf.01
+	}
+}
+
+
+darkages_remove_battlefield_mastery = {
+	trigger = {
+		has_character_modifier = darkages_battle_mastery
+	}
+
+	events = {
+		darkages_battlefield_mastery.03
+	}
+}
+

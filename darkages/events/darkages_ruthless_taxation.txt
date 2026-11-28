@@ -1,0 +1,2085 @@
+﻿namespace = darkages_ruthless_taxation
+
+
+########################################
+#
+# DECREASE PRESTIGE
+#
+########################################
+
+darkages_ruthless_taxation.01 = {
+	type = character_event
+	title = darkages_ruthless_taxation.01.t
+	desc = darkages_ruthless_taxation.01.desc
+
+	theme = stewardship
+	cooldown = { years = 7 }
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+		#TRIGGERS in on_action darkages_ruthless_taxes
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.5
+			is_ai = yes
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.01.opta #ACCEPT YOUR FATE
+		ai_chance = {
+			base = 75
+		}
+		
+		add_prestige = { -100 -250 }
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			stress_impact = {
+				base = 20
+				
+				arrogant = 10
+				ambitious = 5
+			}
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.01.optb #DEBATE THE ISSUE
+		ai_chance = {
+			base = 23
+			
+			modifier = {
+				add = 25
+				has_trait = shrewd
+			}
+			modifier = {
+				add = 50
+				has_trait = darkages_experienced_politician
+			}
+			modifier = {
+				add = 15
+				diplomacy >= 12
+			}
+			modifier = {
+				add = 15
+				diplomacy >= 15
+			}
+			modifier = {
+				add = 15
+				diplomacy >= 18
+			}
+			modifier = {
+				add = 15
+				diplomacy >= 21
+			}			
+		}		
+		custom_tooltip = darkages_ruthless_taxation.01.tt1
+
+		random_list = {
+			500 = {	#SUCCESS
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 500
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 1000
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = 350
+					has_education_diplomacy_trigger = yes
+				}				
+				modifier = {
+					add = 200
+					diplomacy >= 12
+				}	
+				modifier = {
+					add = 300
+					diplomacy >= 15
+				}
+				modifier = {
+					add = 400
+					diplomacy >= 18
+				}
+				modifier = {
+					add = 500
+					diplomacy >= 21
+				}
+
+				custom_tooltip = darkages_ruthless_taxation.01.tt2
+				
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_ruthless_taxation.01.toast1
+					}
+				}
+
+				add_prestige = { -25 -75 }
+				
+			}	
+
+			500 = {
+				desc = darkages_rl_failure
+				show_chance = no
+				
+				modifier = {
+					add = 2000
+					has_trait = dull
+				}
+				modifier = {
+					add = 200
+					diplomacy < 8
+				}	
+				modifier = {
+					add = 300
+					diplomacy < 6
+				}
+				modifier = {
+					add = 400
+					diplomacy < 4
+				}
+				modifier = {
+					add = 500
+					diplomacy < 2
+				}
+				
+				custom_tooltip = darkages_ruthless_taxation.01.tt3
+
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip =  darkages_ruthless_taxation.01.toast2
+					}
+				}
+				
+				add_prestige = { -250 -350 }
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.01.optc #Repent
+		ai_chance = {
+			base = 2
+			
+			modifier = {
+				add = 15
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 25
+				has_trait = generous
+			}
+			modifier = {
+				add = 10
+				has_trait = temperate
+			}
+			modifier = {
+				add = 20
+				has_trait = just
+			}			
+		}
+		custom_tooltip = darkages_ruthless_taxation.01.tt4
+		
+		remove_character_modifier = darkages_raise_taxes
+		
+		if = {
+			limit = { is_ai = no }
+
+			stress_impact = {
+				greedy = 25
+				arbitrary = 10
+				callous = 10
+				sadistic = 10
+				ambitious = 15
+			}
+		}
+		
+	}
+	
+}
+
+
+########################################
+#
+# DECREASE PIETY
+#
+########################################
+
+
+darkages_ruthless_taxation.02 = {
+	type = character_event
+	title = darkages_ruthless_taxation.02.t
+	desc = darkages_ruthless_taxation.02.desc
+
+	theme = stewardship
+	cooldown = { years = 7 }
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+		#TRIGGERS in on_action darkages_ruthless_taxes
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.5
+			is_ai = yes
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.02.opta #ACCEPT YOUR FATE
+		ai_chance = {
+			base = 75
+		}		
+		custom_tooltip = darkages_ruthless_taxation.02.tt5
+		
+		add_piety = { -75 -180 }
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			stress_impact = {
+				base = 10
+				
+				zealous = 10
+				ambitious = 5
+			}
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.02.optb #DEBATE THE ISSUE
+		ai_chance = {
+			base = 23
+			
+			modifier = {
+				add = 25
+				has_trait = shrewd
+			}
+			modifier = {
+				add = 25
+				has_trait = zealous
+			}			
+			modifier = {
+				add = 50
+				has_trait = darkages_experienced_politician
+			}
+			modifier = {
+				add = 15
+				learning >= 12
+			}
+			modifier = {
+				add = 15
+				learning >= 15
+			}
+			modifier = {
+				add = 15
+				learning >= 18
+			}
+			modifier = {
+				add = 15
+				learning >= 21
+			}			
+		}				
+		custom_tooltip = darkages_ruthless_taxation.02.tt1
+
+		random_list = {
+			500 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					add = 500
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 500
+					has_trait = zealous
+				}				
+				modifier = {
+					add = 1000
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = 350
+					has_education_learning_trigger = yes
+				}				
+				modifier = {
+					add = 200
+					learning >= 12
+				}	
+				modifier = {
+					add = 300
+					learning >= 15
+				}
+				modifier = {
+					add = 400
+					learning >= 18
+				}
+				modifier = {
+					add = 500
+					learning >= 21
+				}
+
+				custom_tooltip = darkages_ruthless_taxation.02.tt2
+				
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_ruthless_taxation.02.toast1
+					}
+				}
+
+				add_piety = { -20 -50 }
+				
+			}	
+
+			500 = {
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					add = 2000
+					has_trait = dull
+				}
+				modifier = {
+					add = 500
+					has_trait = cynical
+				}				
+				modifier = {
+					add = 200
+					learning < 8
+				}	
+				modifier = {
+					add = 300
+					learning < 6
+				}
+				modifier = {
+					add = 400
+					learning < 4
+				}
+				modifier = {
+					add = 500
+					learning < 2
+				}
+				
+				custom_tooltip = darkages_ruthless_taxation.02.tt3
+
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip =  darkages_ruthless_taxation.02.toast2
+					}
+				}
+				
+				add_piety = { -180 -250 }
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.02.optc #Repent
+		ai_chance = {
+			base = 2
+			
+			modifier = {
+				add = 15
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 25
+				has_trait = generous
+			}
+			modifier = {
+				add = 10
+				has_trait = temperate
+			}
+			modifier = {
+				add = 20
+				has_trait = just
+			}			
+		}		
+		custom_tooltip = darkages_ruthless_taxation.02.tt4
+		
+		remove_character_modifier = darkages_raise_taxes
+		
+		if = {
+			limit = { is_ai = no }
+		
+			stress_impact = {
+				greedy = 25
+				arbitrary = 10
+				callous = 10
+				sadistic = 10
+				ambitious = 15
+			}
+		}
+		
+	}
+	
+}
+
+
+
+
+########################################
+#
+# DECREASE COUNTY DEV % BONUS
+#
+########################################
+
+
+darkages_ruthless_taxation.03 = {
+	type = character_event
+	title = darkages_ruthless_taxation.03.t
+	desc = darkages_ruthless_taxation.03.desc
+
+	theme = stewardship
+	cooldown = { years = 7 }
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+		#TRIGGERS in on_action darkages_ruthless_taxes
+		
+		NOT = {
+			any_held_county = {
+				has_county_modifier = darkages_ruthless_taxes
+			}
+		}
+		
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.5
+			is_ai = yes
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			1 = {
+				add_character_flag = darkages_a
+			}
+			1 = {
+				add_character_flag = darkages_b
+			}
+			1 = {
+				add_character_flag = darkages_c
+			}
+			1 = {
+				add_character_flag = darkages_d
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.03.opta #SUFFER THE EFFECTS
+		ai_chance = {
+			base = 75
+			
+			modifier = {
+				factor = 0.20
+				has_character_flag = darkages_d
+			}
+			modifier = {
+				factor = 0.35
+				has_character_flag = darkages_c
+			}			
+			modifier = {
+				factor = 0.66
+				has_character_flag = darkages_b
+			}			
+		}		
+		custom_tooltip = darkages_ruthless_taxation.03.tt1
+		
+		switch = {
+			trigger = has_character_flag
+			
+			darkages_a = {
+				every_held_county = {
+					add_county_modifier = {
+						modifier = darkages_ruthless_taxes
+						years = 5
+					}
+				}
+			}
+			
+			darkages_b = {
+				every_held_county = {
+					add_county_modifier = {
+						modifier = darkages_ruthless_taxes
+						years = 8
+					}
+				}
+			}
+
+			darkages_c = {
+				every_held_county = {
+					add_county_modifier = {
+						modifier = darkages_ruthless_taxes
+						years = 11
+					}
+				}
+			}
+
+			darkages_d = {
+				every_held_county = {
+					add_county_modifier = {
+						modifier = darkages_ruthless_taxes
+						years = 14
+					}
+				}
+			}
+
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.03.optb #INVEST TO AVOID PENALTY
+		ai_chance = {
+			base = 23
+		}
+		custom_tooltip = darkages_ruthless_taxation.03.tt2
+
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 10 25 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 20 35 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 35 55 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 55 75 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 75 110 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 110 140 }
+			}				
+			
+		}		
+
+
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_ruthless_taxes
+				years = 4
+			}
+		}
+
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.03.optc #REMOVE TAXES
+		ai_chance = {
+			base = 2
+			
+			modifier = {
+				add = 15
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 25
+				has_trait = generous
+			}
+			modifier = {
+				add = 10
+				has_trait = temperate
+			}
+			modifier = {
+				add = 20
+				has_trait = just
+			}			
+		}		
+		custom_tooltip = darkages_ruthless_taxation.03.tt3
+		
+		remove_character_modifier = darkages_raise_taxes
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_ruthless_taxes
+				years = 2
+			}
+		}		
+		
+		stress_impact = {
+			greedy = 25
+			arbitrary = 10
+			callous = 10
+			sadistic = 10
+			ambitious = 15
+		}
+		
+	}
+	
+	after = {
+		remove_character_flag = darkages_d
+		remove_character_flag = darkages_c
+		remove_character_flag = darkages_b
+		remove_character_flag = darkages_a
+	}
+	
+}
+
+
+
+
+
+
+
+########################################
+#
+# DECREASE VASSAL OPINION
+#
+########################################
+
+darkages_ruthless_taxation.04 = {
+	type = character_event
+	title = darkages_ruthless_taxation.04.t
+	desc = darkages_ruthless_taxation.04.desc
+
+	theme = stewardship
+	cooldown = { years = 7 }
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+		#TRIGGERS in on_action darkages_ruthless_taxes
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.5
+			is_ai = yes
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.04.opta #ACCEPT YOUR FATE
+		ai_chance = {
+			base = 75
+		}
+		custom_tooltip = darkages_ruthless_taxation.04.tt5
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_trait = callous
+						has_trait = greedy
+					}
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_unimpressed
+				}				
+				
+			}
+		}
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			stress_impact = {
+				base = 20
+				
+				arrogant = 10
+				ambitious = 5
+			}
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.04.optb #DEBATE THE ISSUE
+		ai_chance = {
+			base = 23
+			
+			modifier = {
+				add = 25
+				has_trait = shrewd
+			}
+			modifier = {
+				add = 25
+				has_trait = darkages_experienced_politician
+			}
+			modifier = {
+				add = 15
+				has_trait = gregarious
+			}	
+			modifier = {
+				add = 25
+				has_trait = diplomat
+			}			
+			modifier = {
+				add = 15
+				stewardship >= 12
+			}
+			modifier = {
+				add = 15
+				stewardship >= 15
+			}
+			modifier = {
+				add = 15
+				stewardship >= 18
+			}
+			modifier = {
+				add = 15
+				stewardship >= 21
+			}			
+		}		
+		custom_tooltip = darkages_ruthless_taxation.04.tt1
+
+		random_list = {
+			500 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					add = 500
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 500
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = 350
+					has_trait = gregarious
+				}	
+				modifier = {
+					add = 500
+					has_trait = diplomat
+				}				
+				modifier = {
+					add = 350
+					has_education_stewardship_trigger = yes
+				}				
+				modifier = {
+					add = 200
+					stewardship >= 12
+				}	
+				modifier = {
+					add = 300
+					stewardship >= 15
+				}
+				modifier = {
+					add = 400
+					stewardship >= 18
+				}
+				modifier = {
+					add = 500
+					stewardship >= 21
+				}
+
+				custom_tooltip = darkages_ruthless_taxation.04.tt2
+				
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_ruthless_taxation.04.toast1
+					}
+				}
+
+				
+				
+			}	
+
+			500 = {
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					add = 2000
+					has_trait = dull
+				}
+				modifier = {
+					add = 350
+					has_trait = impatient
+				}
+				modifier = {
+					add = 350
+					has_trait = fickle
+				}				
+				modifier = {
+					add = 200
+					stewardship < 8
+				}	
+				modifier = {
+					add = 300
+					stewardship < 6
+				}
+				modifier = {
+					add = 400
+					stewardship < 4
+				}
+				modifier = {
+					add = 500
+					stewardship < 2
+				}
+				
+				custom_tooltip = darkages_ruthless_taxation.04.tt3
+
+				hidden_effect ={
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip =  darkages_ruthless_taxation.04.toast2
+					}
+				}
+				
+				hidden_effect = {
+					every_vassal = {
+						limit = {
+							NOR = {
+								has_trait = callous
+								has_trait = greedy
+							}
+						}
+						
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_contempt
+						}						
+						
+					}
+				}
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.04.optc #Repent
+		ai_chance = {
+			base = 2
+			
+			modifier = {
+				add = 15
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 25
+				has_trait = generous
+			}
+			modifier = {
+				add = 10
+				has_trait = temperate
+			}
+			modifier = {
+				add = 20
+				has_trait = just
+			}			
+		}
+		custom_tooltip = darkages_ruthless_taxation.04.tt4
+		
+		remove_character_modifier = darkages_raise_taxes
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					has_trait = greedy
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_disappointed
+				}
+			}
+		}		
+		
+		if = {
+			limit = { is_ai = no }
+
+			stress_impact = {
+				greedy = 25
+				arbitrary = 10
+				callous = 10
+				sadistic = 10
+				ambitious = 15
+			}
+		}
+		
+	}
+	
+}
+
+
+
+########################################
+#
+# DECREASE COUNTY OPINION AND CONTROL
+#
+########################################
+
+darkages_ruthless_taxation.05 = {
+	type = character_event
+	title = darkages_ruthless_taxation.05.t
+	desc = darkages_ruthless_taxation.05.desc
+
+	theme = stewardship
+	cooldown = { years = 7 }
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+		#TRIGGERS in on_action darkages_ruthless_taxes
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.5
+			is_ai = yes
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		random_list = {
+			1 = { add_character_flag = darkages_1 }
+			1 = { add_character_flag = darkages_2 }
+			1 = { add_character_flag = darkages_3 }
+			1 = { add_character_flag = darkages_4 }
+			1 = { add_character_flag = darkages_5 }
+			1 = { add_character_flag = darkages_6 }
+			1 = { add_character_flag = darkages_7 }
+			1 = { add_character_flag = darkages_8 }
+		}
+		
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.05.opta #ACCEPT YOUR FATE
+		ai_chance = {
+			base = 75
+		}
+		custom_tooltip = darkages_ruthless_taxation.05.tt3
+		
+		every_held_county = {
+		
+			add_county_modifier = {
+				modifier = darkages_county_neg_op_ruth_tax
+				years = 4
+			}
+			
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_1 }
+				}
+				
+				change_county_control = -10
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_2 }
+				}
+				
+				change_county_control = -15
+				
+			}
+			
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_3 }
+				}
+				
+				change_county_control = -20
+				
+			}
+			
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_4 }
+				}
+				
+				change_county_control = -25
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_5 }
+				}
+				
+				change_county_control = -30
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_6 }
+				}
+				
+				change_county_control = -35
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_7 }
+				}
+				
+				change_county_control = -40
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_8 }
+				}
+				
+				change_county_control = -45
+				
+			}			
+			
+		
+		}
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			stress_impact = {
+				compassionate = 20
+				generous = 20
+				temperate = 10
+				just = 15
+			}
+			
+		}
+
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.05.optb #THROW MONEY AT THE PROBLEM
+		ai_chance = {
+			base = 23
+			
+			modifier = {
+				factor = 0.20
+				has_trait = greedy
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = callous
+			}
+			
+		}		
+		custom_tooltip = darkages_ruthless_taxation.05.tt1
+
+	
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 10 20 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 25 35 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 50 75 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 75 100 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 100 125 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 125 175 }
+			}				
+			
+			
+		}
+
+		every_held_county = {
+		
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_1 }
+				}
+				
+				change_county_control = -5
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_2 }
+				}
+				
+				change_county_control = -7
+				
+			}
+			
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_3 }
+				}
+				
+				change_county_control = -10
+				
+			}
+			
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_4 }
+				}
+				
+				change_county_control = -12
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_5 }
+				}
+				
+				change_county_control = -15
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_6 }
+				}
+				
+				change_county_control = -17
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_7 }
+				}
+				
+				change_county_control = -20
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_8 }
+				}
+				
+				change_county_control = -25
+				
+			}			
+		
+		}		
+
+
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.05.optc #Remove harsh taxes
+		ai_chance = {
+			base = 2
+			
+			modifier = {
+				add = 15
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 25
+				has_trait = generous
+			}
+			modifier = {
+				add = 10
+				has_trait = temperate
+			}
+			modifier = {
+				add = 20
+				has_trait = just
+			}			
+		}
+		custom_tooltip = darkages_ruthless_taxation.05.tt2
+		
+		remove_character_modifier = darkages_raise_taxes
+
+		every_held_county = {
+		
+			add_county_modifier = {
+				modifier = darkages_county_neg_op_ruth_tax
+				years = 2
+			}
+			
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_1 }
+				}
+				
+				change_county_control = -5
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_2 }
+				}
+				
+				change_county_control = -7
+				
+			}
+			
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_3 }
+				}
+				
+				change_county_control = -10
+				
+			}
+			
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_4 }
+				}
+				
+				change_county_control = -12
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_5 }
+				}
+				
+				change_county_control = -15
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_6 }
+				}
+				
+				change_county_control = -17
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_7 }
+				}
+				
+				change_county_control = -20
+				
+			}
+
+			if = {
+				limit = {
+					root = { has_character_flag = darkages_8 }
+				}
+				
+				change_county_control = -25
+				
+			}			
+			
+		
+		}
+		
+		if = {
+			limit = { is_ai = no }
+
+			stress_impact = {
+				greedy = 25
+				arbitrary = 10
+				callous = 10
+				sadistic = 10
+				ambitious = 15
+			}
+		}
+		
+	}
+	
+	after = {
+		remove_character_flag = darkages_1
+		remove_character_flag = darkages_2
+		remove_character_flag = darkages_3
+		remove_character_flag = darkages_4
+		remove_character_flag = darkages_5
+		remove_character_flag = darkages_6
+		remove_character_flag = darkages_7
+		remove_character_flag = darkages_8
+	}
+	
+}
+
+
+########################################
+#
+# INCREASE STRESS (non Callous, Greedy, Arbitrary)
+#
+########################################
+
+
+
+darkages_ruthless_taxation.06 = {
+	type = character_event
+	title = darkages_ruthless_taxation.06.t
+	desc = darkages_ruthless_taxation.06.desc
+
+	theme = stewardship
+	cooldown = { years = 7 }
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+		#TRIGGERS in on_action darkages_ruthless_taxes
+		
+		NOR = {
+			has_trait = callous
+			has_trait = greedy
+			has_trait = arbitrary
+		}
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.5
+			is_ai = yes
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		random_list = {
+			1 = { add_character_flag = darkages_1 }
+			1 = { add_character_flag = darkages_2 }
+			1 = { add_character_flag = darkages_3 }
+			1 = { add_character_flag = darkages_4 }
+		}
+		
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.06.opta #ACCEPT YOUR FATE
+		ai_chance = {
+			base = 98
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_1 }
+		
+			if = {
+				limit = {
+					is_ai = no
+				}
+				
+				stress_impact = {
+					base = 5
+				
+					compassionate = 15
+					generous = 10
+					temperate = 5
+					just = 10
+				}
+				
+			}
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_2 }
+		
+			if = {
+				limit = {
+					is_ai = no
+				}
+				
+				stress_impact = {
+					base = 10
+				
+					compassionate = 15
+					generous = 10
+					temperate = 5
+					just = 10
+				}
+				
+			}
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_3 }
+		
+			if = {
+				limit = {
+					is_ai = no
+				}
+				
+				stress_impact = {
+					base = 15
+				
+					compassionate = 15
+					generous = 10
+					temperate = 5
+					just = 10
+				}
+				
+			}
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_4 }
+		
+			if = {
+				limit = {
+					is_ai = no
+				}
+				
+				stress_impact = {
+					base = 20
+				
+					compassionate = 15
+					generous = 10
+					temperate = 5
+					just = 10
+				}
+				
+			}
+		}		
+
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.06.optb #Remove harsh taxes
+		ai_chance = {
+			base = 2
+			
+			modifier = {
+				add = 15
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 25
+				has_trait = generous
+			}
+			modifier = {
+				add = 10
+				has_trait = temperate
+			}
+			modifier = {
+				add = 20
+				has_trait = just
+			}			
+		}
+		custom_tooltip = darkages_ruthless_taxation.06.tt1
+		
+		remove_character_modifier = darkages_raise_taxes
+
+		if = {
+			limit = { is_ai = no }
+
+			stress_impact = {
+				greedy = 25
+				arbitrary = 10
+				callous = 10
+				sadistic = 10
+				ambitious = 15
+			}
+		}
+		
+	}
+	
+	after = {
+		remove_character_flag = darkages_1
+		remove_character_flag = darkages_2
+		remove_character_flag = darkages_3
+		remove_character_flag = darkages_4
+	}
+	
+}
+
+
+
+########################################
+#
+#	EXTRA GOLD
+#
+########################################
+
+darkages_ruthless_taxation.07 = {
+	type = character_event
+	title = darkages_ruthless_taxation.07.t
+	desc = darkages_ruthless_taxation.07.desc
+	
+	theme = stewardship
+	cooldown = { years = 5 }
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.5
+			is_ai = yes
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.07.opta
+		ai_chance = {
+			base = 75
+			
+			modifier = {
+				add = 75
+				gold < 100
+			}
+			modifier = {
+				add = 75
+				has_trait = greedy
+			}
+			modifier = {
+				add = 75
+				has_trait = avaricious
+			}			
+		}
+		
+		add_gold = { 10 35 }
+		
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.07.optb
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 75
+				has_trait = generous
+			}
+			modifier = {
+				add = 75
+				has_trait = diligent
+			}			
+			modifier = {
+				add = 75
+				has_trait = administrator
+			}			
+		}
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_rt_investment
+				years = 4
+			}
+		}
+		
+	}	
+	
+}
+
+########################################
+#
+#	MURDER ATTEMPT
+#
+########################################
+
+
+darkages_ruthless_taxation.08 = {
+	type = character_event
+	title = darkages_ruthless_taxation.08.t
+	desc = darkages_ruthless_taxation.08.desc
+	
+	theme = murder_scheme
+	override_background = { reference = market_scope }
+	
+	cooldown = { years = 10 }
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		has_character_modifier = darkages_raise_taxes
+	}
+
+	weight_multiplier = {
+		base = 7
+		
+		modifier = {
+			add = -3
+			is_ai = yes
+		}
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			1 = { add_character_flag = darkages_1 }
+			1 = { add_character_flag = darkages_2 }
+			1 = { add_character_flag = darkages_3 }
+			1 = { add_character_flag = darkages_4 }
+		}
+		
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.08.opta
+		custom_tooltip = darkages_ruthless_taxation.08.tt1
+		
+		random = {
+			chance = 75
+
+			modifier = {
+				add = -1
+				has_character_flag = darkages_1
+			}
+			modifier = {
+				add = -3
+				has_character_flag = darkages_2
+			}
+			modifier = {
+				add = -5
+				has_character_flag = darkages_3
+			}
+			modifier = {
+				add = -7
+				has_character_flag = darkages_4
+			}			
+			modifier = {
+				factor = 0.75
+				diplomacy >= 12
+			}
+			modifier = {
+				factor = 0.75
+				diplomacy >= 15
+			}
+			modifier = {
+				factor = 0.5
+				diplomacy >= 18
+			}			
+			modifier = {
+				factor = 0.75
+				diplomacy >= 21
+			}
+
+			death = { 
+				death_reason = darkages_death_trampled
+			}			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.08.optb
+		custom_tooltip = darkages_ruthless_taxation.08.tt2
+		
+		random = {
+			chance = 35
+
+			modifier = {
+				add = -1
+				has_character_flag = darkages_1
+			}
+			modifier = {
+				add = -3
+				has_character_flag = darkages_2
+			}
+			modifier = {
+				add = -5
+				has_character_flag = darkages_3
+			}
+			modifier = {
+				add = -7
+				has_character_flag = darkages_4
+			}			
+			modifier = {
+				add = -7
+				intrigue >= 12
+			}
+			modifier = {
+				add = -9
+				intrigue >= 15
+			}
+			modifier = {
+				add = -4
+				intrigue >= 18
+			}
+			modifier = {
+				add = -5
+				intrigue >= 21
+			}			
+			modifier = {
+				add = -3
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -3
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -3
+				prowess >= 20
+			}
+			modifier = {
+				add = 8
+				
+				prowess < 6
+			}			
+			
+			death = { 
+				death_reason = darkages_death_trampled
+			}			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_ruthless_taxation.08.optc
+		custom_tooltip = darkages_ruthless_taxation.08.tt3
+		
+		random = {
+			chance = 35
+
+			modifier = {
+				add = -1
+				has_character_flag = darkages_1
+			}
+			modifier = {
+				add = -3
+				has_character_flag = darkages_2
+			}
+			modifier = {
+				add = -5
+				has_character_flag = darkages_3
+			}
+			modifier = {
+				add = -7
+				has_character_flag = darkages_4
+			}			
+			modifier = {
+				add = -15
+				has_trait = athletic
+			}
+			modifier = {
+				factor = 0.75
+				
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				factor = 0.75
+				
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				factor = 0.75
+				
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 1.25
+				
+				prowess < 6
+			}			
+			
+			death = { 
+				death_reason = darkages_death_trampled
+			}			
+		}
+		
+	}
+
+	after = {
+		remove_character_flag = darkages_1
+		remove_character_flag = darkages_2
+		remove_character_flag = darkages_3
+		remove_character_flag = darkages_4
+	}
+	
+}
+
+########################################
+#
+# MAINTENANCE EVENT TO REMOVE MODIFIER IF RANK RAISES ABOVE DUKE OR LOWERS BELOW COUNT
+#
+########################################
+
+darkages_ruthless_taxation.09 = {
+	type = character_event
+	title = darkages_startup.03.t
+	desc = darkages_startup.03.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		remove_character_modifier = darkages_raise_taxes
+	}
+	
+}
+
+
+########################################
+#
+# REMINDER ABOUT THE RAISE TAXES DECISION
+#
+########################################
+
+darkages_ruthless_taxation.10 = {
+	type = character_event
+	title = darkages_ruthless_taxation.10.t
+	desc = darkages_ruthless_taxation.10.desc
+	
+	theme = stewardship
+	cooldown = { years = 5 }
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_steward
+		animation = scheme
+	}
+	
+	trigger = {
+		#	TRIGGER PARTLY IN ON ACTION
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		cp:councillor_steward = {
+			save_scope_as = darkages_stew738
+		}
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.10.opta
+		custom_tooltip = darkages_ruthless_taxation.10.tt1
+	}
+	
+	option = {
+		name = darkages_ruthless_taxation.10.optb
+		custom_tooltip = darkages_ruthless_taxation.10.tt2
+		
+		set_global_variable = { name = darkages_refuse_warn_harsh_taxes value = yes }
+		
+	}	
+	
+	
+}

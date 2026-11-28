@@ -1,0 +1,141 @@
+﻿namespace = darkages_fix_marriages
+
+darkages_fix_marriages.01 = {
+	type = character_event
+	hidden = yes
+	
+	trigger = {
+		#TRIGGERS IN ON ACTION
+	}
+
+	weight_multiplier = {
+		base = 5
+		
+		modifier = {
+			add = 5
+			has_trait = gregarious
+		}
+		modifier = {
+			add = 10
+			has_trait = diligent
+		}		
+		modifier = {
+			add = 20
+			
+			age >= 30
+			age < 46
+			is_female = yes
+		}
+		modifier = {
+			factor = 0.75
+			has_trait = eccentric
+		}		
+		modifier = {
+			factor = 0.2
+			has_trait = celibate
+		}
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		if = {
+			limit = { is_male = yes }
+			
+			create_character = {
+				template = darkages_chargen_bland_titled_female
+				dynasty = generate
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				
+				save_scope_as = partner
+			}
+
+			marry = scope:partner
+			
+		}
+		else = {
+			create_character = {
+				template = darkages_chargen_bland_titled_male
+				dynasty = generate
+				location = root.location
+				culture = root.location.culture
+				faith = root.location.faith
+				
+				save_scope_as = partner
+			}
+
+			marry_matrilineal = scope:partner
+			
+		}
+		
+		
+			
+	}
+	
+	
+	
+}
+
+##########################
+#
+#	FOR ADMINISTRATIVE FAMILIES
+#
+##########################
+
+darkages_fix_marriages.02 = {
+	type = character_event
+	hidden = yes
+	
+	trigger = {
+		#TRIGGERS IN ON ACTION darkages_marriage_fix_2
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_child = {
+			limit = {
+				is_adult = yes
+				is_male = yes
+				is_married = no
+				is_ai = yes				
+			}
+			
+			save_scope_as = darkages_son
+		}
+		
+		
+		create_character = {
+			template = darkages_chargen_bland_titled_female
+			dynasty = generate
+			location = root.location
+			culture = root.location.culture
+			faith = root.location.faith
+			
+			save_scope_as = partner
+		}
+		
+		scope:darkages_son = {
+			marry = scope:partner
+		}
+			
+			
+	}
+	
+	
+	
+}

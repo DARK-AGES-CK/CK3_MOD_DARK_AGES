@@ -1,0 +1,301 @@
+﻿namespace = darkages_commander_traits_xp
+
+
+#################################
+#
+# SUCCESS (CALLED FROM DECISION)
+#
+###################################
+
+darkages_commander_traits_xp.01 = {
+	type = character_event
+	title = darkages_commander_traits_xp.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					NOT = { has_character_flag = darkages_v_filter }
+				}
+				desc = darkages_commander_traits_xp.01.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_v_filter
+				}
+				desc = darkages_commander_traits_xp.01.desc2
+			}
+		}
+	}
+	
+	theme = martial
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		#No idea how this will look in a tooltip... maybe you could throw it into a hidden effect or smth
+		every_character_trait = {
+			limit = { 
+				has_trait_flag = commander_trait_flag
+			} 
+			prev = {
+				random_list = {
+					1 = {
+						modifier = {
+							add = 2
+							learning < 8
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 1
+									max = 3
+								}
+							}
+						}
+					}
+					1 = {
+						modifier = {
+							add = 2
+							learning < 8
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 3
+									max = 5
+								}
+							}
+						}
+					}
+					1 = {
+						modifier = {
+							add = 2
+							learning < 8
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 5
+									max = 9
+								}
+							}
+						}
+					}
+					1 = {
+						modifier = {
+							add = 2
+							learning >= 8
+							learning < 12
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 9
+									max = 11
+								}
+							}
+						}
+					}
+					1 = {
+						modifier = {
+							add = 2
+							learning >= 8
+							learning < 12
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 11
+									max = 13
+								}
+							}
+						}
+					}
+					1 = {
+						modifier = {
+							add = 2
+							learning >= 8
+							learning < 12
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 13
+									max = 17
+								}
+							}
+						}
+					}
+					1 = {
+						modifier = {
+							add = 2
+							learning >= 8
+							learning < 12
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 17
+									max = 19
+								}
+							}
+						}
+					}
+					1 = {
+						modifier = {
+							add = 2
+							learning >= 12
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 19
+									max = 22
+								}
+							}
+						}
+					}
+					1 = {
+						modifier = {
+							add = 2
+							learning >= 12
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 22
+									max = 26
+								}
+							}
+						}
+					}
+					1 = {
+						modifier = {
+							add = 2
+							learning >= 12
+						}				
+						add_trait_xp = {
+							trait = prev
+							value = {
+								integer_range = {
+									min = 26
+									max = 30
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_commander_traits_xp.01.opta
+		custom_tooltip = darkages_commander_traits_xp.01.tt1
+
+	}
+
+	after = {
+		remove_character_flag = darkages_v_filter
+	}
+	
+}
+
+###############################################
+#
+#	FAILURE (called from decision)
+#
+########################################
+
+darkages_commander_traits_xp.02 = {
+	type = character_event
+	title = darkages_commander_traits_xp.02.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					NOT = { has_character_flag = darkages_v_filter }
+				}
+				desc = darkages_commander_traits_xp.02.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_v_filter
+				}
+				desc = darkages_commander_traits_xp.02.desc2
+			}
+		}
+	}	
+
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = sadness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_commander_traits_xp.02.opta
+		custom_tooltip = darkages_commander_traits_xp.02.tt1		
+
+		add_prestige = -50
+
+	}	
+	
+	after = {
+		remove_character_flag = darkages_v_filter
+	}
+	
+}

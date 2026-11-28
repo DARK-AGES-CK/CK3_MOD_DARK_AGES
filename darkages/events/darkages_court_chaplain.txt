@@ -1,0 +1,1640 @@
+﻿namespace = darkages_court_chaplain
+
+###########################################################
+#
+#	COURT CHAPLAIN OFFERS TO TEACH THE PLAYTER ABOUT ONE STAT, THUS INCREASING IT
+#
+###########################################################
+
+
+
+darkages_court_chaplain.01 = {
+	type = character_event
+	title = darkages_court_chaplain.01.t
+	
+	desc = {
+
+		triggered_desc = {
+			trigger = {
+				scope:chaplain_skill = flag:diplomacy
+			}
+			desc = darkages_court_chaplain.01.desc1
+		}
+
+		triggered_desc = {
+			trigger = {
+				scope:chaplain_skill = flag:martial
+			}
+			desc = darkages_court_chaplain.01.desc2
+		}
+		
+		triggered_desc = {
+			trigger = {
+				scope:chaplain_skill = flag:stewardship
+			}
+			desc = darkages_court_chaplain.01.desc3
+		}
+		
+		triggered_desc = {
+			trigger = {
+				scope:chaplain_skill = flag:intrigue
+			}
+			desc = darkages_court_chaplain.01.desc4
+		}
+		
+		triggered_desc = {
+			trigger = {
+				scope:chaplain_skill = flag:learning
+			}
+			desc = darkages_court_chaplain.01.desc5
+		}
+
+
+	}
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_court_chaplain
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists =  cp:councillor_court_chaplain
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_learning_01 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_learning_01
+			days = 7300
+		}
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = religious
+		}
+		
+		
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = chaplain_skill
+					value = flag:diplomacy
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = chaplain_skill
+					value = flag:martial
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = chaplain_skill
+					value = flag:stewardship
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = chaplain_skill
+					value = flag:intrigue
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = chaplain_skill
+					value = flag:learning
+				}
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_court_chaplain.01.opta
+		ai_chance = {
+			base = 75
+			
+		}
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 8 20 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 25 40 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 60 80 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 90 130 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 140 180 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 180 225 }
+		}
+
+		stress_impact = {
+			lazy = 25
+			content = 20
+		}
+			
+		random_list = {
+			50 = {
+				switch = {
+					trigger = scope:chaplain_skill
+					flag:diplomacy = { add_diplomacy_skill = 1 }
+					flag:martial = { add_martial_skill = 1 }
+					flag:stewardship = { add_stewardship_skill = 1 }
+					flag:intrigue = { add_intrigue_skill = 1 }
+					flag:learning = { add_learning_skill = 1 }
+					fallback = { }
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_court_chaplain_toast_a.1.t
+						left_icon = root
+						right_icon = scope:religious
+						custom_tooltip = darkages_court_chaplain_toast_a.1.tt
+					}
+				}					
+				
+			}
+			30 = {
+				modifier = {
+					add = {
+						value = 7
+						subtract = learning
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 15
+					}
+					learning < 8
+				}
+				
+				add_prestige = -100
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_court_chaplain_toast_b.1.t
+						left_icon = root
+						right_icon = scope:religious
+						custom_tooltip = darkages_court_chaplain_toast_b.1.tt
+					}
+				}					
+				
+			}
+
+			20 = {
+				modifier = {
+					add = {
+						value = learning
+						subtract = 12
+						divide = 3
+						floor = yes
+						add = 1
+						max = 5
+						multiply = 15
+					}
+					learning >= 12
+				}
+				switch = {
+					trigger = scope:chaplain_skill
+					flag:diplomacy = { add_diplomacy_skill = 2 }
+					flag:martial = { add_martial_skill = 2 }
+					flag:stewardship = { add_stewardship_skill = 2 }
+					flag:intrigue = { add_intrigue_skill = 2 }
+					flag:learning = { add_learning_skill = 2 }
+					fallback = { }
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_court_chaplain_toast_c.1.t
+						left_icon = root
+						right_icon = scope:religious
+						custom_tooltip = darkages_court_chaplain_toast_c.1.tt
+					}
+				}				
+			
+			}
+		}
+	}
+	
+
+	option = {
+		name = darkages_court_chaplain.01.optb
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 125
+				has_trait = lazy
+			}
+			modifier = {
+				add = 75
+				has_trait = content
+			}			
+		}
+		
+		stress_impact = {
+			ambitious = 30
+			diligent = 20
+			lazy = -30
+			content = -20
+		}
+	}
+}
+
+#####################################################################
+#
+#	THE RELIGIOUS MILITIA
+#
+#####################################################################
+
+
+darkages_court_chaplain.02 = {
+	type = character_event
+	title = darkages_court_chaplain.02.t
+	desc = darkages_court_chaplain.02.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_court_chaplain
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists =  cp:councillor_court_chaplain
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_learning_02 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_learning_02
+			days = 7300
+		}
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = religious
+		}
+		#There were flags there.... i dont know why.
+	}
+	
+	option = {
+		name = darkages_court_chaplain.02.opta
+		ai_chance = {
+			base = 50
+
+			modifier = {
+				add = 150
+				has_trait = zealous
+			}			
+		}
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 15 30 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 25 40 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 35 60 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 75 100 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 95 130 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 125 175 }
+		}
+
+
+		
+		stress_impact = {
+			cynical = 25
+		}
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_religious_militia
+				years = 10
+			}
+		}
+		
+		every_councillor = {
+			limit = {
+				NOT = {
+					has_council_position = councillor_court_chaplain
+				}
+			}
+
+			add_opinion = {
+				modifier = darkages_opinion_disgusted
+				target = root			
+			}			
+			
+		}
+
+		scope:religious = {
+			add_opinion = {
+				modifier = darkages_opinion_happy
+				target = root			
+			}
+		}		
+		
+	}
+	
+
+	option = {
+		name = darkages_court_chaplain.02.optb
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 150
+				has_trait = cynical
+			}
+			
+			modifier = {
+				factor = 0
+				stress > 40
+				has_trait = zealous
+			}
+			
+		}
+
+		stress_impact = {
+			zealous = 50
+			diligent = 20
+			ambitious = 15
+		}
+		
+		scope:religious = {
+			add_opinion = {
+				modifier = darkages_opinion_crestfallen
+				target = root			
+			}
+		}
+		
+		every_councillor = {
+			limit = {
+				NOT = {
+					has_council_position = councillor_court_chaplain
+				}
+			}
+
+			add_opinion = {
+				modifier = darkages_opinion_happy
+				target = root			
+			}			
+			
+		}		
+		
+	}	
+}
+
+
+
+#####################################################################
+#
+#	SPIRITUAL RETREAT
+#
+#####################################################################
+
+
+darkages_court_chaplain.03 = {
+	type = character_event
+	title = darkages_court_chaplain.03.t
+	desc = darkages_court_chaplain.03.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_court_chaplain
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists =  cp:councillor_court_chaplain
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_learning_03 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_learning_03
+			days = 7300
+		}
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = religious
+		}
+
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 15 25 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 25 40 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 40 55 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 75 85 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 85 95 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 105 115 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 120 125 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 130 140 }
+				}
+			}			
+		
+		}
+		
+		random_list = {
+			50 = {					#WIN
+				modifier = {
+					add = 15
+					scope:religious = {
+						learning >= 21
+					}
+				}
+				modifier = {
+					add = {
+						value = learning
+						subtract = 12
+						divide = 3
+						floor = yes
+						add = 1
+						max = 5
+						multiply = 15
+					}
+					learning >= 12
+				}				
+				modifier = {
+					add = 25
+					has_trait = calm
+				}	
+				modifier = {
+					add = 25
+					has_trait = patient
+				}
+				modifier = {
+					add = 25
+					has_trait = stubborn
+				}
+
+				save_scope_value_as = {	
+					name = roll_result
+					value = flag:win
+				}
+			}
+			50 = {				#LOSE
+				#This was also scaling with HIGH learning for some reason....
+				#If that was intended - copy the modifier with learning >= 12 from up above
+				modifier = {
+					add = {
+						value = 7
+						subtract = learning
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 15
+					}
+					learning < 8
+				}				
+				modifier = {
+					add = 25
+					has_trait = wrathful
+				}	
+				modifier = {
+					add = 25
+					has_trait = impatient
+				}
+				modifier = {
+					add = 25
+					has_trait = fickle
+				}
+
+				save_scope_value_as = {	
+					name = roll_result
+					value = flag:loss
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_court_chaplain.03.opta
+		ai_chance = {
+			base = 75
+
+			modifier = {
+				add = 150
+				has_trait = zealous
+			}
+			modifier = {
+				add = 30
+				has_trait = calm
+			}
+			modifier = {
+				add = 30
+				has_trait = patient
+			}
+			modifier = {
+				add = 30
+				has_trait = stubborn
+			}
+			modifier = {
+				add = -70
+				has_trait = cynical
+				stress > 50
+			}
+			modifier = {
+				add = -70
+				gold < scope:gold_to_remove
+			}
+		}
+		custom_tooltip = darkages_court_chaplain.03.tt1
+		
+		stress_impact = {
+			base = -10
+			cynical = 10
+		}		
+		
+		remove_short_term_gold = scope:gold_to_remove
+		
+		hidden_effect = {
+			if = {
+				limit = {
+					scope:roll_result = flag:win
+				}
+				trigger_event = {
+					id = darkages_court_chaplain.04
+					days = { 60 120 }
+				}
+			}
+			else_if = {
+				limit = {
+					scope:roll_result = flag:loss
+				}
+				trigger_event = {
+					id = darkages_court_chaplain.05
+					days = { 60 120 }
+				}
+			}
+		}		
+	}
+	
+
+	option = {
+		name = darkages_court_chaplain.03.optb
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 150
+				has_trait = cynical
+			}
+			
+			modifier = {
+				add = -20
+				stress > 50
+				has_trait = zealous
+			}
+			
+			modifier = {
+				add = 50
+				has_trait = wrathful
+			}	
+
+			modifier = {
+				add = 50
+				has_trait = impatient
+			}	
+
+			modifier = {
+				add = 50
+				has_trait = fickle
+			}			
+			
+		}
+
+		stress_impact = {
+			zealous = 30
+		}
+
+		add_piety = { -80 -120 }
+		
+		scope:religious = {
+			add_opinion = {
+				modifier = darkages_opinion_disappointed
+				target = root			
+			}
+		}
+		
+	}	
+}
+
+
+#####################################################################
+#
+#	WIN!!!
+#
+#####################################################################
+
+
+darkages_court_chaplain.04 = {
+	type = character_event
+	title = darkages_court_chaplain.04.t
+	desc = darkages_court_chaplain.04.desc
+	
+	theme = faith
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = cp:councillor_court_chaplain
+		animation = happiness
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_court_chaplain.04.opta
+
+		stress_impact = {
+			base = -20
+			cynical = 15
+			greedy = 25
+			zealous = -15
+		}
+		
+		add_piety = { 80 120 }
+		
+		add_character_modifier = {
+			modifier = darkages_spiritual_retreat_positive
+			years = 5
+		}
+		
+	}
+}
+
+
+#####################################################################
+#
+#	LOSE...
+#
+#####################################################################
+
+
+darkages_court_chaplain.05 = {
+	type = character_event
+	title = darkages_court_chaplain.05.t
+	desc = darkages_court_chaplain.05.desc
+	
+	theme = faith
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	right_portrait = {
+		character = cp:councillor_court_chaplain
+		animation = schadenfreude
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_court_chaplain.05.opta
+
+		stress_impact = {
+			base = 15
+			cynical = -10
+			zealous = 10
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_spiritual_retreat_negative
+			years = 5
+		}
+		
+	}
+}
+
+
+
+#####################################################################
+#
+#	ALMS FOR THE POOR
+#
+#####################################################################
+
+
+darkages_court_chaplain.06 = {
+	type = character_event
+	title = darkages_court_chaplain.06.t
+	desc = darkages_court_chaplain.06.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_court_chaplain
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists =  cp:councillor_court_chaplain
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_learning_04 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_learning_04
+			days = 7300
+		}
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = religious
+		}
+		
+	}
+	
+	option = {
+		name = darkages_court_chaplain.06.opta
+		ai_chance = {
+			base = 34
+
+			modifier = {
+				add = 99
+				has_trait = zealous
+			}
+			
+			modifier = {
+				factor = 0
+				gold < 300
+			}
+			
+		}
+
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 15 30 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 25 50 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 50 100 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 100 175 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 200 300 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 350 500 }
+		}
+
+		
+		stress_impact = {
+			greedy = 30
+			callous = 15
+			sadistic = 15
+			vengeful = 15
+		}
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_welfare_network
+				years = 10
+			}
+		}
+		
+		if = {
+			limit = { has_any_nickname = no }
+			random = {
+				chance = 10
+				give_nickname = darkages_nick_the_charitable
+			}
+		}
+		
+		every_councillor = {
+			limit = {
+				NOT = {
+					has_council_position = councillor_court_chaplain
+				}
+				has_trait = greedy
+			}
+
+			add_opinion = {
+				modifier = darkages_opinion_spendthrift
+				target = root			
+			}			
+			
+		}		
+		
+	}
+	
+
+	option = {
+		name = darkages_court_chaplain.06.optb
+		ai_chance = {
+			base = 66
+			
+			modifier = {
+				add = 66
+				has_trait = greedy
+			}
+
+			modifier = {
+				add = 50
+				has_trait = callous
+			}
+			
+			modifier = {
+				add = 30
+				has_trait = sadistic
+			}			
+			
+			modifier = {
+				add = 15
+				has_trait = vengeful
+			}			
+			
+			modifier = {
+				add = 10
+				has_trait = zealous
+			}
+			
+			modifier = {
+				add = -20
+				has_trait = forgiving
+			}
+
+			modifier = {
+				add = -20
+				has_trait = compassionate
+			}			
+			
+			modifier = {
+				add = -20
+				has_trait = generous
+			}			
+			
+		}
+
+		stress_impact = {
+			zealous = 10
+			forgiving = 30
+			compassionate = 30
+			generous = 20
+		}
+		
+		scope:religious = {
+			add_opinion = {
+				modifier = darkages_opinion_crestfallen
+				target = root			
+			}
+		}
+		
+		every_councillor = {
+			limit = {
+				NOT = {
+					has_council_position = councillor_court_chaplain
+				}
+				has_trait = generous
+			}
+
+			add_opinion = {
+				modifier = darkages_opinion_avaricious
+				target = root			
+			}
+		}
+	}
+}
+
+
+#####################################################################
+#
+#	FINANCE THE IMPROVEMENTS OF ONE OF THE RELIGION'S HOLY SITES
+#
+#####################################################################
+
+
+darkages_court_chaplain.07 = {
+	type = character_event
+	title = darkages_court_chaplain.07.t
+	desc = darkages_court_chaplain.07.desc
+	
+	theme = faith
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_court_chaplain
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists =  cp:councillor_court_chaplain
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_learning_05 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_learning_05
+			days = 7300
+		}
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = religious
+		}
+
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 50 80 }
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove_light
+					value = { 35 50 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 65 110 }
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove_light
+					value = { 45 65 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 100 140 }
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove_light
+					value = { 55 75 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 125 175 }
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove_light
+					value = { 60 100 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 150 200 }
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove_light
+					value = { 80 120 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 180 230 }
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove_light
+					value = { 100 150 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 210 260 }
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove_light
+					value = { 135 185 }
+				}
+			}
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove
+					value = { 250 300 }
+				}
+				save_scope_value_as = {	
+					name = gold_to_remove_light
+					value = { 170 210 }
+				}
+			}			
+		
+		}
+	}
+	
+	option = {
+		name = darkages_court_chaplain.07.opta
+		ai_chance = {
+			base = 33
+		
+			modifier = {
+				add = -20
+				gold < scope:gold_to_remove_light
+			}
+			modifier = {
+				add = -15
+				has_trait = greedy
+			}
+			
+			modifier = {
+				add = -15
+				has_trait = cynical
+			}
+
+		
+		}
+		
+		remove_short_term_gold = scope:gold_to_remove_light
+		
+		stress_impact = {
+			cynical = 30
+			greedy = 30
+		}
+
+		#This feels rather low
+		add_piety = { 50 90 }
+		add_prestige = { 25 75 }
+		
+	}
+	
+	option = {
+		name = darkages_court_chaplain.07.optb
+		ai_chance = {
+			base = 15
+		
+			modifier = {
+				factor = 0
+				NOR = {
+					has_trait = generous
+					has_trait = zealous
+				}
+			}
+			modifier = {
+				factor = 0
+				gold < scope:gold_to_remove
+			}
+		}
+		
+		remove_short_term_gold = scope:gold_to_remove
+		
+		stress_impact = {
+			cynical = 45
+			greedy = 45
+		}		
+		
+		#This feels rather low
+		add_piety = { 100 125 }
+		add_prestige = { 75 100 }
+	}
+	
+	option = {
+		name = darkages_court_chaplain.07.optc
+		ai_chance = {
+			base = 67
+		}
+
+		add_piety = { -130 -170 }
+		add_prestige = { -60 -90 }
+		
+		scope:religious = {
+			add_opinion = {
+				modifier = darkages_opinion_incensed
+				target = root			
+			}
+		}
+	}
+}
+
+
+
+#########################
+#	CHAPLAIN INTRODUCES COMPETENT SPY
+#########################
+
+darkages_court_chaplain.08 = {
+	type = character_event
+	title = darkages_court_chaplain.08.t
+	desc = darkages_court_chaplain.08.desc
+	
+	theme = faith
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:court_chaplain
+		animation = scheme
+	}
+
+	lower_left_portrait = scope:candidate
+	
+	trigger = {
+
+		exists = cp:councillor_court_chaplain
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_learning_06 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_learning_06
+			days = 7300
+		}
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = court_chaplain
+		}
+		
+		#Roll a gender because why not
+		#Actually that would require changing loc, so uncomment this and the gender line if you want that.
+		#random_dummy_gender_peasant_effect = yes
+		
+		create_character = {
+			age = { 23 52 }
+			random_traits = yes
+
+			gender = male		#replace with scope:dummy_peasant_gender
+			dynasty = generate
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 200 450 }
+				add_piety = { -500 -50 }
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+				remove_trait = education_intrigue_5
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				remove_trait = education_martial_5
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+				remove_trait = education_diplomacy_5
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+				remove_trait = education_stewardship_5
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4
+				remove_trait = education_learning_5
+				
+				#Now rolls for lvl5 education trait too
+				random_list = {
+					99 = { add_trait = education_intrigue_4 }
+					1 = { add_trait = education_intrigue_5 }
+				}
+				
+				random_list = {
+					1 = {
+						add_trait = schemer
+					}
+					1 = {
+						add_trait = seducer
+					}
+					1 = {
+						add_trait = torturer
+					}
+				}
+				
+				random_list = {
+					1 = {
+						add_intrigue_skill = 1
+					}
+					1 = {
+						add_intrigue_skill = 2
+					}
+					1 = {
+						add_intrigue_skill = 3
+					}
+					1 = {
+						add_intrigue_skill = 4
+					}
+					1 = {
+						add_intrigue_skill = 5
+					}
+					1 = {
+						add_intrigue_skill = 6
+					}					
+				}				
+				
+			
+				save_scope_as = candidate
+				
+			}
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_court_chaplain.08.opta
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 5 15 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 15 30 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 25 60 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 50 100 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 75 120 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		
+		scope:court_chaplain = {
+			add_hook = {
+				target = root
+				type = favor_hook
+			}		
+		}
+
+		add_courtier = scope:candidate
+		
+		hidden_effect = {
+			scope:court_chaplain = {
+				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_court_chaplain.08.optb
+
+		scope:court_chaplain = {
+			add_opinion = {
+				modifier = darkages_opinion_irritated
+				target = root
+			}
+		}
+	
+		hidden_effect = {
+			scope:candidate = {
+				death = { death_reason = death_vanished }
+			}
+		}
+	}
+}
+
+

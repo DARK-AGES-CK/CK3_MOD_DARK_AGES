@@ -1,0 +1,5 @@
+﻿darkages_nick_the_champion = {}
+darkages_nick_the_pirate_king = {}
+darkages_nick_the_pirate_queen = {}
+darkages_nick_the_charitable = {}
+darkages_nick_the_thespian = {}

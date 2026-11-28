@@ -1,0 +1,378 @@
+﻿namespace = darkages_lowborn_spouses
+
+#########################
+#
+# FOR SPOUSE
+#
+#########################
+
+darkages_lowborn_spouses.01 = {
+	type = character_event
+	title = darkages_lowborn_spouses.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:spouse = { 
+						NOT = { has_character_flag = darkages_infinite_marriages_loophole } 
+					}
+				}
+				desc = darkages_lowborn_spouses.01.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					scope:spouse = { 
+						has_character_flag = darkages_infinite_marriages_loophole 
+					}
+				}
+				desc = darkages_lowborn_spouses.01.desc2
+			}
+		}
+	}
+	
+	theme = marriage
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:spouse
+		animation = scheme
+	}	
+	
+	trigger = {
+	
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_lowborn_spouses.01.opta
+		trigger = {
+			highest_held_title_tier = tier_county
+		}
+		
+		if = {
+			limit = {
+				scope:spouse = { 
+					has_character_flag = darkages_infinite_marriages_loophole 
+				}
+			}
+
+			add_prestige = -500
+			add_legitimacy = -250
+			dynasty = { add_dynasty_prestige = -500 }
+			
+		}
+		else = {
+			add_prestige = -25
+			add_legitimacy = -10
+			dynasty = { add_dynasty_prestige = -25 }
+		}
+		
+		
+	}	
+	
+	option = {
+		name = darkages_lowborn_spouses.01.opta
+		trigger = {
+			highest_held_title_tier = tier_duchy
+		}
+
+		if = {
+			limit = {
+				scope:spouse = { 
+					has_character_flag = darkages_infinite_marriages_loophole 
+				}
+			}
+
+			add_prestige = -500
+			add_legitimacy = -250
+			dynasty = { add_dynasty_prestige = -500 }
+			
+		}
+		else = {
+			add_prestige = -75
+			add_legitimacy = -50
+			dynasty = { add_dynasty_prestige = -75 }
+		}
+
+	}	
+	
+	option = {
+		name = darkages_lowborn_spouses.01.opta
+		trigger = {
+			highest_held_title_tier = tier_kingdom
+		}
+
+		if = {
+			limit = {
+				scope:spouse = { 
+					has_character_flag = darkages_infinite_marriages_loophole 
+				}
+			}
+
+			add_prestige = -500
+			add_legitimacy = -250
+			dynasty = { add_dynasty_prestige = -500 }
+			
+		}
+		else = {
+			add_prestige = -150
+			add_legitimacy = -100
+			dynasty = { add_dynasty_prestige = -150 }
+		}	
+
+	}	
+	
+	option = {
+		name = darkages_lowborn_spouses.01.opta
+		trigger = {
+			highest_held_title_tier >= tier_empire
+		}
+
+		if = {
+			limit = {
+				scope:spouse = { 
+					has_character_flag = darkages_infinite_marriages_loophole 
+				}
+			}
+
+			add_prestige = -500
+			add_legitimacy = -250
+			dynasty = { add_dynasty_prestige = -500 }
+			
+		}
+		else = {
+			add_prestige = -300
+			add_legitimacy = -150
+			dynasty = { add_dynasty_prestige = -300 }
+		}
+
+	}
+	
+	option = {
+		name = darkages_lowborn_spouses.01.optb
+		
+		divorce = scope:spouse
+		
+		if = {
+			limit = {
+				scope:spouse = { has_character_flag = darkages_infinite_marriages_loophole }
+			}
+			
+			add_prestige = -500
+			add_legitimacy = -250
+			dynasty = { add_dynasty_prestige = -500 }			
+			
+		}
+
+	}
+
+	after = {
+	
+		scope:spouse = {
+			add_character_flag = {
+				flag = darkages_infinite_marriages_loophole
+				years = 5
+			}
+		}
+	
+	}
+	
+	
+}
+
+
+#########################
+#
+# FOR CONCUBINE
+#
+#########################
+
+darkages_lowborn_spouses.02 = {
+	type = character_event
+	title = darkages_lowborn_spouses.02.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:concubine = { 
+						NOT = { has_character_flag = darkages_infinite_marriages_loophole } 
+					}
+				}
+				desc = darkages_lowborn_spouses.02.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					scope:concubine = { 
+						has_character_flag = darkages_infinite_marriages_loophole 
+					}
+				}
+				desc = darkages_lowborn_spouses.02.desc2
+			}
+		}
+	}
+	
+	theme = marriage
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:concubine
+		animation = scheme
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_lowborn_spouses.01.opta
+		trigger = {
+			highest_held_title_tier = tier_county
+		}
+		
+		if = {
+			limit = {
+				scope:concubine = { 
+					has_character_flag = darkages_infinite_marriages_loophole 
+				}
+			}
+
+			add_prestige = -75
+			add_legitimacy = -25
+			dynasty = { add_dynasty_prestige = -40 }
+			
+		}
+		else = {
+			add_prestige = -15
+			add_legitimacy = -5
+			dynasty = { add_dynasty_prestige = -15 }
+		}
+		
+		
+	}		
+	
+	option = {
+		name = darkages_lowborn_spouses.01.opta
+		trigger = {
+			highest_held_title_tier = tier_duchy
+		}
+
+		if = {
+			limit = {
+				scope:concubine = { 
+					has_character_flag = darkages_infinite_marriages_loophole 
+				}
+			}
+
+			add_prestige = -100
+			add_legitimacy = -50
+			dynasty = { add_dynasty_prestige = -75 }
+			
+		}
+		else = {
+			add_prestige = -40
+			add_legitimacy = -25
+			dynasty = { add_dynasty_prestige = -40 }
+		}
+
+	}		
+	
+	
+	option = {
+		name = darkages_lowborn_spouses.01.opta
+		trigger = {
+			highest_held_title_tier = tier_kingdom
+		}
+
+		if = {
+			limit = {
+				scope:concubine = { 
+					has_character_flag = darkages_infinite_marriages_loophole 
+				}
+			}
+
+			add_prestige = -150
+			add_legitimacy = -100
+			dynasty = { add_dynasty_prestige = -125 }
+			
+		}
+		else = {
+			add_prestige = -75
+			add_legitimacy = -50
+			dynasty = { add_dynasty_prestige = -75 }
+		}	
+
+	}		
+	
+	
+	option = {
+		name = darkages_lowborn_spouses.01.opta
+		trigger = {
+			highest_held_title_tier >= tier_empire
+		}
+
+		if = {
+			limit = {
+				scope:concubine = { 
+					has_character_flag = darkages_infinite_marriages_loophole 
+				}
+			}
+
+			add_prestige = -300
+			add_legitimacy = -150
+			dynasty = { add_dynasty_prestige = -200 }
+			
+		}
+		else = {
+			add_prestige = -150
+			add_legitimacy = -100
+			dynasty = { add_dynasty_prestige = -150 }
+		}
+
+	}	
+	
+	after = {
+	
+		scope:concubine = {
+			add_character_flag = {
+				flag = darkages_infinite_marriages_loophole
+				years = 5
+			}
+		}
+	
+	}	
+	
+}

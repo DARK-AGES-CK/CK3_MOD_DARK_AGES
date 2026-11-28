@@ -1,0 +1,269 @@
+﻿namespace = darkages_hero
+
+darkages_hero.01 = {
+	type = character_event
+	title = darkages_hero.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_hero_1
+				}
+				desc = darkages_hero.01.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_hero_2
+				}
+				desc = darkages_hero.01.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_hero_3
+				}
+				desc = darkages_hero.01.desc3
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_hero_4
+				}
+				desc = darkages_hero.01.desc4
+			}			
+		}
+	}
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		is_adult = yes
+		NOT = { has_trait = craven }
+		NOT = { has_trait = darkages_hero }
+		
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_courtier_or_guest = {
+			limit = { is_adult = yes }
+			
+			save_scope_as = courtier
+		}
+	
+		random_list = {
+			1 = {
+				add_character_flag = darkages_hero_1
+			}
+			1 = {
+				add_character_flag = darkages_hero_2
+			}
+			1 = {
+				add_character_flag = darkages_hero_3
+			}
+			1 = {
+				add_character_flag = darkages_hero_4
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_hero.01.opta1
+		trigger = {
+			has_character_flag = darkages_hero_1
+		}
+		ai_chance = {
+			base = 75
+		}
+		custom_tooltip = darkages_hero.01.tt1
+
+		add_trait = darkages_hero
+		
+		hidden_effect = {
+		
+			random_list = {
+				33 = {
+					add_trait = wounded_2
+				}
+				33 = {
+					modifier = {
+						factor = 0
+						is_ai = yes
+					}			
+					add_trait = wounded_3
+				}			
+				34 = {
+					modifier = {
+						factor = 0
+						is_ai = yes
+					}
+					death = { death_reason = darkages_death_heroic }
+				}			
+			}
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_hero.01.opta2
+		trigger = {
+			has_character_flag = darkages_hero_2
+		}
+		ai_chance = {
+			base = 75
+		}		
+		custom_tooltip = darkages_hero.01.tt1
+
+		add_trait = darkages_hero
+		
+		hidden_effect = {
+		
+			random_list = {
+				33 = {
+					add_trait = wounded_2
+				}
+				33 = {
+					modifier = {
+						factor = 0
+						is_ai = yes
+					}			
+					add_trait = wounded_3
+				}			
+				34 = {
+					modifier = {
+						factor = 0
+						is_ai = yes
+					}
+					death = { death_reason = darkages_death_heroic }
+				}			
+			}
+			
+		}
+	
+	}
+
+	option = {
+		name = darkages_hero.01.opta3
+		trigger = {
+			has_character_flag = darkages_hero_3
+		}
+		ai_chance = {
+			base = 75
+		}		
+		custom_tooltip = darkages_hero.01.tt1
+
+		add_trait = darkages_hero
+		
+		hidden_effect = {
+		
+			random_list = {
+				33 = {
+					add_trait = wounded_2
+				}
+				33 = {
+					modifier = {
+						factor = 0
+						is_ai = yes
+					}			
+					add_trait = wounded_3
+				}			
+				34 = {
+					modifier = {
+						factor = 0
+						is_ai = yes
+					}
+					death = { death_reason = darkages_death_heroic }
+				}			
+			}
+			
+		}
+	
+	}
+
+	option = {
+		name = darkages_hero.01.opta4
+		trigger = {
+			has_character_flag = darkages_hero_4
+		}
+		ai_chance = {
+			base = 75
+		}
+		custom_tooltip = darkages_hero.01.tt1
+
+		add_trait = darkages_hero
+		
+		hidden_effect = {
+		
+			random_list = {
+				33 = {
+					add_trait = wounded_2
+				}
+				33 = {
+					modifier = {
+						factor = 0
+						is_ai = yes
+					}			
+					add_trait = wounded_3
+				}			
+				34 = {
+					modifier = {
+						factor = 0
+						is_ai = yes
+					}
+					death = { death_reason = darkages_death_heroic }
+				}			
+			}
+			
+		}
+	
+	}	
+	
+	
+	
+	option = {
+		name = darkages_hero.01.optb
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = -20
+				has_trait = brave
+			}
+			modifier = {
+				add = -10
+				has_trait = ambitious
+			}
+			
+		}
+		
+		scope:courtier = {
+			death = { death_reason = death_assassination }
+		}
+		
+	}
+	
+	after = {
+		remove_character_flag = darkages_hero_1
+		remove_character_flag = darkages_hero_2
+		remove_character_flag = darkages_hero_3
+		remove_character_flag = darkages_hero_4
+	}
+	
+}

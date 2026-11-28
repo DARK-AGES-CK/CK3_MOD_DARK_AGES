@@ -1,0 +1,54 @@
+﻿#Values of stress to be used in funerals
+
+darkages_funeral_miniscule_stress_impact_gain = 2
+darkages_funeral_minor_stress_impact_gain = 5
+darkages_funeral_medium_stress_impact_gain = 10
+darkages_funeral_major_stress_impact_gain = 20
+darkages_funeral_massive_stress_impact_gain = 40
+darkages_funeral_miniscule_stress_impact_loss = -1
+darkages_funeral_minor_stress_impact_loss = -3
+darkages_funeral_medium_stress_impact_loss = -5
+darkages_funeral_major_stress_impact_loss = -10
+darkages_funeral_massive_stress_impact_loss = -25
+
+
+
+#Values of PIETY to be used in funerals
+darkages_funeral_miniscule_piety_value = 10
+darkages_funeral_minor_piety_value = 20
+darkages_funeral_medium_piety_value = 50
+darkages_funeral_major_piety_value = 100
+darkages_funeral_massive_piety_value = 250
+
+
+darkages_funeral_miniscule_piety_loss = {
+	value = 0
+	subtract = darkages_funeral_miniscule_piety_value
+}
+darkages_funeral_minor_piety_loss = {
+	value = 0
+	subtract = darkages_funeral_minor_piety_value
+}
+darkages_funeral_medium_piety_loss = {
+	value = 0
+	subtract = darkages_funeral_medium_piety_value
+}
+darkages_funeral_major_piety_loss = {
+	value = 0
+	subtract = darkages_funeral_major_piety_value
+}
+darkages_funeral_massive_piety_loss = {
+	value = 0
+	subtract = darkages_funeral_massive_piety_value
+}
+
+darkages_funeral_miniscule_piety_gain = darkages_funeral_miniscule_piety_value
+darkages_funeral_minor_piety_gain = darkages_funeral_minor_piety_value
+darkages_funeral_medium_piety_gain = darkages_funeral_medium_piety_value
+darkages_funeral_major_piety_gain = darkages_funeral_major_piety_value
+darkages_funeral_massive_piety_gain = darkages_funeral_massive_piety_value
+
+darkages_funeral_omega_piety_gain = {
+	value = darkages_funeral_massive_piety_value
+	multiply = 2
+}

@@ -1,0 +1,255 @@
+﻿namespace = darkages_establish_trade_route
+
+darkages_establish_trade_route.01 = {
+	type = character_event
+	title = darkages_establish_trade_route.01.t
+	desc = darkages_establish_trade_route.01.desc
+	
+	theme = stewardship_wealth_focus
+	
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_establish_trade_route.01.opta
+
+		add_prestige = -50
+		
+	}
+	
+}
+
+
+darkages_establish_trade_route.02 = {
+	type = character_event
+	title = darkages_establish_trade_route.02.t
+	desc = darkages_establish_trade_route.02.desc
+	
+	theme = stewardship_wealth_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_establish_trade_route.02.opta
+	
+		add_character_modifier = {
+			modifier = darkages_modifier_trade_route_1
+			years = 20
+		}		
+		
+	}
+	
+}
+
+
+darkages_establish_trade_route.03 = {
+	type = character_event
+	title = darkages_establish_trade_route.03.t
+	desc = darkages_establish_trade_route.03.desc
+	
+	theme = stewardship_wealth_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_establish_trade_route.03.opta
+	
+		add_character_modifier = {
+			modifier = darkages_modifier_trade_route_2
+			years = 20
+		}		
+		
+	}
+	
+}
+
+
+
+darkages_establish_trade_route.04 = {
+	type = character_event
+	title = darkages_establish_trade_route.04.t
+	desc = darkages_establish_trade_route.04.desc
+	
+	theme = stewardship_wealth_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_establish_trade_route.04.opta
+	
+		add_character_modifier = {
+			modifier = darkages_modifier_trade_route_3
+			years = 20
+		}		
+		
+	}
+	
+}
+
+darkages_establish_trade_route.05 = {
+	type = character_event
+	title = darkages_establish_trade_route.05.t
+	desc = darkages_establish_trade_route.05.desc
+	
+	theme = stewardship_wealth_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_establish_trade_route.05.opta
+	
+		add_character_modifier = {
+			modifier = darkages_modifier_trade_route_4
+			years = 20
+		}		
+		
+	}
+	
+}
+
+
+darkages_establish_trade_route.06 = {
+	type = character_event
+	title = darkages_establish_trade_route.06.t
+	desc = darkages_establish_trade_route.06.desc
+	
+	theme = stewardship_wealth_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_establish_trade_route.06.opta
+	
+		add_character_modifier = {
+			modifier = darkages_modifier_trade_route_5
+			years = 20
+		}		
+		
+	}
+	
+}

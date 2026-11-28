@@ -1,0 +1,879 @@
+﻿namespace = darkages_dread_brings_death
+
+##############################################
+#
+#Dread risks death
+#
+##############################################
+
+
+darkages_dread_brings_death.01 = {
+	type = character_event
+	title = darkages_dread_brings_death.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {		#moved this to be first because then we dont have to check for the flag down below
+				trigger = { 				
+					exists = scope:darkages_save_roll
+				}
+				desc = darkages_dread_brings_death.01.desc4
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}
+				}
+				desc = darkages_dread_brings_death.01.desc
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+				}
+				desc = darkages_dread_brings_death.01.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+				}
+				desc = darkages_dread_brings_death.01.desc3
+			}	
+		}
+	}
+
+	
+	theme = murder_scheme	#skull death realm rival_relation unfriendly war
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		is_ai = no
+		is_imprisoned = no
+		NOT = { has_character_flag = darkages_life_attempt_dread }		
+		dread >= 15
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			factor = 0.2
+			government_has_flag = government_is_nomadic
+		}
+
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}
+
+		#This is awfully irregular, but sure.
+		modifier = {
+			add = 0.5
+			dread >= 20
+			dread < 30
+		}	
+		modifier = {
+			add = 0.5
+			dread >= 30
+			dread < 45
+		}
+		modifier = {
+			add = 0.5
+			dread >= 45
+			dread < 60
+		}		
+		modifier = {
+			add = 0.5
+			dread >= 60
+			dread < 80
+		}		
+		modifier = {
+			add = 0.5
+			dread >= 80
+		}		
+		
+	}
+
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+	
+	immediate = {
+		random_list = {
+			5 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1.25
+				}
+			}
+			3 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1.5
+				}
+			}
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}		
+		
+		random = {
+			chance = 33
+
+			modifier = {
+				add = {
+					value = -12
+					add = intrigue
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 5
+				}
+				intrigue >= 12
+			}
+			modifier = {
+				add = {
+					value = 7
+					subtract = intrigue
+					divide = 2
+					floor = yes
+					add = 1
+					max = 4
+					multiply = -5
+				}
+				intrigue < 8
+			}
+			modifier = {
+				add = -10
+				cp:councillor_spymaster = {
+					intrigue < 15
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 18
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 21
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					has_trait = schemer
+				}
+			}
+
+			save_scope_value_as = {
+				name = darkages_save_roll
+				value = flag:yes
+			}
+		}
+	
+		if = {
+			limit = { 
+				NOT = { exists = scope:darkages_save_roll }
+			}
+			
+			add_character_flag = {
+				flag = darkages_life_attempt_dread
+				days = 3650
+			}
+		}
+	}
+
+	#
+	option = {
+		name = darkages_dread_brings_death.01.optz	#Uses this token for every save roll
+		add_internal_flag = special
+		trigger = {
+			exists = scope:darkages_save_roll
+		}
+		custom_tooltip = darkages_save_roll.tt
+		
+		stress_impact = {
+			wrathful = 20
+			impatient = 10
+			craven = 25
+			paranoid = 25
+			vengeful = 15
+		}
+	}
+	
+	option = {
+		name = darkages_dread_brings_death.01.opta
+		trigger = {
+			NOT = { exists = scope:darkages_save_roll }
+		}
+		custom_tooltip = darkages_dread_brings_death.01.tt
+
+		random = {
+			chance = 34
+			modifier = {
+				add = 7
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 9
+				prowess < 6
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -13
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -17
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -4
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -9
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -14
+				prowess >= 20
+			}	
+			modifier = {
+				factor = { value = scope:death_roll_chance_multiplier }
+				exists = scope:death_roll_chance_multiplier
+			}
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { death_reason = death_attacked }
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 35
+				modifier = {
+					factor = { value = scope:death_roll_chance_multiplier }
+					exists = scope:death_roll_chance_multiplier
+				}
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}
+	}
+}
+
+##############################################
+#
+#Tyranny also risks death
+#
+##############################################
+
+darkages_dread_brings_death.02 = {
+	type = character_event
+	title = darkages_dread_brings_death.02.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					exists = scope:darkages_save_roll
+				}
+				desc = darkages_dread_brings_death.02.desc4
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}
+				}
+				desc = darkages_dread_brings_death.02.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+				}
+				desc = darkages_dread_brings_death.02.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+				}
+				desc = darkages_dread_brings_death.02.desc3
+			}		
+		}
+	}
+
+	
+	theme = murder_scheme	#skull death realm rival_relation unfriendly war
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		is_ai = no
+		NOT = { has_character_flag = darkages_life_attempt_tyranny }
+		
+		tyranny >= 15
+	}
+
+	weight_multiplier = {
+		base = 1
+	
+		modifier = {
+			add = {
+				value = tyranny
+				multiply = 0.1
+				floor = yes
+				add = -1
+				max = 9
+			}
+			tyranny >= 20
+		}
+
+		#Moved down here so it works properly.
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}
+		
+	}
+
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+	immediate = {
+		random_list = {
+			5 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1.5
+				}
+			}
+			3 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1.75
+				}
+				#I added the one below because bodyguard death chances were like 20 20 15 60 
+				#So i have to employ an additional multiplier to keep them +-faithful to the original
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier_bodyguard
+					value = 2
+				}
+			}
+		}
+		
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}		
+		
+		random = {			
+			chance = 33
+
+			modifier = {
+				add = {
+					value = -12
+					add = intrigue
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 5
+				}
+				intrigue >= 12
+			}
+			modifier = {
+				add = {
+					value = 7
+					subtract = intrigue
+					divide = 2
+					floor = yes
+					add = 1
+					max = 4
+					multiply = -5
+				}
+				intrigue < 8
+			}
+			modifier = {
+				add = -10
+				cp:councillor_spymaster = {
+					intrigue < 15
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 18
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 21
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					has_trait = schemer
+				}
+			}
+
+			save_scope_value_as = {
+				name = darkages_save_roll
+				value = flag:yes
+			}				
+		}
+	
+		if = {
+			limit = { 
+				NOT = { exists = scope:darkages_save_roll }
+			}
+			
+			add_character_flag = {
+				flag = darkages_life_attempt_tyranny
+				days = 3650
+			}
+		}
+		
+	}
+
+	# 
+	option = {
+		name = darkages_dread_brings_death.01.optz	#Uses this token for every save roll
+		trigger = {
+			exists = scope:darkages_save_roll
+		}
+		custom_tooltip = darkages_save_roll.tt
+		
+		stress_impact = {
+			wrathful = 20
+			impatient = 10
+			craven = 25
+			paranoid = 25
+			vengeful = 15
+		}
+	}	
+	
+	option = {
+		name = darkages_dread_brings_death.02.opta
+		trigger = {
+			NOT = { exists = scope:darkages_save_roll }
+		}		
+		custom_tooltip = darkages_dread_brings_death.02.tt
+
+
+		random = {
+			chance = 33
+			modifier = {
+				add = 4
+				intrigue < 8
+			}
+					
+			modifier = {
+				add = 3
+				prowess < 6
+			}
+
+			modifier = {
+				add = -5
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -13
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -16
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -5
+				prowess >= 10
+				prowess < 15						
+			}	
+
+			modifier = {
+				add = -10
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = { value = scope:death_roll_chance_multiplier }
+				exists = scope:death_roll_chance_multiplier
+			}
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { death_reason = death_attacked }
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 16
+				modifier = {
+					factor = { value = scope:death_roll_chance_multiplier }
+					exists = scope:death_roll_chance_multiplier
+				}
+				modifier = {
+					factor = { value = scope:death_roll_chance_multiplier_bodyguard }
+					exists = scope:death_roll_chance_multiplier_bodyguard
+				}
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_attacked
+					}					
+					
+				}
+			}
+		}
+	}
+}
+
+###########################################
+#
+#	SPYMASTER WARNS OF HIGH DREAD
+#
+###########################################
+
+darkages_dread_brings_death.03 = {
+	type = character_event
+	title = darkages_dread_brings_death.03.t
+	desc = darkages_dread_brings_death.03.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}	
+	
+	trigger = {	
+	
+		has_game_rule = darkages_murder_warnings_yes
+		NOT = { has_game_rule = darkages_murders_no }
+	
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		exists = cp:councillor_spymaster
+		
+		NOT = { has_character_flag = darkages_spymaster_warning_dread }
+
+		
+		dread >= 15
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			add = 1
+			cp:councillor_spymaster = {
+				intrigue >= 12
+			}
+		}
+		
+		modifier = {
+			add = 3
+			cp:councillor_spymaster = {
+				intrigue >= 15
+			}
+		}
+		modifier = {
+			add = 5
+			cp:councillor_spymaster = {
+				intrigue >= 18
+			}
+		}		
+		modifier = {
+			add = 7
+			cp:councillor_spymaster = {
+				intrigue >= 21
+			}
+		}
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+	
+	}
+
+	# 
+
+	option = {
+		name = darkages_dread_brings_death.03.opta
+		
+		add_opinion = {
+			target = cp:councillor_spymaster
+			modifier = darkages_opinion_grateful
+		}
+	}
+	
+	after = {
+
+		add_character_flag = {
+			flag = darkages_spymaster_warning_dread
+			days = 1825
+		}
+	
+	}
+	
+}	
+
+###########################################
+#
+#	SPYMASTER WARNS OF HIGH TYRANNY
+#
+###########################################
+
+darkages_dread_brings_death.04 = {
+	type = character_event
+	title = darkages_dread_brings_death.04.t
+	desc = darkages_dread_brings_death.04.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}	
+	
+	trigger = {	
+	
+		has_game_rule = darkages_murder_warnings_yes
+		NOT = { has_game_rule = darkages_murders_no }
+	
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		exists = cp:councillor_spymaster
+		
+		NOT = { has_character_flag = darkages_spymaster_warning_tyranny }
+		
+		tyranny >= 10
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			add = 1
+			cp:councillor_spymaster = {
+				intrigue >= 12
+			}
+		}
+		
+		modifier = {
+			add = 3
+			cp:councillor_spymaster = {
+				intrigue >= 15
+			}
+		}
+		modifier = {
+			add = 5
+			cp:councillor_spymaster = {
+				intrigue >= 18
+			}
+		}		
+		modifier = {
+			add = 7
+			cp:councillor_spymaster = {
+				intrigue >= 21
+			}
+		}
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+	
+	}
+
+	# 
+
+	option = {
+		name = darkages_dread_brings_death.04.opta
+		
+		add_opinion = {
+			target = cp:councillor_spymaster
+			modifier = darkages_opinion_grateful
+		}
+	}
+	
+	after = {
+
+		add_character_flag = {
+			flag = darkages_spymaster_warning_tyranny
+			days = 1825
+		}
+	
+	}
+	
+}	

@@ -1,0 +1,100 @@
+﻿namespace = darkages_spouses_up_age
+
+darkages_spouses_up_age.01 = {
+	type = character_event
+	title = darkages_spouses_up_age.01.t
+	desc = darkages_spouses_up_age.01.desc
+	
+	theme = marriage
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}	
+
+	right_portrait = {
+		character = scope:spouse
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spouses_up_age.01.opta
+		custom_tooltip = darkages_spouses_up_age.01.tt1
+		
+		if = {
+			limit = { highest_held_title_tier = tier_county }
+			
+			add_prestige = -75
+			
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			
+			add_prestige = -150	
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			
+			add_prestige = -225
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			
+			add_prestige = -300
+		}
+		else = {
+			add_prestige = -400
+		}
+		
+		every_courtier = {
+			limit = {
+				NOT = { has_trait = loyal }
+			}
+			custom = custom.every_courtier.limit1
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_disgusted
+			}
+			
+		}
+		
+		every_vassal = {
+			limit = {
+				NOT = { has_trait = loyal }
+			}
+			custom = custom.every_vassal.limit1
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_disgusted
+			}
+			
+		}		
+		
+	}
+
+	option = {
+		name = darkages_spouses_up_age.01.optb
+		
+		divorce = scope:spouse
+		
+	}	
+	
+}

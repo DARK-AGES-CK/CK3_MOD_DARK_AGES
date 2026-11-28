@@ -1,0 +1,5025 @@
+﻿namespace = darkages_spymaster
+
+#####################################################################
+#
+#	SPYMASTER TELLS OF A MISSION TO KILL AN ASSET IN A FOREIGN COURT THAT WILL SOON BE ARRESTED BY
+#	THE LOCAL AUTHORITIES
+#
+#####################################################################
+
+
+darkages_spymaster.01 = {
+	type = character_event
+	title = darkages_spymaster.01.t
+	desc = darkages_spymaster.01.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_spymaster
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_intrigue_01 }
+		
+		any_ruler = {
+			in_diplomatic_range = root
+			is_independent_ruler = yes
+			is_landed_or_landless_administrative = yes
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				is_independent_ruler = yes
+				is_landed_or_landless_administrative = yes
+			}
+			
+			save_scope_as = ruler
+			
+		}
+		
+		add_character_flag = {
+			flag = darkages_intrigue_01
+			days = 7300
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+		
+		random_list = {
+			33 = { #Lose
+				modifier = {
+					scope:spymaster = {
+						intrigue < 12
+					}
+					
+					add = 33
+				}
+				modifier = {
+					scope:spymaster = {
+						prowess < 6
+					}
+					
+					add = 25
+				}	
+				modifier = {
+					scope:spymaster = {
+						has_trait = dull
+					}
+					
+					add = 30
+				}
+				
+				add_character_flag = darkages_s_lose
+			
+			}
+			
+			33 = {	#Draw
+				add_character_flag = darkages_s_draw
+			}
+			
+			25 = {	#Win
+			
+				modifier = {
+					scope:spymaster = {
+						intrigue >= 15
+					}
+					
+					add = 10
+				}			
+				modifier = {
+					scope:spymaster = {
+						intrigue >= 18
+					}
+					
+					add = 20
+				}
+				modifier = {
+					scope:spymaster = {
+						intrigue >= 21
+					}
+					
+					add = 30
+				}
+				modifier = {
+					scope:spymaster = {
+						prowess >= 10
+					}
+					
+					add = 10
+				}
+				modifier = {
+					scope:spymaster = {
+						prowess >= 15
+					}
+					
+					add = 10
+				}			
+				modifier = {
+					scope:spymaster = {
+						prowess >= 20
+					}
+					
+					add = 10
+				}			
+				modifier = {
+					scope:spymaster = {
+						has_trait = shrewd
+					}
+					
+					add = 30
+				}			
+				add_character_flag = darkages_s_win
+			
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_spymaster.01.opta	#Signal to murder the agent
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 33
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 20
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 25
+				has_trait = arbitrary
+			}			
+		}
+		add_piety = { -100 -175 }
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			stress_impact = {
+				just = 25
+				honest = 25
+				compassionate = 40
+				loyal = 50
+				generous = 25
+			}
+			
+			stress_impact = {
+				sadistic = -25
+				callous = -25
+				disloyal = -35
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.01.optb #Warn the agent to flee
+		custom_tooltip = darkages_spymaster.01.tt1
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 33
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 20
+				has_trait = honest
+			}
+			modifier = {
+				add = 25
+				has_trait = just
+			}			
+		}
+		
+		random = {
+			chance = 65
+			
+			modifier = {
+				scope:spymaster = {
+					intrigue < 12
+				}
+				
+				add = 15
+			}
+			modifier = {
+				scope:spymaster = {
+					intrigue >= 15
+				}
+				
+				add = -10
+			}			
+			modifier = {
+				scope:spymaster = {
+					intrigue >= 18
+				}
+				
+				add = -10
+			}
+			modifier = {
+				scope:spymaster = {
+					intrigue >= 21
+				}
+				
+				add = -10
+			}
+			modifier = {
+				scope:spymaster = {
+					has_trait = schemer
+				} 
+				add = -10
+			}			
+			modifier = {
+				scope:spymaster = {
+					has_trait = deceitful
+				} 
+				add = -10
+			}
+			modifier = {
+				scope:spymaster = {
+					has_trait = eccentric
+				} 
+				add = -5
+			}			
+
+			add_prestige = { -100 -150 }
+		}
+	
+	}
+
+	option = {
+		name = darkages_spymaster.01.optc	#Attempt to rescue the agent
+		ai_chance = {
+			base = 33
+		
+			modifier = {
+				add = 20
+				
+				scope:spymaster = {
+					intrigue >= 15
+				}				
+			}
+			modifier = {
+				add = 20
+				
+				scope:spymaster = {
+					intrigue >= 18
+				}				
+			}			
+			modifier = {
+				add = 20
+				
+				scope:spymaster = {
+					intrigue >= 21
+				}				
+			}
+			modifier = {
+				add = 10
+				
+				scope:spymaster = {
+					prowess >= 15
+				}				
+			}
+			modifier = {
+				add = 10
+				
+				scope:spymaster = {
+					prowess >= 20
+				}				
+			}
+			modifier = {
+				add = 20
+				
+				scope:spymaster = {
+					has_trait = shrewd
+				}				
+			}
+			modifier = {
+				add = -20
+				
+				scope:spymaster = {
+					has_trait = dull
+				}				
+			}			
+		}			
+		custom_tooltip = darkages_spymaster.01.tt2
+		
+		hidden_effect = {
+			
+			if = {
+				limit = { has_character_flag = darkages_s_win }
+				
+				trigger_event = {
+					id = darkages_spymaster.02
+					days = { 45 90 }
+				}
+			}
+			
+			if = {
+				limit = { has_character_flag = darkages_s_draw }
+				
+				trigger_event = {
+					id = darkages_spymaster.03
+					days = { 45 90 }
+				}
+			}			
+			
+			if = {
+				limit = { has_character_flag = darkages_s_lose }
+				
+				trigger_event = {
+					id = darkages_spymaster.04
+					days = { 45 90 }
+				}
+			}			
+			
+		}
+		
+	}
+
+	after = {
+		remove_character_flag = darkages_s_win
+		remove_character_flag = darkages_s_draw
+		remove_character_flag = darkages_s_lose
+	}
+	
+}
+
+###############################################
+#
+#	SUCCESS!
+#
+###############################################
+
+darkages_spymaster.02 = {
+	type = character_event
+	title = darkages_spymaster.02.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_outcome_1
+				}
+				desc = darkages_spymaster.02.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_outcome_2
+				}
+				desc = darkages_spymaster.02.desc2
+			}
+		}
+	}
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		root = {
+			save_scope_as = player
+		}
+	
+		random_list = {
+			500 = {
+				modifier = {
+					add = 250
+					scope:spymaster = {
+						intrigue >= 18
+					}
+				} 
+				modifier = {
+					add = 500
+					scope:spymaster = {
+						intrigue >= 21
+					}
+				}
+				modifier = {
+					add = 100
+					scope:spymaster = {
+						prowess >= 10
+					}
+				}
+				modifier = {
+					add = 150
+					scope:spymaster = {
+						prowess >= 15
+					}
+				}				
+				modifier = {
+					add = 200
+					scope:spymaster = {
+						prowess >= 10
+					}
+				}				
+				add_character_flag = darkages_outcome_1
+			}
+			
+			500 = {
+				modifier = {
+					factor = 0
+					scope:spymaster = {
+						OR = {
+							has_trait = wounded_1
+							has_trait = wounded_2
+							has_trait = wounded_3
+						}
+					}
+				}
+				
+				add_character_flag = darkages_outcome_2
+			}			
+		}
+		
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_spymaster_1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_spymaster_2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_spymaster_3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_spymaster_4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_spymaster_5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_spymaster_6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_spymaster_7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_spymaster_8
+			}
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.02.opta
+		trigger = {
+			has_character_flag = darkages_outcome_1
+		}
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 250
+				has_trait = greedy
+			}
+			modifier = {
+				add = 100
+				has_trait = disloyal
+			}
+			modifier = {
+				add = 50
+				gold < 100
+			}			
+			modifier = {
+				add = 200
+				gold < 40
+			}		
+		}
+		
+		add_prestige = 75
+	
+	}
+	
+	option = {
+		name = darkages_spymaster.02.opta
+		trigger = {
+			has_character_flag = darkages_outcome_2
+		}
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 250
+				has_trait = greedy
+			}
+			modifier = {
+				add = 100
+				has_trait = disloyal
+			}
+			modifier = {
+				add = 50
+				gold < 100
+			}			
+			modifier = {
+				add = 200
+				gold < 40
+			}			
+		}
+
+		scope:spymaster = {
+			add_trait = wounded_1
+		}
+		
+		add_prestige = { 25	75 }		
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.02.optb
+		trigger = {
+			has_character_flag = darkages_outcome_1
+		}		
+		custom_tooltip = darkages_spymaster.02.tt1
+		
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 250
+				has_trait = generous
+			}
+			modifier = {
+				add = 100
+				has_trait = loyal
+			}
+			modifier = {
+				add = 50
+				gold > 199
+			}			
+			modifier = {
+				add = 200
+				gold > 299
+			}			
+		}
+		
+		add_prestige = { 75	100 }
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_1
+			}
+			remove_short_term_gold = { 16 22 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_2
+			}
+			remove_short_term_gold = { 27 33 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_3
+			}
+			remove_short_term_gold = { 38 44 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_4
+			}
+			remove_short_term_gold = { 49 55 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_5
+			}
+			remove_short_term_gold = { 60 66 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_6
+			}
+			remove_short_term_gold = { 71 77 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_7
+			}
+			remove_short_term_gold = { 82 88 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_8
+			}
+			remove_short_term_gold = { 93 99 }
+		}		
+		
+		stress_impact = {
+			greedy = 20
+			wrathful = 20
+			vengeful = 20
+			sadistic = 20
+		}
+		
+		hidden_effect = {
+		
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_trait = greedy
+						has_trait = vengeful
+						has_trait = wrathful
+						has_trait = sadistic
+					}
+				}
+				add_opinion = {
+					modifier = darkages_opinion_approval
+					target = root				
+				}
+			}
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.02.optb
+		trigger = {
+			has_character_flag = darkages_outcome_2
+		}		
+		custom_tooltip = darkages_spymaster.02.tt1
+		
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 250
+				has_trait = generous
+			}
+			modifier = {
+				add = 100
+				has_trait = loyal
+			}
+			modifier = {
+				add = 50
+				gold > 199
+			}			
+			modifier = {
+				add = 200
+				gold > 299
+			}			
+		}
+		
+		add_prestige = { 75	100 }		
+
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_1
+			}
+			remove_short_term_gold = { 16 22 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_2
+			}
+			remove_short_term_gold = { 27 33 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_3
+			}
+			remove_short_term_gold = { 38 44 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_4
+			}
+			remove_short_term_gold = { 49 55 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_5
+			}
+			remove_short_term_gold = { 60 66 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_6
+			}
+			remove_short_term_gold = { 71 77 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_7
+			}
+			remove_short_term_gold = { 82 88 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_8
+			}
+			remove_short_term_gold = { 93 99 }
+		}
+
+		stress_impact = {
+			greedy = 20
+			wrathful = 20
+			vengeful = 20
+			sadistic = 20
+		}
+		
+		scope:spymaster = {
+			add_trait = wounded_1
+		}		
+		
+		hidden_effect = {
+		
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_trait = greedy
+						has_trait = vengeful
+						has_trait = wrathful
+						has_trait = sadistic
+					}
+				}
+				add_opinion = {
+					modifier = darkages_opinion_approval
+					target = root				
+				}
+			}
+			
+		}
+		
+	}	
+	
+	
+	after = {
+		remove_character_flag = darkages_outcome_1
+		remove_character_flag = darkages_outcome_2
+		
+		remove_character_flag = darkages_spymaster_1
+		remove_character_flag = darkages_spymaster_2
+		remove_character_flag = darkages_spymaster_3
+		remove_character_flag = darkages_spymaster_4
+		remove_character_flag = darkages_spymaster_5
+		remove_character_flag = darkages_spymaster_6
+		remove_character_flag = darkages_spymaster_7
+		remove_character_flag = darkages_spymaster_8
+	}
+	
+}
+
+
+#########################
+#
+#	DRAW
+#
+#########################
+
+darkages_spymaster.03 = {
+	type = character_event
+	title = darkages_spymaster.03.t
+	desc = darkages_spymaster.03.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:spymaster
+		animation = scheme
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.03.opta
+	
+		add_prestige = { -100 -150 }
+	
+	}
+	
+}
+
+#########################
+#
+#	LOSE (SPYMASTER KILLED)
+#
+#########################
+
+darkages_spymaster.04 = {
+	type = character_event
+	title = darkages_spymaster.04.t
+	desc = darkages_spymaster.04.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.04.opta
+	
+		add_prestige = { -175 -250 }
+		
+		scope:spymaster = {
+		
+			death = { 
+				death_reason = death_attacked
+			}		
+		
+		}
+		
+	}
+	
+}
+
+
+############################################################
+#
+#	SPYMASTER CAPTURES A FOREIGN AGENT. HOW TO DEAL WITH HIM/HER?
+#
+############################################################
+
+darkages_spymaster.05 = {
+	type = character_event
+	title = darkages_spymaster.05.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:spymaster = {
+						is_male = yes
+					}
+				}
+				desc = darkages_spymaster.05.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					scope:spymaster = {
+						is_male = no
+					}
+				}
+				desc = darkages_spymaster.05.desc2
+			}
+		}
+	}
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_spymaster
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_intrigue_02 }
+		
+		any_ruler = {
+			in_diplomatic_range = root
+			is_independent_ruler = yes
+			is_landed_or_landless_administrative = yes	
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+		
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				is_independent_ruler = yes
+				is_landed_or_landless_administrative = yes
+			}
+			
+			save_scope_as = enemy_ruler
+			
+		}	
+
+		add_character_flag = {
+			flag = darkages_intrigue_02
+			days = 7300
+		}
+
+
+	}
+	
+	option = {
+		name = darkages_spymaster.05.opta	#Convince the spy to cooperate 
+		custom_tooltip = darkages_spymaster.05.tt1
+		ai_chance = {
+			base = 20
+			
+			modifier = {
+				add = 10
+				scope:spymaster = {
+					intrigue >= 15
+				}				
+			}
+			modifier = {
+				add = 10
+				scope:spymaster = {
+					intrigue >= 18
+				}				
+			}			
+			modifier = {
+				add = 10
+				scope:spymaster = {
+					intrigue >= 21
+				}				
+			}			
+			modifier = {
+				add = -15
+				scope:spymaster = {
+					intrigue < 12
+				}				
+			}
+			modifier = {
+				add = 20
+				scope:spymaster = {
+					has_trait = schemer
+				}				
+			}	
+			modifier = {
+				add = 20
+				scope:spymaster = {
+					has_trait = deceitful
+				}				
+			}	
+			modifier = {
+				add = -15
+				scope:spymaster = {
+					has_trait = honest
+				}				
+			}	
+			modifier = {
+				add = -15
+				scope:spymaster = {
+					has_trait = just
+				}				
+			}			
+		}
+		
+		hidden_effect = {
+		
+			random_list = {
+			
+				40 = {	#WIN!
+					modifier = {
+						add = 15
+						scope:spymaster = {
+							intrigue >= 15
+						}
+					}
+					modifier = {
+						add = 20
+						scope:spymaster = {
+							intrigue >= 18
+						}
+					}			
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue >= 21
+						}
+					}
+					modifier = {
+						add = 50
+						scope:spymaster = {
+							has_trait = schemer
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							has_trait = deceitful
+						}
+					}					
+					
+					trigger_event = {
+						id = darkages_spymaster.06
+						days = { 10 30 }
+					}
+				}
+				
+				60 = {	#LOSE!
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 12
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 8
+						}
+					}			
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 6
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 4
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 2
+						}
+					}					
+					modifier = {
+						add = 10
+						scope:spymaster = {
+							has_education_intrigue_trigger = no
+						}
+					}
+					
+					modifier = {
+						add = 50
+						scope:spymaster = {
+							has_trait = honest
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							has_trait = just
+						}
+					}					
+					
+					trigger_event = {
+						id = darkages_spymaster.07
+						days = { 10 30 }
+					}					
+					
+				}
+			
+			}
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.05.optb	#Seduce the enemy spy
+		custom_tooltip = darkages_spymaster.05.tt2
+		ai_chance = {
+			base = 20
+			
+			modifier = {
+				add = 10
+				scope:spymaster = {
+					intrigue >= 15
+				}				
+			}
+			modifier = {
+				add = 10
+				scope:spymaster = {
+					intrigue >= 18
+				}				
+			}			
+			modifier = {
+				add = 10
+				scope:spymaster = {
+					intrigue >= 21
+				}				
+			}			
+			modifier = {
+				add = -15
+				scope:spymaster = {
+					intrigue < 12
+				}				
+			}
+			modifier = {
+				add = 20
+				scope:spymaster = {
+					has_trait = seducer
+				}				
+			}	
+			modifier = {
+				add = 20
+				scope:spymaster = {
+					has_trait = lustful
+				}				
+			}	
+			modifier = {
+				add = -15
+				scope:spymaster = {
+					has_trait = wrathful
+				}				
+			}	
+			modifier = {
+				add = -15
+				scope:spymaster = {
+					has_trait = chaste
+				}				
+			}			
+		}
+
+		
+		hidden_effect = {
+		
+			random_list = {
+			
+				40 = {	#WIN!
+					modifier = {
+						add = 15
+						scope:spymaster = {
+							intrigue >= 15
+						}
+					}
+					modifier = {
+						add = 20
+						scope:spymaster = {
+							intrigue >= 18
+						}
+					}			
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue >= 21
+						}
+					}
+					modifier = {
+						add = 50
+						scope:spymaster = {
+							has_trait = seducer
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							has_trait = lustful
+						}
+					}					
+					
+					trigger_event = {
+						id = darkages_spymaster.06
+						days = { 10 30 }
+					}
+				}
+				
+				60 = {	#LOSE!
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 12
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 8
+						}
+					}			
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 6
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 4
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 2
+						}
+					}					
+					modifier = {
+						add = 10
+						scope:spymaster = {
+							has_education_intrigue_trigger = no
+						}
+					}
+					
+					modifier = {
+						add = 50
+						scope:spymaster = {
+							has_trait = wrathful
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							has_trait = chaste
+						}
+					}					
+					
+					trigger_event = {
+						id = darkages_spymaster.07
+						days = { 10 30 }
+					}					
+					
+				}
+			
+			}
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.05.optc	#Torture Enemy Spy
+		custom_tooltip = darkages_spymaster.05.tt3
+		ai_chance = {
+			base = 20
+			
+			modifier = {
+				add = 10
+				scope:spymaster = {
+					intrigue >= 15
+				}				
+			}
+			modifier = {
+				add = 10
+				scope:spymaster = {
+					intrigue >= 18
+				}				
+			}			
+			modifier = {
+				add = 10
+				scope:spymaster = {
+					intrigue >= 21
+				}				
+			}			
+			modifier = {
+				add = -15
+				scope:spymaster = {
+					intrigue < 12
+				}				
+			}
+			modifier = {
+				add = 20
+				scope:spymaster = {
+					has_trait = torturer
+				}				
+			}	
+			modifier = {
+				add = 20
+				scope:spymaster = {
+					has_trait = sadistic
+				}				
+			}	
+			modifier = {
+				add = -15
+				scope:spymaster = {
+					has_trait = compassionate
+				}				
+			}	
+			modifier = {
+				add = -15
+				scope:spymaster = {
+					has_trait = forgiving
+				}				
+			}
+			modifier = {
+				add = -50
+				scope:spymaster = {
+					stress >= 50
+				}
+				OR = {
+					has_trait = compassionate
+					has_trait = forgiving
+					has_trait = just
+					has_trait = honest
+				}				
+			}			
+		}
+
+		stress_impact = {
+			compassionate = 35
+			forgiving = 25
+			just = 20
+			honest = 15
+		}
+		
+		scope:enemy_ruler = {
+			add_opinion = {
+				modifier = darkages_opinion_enraged
+				target = root
+			}
+		}
+		
+		add_dread = 25
+		add_piety = -100
+		
+		hidden_effect = {
+		
+			random_list = {
+			
+				50 = {	#WIN!
+					modifier = {
+						add = 15
+						scope:spymaster = {
+							intrigue >= 15
+						}
+					}
+					modifier = {
+						add = 20
+						scope:spymaster = {
+							intrigue >= 18
+						}
+					}			
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue >= 21
+						}
+					}
+					modifier = {
+						add = 50
+						scope:spymaster = {
+							has_trait = torturer
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							has_trait = sadistic
+						}
+					}					
+					
+					trigger_event = {
+						id = darkages_spymaster.06
+						days = { 10 30 }
+					}
+				}
+					
+				50 = {	#LOSE!
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 12
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 8
+						}
+					}			
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 6
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 4
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 2
+						}
+					}
+					modifier = {
+						add = 10
+						scope:spymaster = {
+							has_education_intrigue_trigger = no
+						}
+					}
+							
+					modifier = {
+						add = 50
+						scope:spymaster = {
+							has_trait = compassionate
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							has_trait = forgiving
+						}
+					}					
+					
+					trigger_event = {
+						id = darkages_spymaster.07
+						days = { 10 30 }
+					}					
+					
+				}
+			
+			}
+		
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_spymaster.05.optd	#Ransom Enemy Spy	
+		ai_chance = {
+			base = 60
+			
+			modifier = {
+				add = 120
+				has_trait = greedy
+			}
+			modifier = {
+				add = 30
+				gold < 100
+			}			
+		}
+		
+		add_gold = { 50 100 }
+		
+		
+		add_piety = { 40 60 }
+		add_dread = -20
+		
+		scope:enemy_ruler = {
+			add_opinion = {
+				modifier = darkages_opinion_approval
+				target = root
+			}
+		}
+		
+	}
+	
+	after = {
+	
+
+	}	
+	
+}
+
+#################
+#	SUCCESS!
+#################
+
+darkages_spymaster.06 = {
+	type = character_event
+	title = darkages_spymaster.06.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:spymaster = {
+						is_male = yes
+					}
+				}
+				desc = darkages_spymaster.06.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					scope:spymaster = {
+						is_male = no
+					}
+				}
+				desc = darkages_spymaster.06.desc2
+			}
+		}
+	}
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:spymaster
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_courtier_or_guest = {
+			limit = {
+				is_adult = yes
+				NOT = { has_trait = loyal}
+			}
+			
+			save_scope_as = another_spy
+		}
+
+
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_intrigue_opt1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_intrigue_opt2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_intrigue_opt3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_intrigue_opt4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_intrigue_opt5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_intrigue_opt6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_intrigue_opt7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_intrigue_opt8
+			}			
+		
+		}
+
+
+	}
+	
+	option = {
+		name = darkages_spymaster.06.opta
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 150
+				has_trait = forgiving
+			}
+			modifier = {
+				add = 50
+				has_trait = compassionate
+			}
+			
+		}
+		add_prestige = { 125 175 }
+		add_dread = -10
+		
+		add_character_modifier = {
+			modifier = darkages_powerful_spy_network_defeated
+			years = 5		
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt1
+			}
+			
+			add_gold = { 20 30 }
+
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt2
+			}
+			
+			add_gold = { 35 50 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt3
+			}
+			
+			add_gold = { 55 70 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt4
+			}
+			
+			add_gold = { 70 85 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt5
+			}
+			
+			add_gold = { 85 100 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt6
+			}
+			
+			add_gold = { 100 120 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt7
+			}
+			
+			add_gold = { 120 140 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt8
+			}
+			
+			add_gold = { 140 160 }
+
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.06.optb
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 150
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 50
+				has_trait = wrathful
+			}
+			
+		}
+	
+		add_prestige = { 125 175 }
+		add_dread = 10
+		
+		scope:another_spy = {
+			death = {
+				death_reason = death_execution
+				killer = root
+			}
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_powerful_spy_network_defeated
+			years = 5		
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt1
+			}
+			
+			add_gold = { 20 30 }
+
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt2
+			}
+			
+			add_gold = { 35 50 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt3
+			}
+			
+			add_gold = { 55 70 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt4
+			}
+			
+			add_gold = { 70 85 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt5
+			}
+			
+			add_gold = { 85 100 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt6
+			}
+			
+			add_gold = { 100 120 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt7
+			}
+			
+			add_gold = { 120 140 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt8
+			}
+			
+			add_gold = { 140 160 }
+
+		}
+		
+	}	
+
+	after = {
+	
+		remove_character_flag = darkages_intrigue_opt1	
+		remove_character_flag = darkages_intrigue_opt2
+		remove_character_flag = darkages_intrigue_opt3	
+		remove_character_flag = darkages_intrigue_opt4	
+		remove_character_flag = darkages_intrigue_opt5	
+		remove_character_flag = darkages_intrigue_opt6	
+		remove_character_flag = darkages_intrigue_opt7	
+		remove_character_flag = darkages_intrigue_opt8	
+
+	}
+	
+}
+
+
+#################
+#	FAILURE...
+#################
+
+darkages_spymaster.07 = {
+	type = character_event
+	title = darkages_spymaster.07.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:spymaster = {
+						is_male = yes
+					}
+				}
+				desc = darkages_spymaster.07.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					scope:spymaster = {
+						is_male = no
+					}
+				}
+				desc = darkages_spymaster.07.desc2
+			}
+		}
+	}
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:spymaster
+		animation = schadenfreude
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.07.opta
+	
+		add_prestige = { -165 -235 }
+		
+		add_character_modifier = {
+			modifier = darkages_failed_interrogation
+			years = 10		
+		}
+	}
+	
+}
+
+##################################
+#
+# SETUP FOR EVENT .08 IN ORDER TO HAVE ALL THE DATA UPDATED REGARDING FAMILY SCOPE
+#
+##################################
+
+darkages_spymaster.13 = {
+	type = character_event
+	title = darkages_spymaster.07.t
+	desc = darkages_spymaster.07.desc
+	
+	hidden = yes
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:spymaster
+		animation = schadenfreude
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_spymaster
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_intrigue_03 }
+		
+		any_ruler = {
+			in_diplomatic_range = root
+			is_independent_ruler = yes
+			is_landed_or_landless_administrative = yes
+		}
+		
+		dynasty = {
+			any_dynasty_member = {
+				NOT = { has_council_position = councillor_spymaster }
+				is_adult = yes
+				is_landed_or_landless_administrative = no
+				NOT = { is_spouse_of = root	}
+			}
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				is_independent_ruler = yes
+				is_landed_or_landless_administrative = yes
+			}
+			
+			save_scope_as = darkages_ruler
+			
+		}
+
+		add_character_flag = {
+			flag = darkages_intrigue_03
+			days = 7300
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+	
+		dynasty = {
+		
+			random_dynasty_member = {
+				limit = {
+					NOT = { has_council_position = councillor_spymaster }
+					NOT = { is_spouse_of = root	}
+					is_adult = yes
+					is_landed_or_landless_administrative = no
+				}
+				
+				add_intrigue_skill = 6
+
+				
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+				
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+				
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+				
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4
+				
+				add_trait = education_intrigue_4
+				
+				save_scope_as = family
+			}
+		}
+		
+		###########CONTRIVED WAY TO CHANGE LOCATION OF CHARACTER TO PROVINCE OF RULER##################################
+		scope:family = {
+			liege = {
+				save_scope_as = liege
+			}
+		}
+		
+		scope:darkages_ruler = {
+		
+			random_directly_owned_province = {		
+				save_scope_as = province
+			}
+		}
+		
+		scope:liege = {
+			remove_courtier_or_guest = {
+				character = scope:family
+				new_location = scope:province
+			}			
+		}
+		################################################################################################################
+		trigger_event = {
+			id = darkages_spymaster.08
+			days = 3
+		}
+	}
+	
+	
+}
+
+#########################################################
+#
+#	A FAMILY SPY POSITION IS BURNED IN FOREIGN LANDS AND NEEDS A RESCUE (fired from .13 above this one)
+#
+#########################################################
+
+darkages_spymaster.08 = {
+	type = character_event
+	title = darkages_spymaster.08.t
+	desc = darkages_spymaster.08.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_intrigue_opt1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_intrigue_opt2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_intrigue_opt3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_intrigue_opt4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_intrigue_opt5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_intrigue_opt6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_intrigue_opt7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_intrigue_opt8
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.08.opta #Order the mission
+		custom_tooltip = darkages_spymaster.08.tt1
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt1
+			}
+			
+			remove_short_term_gold = { 46 54 }
+
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt2
+			}
+			
+			remove_short_term_gold = { 62 70 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt3
+			}
+			
+			remove_short_term_gold = { 76 84 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt4
+			}
+			
+			remove_short_term_gold = { 94 102 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt5
+			}
+			
+			remove_short_term_gold = { 108 116 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt6
+			}
+			
+			remove_short_term_gold = { 124 132 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt7
+			}
+			
+			remove_short_term_gold = { 140 148 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt8
+			}
+			
+			remove_short_term_gold = { 156 164 }
+
+		}
+		
+		hidden_effect = {
+		
+			random_list = {
+				60 = { #Lose
+					modifier = {
+						scope:spymaster = {
+							intrigue < 12
+						}
+						
+						add = 60
+					}
+					modifier = {
+						scope:spymaster = {
+							prowess < 6
+						}
+						
+						add = 40
+					}	
+					modifier = {
+						scope:spymaster = {
+							has_education_intrigue_trigger = no
+						}
+						
+						add = 30
+					}
+					modifier = {
+						scope:spymaster = {
+							has_trait = craven
+						}
+						
+						add = 20
+					}					
+
+					
+					trigger_event = {
+						id = darkages_spymaster.09
+						days = { 25 60 }
+					}
+				
+				}
+				
+				40 = {	#Win
+				
+					modifier = {
+						scope:spymaster = {
+							intrigue >= 15
+						}
+						
+						add = 20
+					}			
+					modifier = {
+						scope:spymaster = {
+							intrigue >= 18
+						}
+						
+						add = 20
+					}
+					modifier = {
+						scope:spymaster = {
+							intrigue >= 21
+						}
+						
+						add = 30
+					}
+					modifier = {
+						scope:spymaster = {
+							prowess >= 10
+						}
+						
+						add = 10
+					}
+					modifier = {
+						scope:spymaster = {
+							prowess >= 15
+						}
+						
+						add = 10
+					}			
+					modifier = {
+						scope:spymaster = {
+							prowess >= 20
+						}
+						
+						add = 10
+					}			
+					modifier = {
+						scope:spymaster = {
+							has_trait = brave
+						}
+						
+						add = 20
+						
+					}
+				
+					trigger_event = {
+						id = darkages_spymaster.10
+						days = { 25 60 }
+					}
+					
+				}
+				
+			}
+
+		}
+	
+	}
+
+	option = {
+		name = darkages_spymaster.08.optb #Personally lead the mission
+		custom_tooltip = darkages_spymaster.08.tt2
+
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt1
+			}
+			
+			remove_short_term_gold = { 46 54 }
+
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt2
+			}
+			
+			remove_short_term_gold = { 62 70 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt3
+			}
+			
+			remove_short_term_gold = { 76 84 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt4
+			}
+			
+			remove_short_term_gold = { 94 102 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt5
+			}
+			
+			remove_short_term_gold = { 108 116 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt6
+			}
+			
+			remove_short_term_gold = { 124 132 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt7
+			}
+			
+			remove_short_term_gold = { 140 148 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue_opt8
+			}
+			
+			remove_short_term_gold = { 156 164 }
+
+		}
+		
+		hidden_effect = {
+		
+			random_list = {
+				60 = { #Lose
+					modifier = {
+						intrigue < 8
+						add = 25
+					}
+					modifier = {
+						intrigue < 6
+						add = 35
+					}			
+					modifier = {
+						intrigue < 4
+						add = 45
+					}				
+					modifier = {
+						intrigue < 2
+						add = 55
+					}					
+					modifier = {
+						prowess < 6
+						add = 30
+					}	
+					modifier = {
+						has_education_intrigue_trigger = no
+						add = 20
+					}
+					modifier = {
+						has_trait = craven
+						add = 20
+					}
+					
+					trigger_event = {
+						id = darkages_spymaster.11
+						days = { 25 60 }
+					}
+				
+				}
+				
+				40 = {	#Win
+				
+					modifier = {
+						intrigue >= 12
+						add = 20
+					}
+					modifier = {
+						intrigue >= 15
+						add = 25
+					}			
+					modifier = {
+						intrigue >= 18
+						add = 30
+					}
+					modifier = {
+						intrigue >= 21
+						add = 35
+					}					
+					modifier = {
+						prowess >= 10
+						add = 15
+					}
+					modifier = {
+						prowess >= 15
+						add = 15
+					}
+					modifier = {
+						prowess >= 20
+						add = 15
+					}
+					modifier = {
+						has_trait = brave
+						add = 20
+					}
+					
+					trigger_event = {
+						id = darkages_spymaster.12
+						days = { 25 60 }
+					}
+					
+				}
+				
+			}
+
+		}	
+		
+	}
+
+	option = {
+		name = darkages_spymaster.08.optc #Forget the agent
+		custom_tooltip = darkages_spymaster.08.tt3
+
+		dynasty = { add_dynasty_prestige = -150 }
+		add_piety = -100
+
+		stress_impact = {
+			compassionate = 33
+			just = 33
+			honest = 33
+			loyal = 33
+		}
+		
+		scope:family = {
+			death = {
+				death_reason = death_execution
+				killer = scope:darkages_ruler
+			}
+		}
+		
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_intrigue_opt1	
+		remove_character_flag = darkages_intrigue_opt2
+		remove_character_flag = darkages_intrigue_opt3	
+		remove_character_flag = darkages_intrigue_opt4	
+		remove_character_flag = darkages_intrigue_opt5	
+		remove_character_flag = darkages_intrigue_opt6	
+		remove_character_flag = darkages_intrigue_opt7	
+		remove_character_flag = darkages_intrigue_opt8	
+
+	}	
+	
+}
+
+#########################################
+#	SPYMASTER LOSES
+#########################################
+
+darkages_spymaster.09 = {
+	type = character_event
+	title = darkages_spymaster.09.t
+	desc = darkages_spymaster.09.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	right_portrait = {
+		character = scope:spymaster
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.09.opta
+	
+		add_prestige = { -165 -235 }
+		
+		scope:family = {
+			death = {
+				death_reason = death_execution
+				killer = scope:darkages_ruler
+			}
+		}
+		
+	}
+	
+}
+
+#########################################
+#	SPYMASTER WINS
+#########################################
+
+darkages_spymaster.10 = {
+	type = character_event
+	title = darkages_spymaster.10.t
+	desc = darkages_spymaster.10.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:spymaster
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_courtier = scope:family
+	}
+	
+	option = {
+		name = darkages_spymaster.10.opta
+	
+		add_prestige = { 175 225 }
+		
+		dynasty = { add_dynasty_prestige = 50 }
+		
+		scope:family = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_grateful
+			}
+		}	
+
+	}
+	
+}
+
+#########################################
+#	PLAYER LOSES
+#########################################
+
+darkages_spymaster.11 = {
+	type = character_event
+	title = darkages_spymaster.11.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_no_wound
+				}
+				desc = darkages_spymaster.11.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_wound_1
+				}
+				desc = darkages_spymaster.11.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_wound_2
+				}
+				desc = darkages_spymaster.11.desc3
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_wound_3
+				}
+				desc = darkages_spymaster.11.desc4
+			}			
+		}
+	}
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	right_portrait = {
+		character = scope:spymaster
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+		
+			25 = {
+				modifier = {
+					factor = 0.5
+					prowess < 6
+				}
+				add_character_flag = darkages_no_wound
+			}
+			
+			40 = {
+				modifier = {
+					factor = 0.75
+					prowess >= 10
+					prowess < 15
+				}		
+				modifier = {
+					factor = 0.66
+					prowess >= 15
+					prowess < 20
+				}			
+				modifier = {
+					factor = 0.5
+					prowess >= 20
+				}			
+				
+				add_character_flag = darkages_wound_1
+			}
+			
+			20 = {
+				modifier = {
+					factor = 0.75
+					prowess >= 10
+					prowess < 15
+				}		
+				modifier = {
+					factor = 0.66
+					prowess >= 15
+					prowess < 20
+				}			
+				modifier = {
+					factor = 0.5
+					prowess >= 20
+				}
+			
+				add_character_flag = darkages_wound_2		
+			}
+			
+			15 = {
+				modifier = {
+					factor = 0.75
+					prowess >= 10
+					prowess < 15
+				}		
+				modifier = {
+					factor = 0.66
+					prowess >= 15
+					prowess < 20
+				}			
+				modifier = {
+					factor = 0.5
+					prowess >= 20
+				}
+				
+				add_character_flag = darkages_wound_3		
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.11.opta
+		trigger = {
+			has_character_flag = darkages_no_wound
+		}
+		custom_tooltip = darkages_spymaster.11.tt1
+		
+		add_prestige = { -340 -460 }
+
+		if = {
+			limit = { 
+				NOT = { has_trait = cynical } 
+			}
+			add_stress = 20
+		}
+		
+		scope:family = {
+			death = {
+				death_reason = death_execution
+				killer = scope:darkages_ruler
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.11.opta
+		trigger = {
+			has_character_flag = darkages_wound_1
+		}
+		custom_tooltip = darkages_spymaster.11.tt1
+		
+		add_trait = wounded_1
+	
+		add_prestige = { -340 -460 }
+
+		if = {
+			limit = { 
+				NOT = { has_trait = cynical } 
+			}
+			add_stress = 20
+		}
+		
+		scope:family = {
+			death = {
+				death_reason = death_execution
+				killer = scope:darkages_ruler
+			}
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_spymaster.11.opta
+		trigger = {
+			has_character_flag = darkages_wound_2
+		}
+		custom_tooltip = darkages_spymaster.11.tt1
+		
+		add_trait = wounded_2
+	
+		add_prestige = { -340 -460 }
+
+		if = {
+			limit = { 
+				NOT = { has_trait = cynical } 
+			}
+			add_stress = 20
+		}
+		
+		scope:family = {
+			death = {
+				death_reason = death_execution
+				killer = scope:darkages_ruler
+			}
+		}
+		
+	}
+
+	option = {
+		name = darkages_spymaster.11.opta
+		trigger = {
+			has_character_flag = darkages_wound_3
+		}
+		custom_tooltip = darkages_spymaster.11.tt1
+		
+		add_trait = wounded_3
+	
+		add_prestige = { -340 -460 }
+
+		if = {
+			limit = { 
+				NOT = { has_trait = cynical } 
+			}
+			add_stress = 20
+		}
+		
+		scope:family = {
+			death = {
+				death_reason = death_execution
+				killer = scope:darkages_ruler
+			}
+		}
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_wound_3
+		remove_character_flag = darkages_wound_2
+		remove_character_flag = darkages_wound_1
+		remove_character_flag = darkages_no_wound		
+	}	
+	
+}
+
+#########################################
+#	PLAYER WINS
+#########################################
+
+darkages_spymaster.12 = {
+	type = character_event
+	title = darkages_spymaster.12.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_no_wound
+				}
+				desc = darkages_spymaster.12.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_wound_1
+				}
+				desc = darkages_spymaster.12.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_wound_2
+				}
+				desc = darkages_spymaster.12.desc3
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_wound_3
+				}
+				desc = darkages_spymaster.12.desc4
+			}			
+		}
+	}
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:spymaster
+		animation = happiness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_courtier = scope:family
+	
+		random_list = {
+		
+			50 = {
+				modifier = {
+					factor = 0.5
+					prowess < 6
+				}
+				add_character_flag = darkages_no_wound
+			}
+			
+			30 = {
+				modifier = {
+					factor = 0.75
+					prowess >= 10
+					prowess < 15
+				}		
+				modifier = {
+					factor = 0.66
+					prowess >= 15
+					prowess < 20
+				}			
+				modifier = {
+					factor = 0.5
+					prowess >= 20
+				}			
+				
+				add_character_flag = darkages_wound_1		
+			}
+			
+			15 = {
+				modifier = {
+					factor = 0.75
+					prowess >= 10
+					prowess < 15
+				}		
+				modifier = {
+					factor = 0.66
+					prowess >= 15
+					prowess < 20
+				}			
+				modifier = {
+					factor = 0.5
+					prowess >= 20
+				}
+			
+				add_character_flag = darkages_wound_2		
+			}
+			
+			5 = {
+				modifier = {
+					factor = 0.75
+					prowess >= 10
+					prowess < 15
+				}		
+				modifier = {
+					factor = 0.66
+					prowess >= 15
+					prowess < 20
+				}			
+				modifier = {
+					factor = 0.5
+					prowess >= 20
+				}
+				
+				add_character_flag = darkages_wound_3		
+			}
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.12.opta
+		trigger = {
+			has_character_flag = darkages_no_wound
+		}
+		
+		add_trait = darkages_hero
+		add_prestige = { 340 460 }
+		
+		dynasty = { add_dynasty_prestige = 200 }
+		
+		scope:family = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_grateful
+			}
+		}
+
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.12.opta
+		trigger = {
+			has_character_flag = darkages_wound_1
+		}
+
+		add_trait = darkages_hero
+		add_trait = wounded_1
+	
+		add_prestige = { 340 460 }
+		
+		dynasty = { add_dynasty_prestige = 200 }
+		
+		scope:family = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_grateful
+			}
+		}
+
+	}	
+	
+	option = {
+		name = darkages_spymaster.12.opta
+		trigger = {
+			has_character_flag = darkages_wound_2
+		}
+
+		add_trait = darkages_hero
+		add_trait = wounded_2
+	
+		add_prestige = { 340 460 }
+		
+		dynasty = { add_dynasty_prestige = 200 }
+		
+		scope:family = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_grateful
+			}
+		}
+
+	}
+
+	option = {
+		name = darkages_spymaster.12.opta
+		trigger = {
+			has_character_flag = darkages_wound_3
+		}
+		
+		add_trait = darkages_hero
+		add_trait = wounded_3
+	
+		add_prestige = { 340 460 }
+		
+		dynasty = { add_dynasty_prestige = 200 }
+		
+		scope:family = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_grateful
+			}
+		}	
+
+	}
+
+	after = {
+		remove_character_flag = darkages_wound_3
+		remove_character_flag = darkages_wound_2
+		remove_character_flag = darkages_wound_1
+		remove_character_flag = darkages_no_wound		
+	}
+	
+}
+
+
+#################
+#	INTERNAL SECURITY
+#################
+
+darkages_spymaster.14 = {
+	type = character_event
+	title = darkages_spymaster.14.t
+	desc = darkages_spymaster.14.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:spymaster
+		animation = scheme
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_spymaster
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_intrigue_04 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_intrigue_04
+			days = 7300
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+		
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_spymaster_1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_spymaster_2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_spymaster_3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_spymaster_4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_spymaster_5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_spymaster_6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_spymaster_7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_spymaster_8
+			}
+			
+		}
+		
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.14.opta
+		ai_chance = {
+			base = 66
+			modifier = {
+				add = 20
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				add = 20
+				has_trait = schemer
+			}
+			modifier = {
+				add = -40
+				gold < 150
+			}
+			modifier = {
+				add = -20
+				gold < 200
+			}			
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_1
+			}
+			remove_short_term_gold = { 16 25 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_2
+			}
+			remove_short_term_gold = { 25 40 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_3
+			}
+			remove_short_term_gold = { 40 60 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_4
+			}
+			remove_short_term_gold = { 60 85 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_5
+			}
+			remove_short_term_gold = { 85 110 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_6
+			}
+			remove_short_term_gold = { 110 135 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_7
+			}
+			remove_short_term_gold = { 135 160 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_spymaster_8
+			}
+			remove_short_term_gold = { 160 190 }
+		}		
+
+
+		
+		add_character_modifier = {
+			modifier = darkages_internal_security
+			years = 10	
+		}
+		
+		every_vassal = {
+			add_opinion = {
+				target = root
+				modifier = darkages_intrusive_internal_security			
+			}
+		}
+	
+	}
+	
+	option = {
+		name = darkages_spymaster.14.optb
+		custom_tooltip = darkages_spymaster.14.tt1
+		ai_chance = {
+			base = 34
+			
+			modifier = {
+				add = -30
+				
+				OR = {
+					has_trait = paranoid
+					has_trait = deceitful
+					has_trait = callous
+					has_trait = arbitrary
+					has_trait = disloyal
+				}
+				
+				stress > 60
+			}
+		}
+
+		stress_impact = {
+			paranoid = 20
+			deceitful = 20
+			callous = 20
+			arbitrary = 20
+			disloyal = 20
+		}
+		
+		scope:spymaster = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_disappointed	
+			}			
+		}
+	
+	}
+	
+	after = {
+		remove_character_flag = darkages_spymaster_1
+		remove_character_flag = darkages_spymaster_2
+		remove_character_flag = darkages_spymaster_3
+		remove_character_flag = darkages_spymaster_4
+		remove_character_flag = darkages_spymaster_5
+		remove_character_flag = darkages_spymaster_6
+		remove_character_flag = darkages_spymaster_7
+		remove_character_flag = darkages_spymaster_8	
+	}		
+	
+	
+}
+
+
+##########################################################
+#
+# POSSIBILITY OF FRAMING A FOREIGN RULER
+#
+##########################################################
+
+darkages_spymaster.15 = {
+	type = character_event
+	title = darkages_spymaster.15.t
+	desc = darkages_spymaster.15.desc
+
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:spymaster
+		animation = scheme
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_spymaster
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_intrigue_05 }
+		
+		any_neighboring_top_liege_realm_owner = {
+			in_diplomatic_range = root
+			is_independent_ruler = yes
+			is_landed_or_landless_administrative = yes
+			is_ai = yes
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no			
+			any_vassal = {
+				count > 0
+			}
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_neighboring_top_liege_realm_owner = {
+			limit = {
+				in_diplomatic_range = root
+				is_independent_ruler = yes
+				is_landed_or_landless_administrative = yes
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no				
+				any_vassal = {
+					count > 0
+				}
+				is_ai = yes
+			}
+			
+			save_scope_as = framed
+			
+		}
+		
+		add_character_flag = {
+			flag = darkages_intrigue_05
+			days = 7300
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.15.opta	#Perform the mission
+		custom_tooltip = darkages_spymaster.15.tt1
+		ai_chance = {
+			base = 100
+			
+			modifier = {
+				add = 25
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 10
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 15
+				has_trait = ambitious
+			}			
+			modifier = {
+				add = 15
+				has_trait = callous
+			}
+			modifier = {
+				add = 10
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 15
+				has_trait = sadistic
+			}			
+		}
+
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 25 50 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 50 75 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 75 100 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 150 200 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 200 400 }
+		}		
+
+		
+		hidden_effect = {
+
+			random_list = {
+				65 = {	#LOSE
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							intrigue < 12
+						}
+					}
+					modifier = {
+						add = 20
+						scope:spymaster = {
+							has_education_intrigue_trigger = no
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							has_trait = dull
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							has_trait = honest
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							has_trait = just
+						}
+					}
+					modifier = {
+						add = 20
+						scope:spymaster = {
+							has_trait = intellect_bad_1
+						}
+					}
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							has_trait = intellect_bad_2
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							has_trait = intellect_bad_3
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							has_trait = loyal
+						}
+					}	
+
+					trigger_event = {
+						id = darkages_spymaster.16
+						days = { 45 90 }
+					}
+				
+				}
+				
+				35 = { #WIN
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							intrigue >= 15
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							intrigue >= 18
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							intrigue >= 21
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							has_trait = deceitful
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							has_trait = arbitrary
+						}
+					}
+					modifier = {
+						add = 33
+						scope:spymaster = {
+							has_trait = disloyal
+						}
+					}
+					modifier = {
+						add = 50
+						scope:spymaster = {
+							has_trait = schemer
+						}
+					}
+
+					trigger_event = {
+						id = darkages_spymaster.17
+						days = { 45 90 }
+					}
+					
+				}
+			}
+		
+		}
+
+	}
+	
+	option = {
+		name = darkages_spymaster.15.optb	#Refuse it
+		custom_tooltip = darkages_spymaster.15.tt2
+		ai_chance = {
+			base = 100
+			
+			modifier = {
+				add = 50
+				has_trait = honest
+			}
+			modifier = {
+				add = 40
+				has_trait = just
+			}
+			modifier = {
+				add = 15
+				has_trait = content
+			}			
+			modifier = {
+				add = 10
+				has_trait = forgiving
+			}
+			modifier = {
+				add = 20
+				has_trait = compassionate
+			}
+			
+		}
+
+		stress_impact = {
+			schemer = 35
+			deceitful = 35
+			callous = 35
+			arbitrary = 35
+			sadistic = 35
+		}
+		
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_intrigue_opt1	
+		remove_character_flag = darkages_intrigue_opt2
+		remove_character_flag = darkages_intrigue_opt3	
+		remove_character_flag = darkages_intrigue_opt4	
+		remove_character_flag = darkages_intrigue_opt5	
+		remove_character_flag = darkages_intrigue_opt6	
+		remove_character_flag = darkages_intrigue_opt7	
+		remove_character_flag = darkages_intrigue_opt8	
+
+	}	
+	
+}
+
+#############################
+#
+#	FAILURE
+#
+#############################
+
+darkages_spymaster.16 = {
+	type = character_event
+	title = darkages_spymaster.16.t
+	desc = darkages_spymaster.16.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:spymaster
+		animation = schadenfreude
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.16.opta
+	
+		add_prestige = { -220 -280 }
+
+		stress_impact = {
+			vengeful = -35
+			wrathful = -35
+			callous = -35
+		}
+		
+		random = {
+			chance = 50
+			modifier = {
+				add = 25
+				scope:framed = {
+					has_trait = vengeful
+				}
+			}
+			modifier = {
+				add = 10
+				scope:framed = {
+					has_trait = wrathful
+				}
+			}			
+			modifier = {
+				add = 10
+				scope:framed = {
+					has_trait = callous
+				}
+			}
+			modifier = {
+				add = -25
+				scope:framed = {
+					has_trait = forgiving
+				}
+			}
+			modifier = {
+				add = -10
+				scope:framed = {
+					has_trait = content
+				}
+			}
+			modifier = {
+				add = -10
+				scope:framed = {
+					has_trait = compassionate
+				}
+			}			
+			
+			set_relation_rival = {
+				target = scope:framed
+				reason = darkages_reason_rival_framed
+			}
+			
+		}
+	}
+	
+}
+
+#############################
+#
+#	SUCCESS
+#
+#############################
+
+darkages_spymaster.17 = {
+	type = character_event
+	title = darkages_spymaster.17.t
+	desc = darkages_spymaster.17.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:spymaster
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.17.opta
+	
+		scope:framed = {
+		
+			add_prestige = { -850 -1150 }
+			add_prestige_level = -2
+		
+			add_character_modifier = {
+				modifier = darkages_framed
+				years = 5			
+			}
+		
+			every_vassal = {
+				limit = {
+					NOT = { has_trait = loyal }
+				}
+				
+				add_opinion = {
+					modifier = darkages_opinion_framed
+					target = scope:framed
+				}
+			}
+		}
+
+	}
+	
+}
+
+
+###############################################
+#
+#	SPECIAL EVENT TO FRAME (OR NOT) THE PLAYER
+#
+###############################################
+
+darkages_spymaster.18 = {
+	type = character_event
+	title = darkages_spymaster.18.t
+	desc = darkages_spymaster.18.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:spymaster
+		animation = scheme
+	}
+	
+	trigger = {
+		is_ai = no
+		
+		NOT = { has_character_modifier = darkages_framed }
+		
+		exists = cp:councillor_spymaster
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		
+		any_neighboring_top_liege_realm_owner = {
+			is_ai = yes
+			in_diplomatic_range = root
+			is_independent_ruler = yes
+			is_landed_or_landless_administrative = yes
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			any_vassal = {
+				count > 0
+			}			
+			
+			opinion = {
+				target = root
+				value < 0			
+			}
+			
+			OR = {
+				has_trait = deceitful
+				has_trait = schemer
+				has_trait = arbitrary
+				has_trait = vengeful
+				has_trait = sadistic
+				has_trait = callous
+			}
+			
+		}
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 1.5
+			intrigue < 8
+		}
+		modifier = {
+			factor = 1.5
+			intrigue < 6
+		}		
+		modifier = {
+			factor = 1.5
+			intrigue < 4
+		}		
+		modifier = {
+			factor = 1.5
+			intrigue < 2
+		}
+		modifier = {
+			factor = 2
+			has_trait = callous
+		}
+		modifier = {
+			factor = 2
+			has_trait = deceitful
+		}				
+		modifier = {
+			factor = 2
+			has_trait = sadistic
+		}	
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_neighboring_top_liege_realm_owner = {
+			limit = {
+				is_ai = yes
+				in_diplomatic_range = root
+				is_independent_ruler = yes
+				is_landed_or_landless_administrative = yes
+				is_adult = yes
+				is_imprisoned = no
+				is_incapable = no
+				any_vassal = {
+					count > 0
+				}
+			
+				opinion = {
+					target = root
+					value < 0			
+				}
+				
+				OR = {
+					has_trait = deceitful
+					has_trait = schemer
+					has_trait = arbitrary
+					has_trait = vengeful
+					has_trait = sadistic
+					has_trait = callous
+				}				
+				
+			}
+			
+			save_scope_as = darkages_schemer
+			
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+		
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_spymaster_1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_spymaster_2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_spymaster_3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_spymaster_4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_spymaster_5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_spymaster_6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_spymaster_7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_spymaster_8
+			}			
+		
+		}
+	
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.18.opta
+		custom_tooltip = darkages_spymaster.18.tt2
+		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_1
+			}
+			remove_short_term_gold = { 90 96 }
+		}
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_2
+			}
+			remove_short_term_gold = { 109 115 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_3
+			}
+			remove_short_term_gold = { 128 134 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_4
+			}
+			remove_short_term_gold = { 147 153 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_5
+			}
+			remove_short_term_gold = { 166 172 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_6
+			}
+			remove_short_term_gold = { 185 191 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_7
+			}
+			remove_short_term_gold = { 204 210 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_8
+			}
+			remove_short_term_gold = { 223 229 }
+		}		
+		
+		hidden_effect = {
+			random_list = {
+				65 = {
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue >= 15
+						}
+					}
+					modifier = {
+						add = 30
+						scope:spymaster = {
+							intrigue >= 18
+						}
+					}
+					modifier = {
+						add = 35
+						scope:spymaster = {
+							intrigue >= 21
+						}
+					}			
+					modifier = {
+						add = 50
+						scope:spymaster = {
+							has_trait = schemer
+						}
+					}
+
+					trigger_event = {
+						id = darkages_spymaster.19
+						days = { 25 50 }
+					}
+					
+				}
+				
+				35 = {
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 12
+						}
+					}
+
+					trigger_event = {
+						id = darkages_spymaster.20
+						days = { 25 50 }
+					}
+					
+				}
+			}
+
+			every_vassal = {
+				add_opinion = {
+					modifier = darkages_opinion_wary
+					target = root
+				}
+			}
+			
+			every_courtier_or_guest = {
+
+				add_opinion = {
+					modifier = darkages_opinion_wary
+					target = root
+				}
+			
+			}
+
+
+		}
+		
+	}
+
+	option = {
+		name = darkages_spymaster.18.optb
+		hidden_effect = {
+			random_list = {
+				50 = {
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue >= 15
+						}
+					}
+					modifier = {
+						add = 30
+						scope:spymaster = {
+							intrigue >= 18
+						}
+					}
+					modifier = {
+						add = 35
+						scope:spymaster = {
+							intrigue >= 21
+						}
+					}			
+					modifier = {
+						add = 50
+						scope:spymaster = {
+							has_trait = schemer
+						}
+					}
+
+					trigger_event = {
+						id = darkages_spymaster.19
+						days = { 25 50 }
+					}
+					
+				}
+				
+				50 = {
+					modifier = {
+						add = 25
+						scope:spymaster = {
+							intrigue < 12
+						}
+					}
+
+					trigger_event = {
+						id = darkages_spymaster.20
+						days = { 25 50 }
+					}
+					
+				}
+			}
+
+		}
+		
+	}
+
+	option = {
+		name = darkages_spymaster.18.optc
+		custom_tooltip = darkages_spymaster.18.tt1
+	
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_1
+			}
+			remove_short_term_gold = { 49 55 }
+		}
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_2
+			}
+			remove_short_term_gold = { 62 68 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_3
+			}
+			remove_short_term_gold = { 75 81 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_4
+			}
+			remove_short_term_gold = { 88 94 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_5
+			}
+			remove_short_term_gold = { 101 107 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_6
+			}
+			remove_short_term_gold = { 114 120 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_7
+			}
+			remove_short_term_gold = { 127 133 }
+		}		
+		if = {
+			limit= {
+				has_character_flag = darkages_spymaster_8
+			}
+			remove_short_term_gold = { 140 146 }
+		}
+		
+		hidden_effect = {
+			random_list = {
+				50 = {
+					modifier = {
+						add = 35
+						intrigue >= 15
+					}
+					modifier = {
+						add = 40
+						intrigue >= 18
+					}
+					modifier = {
+						add = 45
+						intrigue >= 21
+					}			
+					modifier = {
+						add = 75
+						has_trait = schemer
+					}
+
+					trigger_event = {
+						id = darkages_spymaster.21
+						days = { 25 50 }
+					}
+					
+				}
+				
+				50 = {
+					modifier = {
+						add = 25
+						intrigue < 12
+					}
+					modifier = {
+						add = 35
+						intrigue < 8
+					}
+					modifier = {
+						add = 40
+						intrigue < 6
+					}			
+					modifier = {
+						add = 45
+						intrigue < 4
+					}			
+					modifier = {
+						add = 50
+						intrigue < 2
+					}					
+					
+					trigger_event = {
+						id = darkages_spymaster.20
+						days = { 25 50 }
+					}
+					
+				}
+			}
+
+			every_vassal = {
+				add_opinion = {
+					modifier = darkages_opinion_wary
+					target = root
+				}
+			}
+			
+			every_courtier_or_guest = {
+
+				add_opinion = {
+					modifier = darkages_opinion_wary
+					target = root
+				}
+			
+			}
+
+			
+		}
+		
+	}
+	
+	after = {
+		remove_character_flag = darkages_spymaster_1
+		remove_character_flag = darkages_spymaster_2
+		remove_character_flag = darkages_spymaster_3
+		remove_character_flag = darkages_spymaster_4
+		remove_character_flag = darkages_spymaster_5
+		remove_character_flag = darkages_spymaster_6
+		remove_character_flag = darkages_spymaster_7
+		remove_character_flag = darkages_spymaster_8
+	}
+	
+	
+}
+
+
+#############################
+#
+#	SPYMASTER SAVES PLAYER
+#
+#############################
+
+darkages_spymaster.19 = {
+	type = character_event
+	title = darkages_spymaster.19.t
+	desc = darkages_spymaster.19.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:spymaster
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.19.opta
+	
+		scope:darkages_schemer = {
+			add_prestige = { -220 -280 }
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.19.optb
+	
+		add_prestige = { 60 90 }
+	
+		scope:darkages_schemer = {
+			add_prestige = { -220 -280 }
+		}
+		
+		set_relation_rival = {
+			target = scope:darkages_schemer
+			reason = darkages_reason_rival_framed
+		}
+
+		stress_impact = {
+			deceitful = -15
+			vengeful = -35
+			sadistic = -25
+			callous = -30
+			wrathful = -20
+		}
+		
+	}	
+	
+	after = {
+
+	}
+	
+}
+
+#############################
+#
+#	PLAYER IS FRAMED
+#
+#############################
+
+darkages_spymaster.20 = {
+	type = character_event
+	title = darkages_spymaster.20.t
+	desc = darkages_spymaster.20.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.20.opta
+
+		add_prestige = { -850 -1150 }
+		add_prestige_level = -2
+		
+		add_character_modifier = {
+			modifier = darkages_framed
+			years = 5			
+		}
+		
+		every_vassal = {
+			limit = {
+				NOT = { has_trait = loyal }
+			}
+				
+			add_opinion = {
+				modifier = darkages_opinion_framed
+				target = root
+			}
+		}
+
+
+	}
+	
+	after = {
+		remove_character_flag = darkages_spymaster_framed_action	
+	}	
+	
+}
+
+#############################
+#
+#	PLAYER UNCOVERS FRAME MASTERMIND
+#
+#############################
+
+darkages_spymaster.21 = {
+	type = character_event
+	title = darkages_spymaster.19.t
+	desc = darkages_spymaster.21.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.19.opta
+	
+		scope:darkages_schemer = {
+			add_prestige = { -220 -280 }
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.19.optb
+	
+		add_prestige = { 60 90 }
+	
+		scope:darkages_schemer = {
+			add_prestige = { -220 -280 }
+		}
+		
+		set_relation_rival = {
+			target = scope:darkages_schemer
+			reason = darkages_reason_rival_framed
+		}
+
+		stress_impact = {
+			deceitful = -15
+			vengeful = -35
+			sadistic = -25
+			callous = -30
+			wrathful = -20
+		}
+		
+	}	
+	
+	after = {
+	
+	}
+	
+}
+
+
+#########################
+#	SPYMASTER INTRODUCES COMPETENT COMMANDER
+#########################
+
+darkages_spymaster.22 = {
+	type = character_event
+	title = darkages_spymaster.22.t
+	desc = darkages_spymaster.22.desc
+	
+	theme = intrigue
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:spymaster
+		animation = scheme
+	}
+
+	lower_left_portrait = scope:candidate
+	
+	trigger = {
+
+		exists = cp:councillor_spymaster
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_spymaster_06 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_spymaster_06
+			days = 7300
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+		
+		create_character = {
+			age = { 23 52 }
+			random_traits = yes
+
+			gender = male
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 600 900 }
+				add_piety = { 175 325 }
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4
+				
+				
+				add_trait = education_martial_4
+				add_prowess_skill = 5
+				
+				random_list = {
+					1 = {
+						add_trait = strategist
+					}
+					1 = {
+						add_trait = overseer
+					}
+					1 = {
+						add_trait = gallant
+					}
+				}
+				
+				random_list = {
+					1 = {
+						add_martial_skill = 1
+					}
+					1 = {
+						add_martial_skill = 2
+					}
+					1 = {
+						add_martial_skill = 3
+					}
+					1 = {
+						add_martial_skill = 4
+					}
+					1 = {
+						add_martial_skill = 5
+					}
+					1 = {
+						add_martial_skill = 6
+					}					
+				}				
+				
+			
+				save_scope_as = candidate
+				
+			}
+
+		}
+		
+		
+	}
+	
+	option = {
+		name = darkages_spymaster.22.opta
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 5 15 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 15 30 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 25 60 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 50 100 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 75 120 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		
+		scope:spymaster = {
+			add_hook = {
+				target = root
+				type = favor_hook
+			}		
+		}
+
+		add_courtier = scope:candidate
+		
+		hidden_effect = {
+			scope:spymaster = {
+				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
+			}
+		}
+	
+	
+	}
+	
+	option = {
+		name = darkages_spymaster.22.optb
+		
+		scope:spymaster = {
+			add_opinion = {
+				modifier = darkages_opinion_irritated
+				target = root
+			}
+		}		
+	
+		hidden_effect = {
+		
+			scope:candidate = {
+				death = { death_reason = death_vanished }
+			}
+		
+		}
+	}	
+	
+	after = {
+	
+
+	}
+	
+}
+

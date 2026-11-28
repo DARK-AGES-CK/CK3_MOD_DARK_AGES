@@ -1,0 +1,373 @@
+﻿namespace = darkages_celibacy_loophole
+
+darkages_celibacy_loophole.01 = {
+	type = character_event
+	title = darkages_celibacy_loophole.01.t
+	desc = darkages_celibacy_loophole.01.desc
+	
+	theme = seduction
+	
+	override_background = { reference = relaxing_room }	
+
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:temptation
+		animation = flirtation
+		outfit_tags = { no_clothes }
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			add = -3
+			has_trait = temperate
+		}
+		modifier = {
+			add = -3
+			has_trait = just
+		}
+		modifier = {
+			add = -3
+			has_trait = patient
+		}
+		modifier = {
+			add = -3
+			has_trait = honest
+		}
+		modifier = {
+			add = -3
+			has_trait = humble
+		}
+		modifier = {
+			add = -3
+			has_trait = shy
+		}
+		modifier = {
+			add = -3
+			has_trait = content
+		}
+		modifier = {
+			add = -3
+			has_trait = loyal
+		}		
+
+
+		modifier = {
+			add = 3
+			has_trait = gluttonous
+		}
+		modifier = {
+			add = 3
+			has_trait = diligent
+		}
+		modifier = {
+			add = 3
+			has_trait = impatient
+		}
+		modifier = {
+			add = 3
+			has_trait = wrathful
+		}
+		modifier = {
+			add = 3
+			has_trait = deceitful
+		}
+		modifier = {
+			add = 3
+			has_trait = gregarious
+		}
+		modifier = {
+			add = 3
+			has_trait = arbitrary
+		}
+		modifier = {
+			add = 3
+			has_trait = disloyal
+		}
+		modifier = {
+			add = 6
+			
+			NOR = {
+				has_trait = loyal
+				has_trait = temperate
+				has_trait = just
+				has_trait = patient
+				has_trait = honest
+				has_trait = humble
+				has_trait = shy
+				has_trait = content
+			}
+			OR = {
+				has_trait = disloyal
+				has_trait = arbitrary
+				has_trait = gregarious
+				has_trait = deceitful
+				has_trait = wrathful
+				has_trait = impatient
+				has_trait = diligent
+				has_trait = gluttonous
+			}			
+		}		
+		
+	}
+
+	#widget = {
+	#
+	#}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_temptation_delay
+			years = 7
+		}
+		
+		romance_target_gender_effect = { SCOPE_NAME = dummy_gender }
+		
+		create_character = {
+			age = { 18 26 }		#changed from 16 26 because no_clothes tag up above
+			random_traits = no
+
+			gender = scope:dummy_gender
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				
+				random_list = {
+					25 = {
+						add_trait = honest
+					}
+					25 = {
+						add_trait = just
+					}
+					25 = {
+						add_trait = compassionate
+					}
+					25 = {
+						add_trait = content						
+					}
+				}
+
+				random_list = {
+					25 = {
+						add_trait = calm
+					}
+					25 = {
+						add_trait = patient
+					}
+					25 = {
+						add_trait = eccentric
+					}
+					25 = {
+						add_trait = stubborn
+					}
+				}
+
+				random_list = {
+					73 = {
+						add_trait = lustful
+					}
+					9 = {
+						add_trait = craven
+					}
+					9 = {
+						add_trait = deceitful
+					}
+					9 = {
+						add_trait = gregarious
+					}
+				}	
+
+				add_character_modifier = darkages_barren2					
+				
+				random_list = {
+					75 = {
+						add_trait = seducer
+					}
+					25 = {
+
+					}						
+				}
+				
+				random_list = {
+					25 = {
+						add_trait = beauty_good_3
+					}
+					25 = {
+						add_trait = beauty_good_2
+					}
+					25 = {
+						add_trait = beauty_good_1
+					}						
+					25 = {
+
+					}						
+				}					
+				
+				random_list = {
+					75 = {
+						add_trait = education_diplomacy_3
+					}
+					25 = {
+						add_trait = education_diplomacy_4
+					}
+				
+				}
+
+				random_list = {
+					66 = {
+					}
+
+					34 = {
+						add_trait = lifestyle_reveler
+					}	
+				
+				}
+		
+				
+			}
+			save_scope_as = temptation
+		}
+		
+		add_character_flag = {	#You have to do this for had_sex_with_effect
+			flag = no_sex_stress_loss
+			days = 90			#MP allows you to hold events for a couple of months. Also fallback in case after bloc fails somehow
+		}
+		
+	}
+	
+	option = {
+		name = darkages_celibacy_loophole.01.opta
+		custom_tooltip = darkages_celibacy_loophole.01.tt1
+		
+		stress_impact = {		# MARKED_FOR_DEATH - are you sure this should trigger off literally every trait?..
+			lustful = 40
+			gluttonous = 35
+			temperate = 20
+			greedy = 30
+			generous = 30
+			lazy = 30
+			diligent = 40
+			wrathful = 35
+			calm = 30
+			patient = 20
+			impatient = 35
+			arrogant = 30
+			humble = 20
+			deceitful = 35
+			honest = 30
+			craven = 30
+			brave = 30
+			shy = 30
+			gregarious = 40
+			ambitious = 40
+			content = 20
+			arbitrary = 40
+			just = 30
+			paranoid = 35
+			trusting = 30
+			compassionate = 30
+			callous = 30
+			sadistic = 30
+			cynical = 30
+			zealous = 35
+			stubborn = 30
+			fickle = 35
+			vengeful = 30
+			forgiving = 20
+			eccentric = 30
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_celibacy_loophole.01.optb
+		trigger = {
+			is_male = yes
+		}
+		custom_tooltip = darkages_celibacy_loophole.01.tt1
+		
+		add_stress = -35
+		remove_trait = celibate
+		add_courtier = scope:temptation
+		
+		save_scope_as = ignore_cheating_error_check		#You have to do this for had_sex_with_effect
+		if = {
+			limit = {
+				NOR = {
+					has_trait = infertile
+					has_character_flag = darkages_barren
+				}
+			}
+			had_sex_with_effect = {
+				CHARACTER = scope:temptation
+				PREGNANCY_CHANCE = 75
+			}
+		}
+		else = {
+			had_sex_with_effect = {
+				CHARACTER = scope:temptation
+				PREGNANCY_CHANCE = 0
+			}
+		
+		}
+
+		hidden_effect = {
+		
+			add_character_flag = {
+				flag = darkages_celibacy_kaput
+				years = 10
+			}
+		
+			set_relation_lover = {
+				target = scope:temptation
+				reason = couldnt_resist_the_urge
+			}
+			
+			#Rewritten up there for a cute tooltip and generally to make more sense.
+			#if = {
+			#	limit = {
+			#		NOR = {
+			#			has_trait = infertile
+			#			has_character_flag = darkages_barren
+			#		}
+			#	}			
+			#	if = {
+			#		limit = { is_male = yes }
+			#		random = {
+			#			chance = 75
+			#			
+			#			scope:temptation = {
+			#				make_pregnant = { father = root }
+			#			}
+			#		}
+			#	}
+			#	else = {
+			#		random = {
+			#			chance = 75
+			#			
+			#			make_pregnant = { father = scope:temptation }
+			#		}
+			#	}
+			#}
+		
+		}
+		
+	}
+	
+	after = {
+		remove_character_flag = no_sex_stress_loss
+	}
+	
+}

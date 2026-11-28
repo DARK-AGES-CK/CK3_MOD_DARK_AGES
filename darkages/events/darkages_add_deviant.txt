@@ -1,0 +1,895 @@
+﻿namespace = darkages_add_deviant
+
+
+###############################################
+#
+#	CHARACTER GAINS THE SECRET DEVIANT TESTTTT
+#
+###############################################
+
+darkages_add_deviant.01 = {
+	type = character_event
+	title = darkages_add_deviant.01.t
+	desc = darkages_add_deviant.01.desc
+	
+	theme = intrigue_temptation_focus
+	
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+
+	
+	trigger = {
+		
+		#TRIGGER ESTA NA ON_ACTION da_add_deviant
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		
+		modifier = {
+			has_trait = lustful
+			add = 2
+		}
+
+		modifier = {
+			OR = {
+				has_trait = sadistic
+				has_trait = humble
+			}
+			add = 3
+		}
+
+		modifier = {
+			has_trait = lustful
+			OR = {
+				has_trait = humble				
+				has_trait = sadistic
+			}
+			add = 9
+		}
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_add_deviant.01.opta
+	
+		add_secret = { type = secret_deviant }
+		
+	}
+	
+}
+
+###############################################
+#
+#	CHARACTER RISKS BEING UNCOVERED AS A DEVIANT
+#
+###############################################
+
+darkages_add_deviant.02 = {
+	type = character_event
+	title = darkages_add_deviant.02.t
+	desc = darkages_add_deviant.02.desc
+	
+	theme = lover_relation
+	
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+
+	
+	trigger = {
+		
+		OR = {
+			any_secret = {
+				secret_type = secret_deviant
+			}
+		
+			has_trait = deviant
+		
+		}
+		
+		NOR = { 
+			has_trait = chaste
+			has_trait = celibate
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			has_trait = lustful
+			add = 1
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_secret = { type = secret_deviant }
+	
+		random_secret = {
+			limit = { secret_type = secret_deviant }
+			save_scope_as = da_secret_deviant
+		}
+
+		random_ruler = { 
+			limit = { 
+				is_ai = yes 
+			
+				capital_province = {
+					squared_distance = {
+						target = root.location
+						value <= squared_distance_medium
+					}
+				}			
+			
+			}
+			save_scope_as = da_character_discovery_deviant 
+		}
+		
+	}
+	
+	option = {
+		name = darkages_add_deviant.02.opta
+		ai_chance = {
+			base = 70
+		}
+		
+		custom_tooltip = darkages_add_deviant.02.tt
+		
+		
+		
+		stress_impact = {
+			base = -10
+			lustful = -15
+			sadistic = -15
+			humble = -15
+		}
+		
+		random_list = {
+		
+			25 = {
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						intrigue < 8
+					}
+					add = 5
+				}
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						intrigue < 6
+					}
+					add = 10
+				}			
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						intrigue < 4
+					}
+					add = 15
+				}				
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						intrigue < 2
+					}
+					add = 20
+				}			
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						intrigue >= 12
+					}
+					add = -5
+				}
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						intrigue >= 15
+					}
+					add = -5
+				}
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						intrigue >= 18
+					}
+					add = -5
+				}				
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						intrigue >= 21
+					}
+					add = -5
+				}
+				modifier = {
+					intrigue >= 12
+					add = 5
+				}				
+				modifier = {
+					intrigue >= 15
+					add = 10
+				}
+				modifier = {
+					intrigue >= 18
+					add = 15
+				}
+				modifier = {
+					intrigue >= 21
+					add = 20
+				}	
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_deviant_toast.1.t
+						left_icon = scope:da_character_discovery_deviant
+						custom_tooltip = darkages_deviant_toast.1.tt
+					}
+				}
+				
+				
+				custom_tooltip = darkages_add_deviant.02.tt2
+			}
+
+			75 = {
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						OR = {
+							has_relation_friend = root
+							has_relation_lover = root
+							has_relation_soulmate = root
+							has_relation_best_friend = root
+						}
+					}
+					add = 225
+				}
+				
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						NOT = { has_relation_friend = root }
+			
+						scope:da_character_discovery_deviant = {
+							opinion = {
+								target = root
+								value >= 50
+							}
+						}
+					}
+					
+					add = 25
+				}
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						NOT = { has_relation_friend = root }
+			
+						scope:da_character_discovery_deviant = {
+							opinion = {
+								target = root
+								value >= 75
+							}
+						}
+					}
+					
+					add = 25
+				}
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						NOT = { has_relation_friend = root }
+
+						opinion = {
+							target = root
+							value > 99
+						}
+					}
+					
+					add = 50
+				}	
+
+				modifier = {
+					dread > 9
+					scope:da_character_discovery_deviant = {
+						NOT = { 
+							has_trait = brave
+						}
+					}
+					add = 10
+				}
+
+				modifier = {
+					dread > 24
+					scope:da_character_discovery_deviant = {
+						NOT = { 
+							has_trait = brave
+						}
+					}					
+					add = 20
+				}
+				
+				modifier = {
+					dread > 39
+					scope:da_character_discovery_deviant = {
+						NOT = { 
+							has_trait = brave
+						}
+					}					
+					add = 25
+				}
+				
+				modifier = {
+					dread > 59
+					scope:da_character_discovery_deviant = {
+						NOT = { 
+							has_trait = brave
+						}
+					}					
+					add = 25
+				}
+
+				modifier = {
+					dread > 74
+					scope:da_character_discovery_deviant = {
+						NOT = { 
+							has_trait = brave
+						}
+					}					
+					add = 50
+				}
+
+				modifier = {
+					dread = 100
+					scope:da_character_discovery_deviant = {
+						NOT = { 
+							has_trait = brave
+						}
+					}					
+					add = 50
+				}
+		
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_deviant_toast.2.t
+						left_icon = scope:da_character_discovery_deviant
+						custom_tooltip = darkages_deviant_toast.2.tt
+					}
+				}
+				
+				scope:da_secret_deviant = {
+					reveal_to = scope:da_character_discovery_deviant
+				}
+				
+				custom_tooltip = darkages_add_deviant.02.tt3
+			}
+			
+			25 = {
+			
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						has_education_diplomacy_trigger = yes
+					}
+					add = 10
+				}			
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						has_education_intrigue_trigger = yes
+					}
+					add = 25
+				}	
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						OR = {
+							has_relation_rival = root
+							has_relation_nemesis = root
+						}
+					}
+					add = 750
+				}
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+			
+						scope:da_character_discovery_deviant = {
+							opinion = {
+								target = root
+								value < -10
+							}
+						}
+					}
+					
+					add = 20
+				}
+				
+				modifier = {
+					scope:da_character_discovery_deviant = {
+			
+						scope:da_character_discovery_deviant = {
+							opinion = {
+								target = root
+								value < -25
+							}
+						}
+					}
+					
+					add = 40
+				}	
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+			
+						scope:da_character_discovery_deviant = {
+							opinion = {
+								target = root
+								value < -40
+							}
+						}
+					}
+					
+					add = 60
+				}				
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+			
+						scope:da_character_discovery_deviant = {
+							opinion = {
+								target = root
+								value < -60
+							}
+						}
+					}
+					
+					add = 100
+				}	
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+			
+						scope:da_character_discovery_deviant = {
+							opinion = {
+								target = root
+								value < -80
+							}
+						}
+					}
+					
+					add = 100
+				}				
+				
+				modifier = {
+					scope:da_character_discovery_deviant = {
+			
+						opinion = {
+							target = root
+							value < -99
+						}
+					}
+					
+					add = 100
+				}
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						has_trait = vengeful
+					}					
+					add = 15
+				}
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						has_trait = callous
+					}					
+					add = 10
+				}
+
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						has_trait = sadistic
+					}					
+					add = 5
+				}
+				
+				modifier = {
+					scope:da_character_discovery_deviant = {
+						has_trait = chaste
+					}					
+					add = 50
+				}				
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_deviant_toast.3.t
+						left_icon = scope:da_character_discovery_deviant
+						custom_tooltip = darkages_deviant_toast.3.tt
+					}	
+				}
+				
+				custom_tooltip = darkages_add_deviant.02.tt4
+			
+				scope:da_secret_deviant = {
+					reveal_to = scope:da_character_discovery_deviant
+					expose_secret = scope:da_character_discovery_deviant
+				}
+				
+				give_deviant_secret_or_trait_effect = yes
+				
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_add_deviant.02.optb
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				factor = 0.5
+				has_trait = temperate
+			}
+
+			modifier = {
+				factor = 0.3
+				has_trait = sadistic
+			}			
+			
+			modifier = {
+				factor = 0.3
+				has_trait = humble
+			}						
+			
+			modifier = {
+				factor = 0.2
+				has_trait = lustful
+			}						
+			
+		}
+				
+		stress_impact = {
+			base = 35
+			lustful = 25
+			sadistic = 25
+			humble = 25
+		}
+	
+	}
+	
+}
+
+#########################################
+#
+#	VASSAL, COURTIER Invites ruler for a bungabunga party (called from on_action da_deviant_invitation)
+#
+#########################################
+
+darkages_add_deviant.03 = {
+	type = character_event
+	title = darkages_add_deviant.03.t
+	desc = darkages_add_deviant.03.desc
+	
+	theme = intrigue_temptation_focus
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = root
+		animation = ecstasy
+	}	
+
+	
+	trigger = {
+	
+		#parte do trigger está na on_action
+
+		is_ai = yes	
+		
+		OR = {
+			opinion = {
+				target = liege
+				value >= 50
+			}
+			has_relation_friend = liege
+			has_relation_lover = liege
+			has_relation_soulmate = liege
+			has_relation_best_friend = liege
+			
+			has_secret_relation_lover = liege
+			has_secret_relation_soulmate = liege
+			has_secret_relation_friend = liege
+			has_secret_relation_best_friend = liege
+		}
+
+		liege = {
+			exists = yes
+			NOR = {
+				has_trait = celibate
+				has_trait = chaste
+			}
+			
+			NOT = {
+				has_character_flag = darkages_deviant_bungabunga
+			}			
+			
+		}		
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		liege = {
+			add_character_flag = {
+				flag = darkages_deviant_bungabunga
+				years = 6
+			}
+		}
+		
+		
+		root = { 
+			save_scope_as = organizer
+		}
+		
+		random_secret = {
+			limit = { secret_type = secret_deviant  }
+			save_scope_as = darkages_secret
+		}
+
+	}
+	
+	option = {
+		name = darkages_add_deviant.03.opta
+	
+		add_stress = -25
+		
+		add_character_modifier = {
+			modifier = darkages_bungabunga
+			years = 5
+		}
+		
+		hidden_effect = {
+			liege = {
+				trigger_event = {
+					id = darkages_add_deviant.04
+					days = 1
+				}
+			}
+		}
+		
+	}
+	
+}
+
+#########################################
+#
+#	LIEGE HAS THE CHANCE TO PARTICIPATE (Called from 03)
+#
+#########################################
+
+
+darkages_add_deviant.04 = {
+	type = character_event
+	title = darkages_add_deviant.04.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:organizer = {
+						NOT = { has_character_flag = darkages_bungabunga_onwards }
+					}
+				}
+				desc = darkages_add_deviant.04.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					scope:organizer = {
+						has_character_flag = darkages_bungabunga_onwards
+					}
+				}
+				desc = darkages_add_deviant.04.desc2
+			}
+			
+		}
+		
+	}	
+	
+	theme = intrigue_temptation_focus
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:organizer
+		animation = ecstasy
+	}	
+
+	
+	trigger = {
+	
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+
+
+	}
+	
+	option = {
+		name = darkages_add_deviant.04.opta
+		ai_chance = {
+			base = 10
+					
+			modifier = {
+				add = 190
+				has_trait = lustful
+			}
+			modifier = {
+				add = 190
+				has_trait = humble
+			}			
+			modifier = {
+				add = 190
+				has_trait = sadistic
+			}
+			modifier = {
+				add = 40
+				stress > 50
+			}
+			modifier = {
+				add = 40
+				stress > 75
+			}			
+			
+		}
+		custom_tooltip = darkages_add_deviant.04.tt1
+	
+		add_stress = -10
+		
+		stress_impact = {
+			lustful = -20
+			humble = -20
+			sadistic = -20
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_bungabunga
+			years = 5
+		}
+		
+		if = {
+			limit = {
+				NOT = { is_deviant_trigger = yes }
+			}
+			add_secret = { type = secret_deviant }
+		}
+		
+		if = {
+			limit = { exists = scope:darkages_secret }
+			scope:darkages_secret = {
+				reveal_to = root
+			}
+		}
+		else_if = {
+			limit = {
+				#I left this in else_if as a fallback option
+				scope:organizer = {
+					any_secret = {
+						secret_type = secret_deviant
+					}
+				}
+			}
+			scope:organizer = {
+				random_secret = {
+					limit = { secret_type = secret_deviant }
+					reveal_to = root
+				}
+			}
+		}	
+
+		if = {
+			limit = {
+				is_ai = no
+				
+				scope:organizer = {
+					NOT = { has_character_flag = darkages_bungabunga_onwards }
+				}	
+			}
+			
+			scope:organizer = {
+				add_character_flag = darkages_bungabunga_onwards
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_add_deviant.04.optb
+		trigger = { 				
+			scope:organizer = {
+				NOT = { has_character_flag = darkages_bungabunga_onwards }
+			}
+		}		
+		ai_chance = {
+			base = 90
+		}
+		stress_impact = {
+			lustful = 20
+			humble = 20
+			sadistic = 20
+		}
+		
+		if = {
+			limit = {
+				is_ai = no
+				
+				scope:organizer = {
+					NOT = { has_character_flag = darkages_bungabunga_onwards }
+				}	
+			}
+			
+			scope:organizer = {
+				add_character_flag = darkages_bungabunga_onwards
+			}
+		}		
+	
+	}
+
+	option = {
+		name = darkages_add_deviant.04.optb
+		trigger = { 				
+			scope:organizer = {
+				has_character_flag = darkages_bungabunga_onwards
+			}
+		}		
+		ai_chance = {
+			base = 25
+		}
+		stress_impact = {
+			lustful = 20
+			humble = 20
+			sadistic = 20
+		}
+	
+	}	
+	
+}

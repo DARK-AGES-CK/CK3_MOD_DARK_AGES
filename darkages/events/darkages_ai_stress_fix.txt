@@ -1,0 +1,140 @@
+﻿namespace = darkages_ai_stress_fix
+
+darkages_ai_stress_fix.01 = {
+	type = character_event
+	title = darkages_ai_stress_fix.01.t
+	desc = darkages_ai_stress_fix.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		#Trigger fully declared inside on_action to hopefully optimize code	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_stress = -25
+		
+	}
+	
+}
+
+
+darkages_ai_stress_fix.02 = {
+	type = character_event
+	title = darkages_ai_stress_fix.02.t
+	desc = darkages_ai_stress_fix.02.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		
+		#Trigger fully declared inside on_action to hopefully optimize code	
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random = {
+			chance = 50
+			
+			modifier = {
+				factor = 0.2
+				has_trait = calm
+			}
+			modifier = {
+				factor = 0.25
+				has_trait = patient
+			}				
+			modifier = {
+				factor = 0.35
+				has_trait = lazy
+			}
+			modifier = {
+				factor = 0.3
+				has_trait = content
+			}
+			modifier = {
+				factor = 0.25
+				has_trait = temperate
+			}			
+			modifier = {
+				add = 10
+				has_trait = ambitious
+			}	
+			modifier = {
+				add = 20
+				has_trait = impatient
+			}
+			modifier = {
+				add = 20
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 10
+				has_trait = diligent
+			}	
+			modifier = {
+				add = 10
+				has_trait = paranoid
+			}			
+
+			add_character_flag = darkages_stress_fix_end
+			
+		}
+	
+		if = {
+			limit = {
+				NOT = { has_character_flag = darkages_stress_fix_end }
+			}
+			
+			remove_trait = drunkard
+			remove_trait = hashishiyah
+			remove_trait = rakish
+			remove_trait = reclusive
+			remove_trait = irritable
+			remove_trait = flagellant
+			remove_trait = profligate
+			remove_trait = improvident
+			remove_trait = contrite
+			remove_trait = comfort_eater
+			remove_trait = inappetetic
+			remove_trait = journaller
+			remove_trait = confider
+			remove_trait = athletic			
+			
+			
+		}
+
+	
+	}
+	
+}

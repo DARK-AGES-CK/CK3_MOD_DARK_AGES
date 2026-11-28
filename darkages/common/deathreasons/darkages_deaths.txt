@@ -1,0 +1,27 @@
+﻿darkages_death_prison = {
+	public_knowledge = yes
+	icon = "death_murder.dds"
+}
+darkages_death_heroic = {
+	public_knowledge = yes
+	icon = "death_murder.dds"
+}
+darkages_death_purge = {
+	public_knowledge = yes
+	icon = "death_murder.dds"
+}
+
+darkages_death_bandits = {
+	public_knowledge = yes
+	icon = "death_murder.dds"
+}
+
+darkages_death_smuggler = {
+	public_knowledge = yes
+	icon = "death_murder.dds"
+}
+
+darkages_death_trampled = {
+	public_knowledge = yes
+	icon = "death_murder.dds"
+}

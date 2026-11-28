@@ -1,0 +1,4756 @@
+﻿namespace = darkages_piracy
+
+
+#####################################################
+#
+#	PIRACY ENDS WHEN THERE IS NO PORT AVAILABLE
+#
+#####################################################
+
+
+darkages_piracy.01 = {
+	type = character_event
+	title = darkages_piracy.01.t
+	desc = darkages_piracy.01.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy
+	
+		NOT = {
+			any_held_county = {
+				any_county_province = {
+					 has_building_or_higher = common_tradeport_01		
+				}					
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_piracy.01.opta
+	
+
+		hidden_effect = {
+		
+			remove_character_modifier = darkages_sanction_piracy
+		
+			every_held_title = {
+				limit = {
+					tier = tier_county
+				}
+				
+				remove_county_modifier = darkages_opinion_county_pressed
+			}		
+		}
+
+	
+	}
+	
+}
+
+
+#####################################################
+#
+#	CHANGE PIRACY MODIFIER
+#
+#####################################################
+
+
+
+darkages_piracy.02 = {
+	type = character_event
+	title = darkages_piracy.02.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					has_character_flag = darkages_piracy_1
+				}
+				desc = darkages_piracy.02.desc1
+			}
+
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_piracy_2
+				}
+				desc = darkages_piracy.02.desc2
+			}
+
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_piracy_3
+				}
+				desc = darkages_piracy.02.desc3
+			}
+
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_piracy_4
+				}
+				desc = darkages_piracy.02.desc4
+			}
+
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_piracy_5
+				}
+				desc = darkages_piracy.02.desc5
+			}			
+			
+		}
+		
+	}
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy
+		
+		NOT = { has_character_flag = darkages_piracy_cooldown }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 0.33
+			has_character_flag = darkages_piracy_low_performance
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_piracy_cooldown
+			days = 450
+		}
+		
+		random_list = {
+			375 = {
+				modifier = {
+					add = 100
+					martial < 8
+				}
+				modifier = {
+					add = 200
+					martial < 6
+				}				
+				modifier = {
+					add = 300
+					martial < 4
+				}				
+				modifier = {
+					add = 400
+					martial < 2
+				}
+				modifier = {
+					add = 50
+					intrigue < 8
+				}
+				modifier = {
+					add = 50
+					intrigue < 6
+				}				
+				modifier = {
+					add = 50
+					intrigue < 4
+				}				
+				modifier = {
+					add = 50
+					intrigue < 2
+				}
+				modifier = {
+					add = 1500
+					has_character_flag = darkages_piracy_low_performance
+				}
+				
+				add_character_flag = darkages_piracy_1
+			}
+			
+			275 = {
+				modifier = {
+					add = 200
+					martial >= 12
+				}
+				modifier = {
+					add = 100
+					intrigue >= 12
+				}				
+				modifier = {
+					add = 750
+					has_character_flag = darkages_piracy_low_performance
+				}
+				
+				add_character_flag = darkages_piracy_2
+			}
+
+			200 = {
+				modifier = {
+					add = 100
+					martial >= 12
+				}
+				modifier = {
+					add = 200
+					martial >= 15
+				}
+				modifier = {
+					add = 50
+					intrigue >= 12
+				}
+				modifier = {
+					add = 100
+					intrigue >= 15
+				}				
+				
+				add_character_flag = darkages_piracy_3
+			}	
+
+			100 = {
+				modifier = {
+					add = 100
+					martial >= 12
+				}
+				modifier = {
+					add = 200
+					martial >= 15
+				}
+				modifier = {
+					add = 300
+					martial >= 18
+				}
+				modifier = {
+					add = 50
+					intrigue >= 12
+				}
+				modifier = {
+					add = 100
+					intrigue >= 15
+				}
+				modifier = {
+					add = 150
+					intrigue >= 18
+				}				
+			
+				add_character_flag = darkages_piracy_4
+			}
+
+			50 = {
+
+				modifier = {
+					add = 100
+					martial >= 15
+				}
+				modifier = {
+					add = 200
+					martial >= 18
+				}
+				modifier = {
+					add = 300
+					martial >= 21
+				}	
+				modifier = {
+					add = 50
+					intrigue >= 15
+				}
+				modifier = {
+					add = 100
+					intrigue >= 18
+				}
+				modifier = {
+					add = 150
+					intrigue >= 21
+				}				
+				
+				add_character_flag = darkages_piracy_5
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.02.opta
+		
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_1
+			}
+			
+			add_gold = { 9 40 }
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_2
+			}
+			
+			add_gold = { 45 66 }
+			
+			
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_3
+			}
+			
+			add_gold = { 70 77 }
+			
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_4
+			}
+
+			add_gold = { 80 93 }
+			
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_5
+			}
+			
+			add_gold = { 98 113 }
+			
+			add_dread = 10
+		}		
+
+	
+	}
+	
+	after = {
+		remove_character_flag = darkages_piracy_1
+		remove_character_flag = darkages_piracy_2
+		remove_character_flag = darkages_piracy_3
+		remove_character_flag = darkages_piracy_4
+		remove_character_flag = darkages_piracy_5
+
+		remove_character_flag = darkages_piracy_low_performance
+	}
+	
+}
+
+#####################################################
+#
+#	A Special Prize
+#
+#####################################################
+
+
+darkages_piracy.03 = {
+	type = character_event
+	title = darkages_piracy.03.t
+	desc = darkages_piracy.03.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_piracy.03.opta
+	
+		add_gold = { 17 52 }
+	
+	}
+	
+	after = {
+		
+	}
+	
+}
+
+
+#####################################################
+#
+#	A Great Prize
+#
+#####################################################
+
+
+darkages_piracy.04 = {
+	type = character_event
+	title = darkages_piracy.04.t
+	desc = darkages_piracy.04.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		
+	}
+	
+	option = {
+		name = darkages_piracy.03.opta
+
+		add_gold = { 103 222 }
+	
+	}
+	
+	after = {
+		
+	}
+	
+}
+
+##################################################
+#
+#	Pilgrims for Sale
+#
+##################################################
+
+darkages_piracy.05 = {
+	type = character_event
+	title = darkages_piracy.05.t
+	desc = darkages_piracy.05.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_piracy.05.opta
+		custom_tooltip = darkages_piracy.05.tt1
+		ai_chance = {
+			base = 20
+			
+			modifier = {
+				add = 50
+				has_trait = callous
+			}
+			modifier = {
+				add = 50
+				has_trait = sadistic
+			}			
+			modifier = {
+				add = 25
+				has_trait = vengeful
+			}
+			modifier = {
+				factor = 10
+				has_trait = greedy
+			}
+				
+		}
+
+		stress_impact = {
+			zealous = 60
+		}
+
+		add_gold = { 22 49 }
+		add_piety = { -75 -125 }
+		add_dread = 15
+		
+		if = {
+			limit = {
+				exists = faith.religious_head
+				NOT = { faith.religious_head = root }
+			}
+
+			faith.religious_head = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_enraged
+				}			
+			}
+		}
+			
+		cp:councillor_court_chaplain = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_enraged
+			}
+		}
+
+		every_vassal = {
+			limit = { 
+				is_adult = yes 
+				has_trait = zealous
+			}
+				
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_enraged
+			}				
+			
+		}
+			
+		every_courtier_or_guest = {
+			limit = { 
+				is_adult = yes 
+				has_trait = zealous
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_enraged
+			}				
+				
+		}		
+	
+	}
+	
+	option = {
+		name = darkages_piracy.05.optb
+		ai_chance = {
+			base = 80
+			
+			modifier = {
+				factor = 10
+				has_trait = zealous
+			}
+		
+		}	
+
+	}
+	
+	after = {
+		
+	}
+	
+}
+
+############################################
+#
+#	Pirate Captains Want a Bonus
+#
+############################################
+
+darkages_piracy.06 = {
+	type = character_event
+	title = darkages_piracy.06.t
+	desc = darkages_piracy.06.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piracy_opt1
+			}
+
+			1 = {
+				add_character_flag = darkages_piracy_opt2
+			}	
+
+			1 = {
+				add_character_flag = darkages_piracy_opt3
+			}
+		
+			2 = {
+				add_character_flag = darkages_piracy_opt4
+			}			
+			
+			2 = {
+				add_character_flag = darkages_piracy_opt5
+			}
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt6
+			}			
+
+			1 = {
+				add_character_flag = darkages_piracy_opt7
+			}			
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt8
+			}			
+		
+		}
+		
+		random_list = {
+			
+			400 = {
+				modifier = {
+					add = 200
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 200
+					diplomacy >= 15
+				}
+				modifier = {
+					add = 200
+					diplomacy >= 18
+				}
+				modifier = {
+					add = 200
+					diplomacy >= 21
+				}
+				modifier = {
+					add = 100
+					martial >= 12
+				}
+				modifier = {
+					add = 100
+					martial >= 15
+				}
+				modifier = {
+					add = 100
+					martial >= 18
+				}
+				modifier = {
+					add = 100
+					martial >= 21
+				}				
+				modifier = {
+					add = 250
+					has_trait = brave
+				}
+				modifier = {
+					add = 200
+					has_trait = gregarious
+				}			
+				modifier = {
+					add = 300
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 200
+					has_trait = lifestyle_reveler
+				}
+				
+				add_character_flag = darkages_win
+			}
+			
+			600 = {
+				modifier = {
+					add = 150
+					diplomacy < 8
+				}
+				modifier = {
+					add = 150
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 150
+					diplomacy < 4
+				}				
+				modifier = {
+					add = 150
+					diplomacy < 2
+				}
+				modifier = {
+					add = 100
+					martial < 8
+				}
+				modifier = {
+					add = 100
+					martial < 6
+				}				
+				modifier = {
+					add = 100
+					martial < 4
+				}				
+				modifier = {
+					add = 100
+					martial < 2
+				}				
+				modifier = {
+					add = 500
+					has_trait = craven
+				}	
+				modifier = {
+					add = 200
+					has_trait = shy
+				}	
+				modifier = {
+					add = 300
+					has_trait = dull
+				}
+
+				add_character_flag = darkages_lose
+			
+			}
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.06.opta
+		ai_chance = {
+			base = 50
+		
+			modifier = {
+				add = 25
+				has_trait = generous
+			}
+			modifier = {
+				add = -50
+				gold < 100
+			}			
+			modifier = {
+				add = -50
+				gold < 50
+			}			
+			modifier = {
+				add = 50
+				gold > 200
+			}		
+		}
+			
+			
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+			
+			remove_short_term_gold = { 20 26 }
+			add_prestige = { -40 -60 }
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			remove_short_term_gold = { 27 31 }
+			add_prestige = { -40 -60 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			remove_short_term_gold = { 34 40 }
+			add_prestige = { -60 -90 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			remove_short_term_gold = { 42 46 }
+			add_prestige = { -60 -90 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			remove_short_term_gold = { 48 52 }
+			add_prestige = { -80 -120 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			remove_short_term_gold = { 54 58 }
+			add_prestige = { -80 -120 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			remove_short_term_gold = { 60 63 }
+			add_prestige = { -105 -140 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			remove_short_term_gold = { 65 67 }
+			add_prestige = { -105 -140 }
+			
+		}		
+	
+	}
+	
+	option = {
+		name = darkages_piracy.06.optb
+		custom_tooltip = darkages_piracy.06.tt1
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = shrewd
+					has_trait = lifestyle_reveler
+				}
+			}
+			modifier = {
+				add = 25
+				has_trait = brave
+			}
+			modifier = {
+				add = 25
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 25
+				martial >= 12
+			}
+			modifier = {
+				add = 25
+				diplomacy >= 12
+			}
+			modifier = {
+				add = -20
+				martial < 8
+			}
+			modifier = {
+				add = -20
+				diplomacy < 8
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_win
+			}
+			
+			trigger_event = {			
+				id = darkages_piracy.7
+				days = { 7 20 }
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_lose
+			}
+			
+			trigger_event = {			
+				id = darkages_piracy.8
+				days = { 7 20 }
+			}			
+			
+		}		
+		
+
+	
+	}
+	
+	option = {
+		name = darkages_piracy.06.optc
+		custom_tooltip = darkages_piracy.06.tt2
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 200
+				has_trait = arrogant
+			}
+		}
+
+
+		add_prestige = { 20 30 }
+	
+		add_character_flag = darkages_piracy_low_performance
+	
+	}	
+	
+	after = {
+		remove_character_flag = darkages_piracy_opt1
+		remove_character_flag = darkages_piracy_opt2
+		remove_character_flag = darkages_piracy_opt3
+		remove_character_flag = darkages_piracy_opt4
+		remove_character_flag = darkages_piracy_opt5
+		remove_character_flag = darkages_piracy_opt6
+		remove_character_flag = darkages_piracy_opt7
+		remove_character_flag = darkages_piracy_opt8
+		remove_character_flag = darkages_win
+		remove_character_flag = darkages_lose
+	}
+	
+}
+
+##########################
+#
+# Win the debate
+#
+##########################
+
+darkages_piracy.07 = {
+	type = character_event
+	title = darkages_piracy.07.t
+	desc = darkages_piracy.07.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_piracy.07.opta
+	
+		add_prestige = { 40 60 }
+	
+	}
+	
+}
+
+##########################
+#
+# Lose the debate
+#
+##########################
+
+darkages_piracy.08 = {
+	type = character_event
+	title = darkages_piracy.08.t
+	desc = darkages_piracy.08.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_piracy.08.opta
+		custom_tooltip = darkages_piracy.08.tt1
+		
+		add_prestige = { -85 -115 }
+		remove_short_term_gold = { 21 29 }
+		
+		add_character_flag = darkages_piracy_low_performance
+	
+	}
+	
+}
+
+#################################################
+#
+#	Disastrous Losses Thanks to Agressive Foreign Patrols
+#
+#################################################
+
+darkages_piracy.09 = {
+	type = character_event
+	title = darkages_piracy.09.t
+	desc = darkages_piracy.09.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+		has_character_modifier = darkages_sanction_piracy	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piracy_opt1
+			}
+			1 = {
+				add_character_flag = darkages_piracy_opt2
+			}
+			1 = {
+				add_character_flag = darkages_piracy_opt3
+			}
+			2 = {
+				add_character_flag = darkages_piracy_opt4
+			}
+			2 = {
+				add_character_flag = darkages_piracy_opt5
+			}
+			1 = {
+				add_character_flag = darkages_piracy_opt6
+			}
+			1 = {
+				add_character_flag = darkages_piracy_opt7
+			}
+			1 = {
+				add_character_flag = darkages_piracy_opt8
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_piracy.09.opta
+		ai_chance = {
+			base = 90
+			modifier = {
+				add = 100
+				
+				gold > 200
+
+			}
+
+			modifier = {
+				add = 100
+				
+				gold > 300
+
+			}
+			
+		}
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+			
+			remove_short_term_gold = { 59 65 }
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			remove_short_term_gold = { 67 73 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			remove_short_term_gold = { 85 94 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			remove_short_term_gold = { 99 105 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			remove_short_term_gold = { 113 121 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			remove_short_term_gold = { 129 138 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			remove_short_term_gold = { 147 154 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			remove_short_term_gold = { 160 167 }
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_piracy.09.optb
+		ai_chance = {
+			modifier = {
+				add = 200
+				
+				gold < 150
+				gold > 100
+
+			}
+			modifier = {
+				add = 400
+				
+				gold < 60
+
+			}			
+		}
+		
+		
+		remove_character_modifier = darkages_sanction_piracy
+
+
+	}
+	
+	after = {
+		remove_character_flag = darkages_piracy_opt1
+		remove_character_flag = darkages_piracy_opt2
+		remove_character_flag = darkages_piracy_opt3
+		remove_character_flag = darkages_piracy_opt4
+		remove_character_flag = darkages_piracy_opt5
+		remove_character_flag = darkages_piracy_opt6
+		remove_character_flag = darkages_piracy_opt7
+		remove_character_flag = darkages_piracy_opt8		
+	}	
+	
+}
+
+
+#################################################
+#
+#	TARGET PARTICULAR RULER FOR PIRACY
+#
+#################################################
+
+darkages_piracy.10 = {
+	type = character_event
+	title = darkages_piracy.10.t
+	desc = darkages_piracy.10.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy		
+	
+		any_ruler = {
+			in_diplomatic_range = root
+			is_landed_or_landless_administrative = yes
+			
+			any_held_county = {
+				any_county_province = {
+					 has_building_or_higher = common_tradeport_01		
+				}					
+			}
+			
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		root = {
+			save_scope_as = pirate
+		}
+
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				is_landed_or_landless_administrative = yes
+				
+				any_held_county = {
+					any_county_province = {
+						 has_building_or_higher = common_tradeport_01		
+					}					
+				}
+			}
+			
+			save_scope_as = piracy_victim
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_piracy.10.opta
+		ai_chance = {
+			base = 75
+		}
+	
+	
+		add_dread = 10
+		
+		scope:piracy_victim = {
+			trigger_event = darkages_piracy.11
+			
+			set_relation_rival = {
+				target = root
+				reason = darkages_rival_piracy
+			}			
+		}
+
+		add_gold = { 59 132	}
+	
+	}
+	
+	option = {
+		name = darkages_piracy.10.optb
+		ai_chance = {
+			base = 25
+		}	
+	}
+	
+	after = {
+	
+	}	
+	
+}
+
+
+darkages_piracy.11 = {
+	type = character_event
+	title = darkages_piracy.11.t
+	desc = darkages_piracy.11.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	
+	right_portrait = {
+		character = scope:pirate
+		animation = dismissal
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_piracy.11.opta
+	
+		add_character_modifier = {
+			modifier = darkages_raided
+			years = 5
+		}
+		
+		add_prestige = { -40 -60 }
+	
+	}
+	
+}
+
+#############################################
+#
+#	PLAYER GAINS INTRIGUE OR MARTIAL
+#
+############################################
+
+
+darkages_piracy.12 = {
+	type = character_event
+	title = darkages_piracy.12.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_martial
+				}
+				desc = darkages_piracy.12.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_intrigue
+				}
+				desc = darkages_piracy.12.desc2
+			}
+		}
+	}
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+		has_character_modifier = darkages_sanction_piracy	
+
+		NOT = { has_character_flag = darkages_bonus_piracy_3 }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			1 = {
+				add_character_flag = darkages_martial
+			}
+			
+			1 = {
+				add_character_flag = darkages_intrigue
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_bonus_piracy_2
+			}
+				
+			add_character_flag = darkages_bonus_piracy_3
+		}
+		
+		if = {
+			limit = {
+					has_character_flag = darkages_bonus_piracy_1
+					NOT = { has_character_flag = darkages_bonus_piracy_2 }
+			}
+				
+			add_character_flag = darkages_bonus_piracy_2
+
+		}		
+		
+		if = {
+			limit = {
+				NOR = {
+					has_character_flag = darkages_bonus_piracy_1
+					has_character_flag = darkages_bonus_piracy_2
+				}
+			}	
+
+			add_character_flag = darkages_bonus_piracy_1
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.12.opta
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_martial
+			}
+			
+			add_martial_skill = 1
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_intrigue
+			}
+			
+			add_intrigue_skill = 1
+		}		
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_martial
+		remove_character_flag = darkages_intrigue		
+	
+	}
+	
+}
+
+darkages_piracy.13 = {
+	type = character_event
+	title = darkages_piracy.13.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_learning
+				}
+				desc = darkages_piracy.13.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_diplomacy
+				}
+				desc = darkages_piracy.13.desc2
+			}
+		}
+	}
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+	
+	trigger = {
+		has_character_modifier = darkages_sanction_piracy
+
+		NOT = { has_character_flag = darkages_penalty_piracy_3 }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			1 = {
+				add_character_flag = darkages_learning
+			}
+			
+			1 = {
+				add_character_flag = darkages_diplomacy
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_penalty_piracy_2
+			}
+				
+			add_character_flag = darkages_penalty_piracy_3
+				
+		}
+		
+		if = {
+			limit = {
+					has_character_flag = darkages_penalty_piracy_1
+					NOT = { has_character_flag = darkages_penalty_piracy_2 }
+				}
+				
+			add_character_flag = darkages_penalty_piracy_2
+				
+		}		
+		
+		if = {
+			limit = {
+				NOR = {
+					has_character_flag = darkages_penalty_piracy_1
+					has_character_flag = darkages_penalty_piracy_2
+				}
+			}	
+				add_character_flag = darkages_penalty_piracy_1
+				
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.13.opta
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_learning
+			}
+			
+			add_learning_skill = -1
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_diplomacy
+			}
+			
+			add_diplomacy_skill = -1
+		}		
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_learning
+		remove_character_flag = darkages_diplomacy 
+	
+	}
+	
+}
+
+###########################################
+#
+#	Smuggler Operation
+#
+###########################################
+
+darkages_piracy.14 = {
+	type = character_event
+	title = darkages_piracy.14.t
+	desc = darkages_piracy.14.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:smuggler_victim
+		animation = worry
+	}	
+	
+	trigger = {
+
+		has_character_modifier = darkages_sanction_piracy	
+	
+		any_ruler = {
+			in_diplomatic_range = root
+			is_landed_or_landless_administrative = yes
+			
+			any_held_county = {
+				any_county_province = {
+					 has_building_or_higher = common_tradeport_01		
+				}					
+			}
+			
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		root = {
+			save_scope_as = smuggler
+		}
+	
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				is_landed_or_landless_administrative = yes
+				
+				any_held_county = {
+					any_county_province = {
+						 has_building_or_higher = common_tradeport_01		
+					}					
+				}
+			}
+			
+			save_scope_as = smuggler_victim
+			
+		}	
+	
+		random_list = {
+			
+			400 = {
+				modifier = {
+					add = 200
+					intrigue >= 12
+				}
+				modifier = {
+					add = 200
+					intrigue >= 15
+				}
+				modifier = {
+					add = 200
+					intrigue >= 18
+				}
+				modifier = {
+					add = 200
+					intrigue >= 21
+				}
+				modifier = {
+					add = 100
+					martial >= 12
+				}
+				modifier = {
+					add = 100
+					martial >= 15
+				}
+				modifier = {
+					add = 100
+					martial >= 18
+				}
+				modifier = {
+					add = 100
+					martial >= 21
+				}				
+				modifier = {
+					add = 300
+					has_trait = deceitful
+				}
+				modifier = {
+					add = 300
+					has_trait = schemer
+				}			
+				modifier = {
+					add = 300
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 150
+					has_trait = callous
+				}
+				modifier = {
+					add = 200
+					has_trait = arbitrary
+				}
+				
+				add_character_flag = darkages_win
+			}
+			
+			600 = {
+				modifier = {
+					add = 150
+					intrigue < 8
+				}
+				modifier = {
+					add = 150
+					intrigue < 6
+				}				
+				modifier = {
+					add = 150
+					intrigue < 4
+				}				
+				modifier = {
+					add = 150
+					intrigue < 2
+				}
+				modifier = {
+					add = 100
+					martial < 8
+				}
+				modifier = {
+					add = 100
+					martial < 6
+				}				
+				modifier = {
+					add = 100
+					martial < 4
+				}				
+				modifier = {
+					add = 100
+					martial < 2
+				}				
+				modifier = {
+					add = 250
+					has_trait = impatient
+				}	
+				modifier = {
+					add = 200
+					has_trait = wrathful
+				}	
+				modifier = {
+					add = 300
+					has_trait = dull
+				}
+
+				add_character_flag = darkages_lose
+			
+			}
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.14.opta
+		custom_tooltip = darkages_piracy.14.tt1
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_win
+			}
+			
+			trigger_event = {			
+				id = darkages_piracy.15
+				days = { 35 70 }
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_lose
+			}
+			
+			trigger_event = {			
+				id = darkages_piracy.16
+				days = { 35 70 }
+			}			
+			
+		}	
+	
+	
+	}
+	
+	option = {
+		name = darkages_piracy.14.optb
+	
+	
+	}	
+	
+	after = {
+	
+		remove_character_flag = darkages_win
+		remove_character_flag = darkages_lose
+	
+	}
+	
+}
+
+
+darkages_piracy.15 = {
+	type = character_event
+	title = darkages_piracy.15.t
+	desc = darkages_piracy.15.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		
+	}
+	
+	option = {
+		name = darkages_piracy.15.opta
+		
+		add_gold = { 50 106 }
+	
+	}
+	
+	after = {
+
+	}
+	
+}
+
+
+darkages_piracy.16 = {
+	type = character_event
+	title = darkages_piracy.16.t
+	desc = darkages_piracy.16.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+
+	right_portrait = {
+		character = scope:smuggler_victim
+		animation = rage
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piracy_opt1
+			}
+
+			1 = {
+				add_character_flag = darkages_piracy_opt2
+			}	
+
+			1 = {
+				add_character_flag = darkages_piracy_opt3
+			}
+		
+			2 = {
+				add_character_flag = darkages_piracy_opt4
+			}			
+			
+			2 = {
+				add_character_flag = darkages_piracy_opt5
+			}
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt6
+			}			
+
+			1 = {
+				add_character_flag = darkages_piracy_opt7
+			}			
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt8
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.16.opta
+	
+		add_prestige = { -225 -275 }
+		
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+			
+			remove_short_term_gold = { 31 35 }
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			remove_short_term_gold = { 36 38 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			remove_short_term_gold = { 40 44 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			remove_short_term_gold = { 46 48 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			remove_short_term_gold = { 50 52 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			remove_short_term_gold = { 56 60 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			remove_short_term_gold = { 67 73 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			remove_short_term_gold = { 74 76 }
+			
+		}
+
+
+		
+		scope:smuggler_victim = {
+			trigger_event = darkages_piracy.17
+			
+			add_opinion = {
+				modifier = darkages_opinion_enraged
+				target = root
+			}
+			
+		}
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_piracy_opt1	
+		remove_character_flag = darkages_piracy_opt2
+		remove_character_flag = darkages_piracy_opt3	
+		remove_character_flag = darkages_piracy_opt4	
+		remove_character_flag = darkages_piracy_opt5	
+		remove_character_flag = darkages_piracy_opt6	
+		remove_character_flag = darkages_piracy_opt7	
+		remove_character_flag = darkages_piracy_opt8	
+	
+	}
+	
+}
+
+darkages_piracy.17 = {
+	type = character_event
+	title = darkages_piracy.17.t
+	desc = darkages_piracy.17.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+
+	right_portrait = {
+		character = scope:smuggler
+		animation = shame
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piracy_opt1
+			}
+
+			1 = {
+				add_character_flag = darkages_piracy_opt2
+			}	
+
+			1 = {
+				add_character_flag = darkages_piracy_opt3
+			}
+		
+			2 = {
+				add_character_flag = darkages_piracy_opt4
+			}			
+			
+			2 = {
+				add_character_flag = darkages_piracy_opt5
+			}
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt6
+			}			
+
+			1 = {
+				add_character_flag = darkages_piracy_opt7
+			}			
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt8
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.17.opta
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 66
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 50
+				has_trait = wrathful
+			}					
+			modifier = {
+				add = 25
+				has_trait = callous
+			}			
+			modifier = {
+				add = 25
+				has_trait = sadistic
+			}
+			modifier = {
+				add = -25
+				has_trait = forgiving
+			}
+			modifier = {
+				add = -15
+				has_trait = compassionate
+			}			
+		}
+		custom_tooltip = darkages_piracy.17.tt1
+
+		add_prestige = { 70 80 }
+		
+		hidden_effect = {
+
+			scope:smuggler = { 
+			
+				trigger_event = {
+					id = darkages_piracy.18 
+					days = { 80 175 }
+				}
+						
+			}
+					
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.17.optb
+		ai_chance = {
+			base = 67
+		}
+		
+		add_piety = { 70 80 }
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+			
+			add_gold = { 18 20 }
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			add_gold = { 22 26 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			add_gold = { 28 30 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			add_gold = { 32 34 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			add_gold = { 37 39 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			add_gold = { 40 42 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			add_gold = { 47 51 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			add_gold = { 63 69 }
+			
+		}
+		
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_piracy_opt1	
+		remove_character_flag = darkages_piracy_opt2
+		remove_character_flag = darkages_piracy_opt3	
+		remove_character_flag = darkages_piracy_opt4	
+		remove_character_flag = darkages_piracy_opt5	
+		remove_character_flag = darkages_piracy_opt6	
+		remove_character_flag = darkages_piracy_opt7	
+		remove_character_flag = darkages_piracy_opt8	
+	
+	}	
+	
+}
+
+darkages_piracy.18 = {
+	type = character_event
+	title = darkages_piracy.18.t
+	desc = darkages_piracy.18.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = scadenfreude
+	}
+
+	right_portrait = {
+		character = scope:smuggler_victim
+		animation = ecstasy
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_piracy.18.opta
+	
+		add_character_flag = darkages_piracy_low_performance		
+	
+	}
+	
+}
+
+
+#####################################################################
+#
+#	RECOVER AN IMPORTANT SPY
+#
+#####################################################################
+
+darkages_piracy.19 = {
+	type = character_event
+	title = darkages_piracy.19.t
+	desc = darkages_piracy.19.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:hunter
+		animation = scheme
+	}	
+	
+	trigger = {
+
+		has_character_modifier = darkages_sanction_piracy
+	
+		any_ruler = {
+			in_diplomatic_range = root
+			is_landed_or_landless_administrative = yes
+			
+			any_held_county = {
+				any_county_province = {
+					 has_building_or_higher = common_tradeport_01		
+				}					
+			}
+			
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		root = {
+			save_scope_as = rescuer
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+	
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				is_landed_or_landless_administrative = yes
+				
+				any_held_county = {
+					any_county_province = {
+						 has_building_or_higher = common_tradeport_01		
+					}
+
+				}
+			}
+			
+			save_scope_as = hunter
+			
+		}	
+	
+		random_list = {
+			
+			400 = {
+				modifier = {
+					add = 200
+					intrigue >= 12
+				}
+				modifier = {
+					add = 200
+					intrigue >= 15
+				}
+				modifier = {
+					add = 200
+					intrigue >= 18
+				}
+				modifier = {
+					add = 200
+					intrigue >= 21
+				}
+				modifier = {
+					add = 100
+					martial >= 12
+				}
+				modifier = {
+					add = 100
+					martial >= 15
+				}
+				modifier = {
+					add = 100
+					martial >= 18
+				}
+				modifier = {
+					add = 100
+					martial >= 21
+				}				
+				modifier = {
+					add = 300
+					has_trait = deceitful
+				}
+				modifier = {
+					add = 300
+					has_trait = schemer
+				}			
+				modifier = {
+					add = 300
+					has_trait = shrewd
+				}
+				modifier = {
+					add = 150
+					has_trait = callous
+				}
+				modifier = {
+					add = 200
+					has_trait = arbitrary
+				}
+				
+				add_character_flag = darkages_win
+			}
+			
+			600 = {
+				modifier = {
+					add = 150
+					intrigue < 8
+				}
+				modifier = {
+					add = 150
+					intrigue < 6
+				}				
+				modifier = {
+					add = 150
+					intrigue < 4
+				}				
+				modifier = {
+					add = 150
+					intrigue < 2
+				}
+				modifier = {
+					add = 100
+					martial < 8
+				}
+				modifier = {
+					add = 100
+					martial < 6
+				}				
+				modifier = {
+					add = 100
+					martial < 4
+				}				
+				modifier = {
+					add = 100
+					martial < 2
+				}				
+				modifier = {
+					add = 250
+					has_trait = impatient
+				}	
+				modifier = {
+					add = 200
+					has_trait = wrathful
+				}	
+				modifier = {
+					add = 300
+					has_trait = dull
+				}
+
+				add_character_flag = darkages_lose
+			
+			}
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.19.opta
+		custom_tooltip = darkages_piracy.19.tt1
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_win
+			}
+			
+			trigger_event = {			
+				id = darkages_piracy.20
+				days = { 10 25 }
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_lose
+			}
+			
+			trigger_event = {			
+				id = darkages_piracy.21
+				days = { 10 25 }
+			}			
+			
+		}	
+	
+	
+	}
+	
+	option = {
+		name = darkages_piracy.19.optb
+	
+		add_prestige = { -225 -275 }
+	}	
+	
+	after = {
+	
+		remove_character_flag = darkages_win
+		remove_character_flag = darkages_lose
+	
+	}
+	
+}
+
+darkages_piracy.20 = {
+	type = character_event
+	title = darkages_piracy.20.t
+	desc = darkages_piracy.20.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+
+		
+	}
+	
+	option = {
+		name = darkages_piracy.20.opta
+		
+		cp:councillor_spymaster = {
+		
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_happy
+			}
+			
+		}
+		
+		add_prestige = { 35 125 }
+	
+	
+	}
+	
+	after = {
+
+	}
+	
+}
+
+
+darkages_piracy.21 = {
+	type = character_event
+	title = darkages_piracy.21.t
+	desc = darkages_piracy.21.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+
+	right_portrait = {
+		character = scope:hunter
+		animation = rage
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piracy_opt1
+			}
+
+			1 = {
+				add_character_flag = darkages_piracy_opt2
+			}	
+
+			1 = {
+				add_character_flag = darkages_piracy_opt3
+			}
+		
+			2 = {
+				add_character_flag = darkages_piracy_opt4
+			}			
+			
+			2 = {
+				add_character_flag = darkages_piracy_opt5
+			}
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt6
+			}			
+
+			1 = {
+				add_character_flag = darkages_piracy_opt7
+			}			
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt8
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.21.opta
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+			
+			remove_short_term_gold = { 17 19 }
+			add_prestige = { -335 -350 }
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			remove_short_term_gold = { 20 22 }
+			add_prestige = { -351 -363 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			remove_short_term_gold = { 25 29 }
+			add_prestige = { -370 -379 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			remove_short_term_gold = { 31 33 }
+			add_prestige = { -381 -391 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			remove_short_term_gold = { 36 38 }
+			add_prestige = { -393 -404 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			remove_short_term_gold = { 39 41 }
+			add_prestige = { -405 -412 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			remove_short_term_gold = { 42 44 }
+			add_prestige = { -414 -417 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			remove_short_term_gold = { 45 46 }
+			add_prestige = { -419 -423 }
+			
+		}
+		
+		scope:hunter = {
+			trigger_event = darkages_piracy.22
+			
+			add_opinion = {
+				modifier = darkages_opinion_incensed
+				target = root
+			}
+			
+		}
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_piracy_opt1	
+		remove_character_flag = darkages_piracy_opt2
+		remove_character_flag = darkages_piracy_opt3	
+		remove_character_flag = darkages_piracy_opt4	
+		remove_character_flag = darkages_piracy_opt5	
+		remove_character_flag = darkages_piracy_opt6	
+		remove_character_flag = darkages_piracy_opt7	
+		remove_character_flag = darkages_piracy_opt8	
+	
+	}
+	
+}
+
+
+darkages_piracy.22 = {
+	type = character_event
+	title = darkages_piracy.22.t
+	desc = darkages_piracy.22.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:rescuer
+		animation = rage
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piracy_opt1
+			}
+
+			1 = {
+				add_character_flag = darkages_piracy_opt2
+			}	
+
+			1 = {
+				add_character_flag = darkages_piracy_opt3
+			}
+		
+			2 = {
+				add_character_flag = darkages_piracy_opt4
+			}			
+			
+			2 = {
+				add_character_flag = darkages_piracy_opt5
+			}
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt6
+			}			
+
+			1 = {
+				add_character_flag = darkages_piracy_opt7
+			}			
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt8
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.22.opta
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+			
+			add_gold = { 13 17 }
+			add_prestige = { 122 125 }
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			add_gold = { 20 26 }
+			add_prestige = { 127 131 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			add_gold = { 28 30 }
+			add_prestige = { 137 141 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			add_gold = { 32 34 }
+			add_prestige = { 148 153 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			add_gold = { 36 38 }
+			add_prestige = { 166 172 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			add_gold = { 44 47 }
+			add_prestige = { 178 182 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			add_gold = { 48 52 }
+			add_prestige = { 189 195 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			add_gold = { 55 61 }
+			add_prestige = { 220 230 }
+			
+		}
+	
+	}
+	
+	after = {
+	
+		remove_character_flag = darkages_piracy_opt1	
+		remove_character_flag = darkages_piracy_opt2
+		remove_character_flag = darkages_piracy_opt3	
+		remove_character_flag = darkages_piracy_opt4	
+		remove_character_flag = darkages_piracy_opt5	
+		remove_character_flag = darkages_piracy_opt6	
+		remove_character_flag = darkages_piracy_opt7	
+		remove_character_flag = darkages_piracy_opt8	
+	
+	}	
+	
+}
+
+##############################################
+#
+#	INFAMOUS PIRATE GETS A NICKNAME AND A TRAIT
+#
+##############################################
+
+darkages_piracy.23 = {
+	type = character_event
+	title = darkages_piracy.23.t
+	desc = darkages_piracy.23.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy	
+		
+		OR = {
+			prestige > 999
+			dread > 19
+		}
+		
+		NOT = { has_character_flag = darkages_piracy_nickname }
+		NOT = { has_character_flag = darkages_piracy_nickname_offered }
+		has_any_nickname = no
+	}
+
+	weight_multiplier = {
+		base = 4
+		
+		modifier = {
+			factor = 1.25
+			prestige > 1499
+		}
+		modifier = {
+			factor = 1.5
+			prestige > 1999
+		}
+		modifier = {
+			factor = 1.5
+			prestige > 2499
+		}		
+		modifier = {
+			factor = 1.5
+			prestige > 2999
+		}		
+		modifier = {
+			factor = 1.5
+			prestige > 3499
+		}		
+		modifier = {
+			factor = 1.5
+			prestige > 3999
+		}		
+		modifier = {
+			factor = 1.25
+			dread > 19
+		}
+		modifier = {
+			factor = 1.5
+			dread > 34
+		}
+		modifier = {
+			factor = 1.5
+			dread > 54
+		}		
+		modifier = {
+			factor = 1.5
+			dread > 69
+		}		
+		modifier = {
+			factor = 1.5
+			dread > 84
+		}		
+		modifier = {
+			factor = 1.5
+			dread > 99
+		}		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_piracy.23.opta
+		ai_chance = {
+			base = 90
+		}
+		
+		add_dread = 20
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+			
+			add_legitimacy = { 150 200 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+			
+			add_legitimacy = { 175 250 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+			
+			add_legitimacy = { 240 320 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+			
+			add_legitimacy = { 275 375 }
+			
+		}		
+		
+		
+		add_trait = darkages_pirate
+		
+		if = {
+			limit = { is_female = no }
+			give_nickname = darkages_nick_the_pirate_king
+		}
+		else = {
+			give_nickname = darkages_nick_the_pirate_queen
+		}
+	
+	}
+	
+	option = {
+		name = darkages_piracy.23.optb
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				add = 80
+				has_trait = shy
+			}
+			modifier = {
+				add = 10
+				has_trait = generous
+			}
+			modifier = {
+				add = 20
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 5
+				has_trait = calm
+			}			
+		}		
+	
+		add_prestige = { 90 110 }
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+			
+			add_legitimacy = { 150 200 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+			
+			add_legitimacy = { 175 250 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+			
+			add_legitimacy = { 240 320 }
+			
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+			
+			add_legitimacy = { 275 375 }
+			
+		}	
+
+	}
+	
+	after = {
+		add_character_flag = darkages_piracy_nickname_offered
+	}
+}
+
+
+#####################################################################
+#
+#	DREAD SPREADS FAR AND WIDE
+#
+#####################################################################
+
+darkages_piracy.24 = {
+	type = character_event
+	title = darkages_piracy.24.t
+	desc = darkages_piracy.24.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+		has_character_modifier = darkages_sanction_piracy	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		save_scope_as = player
+
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piracy_opt1
+			}
+
+			1 = {
+				add_character_flag = darkages_piracy_opt2
+			}	
+
+			1 = {
+				add_character_flag = darkages_piracy_opt3
+			}
+		
+			2 = {
+				add_character_flag = darkages_piracy_opt4
+			}			
+			
+			2 = {
+				add_character_flag = darkages_piracy_opt5
+			}
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt6
+			}			
+
+			1 = {
+				add_character_flag = darkages_piracy_opt7
+			}			
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt8
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.24.opta
+		ai_chance = {
+			base = 60
+			
+			modifier = {
+				add = 20
+				has_trait = callous
+			}	
+			modifier = {
+				add = 20
+				has_trait = sadistic
+			}			
+			modifier = {
+				add = 20
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 60
+				OR = {
+					has_nickname = darkages_nick_the_pirate_king
+					has_nickname = darkages_nick_the_pirate_queen
+				}
+			}			
+		}
+		custom_tooltip = darkages_piracy.24.tt1
+		add_dread = 10
+	
+	}
+	
+	option = {
+		name = darkages_piracy.24.optb
+		ai_chance = {
+			base = 20
+		}
+
+		add_character_flag = darkages_piracy_low_performance
+		
+		add_dread = -10
+		
+	}
+
+	option = {
+		name = darkages_piracy.24.optc
+
+		ai_chance = {
+			base = 20
+			
+			modifier = {
+				add = -15
+				is_at_war = yes
+			}
+			modifier = {
+				factor = 0
+				gold < 90
+			}			
+		}
+		
+		add_dread = -10
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+			
+			remove_short_term_gold = { 12 14 }
+			add_piety = { 13 17 }
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			remove_short_term_gold = { 15 17 }
+			add_piety = { 18 22 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			remove_short_term_gold = { 19 21 }
+			add_piety = { 23 25 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			remove_short_term_gold = { 25 29 }
+			add_piety = { 28 32 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			remove_short_term_gold = { 31 35 }
+			add_piety = { 34 36 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			remove_short_term_gold = { 37 41 }
+			add_piety = { 40 42 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			remove_short_term_gold = { 42 44 }
+			add_piety = { 43 45 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			remove_short_term_gold = { 45 47 }
+			add_piety = { 46 47 }
+			
+		}
+	
+	}
+
+	after = {
+	
+		remove_character_flag = darkages_piracy_opt1	
+		remove_character_flag = darkages_piracy_opt2
+		remove_character_flag = darkages_piracy_opt3	
+		remove_character_flag = darkages_piracy_opt4	
+		remove_character_flag = darkages_piracy_opt5	
+		remove_character_flag = darkages_piracy_opt6	
+		remove_character_flag = darkages_piracy_opt7	
+		remove_character_flag = darkages_piracy_opt8	
+	
+	}	
+	
+}
+
+####################################################################
+#
+#	ALLIES REQUEST ASSISTANCE OF PIRATE FLEET
+#
+####################################################################
+
+darkages_piracy.25 = {
+	type = character_event
+	title = darkages_piracy.25.t
+	desc = darkages_piracy.25.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:ally
+		animation = scheme
+	}
+
+	
+	trigger = {
+
+		has_character_modifier = darkages_sanction_piracy
+
+		is_at_war = yes
+		has_raised_armies = yes	
+		
+		any_ally = {
+			exists = yes
+			is_at_war = yes
+		}
+
+		NOT = { has_character_flag = darkages_convert_fleet }		
+		NOT = { has_character_flag = darkages_piracy_warfare }
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_piracy_warfare
+			days = 1825
+		}
+		
+		random_ally = {
+			limit = {
+				exists = yes
+				is_at_war = yes
+			}
+			
+			save_scope_as = ally
+		}
+
+	}
+	
+	option = {
+		name = darkages_piracy.25.opta
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_piracy.25.tt1
+		
+		add_character_modifier = {
+			modifier = darkages_fleet_involved
+			days = 1825
+		}	
+
+		hidden_effect = {
+		
+			every_courtier = {
+				limit = {
+					can_be_commander_now_trigger = { ARMY_OWNER = root }
+					is_adult = yes
+				}
+				
+				add_character_modifier = {
+					modifier = darkages_fleet_involved
+					days = 1825
+				}				
+						
+			}
+
+			every_vassal = {
+				limit = {
+					can_be_commander_now_trigger = { ARMY_OWNER = root }
+					is_adult = yes
+				}
+				
+				add_character_modifier = {
+					modifier = darkages_fleet_involved
+					days = 1825
+				}				
+						
+			}			
+			
+		}
+
+
+		every_ally = {
+			limit = {
+				is_at_war = yes
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_fleet_involved
+				days = 1825
+			}	
+
+			hidden_effect = {
+			
+				every_courtier = {
+					limit = {
+						can_be_commander_now_trigger = { ARMY_OWNER = liege }
+						is_adult = yes
+					}
+					
+					add_character_modifier = {
+						modifier = darkages_fleet_involved
+						days = 1825
+					}				
+							
+				}
+
+				every_vassal = {
+					limit = {
+						can_be_commander_now_trigger = { ARMY_OWNER = liege }
+						is_adult = yes
+					}
+					
+					add_character_modifier = {
+						modifier = darkages_fleet_involved
+						days = 1825
+					}				
+							
+				}			
+				
+			}			
+		
+		}		
+		
+		add_character_flag = darkages_piracy_low_performance
+
+	}
+	
+	option = {
+		name = darkages_piracy.25.optb
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				factor = 0
+				gold < 90
+			}			
+		}
+		custom_tooltip = darkages_piracy.25.tt1
+
+		add_character_flag = darkages_piracy_low_performance
+		
+		add_character_modifier = {
+			modifier = darkages_fleet_involved
+			days = 1825
+		}	
+		
+		hidden_effect = {
+		
+			every_courtier = {
+				limit = {
+					can_be_commander_now_trigger = { ARMY_OWNER = root }
+					is_adult = yes
+				}
+				
+				add_character_modifier = {
+					modifier = darkages_fleet_involved
+					days = 1825
+				}				
+						
+			}
+
+			every_vassal = {
+				limit = {
+					can_be_commander_now_trigger = { ARMY_OWNER = root }
+					is_adult = yes
+				}
+				
+				add_character_modifier = {
+					modifier = darkages_fleet_involved
+					days = 1825
+				}				
+						
+			}			
+			
+		}
+
+		every_ally = {
+			limit = {
+				is_at_war = yes
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_fleet_involved
+				days = 1825
+			}	
+
+			hidden_effect = {
+			
+				every_courtier = {
+					limit = {
+						can_be_commander_now_trigger = { ARMY_OWNER = liege }
+						is_adult = yes
+					}
+					
+					add_character_modifier = {
+						modifier = darkages_fleet_involved
+						days = 1825
+					}				
+							
+				}
+
+				every_vassal = {
+					limit = {
+						can_be_commander_now_trigger = { ARMY_OWNER = liege }
+						is_adult = yes
+					}
+					
+					add_character_modifier = {
+						modifier = darkages_fleet_involved
+						days = 1825
+					}				
+							
+				}			
+				
+			}			
+		
+		}
+
+		remove_short_term_gold = { 23 63 }
+		
+		
+	}
+	
+	option = {
+		name = darkages_piracy.25.optc
+		custom_tooltip = darkages_piracy.25.tt2
+		
+		add_prestige = { -40 -60 }
+		add_stress = 25
+	}
+	
+	after = {
+	
+
+	
+	}		
+	
+}
+
+
+####################################################################
+#
+#	RELIGIOUS LEADERS REQUEST PIRATE FLEET ATTACK ENEMIES OF FAITH
+#
+####################################################################
+
+
+darkages_piracy.26 = {
+	type = character_event
+	title = darkages_piracy.26.t
+	desc = darkages_piracy.26.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+
+		has_character_modifier = darkages_sanction_piracy
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piracy_opt1
+			}
+
+			1 = {
+				add_character_flag = darkages_piracy_opt2
+			}	
+
+			1 = {
+				add_character_flag = darkages_piracy_opt3
+			}
+		
+			2 = {
+				add_character_flag = darkages_piracy_opt4
+			}			
+			
+			2 = {
+				add_character_flag = darkages_piracy_opt5
+			}
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt6
+			}			
+
+			1 = {
+				add_character_flag = darkages_piracy_opt7
+			}			
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt8
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.26.opta
+		ai_chance = {
+			base = 60
+			
+			modifier = {
+				add = 100
+				has_trait = zealous
+			}
+
+			modifier = {
+				add = 100
+				faith.religious_head = root
+			}
+
+			modifier = {
+				add = -50
+				stress > 50
+				has_trait = cynical
+			}			
+			
+		}
+		custom_tooltip = darkages_piracy.26.tt1		
+
+		stress_impact = {
+			cynical = 25
+		}
+
+		add_character_flag = darkages_piracy_low_performance	
+
+		######
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+			
+			add_piety = { 70 80 }
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			add_piety = { 81 88}
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			add_piety = { 90 95 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			add_piety = { 97 103 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			add_piety = { 109 117 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			add_piety = { 119 122 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			add_piety = { 128 136 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			add_piety = { 145 155 }
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_piracy.26.optb
+		ai_chance = {
+			base = 60
+			
+			modifier = {
+				add = -15
+				is_at_war = yes
+			}
+			modifier = {
+				factor = 0
+				gold < 200
+				NOR = {
+					faith.religious_head = root
+					has_trait = zealous
+				}
+			}
+			modifier = {
+				add = -50
+				stress > 50
+				has_trait = cynical
+			}			
+		}
+		custom_tooltip = darkages_piracy.26.tt1		
+
+		stress_impact = {
+			cynical = 25
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+			
+			remove_short_term_gold = { 43 49 }
+			add_piety = { 35 39 }
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			remove_short_term_gold = { 53 59 }
+			add_piety = { 41 43 }
+
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			remove_short_term_gold = { 62 66 }
+			add_piety = { 45 47 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			remove_short_term_gold = { 75 81 }
+			add_piety = { 49 51 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			remove_short_term_gold = { 86 93 }
+			add_piety = { 54 58 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			remove_short_term_gold = { 97 103 }
+			add_piety = { 59 61 }
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			remove_short_term_gold = { 110 122 }
+			add_piety = { 64 68 }
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			remove_short_term_gold = { 125 131 }
+			add_piety = { 73 77 }
+			
+		}
+	
+	}
+
+	option = {
+		name = darkages_piracy.26.optc
+		ai_chance = {
+			base = 40
+			
+			modifier = {
+				add = 100
+				has_trait = cynical
+			}
+			
+			modifier = {
+				add = -35
+				OR = {
+					faith.religious_head = root
+					has_trait = zealous
+				}
+			}			
+
+			modifier = {
+				add = -35
+				stress > 40
+				OR = {
+					faith.religious_head = root
+					has_trait = zealous
+				}
+			}
+			
+		}
+		custom_tooltip = darkages_piracy.26.tt2
+		
+		if = {
+			limit = {
+				OR = {
+					has_trait = zealous
+					faith.religious_head = root
+				}
+			}
+			
+			add_stress = 40
+		}
+		
+		add_piety = { -90 -110 }
+		
+	}
+		
+	after = {
+	
+		remove_character_flag = darkages_piracy_opt1	
+		remove_character_flag = darkages_piracy_opt2
+		remove_character_flag = darkages_piracy_opt3	
+		remove_character_flag = darkages_piracy_opt4	
+		remove_character_flag = darkages_piracy_opt5	
+		remove_character_flag = darkages_piracy_opt6	
+		remove_character_flag = darkages_piracy_opt7	
+		remove_character_flag = darkages_piracy_opt8	
+	
+	}	
+	
+}
+
+
+###############################################################
+#
+#	Foreign Ruler offers the player gold to ransom an important character
+#
+###############################################################
+
+darkages_piracy.27 = {
+	type = character_event
+	title = darkages_piracy.27.t
+	desc = darkages_piracy.27.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy		
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {	
+
+	}
+	
+	immediate = {
+	
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				is_landed_or_landless_administrative = yes
+			}
+			
+			save_scope_as = darkages_ruler
+		}	
+
+
+	}
+	
+	option = {
+		name = darkages_piracy.27.opta
+		custom_tooltip = darkages_piracy.27.tt1
+
+		scope:darkages_ruler = {
+			pay_short_term_gold = {
+				target = root
+				gold = { 8 28 }
+			}			
+		}
+	
+		if = {
+			limit = {
+				OR = {
+					has_trait = sadistic
+					has_trait = callous
+					has_trait = wrathful
+					has_trait = vengeful
+				}
+
+				NOT = { has_trait = greedy }
+				
+			}
+			
+			add_stress = 10
+
+		}
+		
+		scope:darkages_ruler = {
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_wary
+			}
+			
+		}		
+	
+	}
+	
+	option = {
+		name = darkages_piracy.27.optb
+	
+		add_gold = { 3 7 }
+		add_piety = { -60 -90 }
+		add_dread = 10
+		
+		scope:darkages_ruler = {
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_incensed
+			}
+			
+		}		
+		
+	}	
+	
+	option = {
+		name = darkages_piracy.27.optc
+		trigger = {
+			OR = {
+				has_trait = sadistic
+				has_trait = callous
+				has_trait = wrathful
+				has_trait = vengeful
+			}
+		}
+		custom_tooltip = darkages_piracy.27.tt2
+		
+		add_dread = 20
+		add_piety = { -125 -175 }
+		add_stress = -20
+		
+		scope:darkages_ruler = {
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_hate
+			}
+			
+		}		
+	
+	}	
+	
+	after = {
+	
+	}
+	
+	
+}
+
+
+###############################################################
+#
+#	Foreign Ruler captures one of player's best pirate captains
+#
+###############################################################
+
+darkages_piracy.28 = {
+	type = character_event
+	title = darkages_piracy.28.t
+	desc = darkages_piracy.28.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy
+
+		any_ruler = {
+			in_diplomatic_range = root
+			is_landed_or_landless_administrative = yes
+			
+			any_held_county = {
+				any_county_province = {
+					 has_building_or_higher = common_tradeport_01		
+				}					
+			}
+			
+		}		
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {	
+
+	}
+	
+	immediate = {
+	
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				is_landed_or_landless_administrative = yes
+				
+				any_held_county = {
+					any_county_province = {
+						 has_building_or_higher = common_tradeport_01		
+					}					
+				}				
+			}
+			
+			save_scope_as = darkages_enemy
+		}	
+
+		random_list = {
+			1 = {
+				add_character_flag = darkages_piracy_opt1
+			}
+
+			1 = {
+				add_character_flag = darkages_piracy_opt2
+			}	
+
+			1 = {
+				add_character_flag = darkages_piracy_opt3
+			}
+		
+			2 = {
+				add_character_flag = darkages_piracy_opt4
+			}			
+			
+			2 = {
+				add_character_flag = darkages_piracy_opt5
+			}
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt6
+			}			
+
+			1 = {
+				add_character_flag = darkages_piracy_opt7
+			}			
+			
+			1 = {
+				add_character_flag = darkages_piracy_opt8
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.28.opta
+		custom_tooltip = darkages_piracy.28.tt1
+
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt1
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_enemy
+				gold = 24
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt2
+			}
+			
+			pay_short_term_gold = {
+				target = scope:darkages_enemy
+				gold = 29
+			}
+			
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt3
+			}
+			
+			pay_short_term_gold = {
+				target = scope:darkages_enemy
+				gold = 32
+			}
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt4
+			}
+			
+			pay_short_term_gold = {
+				target = scope:darkages_enemy
+				gold = 34
+			}
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt5
+			}
+			
+			pay_short_term_gold = {
+				target = scope:darkages_enemy
+				gold = 38
+			}
+				
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt6
+			}
+			
+			pay_short_term_gold = {
+				target = scope:darkages_enemy
+				gold = 39
+			}
+			
+		}		
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt7
+			}
+			
+			pay_short_term_gold = {
+				target = scope:darkages_enemy
+				gold = 43
+			}
+
+		}	
+
+		if = {
+			limit = {
+				has_character_flag = darkages_piracy_opt8
+			}
+			
+			pay_short_term_gold = {
+				target = scope:darkages_enemy
+				gold = 47
+			}
+			
+		}
+		
+		stress_impact = {
+			greedy = 15
+		}
+		
+	}
+	
+	option = {
+		name = darkages_piracy.28.optb
+	
+		add_piety = { -45 -55 }
+
+		add_character_flag = darkages_piracy_low_performance
+
+		
+		
+	}	
+	
+
+	after = {
+	
+		remove_character_flag = darkages_piracy_opt1	
+		remove_character_flag = darkages_piracy_opt2
+		remove_character_flag = darkages_piracy_opt3	
+		remove_character_flag = darkages_piracy_opt4	
+		remove_character_flag = darkages_piracy_opt5	
+		remove_character_flag = darkages_piracy_opt6	
+		remove_character_flag = darkages_piracy_opt7	
+		remove_character_flag = darkages_piracy_opt8	
+	
+	}	
+	
+	
+}
+
+
+###########################################################
+#
+#	In times of war, the player can convert his pirate fleet into a transport one
+#
+###########################################################
+
+
+darkages_piracy.29 = {
+	type = character_event
+	title = darkages_piracy.29.t
+	desc = darkages_piracy.29.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:darkages_steward
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy
+
+		is_at_war = yes
+		has_raised_armies = yes	
+		
+		exists = cp:councillor_steward
+		
+		NOT = { has_character_flag = darkages_convert_fleet }
+		NOT = { has_character_flag = darkages_piracy_warfare }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {	
+
+	}
+	
+	immediate = {
+		cp:councillor_steward = {
+			save_scope_as = darkages_steward
+		}
+		
+		add_character_flag = {
+			flag = darkages_convert_fleet
+			days = 1825
+		}		
+	}
+	
+	option = {
+		name = darkages_piracy.29.opta
+		
+		add_character_modifier = {
+			modifier = darkages_fleet_convert
+			years = 5
+		}
+		
+		add_character_flag = darkages_piracy_low_performance
+		
+	}
+	
+	option = {
+		name = darkages_piracy.29.optb
+	
+	}	
+	
+
+}
+
+
+
+###########################################################
+#
+#	In times of war, the player can convert his pirate fleet into a transport one
+#
+###########################################################
+
+
+darkages_piracy.30 = {
+	type = character_event
+	title = darkages_piracy.30.t
+	desc = darkages_piracy.30.desc
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	trigger = {
+	
+		has_character_modifier = darkages_sanction_piracy
+		
+		NOT = { has_character_flag = darkages_piracy_pressed }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {	
+
+	}
+	
+	immediate = {
+		
+		
+	}
+	
+	option = {
+		name = darkages_piracy.30.opta
+		
+		add_character_flag = {
+			flag = darkages_piracy_pressed
+			days = 3650
+		}
+
+		add_prestige = { -70 -80 }
+		remove_short_term_gold = { 29 90 }
+		
+	}
+	
+	option = {
+		name = darkages_piracy.30.optb
+		
+		add_prestige = { 60 90 }
+		
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_pressed
+				years = 5
+			}	
+
+			change_county_control = -25
+			
+		}		
+	
+	}	
+	
+	after = {
+	
+	}	
+	
+
+}
+
+###############################################################################################
+#
+#	IF CHARACTER IS NOT ENGAGING IN PIRACY BUT HAS A COUNTY WITH A PIRACY MODIFIER, REMOVE IT
+#
+###############################################################################################
+
+
+darkages_piracy.31 = {
+	type = character_event
+	title = darkages_piracy.01.t
+	desc = darkages_piracy.01.desc
+	hidden = yes
+	
+	theme = secret
+	override_background = {
+		reference = docks
+	}
+	
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+
+		has_character_modifier = darkages_sanction_piracy
+
+		any_held_county = {
+			has_county_modifier = darkages_opinion_county_pressed
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		every_held_county = {
+			remove_county_modifier = darkages_opinion_county_pressed
+		}
+		
+	}
+	
+}

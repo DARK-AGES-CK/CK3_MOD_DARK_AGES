@@ -1,0 +1,293 @@
+﻿############################### DARK AGES TRAITS ############################################
+
+darkages_hero = {
+	
+	diplomacy = 1
+	monthly_prestige = 2
+	
+	ruler_designer_cost = 40
+
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_darkages_hero_desc
+			}
+			desc = trait_darkages_hero_character_desc
+		}
+	}
+}
+
+darkages_experienced_politician = {	#Cunning Politician
+	
+	martial = 1
+	diplomacy = 1
+	stewardship = 1
+	intrigue = 1
+	learning = 1
+	
+	ruler_designer_cost = 40
+
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_darkages_experienced_politician_desc
+			}
+			desc = trait_darkages_experienced_politician_character_desc
+		}
+	}
+}
+
+darkages_pirate = {
+	
+	martial = 1
+	diplomacy = -1
+	intrigue = 2
+	
+	monthly_prestige = 1
+	monthly_piety = -1
+	
+	shown_in_ruler_designer = no
+
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_darkages_pirate_desc
+			}
+			desc = trait_darkages_pirate_character_desc
+		}
+	}
+}
+
+
+############################################################
+#
+# TO MAKE IT COMPATIBLE WITH AGOT
+#
+############################################################
+
+dragon = {
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_character_flag = owned_dragon
+					exists = var:current_rider
+					var:current_rider ?= { has_character_flag = dragon_by_horn }
+				}
+				desc = trait_dragon_bound
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_character_flag = owned_dragon
+					exists = var:current_rider
+				}
+				desc = trait_dragon_tamed
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_character_flag = owned_dragon
+				}
+				desc = trait_dragon_owned
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					is_alive = yes
+				}
+				desc = trait_dragon_wild
+			}
+			desc = trait_dragon_generic
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_dragon_desc
+			}
+			desc = trait_dragon_character_desc
+		}
+	}
+	icon = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_character_flag = owned_dragon
+				}
+				desc = dragon_owned.dds
+			}
+			desc = dragon.dds
+		}
+	}
+	category = health
+
+	fertility = 0.0
+
+	birth = 0
+	random_creation = 0.0
+	random_creation_weight = 0
+	shown_in_ruler_designer = no
+
+	#incapacitating = yes
+
+	can_have_children = no
+	disables_combat_leadership = yes
+	attraction_opinion = -50
+	health = 5 # Dragons are healthy in general
+	life_expectancy = 150 # Dragons live 200-300 years
+
+	flag = can_not_marry
+	inheritance_blocker = all
+	claim_inheritance_blocker = all
+
+	# Should match the modifiers in dragon_flight_option
+	character_travel_speed = 150
+	character_travel_safety = 200
+
+	ai_energy = -50
+}
+
+nightswatch = {
+	opposites = {
+		deserter
+	}
+
+	same_opinion = 5
+	dynasty_opinion = 5
+	opposite_opinion = -20
+
+	flag = can_not_marry
+	inheritance_blocker = all
+	claim_inheritance_blocker = all
+
+	shown_in_ruler_designer = yes
+
+	ai_honor = 10
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_nightswatch
+			}
+			triggered_desc = {
+				trigger = {
+					has_trait_xp = {
+						trait = nightswatch
+						value < 100
+					}
+				}
+				desc = trait_flappers
+			}
+			desc = trait_nightswatch_sworn
+		}
+	}
+
+	icon = {
+		first_valid = {
+			triggered_desc = { # If no character exists
+				trigger = { NOT = { exists = this } }
+				desc = nightswatch.dds
+			}
+			triggered_desc = {
+				trigger = {
+					has_trait_xp = {
+						trait = nightswatch
+						value < 100
+					}
+				}
+				desc = flappers.dds
+			}
+			desc = nightswatch.dds
+		}
+	}
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_nightswatch_desc
+			}
+			triggered_desc = {
+				trigger = {
+					has_trait_xp = {
+						trait = nightswatch
+						value < 100
+					}
+				}
+				desc = trait_flappers_desc
+			}
+			desc = trait_nightswatch_character_desc
+		}
+	}
+
+	track = {
+		100 = {
+			prowess = 2
+			dynasty_opinion = 5
+			monthly_piety_gain_mult = 0.02
+			ignore_negative_culture_opinion = yes
+			ignore_negative_opinion_of_culture = yes
+		}
+	}
+}
+
+deserter = {
+	category = fame
+	opposites = {
+		nightswatch
+	}
+
+	shown_in_ruler_designer = no
+
+	same_opinion = 20
+	general_opinion = -20
+	opposite_opinion = -20
+	monthly_piety_gain_mult = -0.02
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_deserter_desc
+			}
+			desc = trait_deserter_character_desc
+		}
+	}
+}
+
+
+
+############################################################
+#
+# TO MAKE IT COMPATIBLE WITH sappho's daughter
+#
+############################################################
+
+return_to_hell = {
+	shown_in_ruler_designer = no
+}

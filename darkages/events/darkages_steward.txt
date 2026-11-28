@@ -1,0 +1,2674 @@
+﻿namespace = darkages_steward
+
+###########################################################
+#
+#	STEWARD COMES WITH A PLAN TO REDUCE THE BUILDING COSTS ACROSS PLAYER DOMAIN
+#
+###########################################################
+
+
+
+darkages_steward.01 = {
+	type = character_event
+	title = darkages_steward.01.t
+	desc = darkages_steward.01.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_steward
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_steward
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_stewardship_01 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_stewardship_01
+			days = 7300
+		}
+		
+		cp:councillor_steward = {
+			save_scope_as = steward
+		}
+
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_steward_opt1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_steward_opt2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_steward_opt3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_steward_opt4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_steward_opt5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_steward_opt6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_steward_opt7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_steward_opt8
+			}			
+		
+		}
+
+	}
+	
+	option = {
+		name = darkages_steward.01.opta
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				factor = 0
+				
+				gold < 300
+				OR = {
+					has_character_flag = darkages_steward_opt5
+					has_character_flag = darkages_steward_opt6
+					has_character_flag = darkages_steward_opt7
+					has_character_flag = darkages_steward_opt8
+				}
+			}
+			modifier = {
+				factor = 0
+				
+				gold < 200
+				OR = {
+					has_character_flag = darkages_steward_opt1
+					has_character_flag = darkages_steward_opt2
+					has_character_flag = darkages_steward_opt3
+					has_character_flag = darkages_steward_opt4
+				}
+			}
+			modifier = {
+				add = 100
+				
+				scope:steward = {
+					has_trait = architect
+				}
+			}
+			modifier = {
+				add = 33
+				
+				scope:steward = {
+					stewardship > 15
+				}
+			}
+			modifier = {
+				add = 33
+				
+				scope:steward = {
+					stewardship > 18
+				}
+			}			
+			modifier = {
+				add = 33
+				
+				scope:steward = {
+					stewardship > 21
+				}
+			}			
+			
+		}
+		custom_tooltip = darkages_steward.01.tt1
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt1
+			}
+			
+			remove_short_term_gold = { 25 45 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt2
+			}
+			
+			remove_short_term_gold = { 45 60 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt3
+			}
+			
+			remove_short_term_gold = { 60 100 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt4
+			}
+			
+			remove_short_term_gold = { 100 150 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt5
+			}
+			
+			remove_short_term_gold = { 150 200 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt6
+			}
+			
+			remove_short_term_gold = { 200 250 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt7
+			}
+			
+			remove_short_term_gold = { 250 300 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt8
+			}
+			
+			remove_short_term_gold = { 300 350 }
+		}	
+
+		hidden_effect = {
+		
+			random_list = {
+				45 = {	#WIN
+					modifier = {
+						add = 15
+						scope:steward = {
+							stewardship >= 15
+						}
+					}
+					modifier = {
+						add = 20
+						scope:steward = {
+							stewardship >= 18
+						}
+					}
+					modifier = {
+						add = 25
+						scope:steward = {
+							stewardship >= 21
+						}
+					}
+					modifier = {
+						add = 50
+						scope:steward = {
+							has_trait = architect
+						}
+					}
+
+					trigger_event = {
+						id = darkages_steward.02
+						days = { 25 50 }
+					}
+					
+				}
+				55 = {#LOSE
+
+					modifier = {
+						add = 15
+						scope:steward = {
+							has_education_stewardship_trigger = no
+						}
+					}				
+					modifier = {
+						add = 15
+						scope:steward = {
+							stewardship < 12
+						}
+					}
+					modifier = {
+						add = 20
+						scope:steward = {
+							stewardship < 8
+						}
+					}
+					modifier = {
+						add = 25
+						scope:steward = {
+							stewardship < 6
+						}
+					}
+					modifier = {
+						add = 30
+						scope:steward = {
+							stewardship < 4
+						}
+					}
+					modifier = {
+						add = 35
+						scope:steward = {
+							stewardship < 2
+						}
+					}
+					modifier = {
+						add = 15
+						scope:steward = {
+							stewardship < 12
+						}
+					}	
+
+					trigger_event = {
+						id = darkages_steward.03
+						days = { 25 50 }
+					}
+					
+				}
+			}
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_steward.01.optb
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				factor = 0
+				
+				gold < 300
+				OR = {
+					has_character_flag = darkages_steward_opt5
+					has_character_flag = darkages_steward_opt6
+					has_character_flag = darkages_steward_opt7
+					has_character_flag = darkages_steward_opt8
+				}
+			}
+			modifier = {
+				factor = 0
+				
+				gold < 200
+				OR = {
+					has_character_flag = darkages_steward_opt1
+					has_character_flag = darkages_steward_opt2
+					has_character_flag = darkages_steward_opt3
+					has_character_flag = darkages_steward_opt4
+				}
+			}
+			modifier = {
+				add = 100
+				
+				has_trait = architect
+			}
+			modifier = {
+				add = 33
+
+				stewardship >= 12
+			}			
+			modifier = {
+				add = 33
+
+				stewardship >= 15
+			}
+			modifier = {
+				add = 33
+		
+				stewardship >= 18
+			}			
+			modifier = {
+				add = 33
+
+				stewardship >= 21
+			}			
+			
+		}
+		custom_tooltip = darkages_steward.01.tt2
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt1
+			}
+			
+			remove_short_term_gold = { 93 113 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt2
+			}
+			
+			remove_short_term_gold = { 126 146 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt3
+			}
+			
+			remove_short_term_gold = { 159 179 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt4
+			}
+			
+			remove_short_term_gold = { 192 212 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt5
+			}
+			
+			remove_short_term_gold = { 225 245 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt6
+			}
+			
+			remove_short_term_gold = { 258 278 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt7
+			}
+			
+			remove_short_term_gold = { 291 311 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt8
+			}
+			
+			remove_short_term_gold = { 324 344 }
+		}		
+
+		hidden_effect = {
+		
+			random_list = {
+				45 = {	#WIN
+					modifier = {
+						add = 15
+						stewardship >= 12
+					}
+					modifier = {
+						add = 15
+						stewardship >= 15
+					}					
+					modifier = {
+						add = 20
+						stewardship >= 18
+					}
+					modifier = {
+						add = 25
+						stewardship >= 21
+					}
+					modifier = {
+						add = 50
+						has_trait = architect
+					}
+
+					trigger_event = {
+						id = darkages_steward.04
+						days = { 25 50 }
+					}
+					
+				}
+				55 = {#LOSE
+
+					modifier = {
+						add = 15
+						has_education_stewardship_trigger = no
+					}				
+					modifier = {
+						add = 15
+						stewardship < 8
+					}
+					modifier = {
+						add = 20
+						stewardship < 6
+					}
+					modifier = {
+						add = 25
+						stewardship < 4
+					}
+					modifier = {
+						add = 30
+						stewardship < 2
+					}					
+
+					trigger_event = {
+						id = darkages_steward.05
+						days = { 25 50 }
+					}
+					
+				}
+			}
+		
+		}
+	
+	}
+
+	option = {
+		name = darkages_steward.01.optc
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = -10
+				stress > 70
+				has_trait = architect
+			}
+			modifier = {
+				add = -10
+				stress > 60
+				has_trait = ambitious
+			}
+			modifier = {
+				add = -10
+				stress > 65
+				has_trait = diligent
+			}			
+		}
+		stress_impact = {
+			architect = 25
+			ambitious = 35
+			diligent = 30
+		}
+		
+		cp:councillor_steward = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_disappointed
+				target = root
+			}				
+		
+		}		
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_steward_opt1
+		remove_character_flag = darkages_steward_opt2
+		remove_character_flag = darkages_steward_opt3
+		remove_character_flag = darkages_steward_opt4
+		remove_character_flag = darkages_steward_opt5
+		remove_character_flag = darkages_steward_opt6
+		remove_character_flag = darkages_steward_opt7
+		remove_character_flag = darkages_steward_opt8		
+	}
+	
+}
+
+
+#########################
+#
+#	SUCCESS!
+#
+#########################
+
+darkages_steward.02 = {
+	type = character_event
+	title = darkages_steward.02.t
+	desc = darkages_steward.02.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:steward
+		animation = happiness
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_steward.02.opta
+	
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_building_investments
+				years = 10
+			}
+		}
+	
+	}
+	
+	
+}
+
+
+#########################
+#
+#	FAILURE...
+#
+#########################
+
+darkages_steward.03 = {
+	type = character_event
+	title = darkages_steward.03.t
+	desc = darkages_steward.03.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	
+	right_portrait = {
+		character = scope:steward
+		animation = sadness
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_steward.03.opta
+
+		add_opinion = {
+			modifier = darkages_opinion_incensed
+			target = scope:steward
+		}
+	
+	}
+	
+}
+
+
+#########################
+#
+#	PLAYER SUCCESS!
+#
+#########################
+
+darkages_steward.04 = {
+	type = character_event
+	title = darkages_steward.04.t
+	desc = darkages_steward.04.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_steward.04.opta
+
+		add_prestige = { 170 230 }
+		dynasty = { add_dynasty_prestige = 100 }
+		
+	
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_building_investments
+				years = 10
+			}
+		}
+	
+	}
+	
+}
+
+
+#########################
+#
+#	PLAYER FAILURE...
+#
+#########################
+
+darkages_steward.05 = {
+	type = character_event
+	title = darkages_steward.05.t
+	desc = darkages_steward.05.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_steward.05.opta
+
+		add_prestige = { -80 -120 }
+	
+	}
+	
+}
+
+
+#####################################################
+#
+#	STEWARD COMES UP WITH A PLAN TO INCREASE TAXES
+#
+#####################################################
+
+
+darkages_steward.06 = {
+	type = character_event
+	title = darkages_steward.06.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					NOT = { has_character_flag = darkages_steward06_special }
+				}
+				desc = darkages_steward.06.desc
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_steward06_special
+				}
+				desc = darkages_steward.06.desc2
+			}			
+		}
+	}	
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_steward
+		animation = scheme
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_steward
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_stewardship_02 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_stewardship_02
+			days = 7300
+		}
+		
+		cp:councillor_steward = {
+			save_scope_as = steward
+		}
+		
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_steward_opt1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_steward_opt2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_steward_opt3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_steward_opt4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_steward_opt5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_steward_opt6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_steward_opt7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_steward_opt8
+			}			
+		
+		}
+
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_steward_offer1
+			}
+			1 = {
+				add_character_flag = darkages_steward_offer2
+			}
+			1 = {
+				add_character_flag = darkages_steward_offer3
+			}
+			2 = {
+				add_character_flag = darkages_steward_offer4
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_steward.06.opta
+		ai_chance = {
+			base = 80
+			
+			modifier = {
+				factor = 0
+				gold < 50
+			}
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt1
+			}
+			
+			remove_short_term_gold = { 20 30 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt2
+			}
+			
+			remove_short_term_gold = { 30 45 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt3
+			}
+			
+			remove_short_term_gold = { 45 70 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt4
+			}
+			
+			remove_short_term_gold = { 70 100 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt5
+			}
+			
+			remove_short_term_gold = { 100 140 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt6
+			}
+			
+			remove_short_term_gold = { 140 185 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt7
+			}
+			
+			remove_short_term_gold = { 185 235 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt8
+			}
+			
+			remove_short_term_gold = { 235 280 }
+		}			
+
+		add_character_modifier = {
+			modifier = darkages_tax_plan1
+			days = 1825		
+		}
+	
+	}
+	
+	option = {
+		name = darkages_steward.06.optb
+		ai_chance = { 
+			base = 33
+			
+			modifier = {
+				factor = 0 
+				
+				gold < 100
+				OR = {
+					has_character_flag = darkages_steward_opt5
+					has_character_flag = darkages_steward_opt6
+					has_character_flag = darkages_steward_opt7
+					has_character_flag = darkages_steward_opt8
+				}
+			}
+			modifier = {
+				factor = 0 
+				
+				gold < 50
+				OR = {
+					has_character_flag = darkages_steward_opt1
+					has_character_flag = darkages_steward_opt2
+					has_character_flag = darkages_steward_opt3
+					has_character_flag = darkages_steward_opt4
+				}
+			}
+			modifier = {
+				add = 15
+				stewardship >= 12
+			}
+			modifier = {
+				add = 15
+				stewardship >= 15
+			}
+			modifier = {
+				add = 15
+				stewardship >= 18
+			}
+			modifier = {
+				add = 15
+				stewardship >= 21
+			}	
+			modifier = {
+				add = -7
+				stewardship < 8
+			}
+			modifier = {
+				add = -7
+				stewardship < 6
+			}			
+			modifier = {
+				add = -7
+				stewardship < 4
+			}			
+			modifier = {
+				add = -7
+				stewardship < 2
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt1
+			}
+			
+			remove_short_term_gold = { 20 30 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt2
+			}
+			
+			remove_short_term_gold = { 30 45 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt3
+			}
+			
+			remove_short_term_gold = { 45 70 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt4
+			}
+			
+			remove_short_term_gold = { 70 100 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt5
+			}
+			
+			remove_short_term_gold = { 100 140 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt6
+			}
+			
+			remove_short_term_gold = { 140 185 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt7
+			}
+			
+			remove_short_term_gold = { 185 235 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt8
+			}
+			
+			remove_short_term_gold = { 235 280 }
+		}			
+
+		#######################
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_offer1
+			}
+			
+			random = {
+				chance = 40
+				
+				modifier = {
+					add = 10
+					has_education_stewardship_trigger = no
+				}
+				modifier = {
+					add = 8
+					stewardship >= 12
+				}
+				modifier = {
+					add = 8
+					stewardship >= 15
+				}
+				modifier = {
+					add = 8
+					stewardship >= 18
+				}
+				modifier = {
+					add = 8
+					stewardship >= 21
+				}
+				modifier = {
+					add = -2
+					stewardship < 8
+				}
+				modifier = {
+					add = -2
+					stewardship < 6
+				}
+				modifier = {
+					add = -2
+					stewardship < 4
+				}
+				modifier = {
+					add = -2
+					stewardship < 2
+				}
+
+
+				add_character_modifier = {
+					modifier = darkages_tax_plan2
+					days = 2555
+				}
+
+				add_prestige = { 80 120 }
+			
+			}
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_offer2
+			}
+			
+			random = {
+				chance = 37
+				
+				modifier = {
+					add = 10
+					has_education_stewardship_trigger = no
+				}
+				modifier = {
+					add = 7
+					stewardship >= 12
+				}
+				modifier = {
+					add = 7
+					stewardship >= 15
+				}
+				modifier = {
+					add = 7
+					stewardship >= 18
+				}
+				modifier = {
+					add = 7
+					stewardship >= 21
+				}
+				modifier = {
+					add = -2
+					stewardship < 8
+				}
+				modifier = {
+					add = -2
+					stewardship < 6
+				}
+				modifier = {
+					add = -2
+					stewardship < 4
+				}
+				modifier = {
+					add = -2
+					stewardship < 2
+				}				
+
+				add_character_modifier = {
+					modifier = darkages_tax_plan3
+					days = 3285
+				}	
+
+				add_prestige = { 80 120 }
+			
+			}
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_offer3
+			}
+			
+			random = {
+				chance = 50
+				
+				modifier = {
+					add = 3
+					has_education_stewardship_trigger = no
+				}
+				modifier = {
+					add = 4
+					stewardship >= 12
+				}
+				modifier = {
+					add = 4
+					stewardship >= 15
+				}
+				modifier = {
+					add = 4
+					stewardship >= 18
+				}
+				modifier = {
+					add = 4
+					stewardship >= 21
+				}
+				modifier = {
+					add = -2
+					stewardship < 8
+				}
+				modifier = {
+					add = -2
+					stewardship < 6
+				}
+				modifier = {
+					add = -2
+					stewardship < 4
+				}
+				modifier = {
+					add = -2
+					stewardship < 2
+				}				
+
+				add_character_modifier = {
+					modifier = darkages_tax_plan4
+					days = 2920
+				}
+
+				add_prestige = { 80 120 }
+			
+			}
+			
+		}		
+
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_offer4
+			}
+			
+			random = {
+				chance = 41
+				
+				modifier = {
+					add = 8
+					has_education_stewardship_trigger = no
+				}
+				modifier = {
+					add = 7
+					stewardship >= 12
+				}
+				modifier = {
+					add = 7
+					stewardship >= 15
+				}
+				modifier = {
+					add = 7
+					stewardship >= 18
+				}
+				modifier = {
+					add = 7
+					stewardship >= 21
+				}
+				modifier = {
+					add = -2
+					stewardship < 8
+				}
+				modifier = {
+					add = -2
+					stewardship < 6
+				}
+				modifier = {
+					add = -2
+					stewardship < 4
+				}
+				modifier = {
+					add = -2
+					stewardship < 2
+				}				
+
+				add_character_modifier = {
+					modifier = darkages_tax_plan5
+					days = 2555
+				}
+
+				add_prestige = { 80 120 }
+			
+			}
+		}
+
+	}	
+
+	option = {
+		name = darkages_steward.06.optc
+		trigger = {
+			NOT = { has_character_flag = darkages_steward06_special }
+		}
+		custom_tooltip = darkages_steward.06.tt1
+		ai_chance = { 
+			base = 25
+			
+			modifier = {
+				add = -7
+				stress > 50
+				has_trait = ambitious
+			}
+			modifier = {
+				add = -7
+				stress > 50
+				has_trait = diligent
+			}			
+			modifier = {
+				add = -7
+				stress > 30
+				has_trait = greedy
+			}			
+			
+		}
+		
+		add_stewardship_skill = { 1 2 }
+
+		stress_impact = {
+			ambitious = 25
+			diligent = 25
+			greedy = 40
+		}
+		
+		stress_impact = {
+			education_learning_1 = -20
+			education_learning_2 = -20
+			education_learning_3 = -20
+			education_learning_4 = -20			
+			education_learning_5 = -20
+		}		
+		
+		add_character_flag = darkages_steward06_special
+		
+	}
+	
+	option = {
+		name = darkages_steward.06.optd
+		ai_chance = { 
+			base = 25
+			
+			modifier = {
+				add = -7
+				stress > 50
+				has_trait = ambitious
+			}
+			modifier = {
+				add = -7
+				stress > 50
+				has_trait = diligent
+			}			
+			modifier = {
+				add = -7
+				stress > 30
+				has_trait = greedy
+			}			
+			
+		}
+		custom_tooltip = darkages_steward.06.tt2
+		
+		stress_impact = {
+			ambitious = 30
+			diligent = 30
+			greedy = 45
+			lazy = -20
+			content = -15
+			dull = -20
+		}
+		
+	}	
+	
+	after = {
+		remove_character_flag = darkages_steward_opt1
+		remove_character_flag = darkages_steward_opt2
+		remove_character_flag = darkages_steward_opt3
+		remove_character_flag = darkages_steward_opt4
+		remove_character_flag = darkages_steward_opt5
+		remove_character_flag = darkages_steward_opt6
+		remove_character_flag = darkages_steward_opt7
+		remove_character_flag = darkages_steward_opt8
+
+		remove_character_flag = darkages_steward_offer4
+		remove_character_flag = darkages_steward_offer3
+		remove_character_flag = darkages_steward_offer2
+		remove_character_flag = darkages_steward_offer1
+	}	
+	
+}
+
+
+#########################
+#
+#	STEWARD OFFERS A HARSH PLAN TO IMPLEMENT A SPECIAL TAX
+#
+#########################
+
+darkages_steward.07 = {
+	type = character_event
+	title = darkages_steward.07.t
+	desc = darkages_steward.07.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = cp:councillor_steward
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_steward
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_stewardship_03 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_stewardship_03
+			days = 7300
+		}
+		
+		cp:councillor_steward = {
+			save_scope_as = steward
+		}
+		
+		
+	}
+	
+	option = {
+		name = darkages_steward.07.opta
+		ai_chance = {
+			base = 10
+		}
+		
+		add_piety = -250
+		add_dread = 15
+		dynasty = { add_dynasty_prestige = -125 }
+
+		stress_impact = {
+			generous = 30
+			compassionate = 15
+			just = 15
+			forgiving = 10
+		}
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_special_tax_1
+				years = 5
+			}
+			
+			change_county_control = -13
+		}
+
+		hidden_effect = {
+			
+			trigger_event = {
+				id = darkages_steward.08
+				days = { 66 116 }
+			}
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_steward.07.optb
+		ai_chance = {
+			base = 15
+		}
+		
+		add_piety = -250
+		add_dread = 30		
+		dynasty = { add_dynasty_prestige = -125 }
+
+		stress_impact = {
+			generous = 50
+			compassionate = 25
+			just = 25
+			forgiving = 15
+		}
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_special_tax_2
+				years = 10
+			}
+			
+			change_county_control = -20
+			
+		}		
+
+		hidden_effect = {
+			add_character_flag = darkages_steward_03_plus_tax
+			
+			trigger_event = {
+				id = darkages_steward.08
+				days = { 66 116 }
+			}
+			
+		}
+	
+	}
+
+	option = {
+		name = darkages_steward.07.optc
+		ai_chance = {
+			base = 85
+			
+			modifier = {
+				add = -80
+				
+				stress > 50
+
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+				}
+			}
+			
+			modifier = {
+				factor = 0
+				
+				stress >= 75
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+					has_trait = arbitrary
+					has_trait = diligent
+					has_trait = arrogant
+				}
+			}			
+			
+		}	
+		stress_impact = {
+			ambitious = 35
+			arbitrary = 15
+			diligent = 20
+			arrogant = 10
+			greedy = 50
+		}	
+	
+	}
+	
+}
+
+################################################
+#
+#	TAX COLLECT RESULT
+#
+################################################
+
+darkages_steward.08 = {
+	type = character_event
+	title = darkages_steward.08.t
+	desc = darkages_steward.08.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = cp:councillor_steward
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_list = {
+			100 = {
+				add_character_flag = darkages_steward_opt1
+			}
+			100 = {
+				add_character_flag = darkages_steward_opt2
+			}
+			100 = {
+				add_character_flag = darkages_steward_opt3
+			}
+			200 = {
+				add_character_flag = darkages_steward_opt4
+			}
+			200 = {
+				modifier = {
+					add = 200
+					has_character_flag = darkages_steward_03_plus_tax
+				}
+				add_character_flag = darkages_steward_opt5
+			}
+			100 = {
+				modifier = {
+					add = 200
+					has_character_flag = darkages_steward_03_plus_tax
+				}			
+				add_character_flag = darkages_steward_opt6
+			}
+			100 = {
+				modifier = {
+					add = 200
+					has_character_flag = darkages_steward_03_plus_tax
+				}			
+				add_character_flag = darkages_steward_opt7
+			}
+			100 = {
+				modifier = {
+					add = 200
+					has_character_flag = darkages_steward_03_plus_tax
+				}			
+				add_character_flag = darkages_steward_opt8
+			}			
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_steward.08.opta
+
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt1
+			}
+			
+			add_gold = { 69 79 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt2
+			}
+			
+			add_gold = { 88 98 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt3
+			}
+			
+			add_gold = { 107 117 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt4
+			}
+			
+			add_gold = { 126 136 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt5
+			}
+			
+			add_gold = { 145 155 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt6
+			}
+			
+			add_gold = { 164 174 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt7
+			}
+			
+			add_gold = { 183 193 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt8
+			}
+			
+			add_gold = { 202 212 }
+		}		
+	
+	}
+	
+	after = {
+		remove_character_flag = darkages_steward_opt1
+		remove_character_flag = darkages_steward_opt2
+		remove_character_flag = darkages_steward_opt3
+		remove_character_flag = darkages_steward_opt4
+		remove_character_flag = darkages_steward_opt5
+		remove_character_flag = darkages_steward_opt6
+		remove_character_flag = darkages_steward_opt7
+		remove_character_flag = darkages_steward_opt8
+
+		remove_character_flag = darkages_steward_03_plus_tax		
+	}	
+	
+}
+
+###############################################################
+#
+#	STEWARD OFFERS TO ORGANIZE RELIEF EFFORTS AFTER FLOODING IN PLAYER'S DEMESNE
+#
+###############################################################
+
+
+
+darkages_steward.09 = {
+	type = character_event
+	title = darkages_steward.09.t
+	desc = darkages_steward.09.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_steward
+		animation = scheme
+	}	
+
+	
+	trigger = {
+
+		exists = cp:councillor_steward
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_stewardship_04 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_stewardship_04
+			days = 7300
+		}
+		
+		cp:councillor_steward = {
+			save_scope_as = steward
+		}
+		
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_steward_opt1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_steward_opt2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_steward_opt3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_steward_opt4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_steward_opt5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_steward_opt6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_steward_opt7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_steward_opt8
+			}			
+		
+		}
+
+		
+		every_held_county = {
+		
+			random_list = {
+				1 = {
+					change_county_control = -7
+				}
+				1 = {
+					change_county_control = -17
+				}
+				1 = {
+					change_county_control = -22
+				}
+				1 = {
+					change_county_control = -26
+				}
+				1 = {
+					change_county_control = -30
+				}
+				1 = {
+					change_county_control = -34
+				}
+				1 = {
+					change_county_control = -41
+				}
+				1 = {
+					change_county_control = -48
+				}				
+			}
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_steward.09.opta
+		ai_chance = {
+			base = 40
+			
+			modifier = {
+				add = 40
+				gold > 300
+			}
+			modifier = {
+				add = 100
+				has_trait = generous
+			}			
+			modifier = {
+				add = 40
+				stress > 50
+				OR = {
+					has_trait = diligent
+					has_trait = just
+					has_trait = loyal
+				}
+			}			
+		}	
+			
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt1
+			}
+			
+			remove_short_term_gold = { 41 49 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt2
+			}
+			
+			remove_short_term_gold = { 58 66 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt3
+			}
+			
+			remove_short_term_gold = { 75 83 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt4
+			}
+			
+			remove_short_term_gold = { 92 100 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt5
+			}
+			
+			remove_short_term_gold = { 103 111 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt6
+			}
+			
+			remove_short_term_gold = { 126 134 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt7
+			}
+			
+			remove_short_term_gold = { 143 151 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt8
+			}
+			
+			remove_short_term_gold = { 160 168 }
+		}
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_major_relief_efforts
+				years = 5
+			}
+			
+			change_county_control = 10
+		}
+
+		stress_impact = {
+			greedy = 25
+		}
+	
+	}
+	
+	option = {
+		name = darkages_steward.09.optb
+		ai_chance = {
+			base = 60
+
+			modifier = {
+				add = 60
+				gold < 200
+				OR = {
+					has_character_flag = darkages_steward_opt5
+					has_character_flag = darkages_steward_opt6
+					has_character_flag = darkages_steward_opt7
+					has_character_flag = darkages_steward_opt8					
+				}
+			}
+			
+			modifier = {
+				add = 60
+				gold < 100
+			}
+			
+		}
+		
+		add_piety = -100
+		
+		stress_impact = {
+			diligent = 15
+			just = 15
+			generous = 40
+			loyal = 20
+		}		
+	
+	}	
+	
+	after = {
+		remove_character_flag = darkages_steward_opt1
+		remove_character_flag = darkages_steward_opt2
+		remove_character_flag = darkages_steward_opt3
+		remove_character_flag = darkages_steward_opt4
+		remove_character_flag = darkages_steward_opt5
+		remove_character_flag = darkages_steward_opt6
+		remove_character_flag = darkages_steward_opt7
+		remove_character_flag = darkages_steward_opt8		
+	}	
+	
+}
+
+
+###################################################################
+#
+#	STEWARD DEVISES A PLAN TO INCREASE THE DEVELOPMENT ON THE DOMAIN
+#
+###################################################################
+
+
+darkages_steward.10 = {
+	type = character_event
+	title = darkages_steward.10.t
+	desc = darkages_steward.10.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_steward
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_steward
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_stewardship_05 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_stewardship_05
+			days = 7300
+		}
+		
+		cp:councillor_steward = {
+			save_scope_as = steward
+		}
+		
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_steward_opt1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_steward_opt2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_steward_opt3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_steward_opt4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_steward_opt5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_steward_opt6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_steward_opt7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_steward_opt8
+			}			
+		
+		}
+
+		
+	}
+	
+	option = {
+		name = darkages_steward.10.opta
+		ai_chance = {
+			base = 75
+			
+			modifier = {
+				add = 25
+				has_trait = diligent
+			}
+			modifier = {
+				add = 25
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 10
+				has_trait = generous
+			}			
+			modifier = {
+				add = -50
+				gold < 250
+			}
+			modifier = {
+				factor = 0
+				gold < 150
+				OR = {
+					has_character_flag = darkages_steward_opt8
+					has_character_flag = darkages_steward_opt7
+					has_character_flag = darkages_steward_opt6
+					has_character_flag = darkages_steward_opt5
+				}
+				
+			}
+			modifier = {
+				factor = 0
+				gold < 100
+				OR = {
+					has_character_flag = darkages_steward_opt4
+					has_character_flag = darkages_steward_opt3
+					has_character_flag = darkages_steward_opt2
+					has_character_flag = darkages_steward_opt1
+				}
+				
+			}			
+		
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt1
+			}
+			
+			remove_short_term_gold = { 57 65 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt2
+			}
+			
+			remove_short_term_gold = { 70 78 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt3
+			}
+			
+			remove_short_term_gold = { 83 91 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt4
+			}
+			
+			remove_short_term_gold = { 96 104 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt5
+			}
+			
+			remove_short_term_gold = { 113 121 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt6
+			}
+			
+			remove_short_term_gold = { 124 126 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt7
+			}
+			
+			remove_short_term_gold = { 134 142 }
+		}
+		if = {
+			limit = {
+				has_character_flag = darkages_steward_opt8
+			}
+			
+			remove_short_term_gold = { 152 160 }
+		}
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_major_development
+				years = 5
+			}
+		}		
+	
+	}
+
+	option = {
+		name = darkages_steward.10.optb
+		ai_chance = {
+			base = 25
+		
+			modifier = {
+				add = 100
+				has_trait = greedy
+			}
+			modifier = {
+				add = -20
+				stress > 65
+				OR = {
+					has_trait = ambitious
+					has_trait = diligent
+					has_trait = generous
+					has_trait = education_stewardship_1
+					has_trait = education_stewardship_2
+					has_trait = education_stewardship_3
+					has_trait = education_stewardship_4
+					has_trait = architect
+					has_trait = administrator				
+				}
+			}			
+		}
+		
+		stress_impact = {
+			ambitious = 30
+			diligent = 25
+			generous = 15
+			education_stewardship_1 = 20
+			education_stewardship_2 = 20
+			education_stewardship_3 = 20
+			education_stewardship_4 = 20
+			architect = 20
+			administrator = 35
+		}
+		
+		every_councillor = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_unimpressed
+				target = root
+			}
+		
+		}
+	
+	}
+	
+	after = {
+		remove_character_flag = darkages_steward_opt1
+		remove_character_flag = darkages_steward_opt2
+		remove_character_flag = darkages_steward_opt3
+		remove_character_flag = darkages_steward_opt4
+		remove_character_flag = darkages_steward_opt5
+		remove_character_flag = darkages_steward_opt6
+		remove_character_flag = darkages_steward_opt7
+		remove_character_flag = darkages_steward_opt8		
+	}	
+	
+}
+
+
+#########################
+#	STEWARD INTRODUCES COMPETENT DIPLOMAT
+#########################
+
+darkages_steward.11 = {
+	type = character_event
+	title = darkages_steward.11.t
+	desc = darkages_steward.11.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:steward
+		animation = scheme
+	}
+
+	lower_left_portrait = scope:candidate
+	
+	trigger = {
+
+		exists = cp:councillor_spymaster
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_stewardship_06 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_stewardship_06
+			days = 7300
+		}
+		
+		cp:councillor_steward = {
+			save_scope_as = steward
+		}
+		
+		create_character = {
+			age = { 23 52 }
+			random_traits = yes
+
+			gender = male
+			dynasty = generated
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 750 1050 }
+				add_piety = { 500 700 }
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4
+				
+				
+				add_trait = education_diplomacy_4
+				
+				random_list = {
+					1 = {
+						add_trait = diplomat
+					}
+					1 = {
+						add_trait = august
+					}
+					1 = {
+						add_trait = family_first
+					}
+				}
+				
+				random_list = {
+					1 = {
+						add_diplomacy_skill = 1
+					}
+					1 = {
+						add_diplomacy_skill = 2
+					}
+					1 = {
+						add_diplomacy_skill = 3
+					}
+					1 = {
+						add_diplomacy_skill = 4
+					}
+					1 = {
+						add_diplomacy_skill = 5
+					}
+					1 = {
+						add_diplomacy_skill = 6
+					}					
+				}				
+				
+			
+				save_scope_as = candidate
+				
+			}
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_steward.11.opta
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 5 15 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 15 30 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 25 60 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 50 100 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 75 120 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		
+		scope:steward = {
+			add_hook = {
+				target = root
+				type = favor_hook
+			}		
+		}
+
+		add_courtier = scope:candidate
+		
+		hidden_effect = {
+			scope:steward = {
+				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
+			}
+		}
+	
+	
+	}
+	
+	option = {
+		name = darkages_steward.11.optb
+		
+		scope:steward = {
+			add_opinion = {
+				modifier = darkages_opinion_irritated
+				target = root
+			}
+		}		
+	
+		hidden_effect = {
+		
+			scope:candidate = {
+				death = { death_reason = death_vanished }
+			}
+		
+		}
+	}	
+	
+	after = {
+
+
+	}
+	
+}
+
+
+####################################################
+#
+#	STEWARD WARNS PLAYER ABOUT KEEPING AN HEALTHY GOLD RESERVE
+#
+####################################################
+
+darkages_steward.12 = {
+	type = character_event
+	title = darkages_steward.12.t
+	desc = darkages_steward.12.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:da_steward
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		# TRIGGER IN ON ACTION
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_steward = {
+			save_scope_as = da_steward
+		}
+		
+		add_character_flag = {
+			flag = darkages_steward_warn_1016
+			days = 3650
+		}	
+
+	}
+	
+	option = {
+		name = darkages_steward.12.opta
+
+	}	
+	
+	option = {
+		name = darkages_steward.12.optb
+		custom_tooltip = darkages_steward.12.tt1
+		
+		add_character_flag = darkages_refuse_financial_warning
+
+	}	
+	
+}
+

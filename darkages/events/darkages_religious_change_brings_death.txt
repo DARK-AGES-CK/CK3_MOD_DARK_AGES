@@ -1,0 +1,1753 @@
+﻿namespace = darkages_religious_change_brings_death
+					
+darkages_religious_change_brings_death.01 = {
+	type = character_event
+	title = darkages_religious_change_brings_death.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}
+					NOT = { has_character_flag = darkages_save_roll }					
+				}
+				desc = darkages_religious_change_brings_death.01.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+					NOT = { has_character_flag = darkages_save_roll }
+				}
+				desc = darkages_religious_change_brings_death.01.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+					NOT = { has_character_flag = darkages_save_roll }
+				}
+				desc = darkages_religious_change_brings_death.01.desc3
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_save_roll
+				}
+				desc = darkages_religious_change_brings_death.01.desc4
+			}			
+		}
+	}
+	
+	theme = murder_scheme
+	override_background = { reference = market_scope }
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		NOT = { has_character_flag = darkages_life_attempt_religion }
+		
+		OR = {
+			any_courtier = {
+				is_performing_council_task = task_conversion
+			}
+			any_vassal = {
+				is_performing_council_task = task_conversion
+			}			
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			factor = 3
+			has_trait = zealous
+		}	
+
+		modifier = {
+			factor = 2
+			has_game_rule = slower_faith_conversion_speed
+		}
+		
+		modifier = {
+			factor = 4
+			has_game_rule = default_faith_conversion_speed
+		}
+		
+		modifier = {
+			factor = 8
+			has_game_rule = faster_faith_conversion_speed
+		}
+
+		modifier = {
+			factor = 16
+			has_game_rule = significantly_faster_faith_conversion_speed
+		}
+		
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+	
+	}
+
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+	immediate = {
+	
+		random_list = {
+			2 = { 
+				add_character_flag = darkages_a_religious 
+				add_character_flag = darkages_e_religious 
+				add_character_flag = darkages_i_religious 
+				
+			}
+			
+			3 = { 
+				add_character_flag = darkages_b_religious 
+				add_character_flag = darkages_f_religious 
+				add_character_flag = darkages_j_religious 
+			}			
+			
+			2 = { 
+				add_character_flag = darkages_c_religious 
+				add_character_flag = darkages_g_religious 
+				add_character_flag = darkages_k_religious 
+			}
+
+			1 = { 
+				add_character_flag = darkages_d_religious 
+				add_character_flag = darkages_h_religious 
+				add_character_flag = darkages_l_religious 
+			}			
+
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}		
+		
+		random = {
+			
+			chance = 33
+
+			modifier = {
+				add = -5
+				intrigue < 8
+			}
+			modifier = {
+				add = -5
+				intrigue < 6
+			}
+			modifier = {
+				add = -5
+				intrigue < 4
+			}				
+			modifier = {
+				add = -5
+				intrigue < 2
+			}
+			modifier = {
+				add = 5
+				intrigue >= 12
+			}
+			modifier = {
+				add = 5
+				intrigue >= 15
+			}
+			modifier = {
+				add = 5
+				intrigue >= 18
+			}
+			modifier = {
+				add = 5
+				intrigue >= 21
+			}
+			modifier = {
+				add = -10
+				cp:councillor_spymaster = {
+					intrigue < 15
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 18
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 21
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					has_trait = schemer
+				}
+			}
+
+			add_character_flag = darkages_save_roll
+				
+		}	
+
+		if = {
+			limit = { 
+				NOT = { has_character_flag = darkages_save_roll }
+			}
+			
+			add_character_flag = {
+				flag = darkages_life_attempt_religion
+				days = 3650
+			}
+		}		
+		
+		
+	}
+
+	# 
+	
+	option = {
+		name = darkages_dread_brings_death.01.optz	#Uses this token for every save roll
+		trigger = {
+			has_character_flag = darkages_save_roll
+		}
+		custom_tooltip = darkages_save_roll.tt
+		
+		stress_impact = {
+			wrathful = 20
+			impatient = 10
+			craven = 25
+			paranoid = 25
+			vengeful = 15
+		}
+	} 
+
+	
+	
+	option = {
+		name = darkages_religious_change_brings_death.01.opta
+		trigger = {
+			has_character_flag = darkages_a_religious
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.01.tt
+
+
+		random = {
+			chance = 13
+			modifier = {
+				add = 4
+				intrigue < 8
+			}
+			
+			modifier = {
+				add = 2
+				intrigue < 6
+			}
+
+			modifier = {
+				add = 2
+				intrigue < 4
+			}
+			
+			modifier = {
+				add = 2
+				intrigue < 2
+			}			
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				add = -1
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -2
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -3
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -5
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -2
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -4
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 20
+			}
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+			
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 25
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}	
+
+	option = {
+		name = darkages_religious_change_brings_death.01.opta
+		trigger = {
+			has_character_flag = darkages_b_religious
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.01.tt
+
+
+		random = {
+			chance = 20
+			modifier = {
+				add = 3
+				intrigue < 8
+			}
+			
+			modifier = {
+				add = 3
+				intrigue < 6
+			}
+
+			modifier = {
+				add = 3
+				intrigue < 4
+			}
+			
+			modifier = {
+				add = 3
+				intrigue < 2
+			}			
+					
+			modifier = {
+				add = 7
+				prowess < 6
+			}
+
+			modifier = {
+				add = -2
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -8
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -3
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -9
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 35
+				random_court_position_holder = {
+					type = bodyguard_court_position
+
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	
+	option = {
+		name = darkages_religious_change_brings_death.01.opta
+		trigger = {
+			has_character_flag = darkages_c_religious 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.01.tt
+
+
+		random = {
+			chance = 32
+			modifier = {
+				add = 2
+				intrigue < 8
+			}
+			
+			modifier = {
+				add = 4
+				intrigue < 6
+			}
+
+			modifier = {
+				add = 6
+				intrigue < 4
+			}
+			
+			modifier = {
+				add = 8
+				intrigue < 2
+			}			
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -2
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -5
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -8
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -12
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 45
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+	
+	option = {
+		name = darkages_religious_change_brings_death.01.opta
+		trigger = {
+			has_character_flag = darkages_d_religious 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.01.tt
+
+
+		random = {
+			chance = 45
+			modifier = {
+				add = 9
+				intrigue < 8
+			}
+
+			modifier = {
+				add = 2
+				intrigue < 6
+			}
+
+			modifier = {
+				add = 2
+				intrigue < 4
+			}
+			
+			modifier = {
+				add = 2
+				intrigue < 2
+			}
+					
+			modifier = {
+				add = 12
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -12
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -12
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 65
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+
+
+	}
+	
+	option = {
+		name = darkages_religious_change_brings_death.01.optb
+		trigger = {
+			has_character_flag = darkages_e_religious 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.02.tt
+
+
+		random = {
+			chance = 13
+			modifier = {
+				add = 4
+				diplomacy < 8
+			}
+			
+			modifier = {
+				add = 2
+				diplomacy < 6
+			}
+
+			modifier = {
+				add = 2
+				diplomacy < 4
+			}
+			
+			modifier = {
+				add = 2
+				diplomacy < 2
+			}			
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				add = -1
+				diplomacy >= 12
+				diplomacy < 15
+			}
+
+			modifier = {
+				add = -2
+				diplomacy >= 15
+				diplomacy < 18
+			}
+
+			modifier = {
+				add = -3
+				diplomacy >= 18
+				diplomacy < 21
+			}
+			
+			modifier = {
+				add = -5
+				diplomacy >= 21
+			}
+
+			modifier = {
+				add = -2
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -4
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 25
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	option = {
+		name = darkages_religious_change_brings_death.01.optb
+		trigger = {
+			has_character_flag = darkages_f_religious 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.02.tt
+
+
+		random = {
+			chance = 20
+			modifier = {
+				add = 3
+				diplomacy < 8
+			}
+
+			modifier = {
+				add = 3
+				diplomacy < 6
+			}
+
+			modifier = {
+				add = 3
+				diplomacy < 4
+			}
+			
+			modifier = {
+				add = 3
+				diplomacy < 2
+			}
+					
+			modifier = {
+				add = 7
+				prowess < 6
+			}
+
+			modifier = {
+				add = -2
+				diplomacy >= 12
+				diplomacy < 15
+			}
+
+			modifier = {
+				add = -4
+				diplomacy >= 15
+				diplomacy < 18
+			}
+
+			modifier = {
+				add = -6
+				diplomacy >= 18
+				diplomacy < 21
+			}
+			
+			modifier = {
+				add = -8
+				diplomacy >= 21
+			}
+
+			modifier = {
+				add = -3
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -9
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 35
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	option = {
+		name = darkages_religious_change_brings_death.01.optb
+		trigger = {
+			has_character_flag = darkages_g_religious 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.02.tt
+
+
+		random = {
+			chance = 32
+			modifier = {
+				add = 2
+				diplomacy < 8
+			}
+			
+			modifier = {
+				add = 4
+				diplomacy < 6
+			}
+
+			modifier = {
+				add = 6
+				diplomacy < 4
+			}
+			
+			modifier = {
+				add = 8
+				diplomacy < 2
+			}			
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -2
+				diplomacy >= 12
+				diplomacy < 15
+			}
+
+			modifier = {
+				add = -5
+				diplomacy >= 15
+				diplomacy < 18
+			}
+
+			modifier = {
+				add = -8
+				diplomacy >= 18
+				diplomacy < 21
+			}
+			
+			modifier = {
+				add = -12
+				diplomacy >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 45
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	option = {
+		name = darkages_religious_change_brings_death.01.optb
+		trigger = {
+			has_character_flag = darkages_h_religious
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.02.tt
+
+
+		random = {
+			chance = 45
+			modifier = {
+				add = 9
+				diplomacy < 8
+			}
+			
+			modifier = {
+				add = 2
+				diplomacy < 6
+			}
+
+			modifier = {
+				add = 2
+				diplomacy < 4
+			}
+			
+			modifier = {
+				add = 2
+				diplomacy < 2
+			}			
+					
+			modifier = {
+				add = 12
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				diplomacy >= 12
+				diplomacy < 15
+			}
+
+			modifier = {
+				add = -7
+				diplomacy >= 15
+				diplomacy < 18
+			}
+
+			modifier = {
+				add = -9
+				diplomacy >= 18
+				diplomacy < 21
+			}
+			
+			modifier = {
+				add = -12
+				diplomacy >= 21
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -12
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 65
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}	
+	
+	option = {
+		name = darkages_religious_change_brings_death.01.optc
+		trigger = {
+			has_character_flag = darkages_i_religious 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.03.tt
+
+
+		random = {
+			chance = 13
+			modifier = {
+				add = 4
+				martial < 8
+			}
+			
+			modifier = {
+				add = 2
+				martial < 6
+			}
+
+			modifier = {
+				add = 2
+				martial < 4
+			}
+			
+			modifier = {
+				add = 2
+				martial < 2
+			}			
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				factor = 0.9
+				martial >= 12
+				martial < 15
+			}
+
+			modifier = {
+				factor = 0.8
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				factor = 0.7
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				factor = 0.6
+				martial >= 21
+			}
+
+			modifier = {
+				add = -2
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -4
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 25
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}	
+	
+	option = {
+		name = darkages_religious_change_brings_death.01.optc
+		trigger = {
+			has_character_flag = darkages_j_religious 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.03.tt
+
+
+		random = {
+			chance = 20
+			modifier = {
+				add = 3
+				martial < 8
+			}
+			
+			modifier = {
+				add = 3
+				martial < 6
+			}
+
+			modifier = {
+				add = 3
+				martial < 4
+			}
+			
+			modifier = {
+				add = 3
+				martial < 2
+			}			
+					
+			modifier = {
+				add = 7
+				prowess < 6
+			}
+
+			modifier = {
+				factor = 0.9
+				martial >= 12
+				martial < 15
+			}
+
+			modifier = {
+				factor = 0.8
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				factor = 0.7
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				factor = 0.6
+				martial >= 21
+			}
+
+			modifier = {
+				add = -3
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -9
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 35
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	
+	option = {
+		name = darkages_religious_change_brings_death.01.optc
+		trigger = {
+			has_character_flag = darkages_k_religious 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.03.tt
+
+
+		random = {
+			chance = 32
+			modifier = {
+				add = 2
+				martial < 8
+			}
+			
+			modifier = {
+				add = 4
+				martial < 6
+			}
+
+			modifier = {
+				add = 6
+				martial < 4
+			}
+			
+			modifier = {
+				add = 8
+				martial < 2
+			}			
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				factor = 0.85
+				martial >= 12
+				martial < 15
+			}
+
+			modifier = {
+				factor = 0.75
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				factor = 0.65
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				factor = 0.6
+				martial >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 45
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+	
+	option = {
+		name = darkages_religious_change_brings_death.01.optc
+		trigger = {
+			has_character_flag = darkages_l_religious 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_religious_change_brings_death.03.tt
+
+
+		random = {
+			chance = 45
+			modifier = {
+				factor = 1.23
+				martial < 8
+			}
+
+			modifier = {
+				factor = 1.1
+				martial < 6
+			}
+
+			modifier = {
+				factor = 1.1
+				martial < 4
+			}
+			
+			modifier = {
+				factor = 1.1
+				martial < 2
+			}
+					
+			modifier = {
+				add = 12
+				prowess < 6
+			}
+
+			modifier = {
+				factor = 0.85
+				martial >= 12
+				martial < 15
+			}
+
+			modifier = {
+				factor = 0.75
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				factor = 0.65
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				factor = 0.6
+				martial >= 21
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -12
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 65
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+
+
+	}		
+	
+
+	after = {
+		remove_character_flag = darkages_a_religious 
+		remove_character_flag = darkages_b_religious 	
+		remove_character_flag = darkages_c_religious 
+		remove_character_flag = darkages_d_religious 
+
+		remove_character_flag = darkages_e_religious 
+		remove_character_flag = darkages_f_religious 		
+		remove_character_flag = darkages_g_religious 
+		remove_character_flag = darkages_h_religious 
+
+		remove_character_flag = darkages_i_religious 
+		remove_character_flag = darkages_j_religious 		
+		remove_character_flag = darkages_k_religious 
+		remove_character_flag = darkages_l_religious 	
+		
+		remove_character_flag = darkages_save_roll
+		
+	}
+}

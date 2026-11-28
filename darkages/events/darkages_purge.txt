@@ -1,0 +1,617 @@
+﻿namespace = darkages_purge
+
+darkages_purge.01 = {
+	type = character_event
+	title = darkages_purge.01.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					scope:killed = {
+						is_adult = yes
+					}
+				}		
+				desc = darkages_purge.01.desc
+			}
+			
+			triggered_desc = {
+				trigger = { 				
+					scope:killed = {
+						is_adult = no
+					}
+				}		
+				desc = darkages_purge.01.desc2
+			}			
+			
+		}
+		
+	}
+	
+	
+	theme = prison
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+
+	right_portrait = {
+		character = scope:killed
+		animation = fear
+	}
+	
+	trigger = {
+		any_courtier = {
+			age > 6
+			count >= 1
+			NOT = { has_trait = dragon }
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_courtier = {
+			limit = {
+				age > 6
+				NOT = { has_trait = dragon }
+			}
+			
+			save_scope_as = killed
+		}
+		
+	
+	}
+	
+	option = {
+		name = darkages_purge.01.opta
+
+		scope:killed = {
+			
+			
+			
+			death = {
+				death_reason = darkages_death_purge
+				killer = root
+			}
+			
+			if = {
+				limit = {
+					is_close_family_of = root
+				}
+				
+				root = { add_trait = kinslayer_3 }
+			}
+			
+			if = {
+				limit = {
+					is_extended_family_of = root
+				}
+				
+				root = { add_trait = kinslayer_2 }
+			}			
+				
+		}
+	}
+	
+	after = {
+
+	}
+	
+}
+
+darkages_purge.02 = {
+	type = character_event
+	title = darkages_purge.02.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}	
+				}
+				desc = darkages_purge.02.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+				}
+				desc = darkages_purge.02.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}	
+				}
+				desc = darkages_purge.02.desc3
+			}			
+		}
+	}
+	
+	
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			1 = { add_character_flag = darkages_a_purge }
+			2 = { add_character_flag = darkages_b_purge }
+			2 = { add_character_flag = darkages_c_purge }
+			1 = { add_character_flag = darkages_d_purge }
+		}
+	
+	}
+	
+	option = {
+		name = darkages_purge.02.opta
+		trigger = {
+			has_character_flag = darkages_a_purge
+		}
+		
+		random = {
+			chance = 60
+			
+			modifier = {
+				add = 6
+				prowess < 8
+			}
+
+			modifier = {
+				add = 8
+				prowess < 4
+			}			
+			
+			modifier = {
+				add = 10
+				prowess < 2
+			}			
+
+			modifier = {
+				add = -15
+				prowess >= 10
+				prowess < 15
+			}
+
+			modifier = {
+				add = -27
+				prowess >= 15
+				prowess < 15
+			}
+
+			modifier = {
+				add = -38
+				prowess >= 20
+			}
+			
+			modifier = {
+				factor = 0.9
+				intrigue >= 12
+			}
+
+			modifier = {
+				factor = 0.9
+				intrigue >= 15
+			}			
+			
+			modifier = {
+				factor = 0.85
+				intrigue >= 18
+			}			
+			
+			modifier = {
+				factor = 0.85
+				intrigue >= 21
+			}
+
+			modifier = {
+				factor = 1.1
+				intrigue < 8
+			}
+
+			modifier = {
+				factor = 1.1
+				intrigue < 6
+			}			
+			
+			modifier = {
+				factor = 1.2
+				intrigue < 4
+			}			
+			
+			modifier = {
+				factor = 1.2
+				intrigue < 2
+			}			
+			
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.4
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}	
+			
+			death = { 
+				death_reason = death_attacked
+			}
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_purge.02.opta
+		trigger = {
+			has_character_flag = darkages_b_purge
+		}
+
+		random = {
+			chance = 42
+
+			modifier = {
+				add = 5
+				prowess < 8
+			}
+
+			modifier = {
+				add = 6
+				prowess < 4
+			}			
+			
+			modifier = {
+				add = 8
+				prowess < 2
+			}			
+
+			modifier = {
+				add = -12
+				prowess >= 10
+				prowess < 15
+			}
+
+			modifier = {
+				add = -17
+				prowess >= 15
+				prowess < 20
+			}
+
+			modifier = {
+				add = -22
+				prowess >= 20
+			}
+
+			modifier = {
+				factor = 0.9
+				intrigue >= 12
+			}
+
+			modifier = {
+				factor = 0.9
+				intrigue >= 15
+			}			
+			
+			modifier = {
+				factor = 0.85
+				intrigue >= 18
+			}			
+			
+			modifier = {
+				factor = 0.85
+				intrigue >= 21
+			}
+
+			modifier = {
+				factor = 1.1
+				intrigue < 8
+			}
+
+			modifier = {
+				factor = 1.1
+				intrigue < 6
+			}			
+			
+			modifier = {
+				factor = 1.2
+				intrigue < 4
+			}			
+			
+			modifier = {
+				factor = 1.2
+				intrigue < 2
+			}
+			
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.4
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}		
+
+	}
+
+	option = {
+		name = darkages_purge.02.opta
+		trigger = {
+			has_character_flag = darkages_c_purge
+		}
+		
+
+		random = {
+			chance = 35
+
+			modifier = {
+				add = 7
+				prowess < 8
+			}
+
+			modifier = {
+				add = 9
+				prowess < 4
+			}			
+			
+			modifier = {
+				add = 11
+				prowess < 2
+			}			
+
+			modifier = {
+				add = -9
+				prowess >= 10
+				prowess < 15
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20
+			}
+
+			modifier = {
+				add = -21
+				prowess >= 20
+			}
+
+			modifier = {
+				factor = 0.9
+				intrigue >= 12
+			}
+
+			modifier = {
+				factor = 0.9
+				intrigue >= 15
+			}			
+			
+			modifier = {
+				factor = 0.85
+				intrigue >= 18
+			}			
+			
+			modifier = {
+				factor = 0.85
+				intrigue >= 21
+			}
+
+			modifier = {
+				factor = 1.1
+				intrigue < 8
+			}
+
+			modifier = {
+				factor = 1.1
+				intrigue < 6
+			}			
+			
+			modifier = {
+				factor = 1.2
+				intrigue < 4
+			}			
+			
+			modifier = {
+				factor = 1.2
+				intrigue < 2
+			}
+
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.4
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}
+
+	}
+
+	option = {
+		name = darkages_purge.02.opta
+		trigger = {
+			has_character_flag = darkages_d_purge
+		}
+
+		random = {
+			chance = 75
+
+			modifier = {
+				add = 7
+				prowess < 8
+			}
+
+			modifier = {
+				add = 7
+				prowess < 4
+			}			
+			
+			modifier = {
+				add = 7
+				prowess < 2
+			}			
+
+			modifier = {
+				add = -14
+				prowess >= 10
+				prowess < 15
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 15
+				prowess < 20
+			}
+
+			modifier = {
+				add = -27
+				prowess >= 20
+			}
+
+			modifier = {
+				factor = 0.9
+				intrigue >= 12
+			}
+
+			modifier = {
+				factor = 0.9
+				intrigue >= 15
+			}			
+			
+			modifier = {
+				factor = 0.85
+				intrigue >= 18
+			}			
+			
+			modifier = {
+				factor = 0.85
+				intrigue >= 21
+			}
+
+			modifier = {
+				factor = 1.1
+				intrigue < 8
+			}
+
+			modifier = {
+				factor = 1.1
+				intrigue < 6
+			}			
+			
+			modifier = {
+				factor = 1.2
+				intrigue < 4
+			}			
+			
+			modifier = {
+				factor = 1.2
+				intrigue < 2
+			}
+
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.4
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_attacked
+			}
+		}		
+
+	}	
+	
+	after = {
+		remove_character_flag = darkages_d_purge
+		remove_character_flag = darkages_c_purge
+		remove_character_flag = darkages_b_purge
+		remove_character_flag = darkages_a_purge
+	}
+	
+}

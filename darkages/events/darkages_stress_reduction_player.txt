@@ -1,0 +1,129 @@
+﻿namespace = darkages_stress_reduction_player
+
+darkages_stress_reduction_player.01 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.01.t
+	desc = darkages_add_shrewd_dull.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		#TIGGERS IN ON_ACTION darkages_stress_reduction_player_character
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_stress_reduction_timer
+			days = 365
+		}
+	
+		stress_impact = {
+			lustful = -2
+			chaste = -3
+			gluttonous = -2
+			temperate = -4
+			greedy = -1
+			generous = -3
+			lazy = -4
+			diligent = -2
+			wrathful = -1
+			calm = -5
+			patient = -5
+			impatient = -1
+			arrogant = -2
+			humble = -3
+			deceitful = -2
+			honest = -4
+			craven = -3
+			brave = -4
+			shy = -3
+			gregarious = -3
+			ambitious = -1
+			content = -5
+			arbitrary = -2
+			just = -3
+			cynical = -3
+			zealous = -3
+			paranoid = -1
+			trusting = -4
+			compassionate = -4
+			callous = -2
+			sadistic = -2
+			stubborn = -2
+			fickle = -3
+			vengeful = -1
+			forgiving = -4
+			eccentric = -2
+		}
+		
+	}
+	
+	
+}
+
+###############################################################
+#
+#	WARNING AT GAME START ABOUT STRESS
+#
+###############################################################
+
+
+darkages_stress_reduction_player.02 = {
+	type = character_event
+	title = darkages_stress_reduction_player.02.t
+	desc = darkages_stress_reduction_player.02.desc
+	
+	theme = healthcare
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		save_scope_as = character
+	
+		set_global_variable = { name = darkages_gv_stress value = yes }
+	}
+	
+	option = {
+		name = darkages_stress_reduction_player.02.opta
+	
+		
+	
+	}
+	
+}

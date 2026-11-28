@@ -1,0 +1,1030 @@
+﻿namespace = darkages_minor_nobles
+
+
+################################################
+#
+#	MULTIPLEXER TO ALL EFFECTS
+#
+################################################
+
+darkages_minor_nobles.01 = {
+	type = character_event
+	title = darkages_startup.02.t
+	desc = darkages_startup.02.desc
+	hidden = yes
+	
+	theme = realm
+
+	trigger = {
+		
+		any_vassal = {
+			highest_held_title_tier = tier_barony
+			is_imprisoned = no
+			is_incapable = no
+			is_adult = yes			
+			short_term_gold >= 500 
+			NOT = { has_character_flag = darkages_minor_noble_cooldown }
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_vassal = {
+			limit = {
+				highest_held_title_tier = tier_barony
+				is_imprisoned = no
+				is_incapable = no
+				is_adult = yes				
+				short_term_gold >= 500
+			}
+			
+			save_scope_as = darkages_minor_noble
+			
+		}	
+		
+		scope:darkages_minor_noble = {
+			add_character_flag = {
+				flag = darkages_minor_noble_cooldown
+				years = 5
+			}
+		}
+
+		random_list = {
+			
+			10 = {
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value < -9
+						}
+					}
+					factor = 0
+				}
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value >= -9
+						}
+						opinion = {
+							target = liege
+							value < 0
+						}						
+					}
+					factor = 0.5
+				}				
+				
+				scope:darkages_minor_noble = {
+					remove_short_term_gold = 250
+				}
+				
+				trigger_event = darkages_minor_nobles.10	#+ PRESTIGE
+				
+			}
+			
+			10 = {
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value < -9
+						}
+					}
+					factor = 0
+				}
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value >= -9
+						}
+						opinion = {
+							target = liege
+							value < 0
+						}						
+					}
+					factor = 0.5
+				}				
+				
+				scope:darkages_minor_noble = {
+					remove_short_term_gold = 250
+				}				
+				
+				trigger_event = darkages_minor_nobles.11	#+ LEGITIMACY
+				
+			}			
+			
+			10 = {
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value < -9
+						}
+					}
+					factor = 0
+				}
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value >= -9
+						}
+						opinion = {
+							target = liege
+							value < 0
+						}						
+					}
+					factor = 0.5
+				}				
+				
+				scope:darkages_minor_noble = {
+					remove_short_term_gold = 250
+				}				
+				
+				trigger_event = darkages_minor_nobles.12	#SEND GOLD
+				
+			}
+
+			10 = {
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value < -9
+						}
+					}
+					factor = 0
+				}
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value >= -9
+						}
+						opinion = {
+							target = liege
+							value < 0
+						}						
+					}
+					factor = 0.5
+				}				
+				
+				scope:darkages_minor_noble = {
+					remove_short_term_gold = 250
+				}				
+				
+				trigger_event = darkages_minor_nobles.13	#+ OPINION
+				
+			}
+
+			10 = {
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value > 9
+						}
+					}
+					factor = 0
+				}
+				
+				scope:darkages_minor_noble = {
+					remove_short_term_gold = 250
+				}
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value >= 0
+						}
+						opinion = {
+							target = liege
+							value < 10
+						}						
+					}
+					factor = 0.5
+				}				
+				
+				trigger_event = darkages_minor_nobles.14	#-PRESTIGE
+				
+			}	
+
+			10 = {
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value > 9
+						}
+					}
+					factor = 0
+				}
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value >= 0
+						}
+						opinion = {
+							target = liege
+							value < 10
+						}						
+					}
+					factor = 0.5
+				}				
+				
+				scope:darkages_minor_noble = {
+					remove_short_term_gold = 250
+				}				
+				
+				trigger_event = darkages_minor_nobles.15	#-LEGITIMACY
+				
+			}
+
+			10 = {
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value > 9
+						}
+					}
+					factor = 0
+				}
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value >= 0
+						}
+						opinion = {
+							target = liege
+							value < 10
+						}						
+					}
+					factor = 0.5
+				}				
+				
+				scope:darkages_minor_noble = {
+					remove_short_term_gold = 250
+				}				
+				
+				trigger_event = darkages_minor_nobles.16	#-CONTROL LIEGE'S PROVINCES
+				
+			}
+
+			10 = {
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value > 9
+						}
+					}
+					factor = 0
+				}
+				modifier = {
+					scope:darkages_minor_noble = {
+						opinion = {
+							target = liege
+							value >= 0
+						}
+						opinion = {
+							target = liege
+							value < 10
+						}						
+					}
+					factor = 0.5
+				}				
+				
+				scope:darkages_minor_noble = {
+					remove_short_term_gold = 250
+				}				
+				
+				trigger_event = darkages_minor_nobles.17	#-OPINION
+				
+			}			
+			
+		}
+		
+	}
+	
+}
+
+############################
+#
+#	+ PRESTIGE
+#
+############################
+
+
+darkages_minor_nobles.10 = {
+	type = character_event
+	title = darkages_minor_nobles.10.t
+	desc = darkages_minor_nobles.10.desc2
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:darkages_minor_noble
+		animation = personality_honorable
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_minor_nobles.10.optb
+
+		custom_tooltip = darkages_minor_nobles.10.tt1
+		
+		add_prestige = { 50 150 }
+		
+		add_opinion = {
+			modifier = darkages_opinion_grateful
+			target = scope:darkages_minor_noble
+		}		
+
+	}	
+	
+}
+
+
+
+
+############################
+#
+#	+ LEGITIMACY
+#
+############################
+
+
+darkages_minor_nobles.11 = {
+	type = character_event
+	title = darkages_minor_nobles.10.t
+	desc = darkages_minor_nobles.11.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:darkages_minor_noble
+		animation = personality_honorable
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_minor_nobles.10.optb
+		custom_tooltip = darkages_minor_nobles.10.tt1
+		
+		add_legitimacy = { 25 125 }
+		
+		add_opinion = {
+			modifier = darkages_opinion_grateful
+			target = scope:darkages_minor_noble
+		}		
+
+	}	
+	
+}
+
+
+############################
+#
+#	+ GOLD
+#
+############################
+
+
+darkages_minor_nobles.12 = {
+	type = character_event
+	title = darkages_minor_nobles.10.t
+	desc = darkages_minor_nobles.12.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:darkages_minor_noble
+		animation = personality_honorable
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_minor_nobles.10.optb
+		custom_tooltip = darkages_minor_nobles.10.tt1
+		
+		add_gold = { 20 125 }
+		
+		add_opinion = {
+			modifier = darkages_opinion_grateful
+			target = scope:darkages_minor_noble
+		}		
+
+	}	
+	
+}
+
+
+############################
+#
+#	+ OPINION
+#
+############################
+
+
+
+darkages_minor_nobles.13 = {
+	type = character_event
+	title = darkages_minor_nobles.10.t
+	desc = darkages_minor_nobles.13.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:darkages_minor_noble
+		animation = personality_honorable
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_minor_nobles.10.optb
+		custom_tooltip = darkages_minor_nobles.10.tt1
+		
+		hidden_effect = {
+			every_vassal = {
+			
+				add_opinion = {
+					modifier = darkages_opinion_impressed
+					target = root
+				}		
+			
+			}
+		}
+		
+		add_opinion = {
+			modifier = darkages_opinion_grateful
+			target = scope:darkages_minor_noble
+		}		
+
+	}	
+	
+}
+
+
+
+############################
+#
+#	- PRESTIGE
+#
+############################
+
+
+darkages_minor_nobles.14 = {
+	type = character_event
+	title = darkages_minor_nobles.14.t
+	desc = darkages_minor_nobles.14.desc2
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	right_portrait = {
+		character = scope:darkages_minor_noble
+		animation = personality_callous
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_minor_nobles.14.optb
+		custom_tooltip = darkages_minor_nobles.14.tt1
+		
+		add_prestige = { -50 -150 }
+		
+		add_opinion = {
+			modifier = darkages_opinion_livid
+			target = scope:darkages_minor_noble
+		}		
+
+	}	
+	
+}
+
+
+############################
+#
+#	- LEGITIMACY
+#
+############################
+
+
+darkages_minor_nobles.15 = {
+	type = character_event
+	title = darkages_minor_nobles.14.t
+	desc = darkages_minor_nobles.15.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	right_portrait = {
+		character = scope:darkages_minor_noble
+		animation = personality_callous
+	}		
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_minor_nobles.14.optb
+		custom_tooltip = darkages_minor_nobles.14.tt1
+		
+		add_legitimacy = { -25 -125 }
+		
+		add_opinion = {
+			modifier = darkages_opinion_livid
+			target = scope:darkages_minor_noble
+		}		
+
+	}	
+	
+}
+
+
+
+############################
+#
+#	- CONTROL
+#
+############################
+
+
+darkages_minor_nobles.16 = {
+	type = character_event
+	title = darkages_minor_nobles.14.t
+	desc = darkages_minor_nobles.16.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	right_portrait = {
+		character = scope:darkages_minor_noble
+		animation = personality_callous
+	}		
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			1 = {
+				add_character_flag = darkages_flg_a
+			}
+			1 = {
+				add_character_flag = darkages_flg_b
+			}
+			1 = {
+				add_character_flag = darkages_flg_c
+			}
+			1 = {
+				add_character_flag = darkages_flg_d
+			}
+			1 = {
+				add_character_flag = darkages_flg_e
+			}
+			1 = {
+				add_character_flag = darkages_flg_f
+			}
+			1 = {
+				add_character_flag = darkages_flg_g
+			}			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_minor_nobles.14.optb
+		custom_tooltip = darkages_minor_nobles.14.tt1
+		
+		if = {
+			limit = { has_character_flag = darkages_flg_a }
+		
+			every_held_county = {
+				change_county_control = -10
+			}
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_flg_b }
+			
+			every_held_county = {
+				change_county_control = -13
+			}
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_flg_c }
+			
+			every_held_county = {
+				change_county_control = -14
+			}
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_flg_d }
+			
+			every_held_county = {
+				change_county_control = -17
+			}
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_flg_e }
+			
+			every_held_county = {
+				change_county_control = -19
+			}
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_flg_f }
+			
+			every_held_county = {
+				change_county_control = -20
+			}
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_flg_g }
+			
+			every_held_county = {
+				change_county_control = -25
+			}
+		}		
+		
+		add_opinion = {
+			modifier = darkages_opinion_livid
+			target = scope:darkages_minor_noble
+		}		
+
+	}
+
+	after = {
+		remove_character_flag = darkages_flg_a
+		remove_character_flag = darkages_flg_b
+		remove_character_flag = darkages_flg_c
+		remove_character_flag = darkages_flg_d
+		remove_character_flag = darkages_flg_e
+		remove_character_flag = darkages_flg_f
+		remove_character_flag = darkages_flg_g
+	}
+	
+}
+
+
+############################
+#
+#	- OPINION
+#
+############################
+
+
+
+darkages_minor_nobles.17 = {
+	type = character_event
+	title = darkages_minor_nobles.10.t
+	desc = darkages_minor_nobles.17.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	right_portrait = {
+		character = scope:darkages_minor_noble
+		animation = personality_callous
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_minor_nobles.14.optb
+		custom_tooltip = darkages_minor_nobles.14.tt1
+		
+		hidden_effect = {
+			every_vassal = {
+			
+				add_opinion = {
+					modifier = darkages_opinion_unimpressed
+					target = root
+				}		
+			
+			}
+		}
+		
+		add_opinion = {
+			modifier = darkages_opinion_livid
+			target = scope:darkages_minor_noble
+		}		
+
+	}	
+	
+}
+
+############ FOR COURT CHAPLAINS #####################
+
+############################
+#
+#	+ PIETY
+#
+############################
+
+
+
+darkages_minor_nobles.18 = {
+	type = character_event
+	title = darkages_minor_nobles.10.t
+	desc = darkages_minor_nobles.18.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = cp:councillor_court_chaplain
+		animation = personality_honorable
+	}	
+	
+	trigger = {
+	
+		cp:councillor_court_chaplain = {
+			is_landed_or_landless_administrative = yes
+			is_imprisoned = no
+			is_incapable = no
+			is_adult = yes			
+			short_term_gold >= 500 
+			
+			opinion = {
+				target = root
+				value >= 10
+			}
+		}	
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		cp:councillor_court_chaplain = {
+			remove_short_term_gold = 250
+			save_scope_as = darkages_padreco
+		}
+	}
+	
+	option = {
+		name = darkages_minor_nobles.18.opta
+		custom_tooltip = darkages_minor_nobles.18.tt1
+		
+		add_piety = { 35 125 }
+		
+		add_opinion = {
+			modifier = darkages_opinion_grateful
+			target = cp:councillor_court_chaplain
+		}		
+
+	}	
+	
+}
+
+
+############################
+#
+#	- PIETY
+#
+############################
+
+
+
+darkages_minor_nobles.19 = {
+	type = character_event
+	title = darkages_minor_nobles.14.t
+	desc = darkages_minor_nobles.19.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	right_portrait = {
+		character = cp:councillor_court_chaplain
+		animation = personality_callous
+	}	
+	
+	trigger = {
+	
+		cp:councillor_court_chaplain = {
+			is_landed_or_landless_administrative = yes
+			is_imprisoned = no
+			is_incapable = no
+			is_adult = yes			
+			short_term_gold >= 500 
+			
+			opinion = {
+				target = root
+				value >= 10
+			}
+		}	
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		cp:councillor_court_chaplain = {
+			remove_short_term_gold = 250
+			save_scope_as = darkages_padreco
+		}
+	}
+	
+	option = {
+		name = darkages_minor_nobles.19.opta
+		custom_tooltip = darkages_minor_nobles.19.tt1
+		
+		add_piety = { -35 -125 }
+		
+		add_opinion = {
+			modifier = darkages_opinion_livid
+			target = cp:councillor_court_chaplain
+		}		
+
+	}	
+	
+}

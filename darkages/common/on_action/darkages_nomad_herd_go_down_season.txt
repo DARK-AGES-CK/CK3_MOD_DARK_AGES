@@ -1,0 +1,79 @@
+﻿ptt_nomad_herd_go_down_season = {
+	effect = {
+		every_participant_group = {
+			limit = {
+				participant_group_type = nomad_rulers_capital
+			}
+			every_situation_group_participant = {
+				save_scope_as = nomad_ruler
+				if = {
+					limit = {
+						any_character_situation = {
+							any_situation_sub_region = {
+								sub_region_current_phase = situation_steppe_havsarsan_zud_season
+								situation_sub_region_has_county = scope:nomad_ruler.capital_county
+							}
+						}
+					}
+					domicile = {
+						change_herd = {
+							value = scope:nomad_ruler.domicile.herd
+							multiply = -0.01
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_character_situation = {
+							any_situation_sub_region = {
+								sub_region_current_phase = situation_steppe_white_zud_season
+								situation_sub_region_has_county = scope:nomad_ruler.capital_county
+							}
+						}
+					}
+					#debug_log = "white zud"
+					domicile = {
+						change_herd = {
+							value = scope:nomad_ruler.domicile.herd
+							multiply = -0.005
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_character_situation = {
+							any_situation_sub_region = {
+								sub_region_current_phase = situation_steppe_cold_zud_season
+								situation_sub_region_has_county = scope:nomad_ruler.capital_county
+							}
+						}
+					}
+					#debug_log = "cold zud"
+					domicile = {
+						change_herd = {
+							value = scope:nomad_ruler.domicile.herd
+							multiply = -0.0025
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_character_situation = {
+							any_situation_sub_region = {
+								sub_region_current_phase = situation_steppe_severe_drought_season
+								situation_sub_region_has_county = scope:nomad_ruler.capital_county
+							}
+						}
+					}
+					#debug_log = "drought"
+					domicile = {
+						change_herd = {
+							value = scope:nomad_ruler.domicile.herd
+							multiply = -0.005
+						}
+					}
+				}
+			}
+		}
+	}
+}

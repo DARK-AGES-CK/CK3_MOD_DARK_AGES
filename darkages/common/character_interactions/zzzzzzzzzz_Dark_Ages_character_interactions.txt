@@ -1,0 +1,650 @@
+﻿# Add general actions here, if any.
+
+grant_independence_interaction_darkages = {
+	category = interaction_category_vassal
+	force_notification = yes
+	greeting = positive
+	notification_text = GRANT_INDEPENDENCE_INTERACTION_NOTIFICATION
+
+	desc = grant_independence_interaction_darkages_desc
+	
+	is_shown = {
+		scope:recipient = {
+			is_vassal_of = scope:actor
+		}
+		NOT = { scope:recipient = scope:actor }
+	}
+
+	is_valid_showing_failures_only = {
+		
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			hidden_effect = {	
+				send_interface_toast = {
+					title = grant_vassal_independence_interaction_toast
+					left_icon = scope:actor
+					right_icon = scope:recipient
+
+					custom_tooltip = grant_vassal_independence_interaction_toast_desc
+				}
+			}
+		}
+
+		scope:recipient = {
+			#Send notifications
+			if = {
+				limit = {
+					any_liege_or_above = {
+						is_ai = no
+						NOT = { this = scope:actor }
+					}
+				}
+				every_liege_or_above = {
+					limit = {
+						is_ai = no
+						NOT = { this = scope:actor }
+					}
+					trigger_event = vassal_interaction.0023
+				}
+			}
+			if = {
+				limit = {
+					any_liege_or_above = {
+						any_vassal = {
+							is_ai = no
+							NOR = {
+								this = scope:recipient
+								this = scope:actor
+							}
+						}
+					}
+				}
+				every_liege_or_above = {
+					limit = {
+						any_vassal = {
+							is_ai = no
+							NOR = {
+								this = scope:recipient
+								this = scope:actor
+							}
+						}
+					}
+					every_vassal = {
+						limit = {
+							is_ai = no
+							NOT = { this = scope:recipient }
+						}
+						trigger_event = {
+							id = vassal_interaction.0022
+							days = 3
+						}
+					}
+				}
+			}
+
+			add_opinion = {
+				target = scope:actor
+				modifier = granted_independence_opinion
+			}
+
+			add_truce_both_ways = {
+				character = scope:actor
+				days = 3650
+				name = TRUCE_GRANT_INDEPENDENCE
+			}
+
+			create_title_and_vassal_change = {
+				type = independency
+				save_scope_as = change
+				add_claim_on_loss = yes
+			}
+			becomes_independent = {
+				change = scope:change
+			}
+
+			resolve_title_and_vassal_change = scope:change
+		}
+	}
+
+	ai_will_do = {
+		base = 0 #The AI should never do this!
+	}
+}
+
+enforce_interaction_darkages = {
+	category = interaction_category_hostile
+	icon = icon_dread
+	desc = enforce_interaction_darkages_desc
+	
+	is_shown = {
+		scope:actor = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			has_game_rule = darkages_complex_dread_active
+		}
+		
+		scope:recipient = {
+			OR = {
+				is_courtier_of = scope:actor
+				is_vassal_of = scope:actor
+			}
+			is_ai = yes
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no			
+		}
+		NOT = { scope:recipient = scope:actor }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			dread >= 25
+		}
+	}
+	
+	cooldown = { years = 3 }
+	cooldown_against_recipient = { years = 10 }
+	
+	auto_accept = yes
+
+	on_accept = {
+	
+		custom_tooltip = enforce_interaction_darkages_tt
+	
+		scope:actor = {
+			trigger_event = { id = darkages_dread_positive_character_interaction.01 }
+		}
+		
+		scope:recipient = {
+		
+			add_opinion = {
+				target = scope:actor
+				modifier = darkages_opinion_unhappy
+			}
+		
+		}
+	}
+
+	ai_will_do = {
+		base = 50
+		
+		modifier = {
+			scope:actor = { dread < 20 }
+			add = -50
+		}
+		
+		modifier = {
+			scope:actor = { dread < 30 }
+			add = -25
+		}
+
+		modifier = {
+			scope:actor = { dread < 40 }
+			add = -10
+		}
+
+		modifier = {
+			scope:actor = { has_trait = generous }
+			add = -75
+		}
+
+		modifier = {
+			scope:actor = { has_trait = compassionate }
+			add = -100
+		}		
+		
+		modifier = {
+			scope:actor = { has_trait = forgiving }
+			add = -100
+		}
+
+		modifier = {
+			scope:actor = { dread >= 70 }
+			add = 25
+		}
+		
+		modifier = {
+			scope:actor = { dread >= 80 }
+			add = 50
+		}
+
+		modifier = {
+			scope:actor = { dread > 90 }
+			add = 75
+		}
+
+		modifier = {
+			scope:actor = { has_trait = deceitful }
+			add = 25
+		}
+
+		modifier = {
+			scope:actor = { has_trait = paranoid }
+			add = 25
+		}		
+		
+		modifier = {
+			scope:actor = { has_trait = wrathful }
+			add = 50
+		}
+		
+		modifier = {
+			scope:actor = { has_trait = vengeful }
+			add = 50
+		}
+
+		modifier = {
+			scope:actor = { has_trait = sadistic }
+			add = 50
+		}		
+		
+		modifier = {
+			scope:actor = { has_trait = callous }
+			add = 100
+		}
+
+		modifier = {
+			factor = 0
+			scope:recipient = { is_ai = no }
+		}		
+		
+	}
+}
+
+negotiate_alliance_darkages = {
+	category = interaction_category_diplomacy
+	icon = alliance
+	desc = negotiate_alliance_darkages_desc
+	
+	is_shown = {
+		scope:actor = {
+		
+			is_ai = no
+			
+			NOT = { is_allied_to = scope:recipient }
+			in_diplomatic_range = scope:recipient
+			
+			is_travelling = no
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			highest_held_title_tier >= tier_county	
+			
+		}
+		
+		scope:recipient = {
+
+			highest_held_title_tier >= tier_county
+
+			is_ai = yes
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+
+		}
+		
+		NOT = { scope:recipient = scope:actor }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			diplomacy >= 8
+		}
+
+		scope:actor = {
+			is_at_war = no
+		}
+		
+		scope:recipient = {
+			is_at_war = no
+		}	
+
+		custom_description = {
+			text = darkages_interaction_relation_fail
+			scope:actor = {
+				
+				opinion = {
+					target = scope:recipient
+					value >= -15
+				}			
+				
+			}
+
+			scope:recipient = {
+
+				opinion = {
+					target = scope:actor
+					value >= -15
+				}			
+			}				
+		}		
+		
+	}
+	
+	cooldown = { years = 2 }
+	cooldown_against_recipient = { years = 5 }
+	
+	auto_accept = yes
+
+	on_accept = {
+	
+		custom_tooltip = negotiate_alliance_darkages_tt
+		
+		hidden_effect = {
+		
+			random_list = {
+			
+				1000 = {
+					modifier = {
+						add = 250
+						scope:recipient = {
+							opinion = {
+								target = scope:actor
+								value > 25
+							}
+						}
+					}
+					modifier = {
+						add = 250
+						scope:recipient = {
+							opinion = {
+								target = scope:actor
+								value > 50
+							}
+						}
+					}				
+					modifier = {
+						add = 250
+						scope:recipient = {
+							opinion = {
+								target = scope:actor
+								value > 75
+							}
+						}
+					}				
+					modifier = {
+						add = 250
+						scope:actor = {
+							tier_difference = {
+								target = scope:recipient
+								value = 1
+							}
+						}				
+					}
+					modifier = {
+						add = 750
+						scope:actor = {
+							tier_difference = {
+								target = scope:recipient
+								value = 2
+							}
+						}				
+					}
+					modifier = {
+						add = 1500
+						scope:actor = {
+							tier_difference = {
+								target = scope:recipient
+								value >= 3
+							}
+						}				
+					}								
+					modifier = {
+						add = 250
+						scope:actor = { diplomacy >= 12 }
+					}
+					modifier = {
+						add = 250
+						scope:actor = { diplomacy >= 15 }
+					}				
+					modifier = {
+						add = 250
+						scope:actor = { diplomacy >= 18 }
+					}				
+					modifier = {
+						add = 250
+						scope:actor = { diplomacy >= 21 }
+					}
+					modifier = {
+						add = 250
+						scope:actor = { cp:councillor_chancellor = { diplomacy >= 18 } }
+					}				
+					modifier = {
+						add = 250
+						scope:actor = { cp:councillor_chancellor = { diplomacy >= 21 } }
+					}				
+					modifier = {
+						add = 250
+						scope:actor = { has_trait = gregarious }
+					}				
+					modifier = {
+						add = 750
+						scope:actor = { has_trait = diplomat }
+					}			
+					modifier = {
+						add = 500
+						scope:actor = { has_trait = shrewd }
+					}
+					modifier = {
+						factor = 0.5
+						scope:actor = { 
+							any_ally = {
+								count > 1
+							}
+						}
+					}
+					modifier = {
+						factor = 0.66
+						scope:actor = { 
+							any_ally = {
+								count > 2
+							}
+						}
+					}					
+					modifier = {
+						factor = 0.75
+						scope:actor = { 
+							any_ally = {
+								count > 3
+							}
+						}
+					}
+
+					scope:recipient = {
+						save_scope_as = darkages_ally
+					}					
+				
+					scope:actor = {
+						trigger_event = darkages_alliances.02
+					}
+				
+				}
+			
+				1500 = { #LOSE
+					modifier = {
+						add = 500
+						scope:recipient = {
+							opinion = {
+								target = scope:actor
+								value < 0
+							}
+						}
+					}
+					modifier = {
+						add = 500
+						scope:actor = {
+							has_trait = dull
+						}
+					}			
+					modifier = {
+						add = 250
+						scope:recipient = {
+							tier_difference = {
+								target = scope:actor
+								value = 1
+							}
+						}				
+					}
+					modifier = {
+						add = 1500
+						scope:recipient = {
+							tier_difference = {
+								target = scope:actor
+								value = 2
+							}
+						}				
+					}
+					modifier = {
+						add = 10000
+						scope:recipient = {
+							tier_difference = {
+								target = scope:actor
+								value >= 3
+							}
+						}				
+					}				
+					modifier = {
+						add = 250
+						scope:recipient = { 
+							any_ally = {
+								count > 1
+							}			
+						}
+					}			
+					modifier = {
+						factor = 2
+						scope:recipient = { 					
+							any_ally = {
+								count > 2
+							}
+						}
+					}
+					modifier = {
+						add = 250
+						
+						scope:recipient = {
+							diplomacy < 8
+						}
+					}
+					modifier = {
+						add = 250
+						
+						scope:recipient = {
+							diplomacy < 6
+						}
+					}
+					modifier = {
+						add = 250
+						
+						scope:recipient = {
+							diplomacy < 4
+						}
+					}
+					modifier = {
+						add = 250
+						
+						scope:recipient = {
+							diplomacy < 2
+						}
+					}				
+
+					scope:actor = {
+						trigger_event = darkages_alliances.03
+					}
+				}
+			}
+		}	
+
+	}
+
+	ai_will_do = {
+		base = 0
+
+	}
+}
+
+#######################
+#
+# MARK DYNASTY FOR SPECIAL BONUS (Support events darkages_dynasties.01, darkages_dynasties.02 and darkages_dynasties.03)
+#
+#######################
+
+darkages_mark_dynasty = {
+	category = interaction_category_uncategorized
+	icon = icon_dynasty
+	desc = darkages_mark_dynasty_desc
+	
+	is_shown = {
+	
+		scope:actor = {
+			is_ai = no
+		}
+	
+		OR = {
+			has_game_rule = darkages_dynasty_simple_enabled
+			has_game_rule = darkages_dynasty_plus_enabled
+		}
+		
+		scope:recipient = {
+			NOR = {
+				has_character_modifier = darkages_m_d_1
+				has_character_modifier = darkages_m_d_2
+			}
+		}
+		
+		NOT = {
+			any_dynasty_member = {
+				has_character_flag = darkages_special_dynasty_marker
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+	
+		scope:actor = {
+			is_ai = no
+		}
+
+	}
+	
+	#cooldown = { years = 3 }
+	#cooldown_against_recipient = { years = 10 }
+	
+	auto_accept = yes
+
+	on_accept = {
+		
+		
+		scope:recipient = {
+
+			add_character_flag = darkages_special_dynasty_marker
+
+			dynasty = {
+				every_dynasty_member = {
+					if = {
+						limit = { has_game_rule = darkages_dynasty_simple_enabled }
+						
+						add_character_modifier = darkages_m_d_1
+					}
+					
+					if = {
+						limit = { has_game_rule = darkages_dynasty_plus_enabled }
+						
+						add_character_modifier = darkages_m_d_2
+					}				
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+		
+	}
+	
+}

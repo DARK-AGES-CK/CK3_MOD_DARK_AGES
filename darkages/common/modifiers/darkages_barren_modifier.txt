@@ -1,0 +1,9 @@
+﻿darkages_barren1 = {
+	icon = fertility_mixed
+	fertility = -10
+	hide_effects = yes
+}
+darkages_barren2 = {
+	icon = fertility_mixed
+	hide_effects = yes
+}

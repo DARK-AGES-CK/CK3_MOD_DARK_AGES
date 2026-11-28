@@ -1,0 +1,1524 @@
+﻿namespace = darkages_vassal_bureaucracy
+
+darkages_vassal_bureaucracy.01 = {
+	type = character_event
+	title = darkages_startup.02.t
+	desc = darkages_startup.02.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		remove_character_modifier = darkages_vassals_bureaucracy_1
+		remove_character_modifier = darkages_vassals_bureaucracy_2
+		remove_character_modifier = darkages_vassals_bureaucracy_3
+		remove_character_modifier = darkages_vassals_bureaucracy_4
+		remove_character_modifier = darkages_vassals_bureaucracy_5
+		remove_character_modifier = darkages_vassals_bureaucracy_6
+		remove_character_modifier = darkages_vassals_bureaucracy_7
+		remove_character_modifier = darkages_vassals_bureaucracy_8
+		remove_character_modifier = darkages_vassals_bureaucracy_9
+		remove_character_modifier = darkages_vassals_bureaucracy_10
+		remove_character_modifier = darkages_vassals_bureaucracy_11
+		remove_character_modifier = darkages_vassals_bureaucracy_12
+		remove_character_modifier = darkages_vassals_bureaucracy_13
+		remove_character_modifier = darkages_vassals_bureaucracy_14
+		remove_character_modifier = darkages_vassals_bureaucracy_15
+		remove_character_modifier = darkages_vassals_bureaucracy_16
+		remove_character_modifier = darkages_vassals_bureaucracy_17
+		remove_character_modifier = darkages_vassals_bureaucracy_18
+		remove_character_modifier = darkages_vassals_bureaucracy_19
+		
+		remove_character_modifier = darkages_vassals_bureaucracy_1_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_2_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_3_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_4_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_5_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_6_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_7_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_8_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_9_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_10_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_11_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_12_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_13_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_14_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_15_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_16_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_17_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_18_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_19_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_20_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_21_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_22_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_23_adm
+		remove_character_modifier = darkages_vassals_bureaucracy_24_adm
+		
+		remove_character_modifier = darkages_vassals_bureaucracy_1_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_2_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_3_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_4_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_5_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_6_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_7_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_8_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_9_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_10_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_11_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_12_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_13_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_14_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_15_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_16_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_17_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_18_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_19_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_20_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_21_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_22_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_23_celestial
+		remove_character_modifier = darkages_vassals_bureaucracy_24_celestial
+		
+		
+		
+		if = {
+			limit = { 
+				NOT = { government_has_flag = government_is_administrative }
+				NOT = { government_has_flag = government_is_celestial }
+			}
+			
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 10
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 15
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_1
+				}
+			
+			}
+			
+			
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 15
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 20
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_2
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 20
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 25
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_3
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 25
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 30
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_4
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 30
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 35
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_5
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 35
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 40
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_6
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 40
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 45
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_7
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 45
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 50
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_8
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 50
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 55
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_9
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 55
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 60
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_10
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 60
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 65
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_11
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 65
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 70
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_12
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 75
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 80
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_13
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 80
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 85
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_14
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 85
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 90
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_15
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 90
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 95
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_16
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 95
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 100
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_17
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 100
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 105
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_18
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 105
+						is_landed = yes
+					}
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_19
+				}
+			
+			}
+		
+		}
+		
+		################################################
+		################ ADMINISTRATIVE ################
+		################################################		
+		
+		if = {
+			limit = {
+				government_has_flag = government_is_administrative
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 10
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 20
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_1_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 20
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 25
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_2_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 25
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 30
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_3_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 30
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 35
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_4_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 35
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 40
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_5_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 40
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 45
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_6_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 45
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 50
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_7_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 50
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 55
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_8_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 55
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 60
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_9_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 60
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 65
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_10_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 65
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 70
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_11_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 75
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 80
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_12_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 80
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 85
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_13_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 85
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 90
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_14_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 90
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 95
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_15_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 95
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 100
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_16_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 100
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 105
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_17_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 105
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 110
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_18_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 110
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 115
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_19_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 115
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 120
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_20_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 120
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 125
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_21_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 125
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 130
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_22_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 130
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 135
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_23_adm
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 135
+						is_landed = yes
+					}
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_24_adm
+				}
+			
+			}			
+		
+		}
+		
+		################################################
+		################ CELESTIAL #####################
+		################################################
+		
+		if = {
+			limit = {
+				government_has_flag = government_is_celestial
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 15
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 25
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_1_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 25
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 35
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_2_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 35
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 45
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_3_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 45
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 55
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_4_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 55
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 65
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_5_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 65
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 75
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_6_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 75
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 85
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_7_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 85
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 95
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_8_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 95
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 105
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_9_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 105
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 115
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_10_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 115
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 125
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_11_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 125
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 130
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_12_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 130
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 135
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_13_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 135
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 140
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_14_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 140
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 145
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_15_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 145
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 150
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_16_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 150
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 155
+						is_landed = yes
+					}				
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_17_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 155
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 160
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_18_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 160
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 165
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_19_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 165
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 170
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_20_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 170
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 175
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_21_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 175
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 180
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_22_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 180
+						is_landed = yes
+					}
+					
+					any_vassal = {
+						count < 185
+						is_landed = yes
+					}					
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_23_celestial
+				}
+			
+			}
+
+			if = {
+				limit = {
+			
+					any_vassal = {
+						count >= 185
+						is_landed = yes
+					}
+				
+				}
+			
+				add_character_modifier = {
+					modifier = darkages_vassals_bureaucracy_24_celestial
+				}
+			
+			}			
+		
+		}		
+		
+		
+	}
+	
+}

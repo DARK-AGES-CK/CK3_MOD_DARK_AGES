@@ -1,0 +1,112 @@
+﻿namespace = darkages_sickly_child_dies
+
+
+darkages_sickly_child_dies.01 = {
+	type = character_event
+	title = darkages_sickly_child_dies.01.t
+	desc = darkages_sickly_child_dies.01.desc
+	
+	theme = physical_health
+	
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+	
+	right_portrait = {
+		character = scope:child
+		animation = pain
+	}	
+	
+	trigger = {
+
+	}
+
+
+
+	widget = {
+
+	}
+	immediate = {
+		play_music_cue = mx_cue_death
+	}
+
+	# 
+	option = {
+		name = darkages_sickly_child_dies.01.opta
+		custom_tooltip = darkages_sickly_child_dies.01.tt
+	}
+
+	after = {
+
+	}
+}
+
+
+
+darkages_sickly_child_dies.02 = {
+	type = character_event
+	title = darkages_sickly_child_dies.01.t
+	desc = darkages_sickly_child_dies.02.desc
+	
+	theme = physical_health
+	
+	left_portrait = {
+		character = root
+		animation = pain
+	}
+	
+	trigger = {
+		has_trait = sickly
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_children_mortality_reduced
+		}
+	
+	}
+
+	widget = {
+
+	}
+	
+	
+	immediate = {
+		play_music_cue = mx_cue_death
+		save_scope_as = child
+		if = {
+			limit = {
+				exists = mother
+			}
+			mother = {
+				trigger_event = darkages_sickly_child_dies.01
+			}
+		}
+		if = {
+			limit = {
+				exists = father
+			}
+			father = {
+				trigger_event = darkages_sickly_child_dies.01
+			}
+		}		
+	
+		
+	}
+
+	# 
+	option = {
+		name = darkages_sickly_child_dies.02.opta
+		custom_tooltip = darkages_sickly_child_dies.02.tt
+					
+		death = { death_reason = death_sickly }
+	}
+
+	after = {
+
+	}
+}

@@ -1,0 +1,1466 @@
+﻿namespace = darkages_add_traits
+
+darkages_add_traits.01 = {
+	type = character_event
+	title = darkages_add_shrewd.01.t
+	desc = darkages_add_shrewd.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		number_of_personality_traits < 3
+		is_adult = yes
+		is_ai = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				AND = {
+					number_of_personality_traits < 1
+					OR = {
+						has_trait = education_diplomacy
+						has_trait = education_martial
+						has_trait = education_stewardship
+						has_trait = education_intrigue
+						has_trait = education_learning
+					}
+					
+				}
+			}
+			
+			remove_trait = education_diplomacy_1
+			remove_trait = education_diplomacy_2
+			remove_trait = education_diplomacy_3
+			remove_trait = education_diplomacy_4
+			remove_trait = education_diplomacy_5
+			remove_trait = education_martial_1
+			remove_trait = education_martial_2
+			remove_trait = education_martial_3
+			remove_trait = education_martial_4
+			remove_trait = education_martial_5
+			remove_trait = education_stewardship_1
+			remove_trait = education_stewardship_2
+			remove_trait = education_stewardship_3
+			remove_trait = education_stewardship_4
+			remove_trait = education_stewardship_5
+			remove_trait = education_intrigue_1
+			remove_trait = education_intrigue_2
+			remove_trait = education_intrigue_3
+			remove_trait = education_intrigue_4
+			remove_trait = education_intrigue_5
+			remove_trait = education_learning_1
+			remove_trait = education_learning_2
+			remove_trait = education_learning_3
+			remove_trait = education_learning_4			
+			remove_trait = education_learning_5
+		}	
+			
+		
+		if = {
+			limit = {
+				NOR = {
+					has_trait = education_diplomacy
+					has_trait = education_martial
+					has_trait = education_stewardship
+					has_trait = education_intrigue
+					has_trait = education_learning
+				}	
+			}
+			random_list = {
+				1 = {
+					random_list = {
+						10 = {		#x10 for those weights coz i have to fit lvl5 education in somehow
+							add_trait = education_martial_1
+							
+							random = {
+								chance = 25
+								
+								#I would love to use a vanilla effect that adds random commander trait
+								#But it seems like they also dont include everything for some reason...
+								random_trait = {		#This is random existing trait, not random character trait
+									limit = {
+										has_trait_flag = commander_trait_flag
+									}
+									prev = { add_trait = prev }
+								}
+								
+								#This is not all the commander traits though?
+								#I'll keep this one commented out in case my solution doesnt work
+								#So it will be a bit easier to reverse my changes if need be
+								#random_list = {
+								#
+								#	1 = {
+								#		add_trait = logistician
+								#	}
+								#	1 = {
+								#		add_trait = military_engineer
+								#	}
+								#	1 = {
+								#		add_trait = aggressive_attacker
+								#	}
+								#	1 = {
+								#		add_trait = unyielding_defender
+								#	}
+								#	1 = {
+								#		add_trait = forder
+								#	}
+								#	1 = {
+								#		add_trait = flexible_leader
+								#	}
+								#	1 = {
+								#		add_trait = reaver
+								#	}
+								#	1 = {
+								#		add_trait = reckless
+								#	}
+								#	1 = {
+								#		add_trait = open_terrain_expert
+								#	}
+								#	1 = {
+								#		add_trait = rough_terrain_expert
+								#	}
+								#	1 = {
+								#		add_trait = cautious_leader
+								#	}
+								#	1 = {
+								#		add_trait = organizer
+								#	}
+								#	1 = {
+								#		add_trait = winter_soldier
+								#	}
+								#
+								#}
+							}
+							
+						}
+						20 = {
+							add_trait = education_martial_2
+							
+							random_trait = {
+								limit = {
+									has_trait_flag = commander_trait_flag
+								}
+								prev = { add_trait = prev }
+							}
+
+							random = {
+								chance = 25
+								
+								random_trait = {
+									limit = {
+										has_trait_flag = commander_trait_flag
+									}
+									prev = { add_trait = prev }
+								}
+							}							
+							
+						}						
+						20 = {
+							add_trait = education_martial_3
+								
+							random_trait = {
+								limit = {
+									has_trait_flag = commander_trait_flag
+								}
+								prev = { add_trait = prev }
+							}
+
+							random = {
+								chance = 66
+								
+								random_trait = {
+									limit = {
+										has_trait_flag = commander_trait_flag
+									}
+									prev = { add_trait = prev }
+								}
+							}								
+							
+						}						
+						10 = {
+							add_trait = education_martial_4
+								
+							random_trait = {
+								limit = {
+									has_trait_flag = commander_trait_flag
+								}
+								prev = { add_trait = prev }
+							}
+							
+							random_trait = {
+								limit = {
+									has_trait_flag = commander_trait_flag
+								}
+								prev = { add_trait = prev }
+							}
+							
+							random = {
+								chance = 25
+								
+								random_trait = {
+									limit = {
+										has_trait_flag = commander_trait_flag
+									}
+									prev = { add_trait = prev }
+								}
+							}								
+							
+						}
+						1 = {		#this is more than 1% which is a lot still, but i dont want to mess with numbers too much
+							add_trait = education_martial_5
+								
+							random_trait = {
+								limit = {
+									has_trait_flag = commander_trait_flag
+								}
+								prev = { add_trait = prev }
+							}
+							
+							random_trait = {
+								limit = {
+									has_trait_flag = commander_trait_flag
+								}
+								prev = { add_trait = prev }
+							}
+							
+							random = {
+								chance = 66
+								
+								random_trait = {
+									limit = {
+										has_trait_flag = commander_trait_flag
+									}
+									prev = { add_trait = prev }
+								}
+							}								
+							
+						}					
+					}
+					
+					random_list = {
+						1 = {
+							add_martial_skill = 3
+						}
+						2 = {
+							add_martial_skill = 5
+						}						
+						1 = {
+							add_martial_skill = 7
+						}						
+						1 = {
+							add_martial_skill = 9
+						}						
+					}					
+				}
+				
+				1 = {
+					modifier = {
+						primary_title = { is_mercenary_company = yes }
+						factor = 0
+					}
+
+					random_list = {
+						10 = {
+							add_trait = education_diplomacy_1
+						}
+						20 = {
+							add_trait = education_diplomacy_2
+						}						
+						20 = {
+							add_trait = education_diplomacy_3
+						}						
+						10 = {
+							add_trait = education_diplomacy_4
+						}								
+						1 = {
+							add_trait = education_diplomacy_5
+						}					
+					}
+					
+					random_list = {
+						1 = {
+							add_diplomacy_skill = 3
+						}
+						2 = {
+							add_diplomacy_skill = 5
+						}						
+						1 = {
+							add_diplomacy_skill = 7
+						}						
+						1 = {
+							add_diplomacy_skill = 9
+						}						
+					}					
+					
+				}
+
+				1 = {
+					modifier = {
+						primary_title = { is_mercenary_company = yes }
+						factor = 0
+					}	
+
+					random_list = {
+						10 = {
+							add_trait = education_stewardship_1
+						}
+						20 = {
+							add_trait = education_stewardship_2
+						}						
+						20 = {
+							add_trait = education_stewardship_3
+						}						
+						10 = {
+							add_trait = education_stewardship_4
+						}							
+						1 = {
+							add_trait = education_stewardship_5
+						}						
+					}
+					
+					random_list = {
+						1 = {
+							add_stewardship_skill = 3
+						}
+						2 = {
+							add_stewardship_skill = 5
+						}						
+						1 = {
+							add_stewardship_skill = 7
+						}						
+						1 = {
+							add_stewardship_skill = 9
+						}						
+					}					
+					
+				}
+
+				1 = {
+					modifier = {
+						primary_title = { is_mercenary_company = yes }
+						factor = 0
+					}
+
+					random_list = {
+						10 = {
+							add_trait = education_intrigue_1
+						}
+						20 = {
+							add_trait = education_intrigue_2
+						}						
+						20 = {
+							add_trait = education_intrigue_3
+						}						
+						10 = {
+							add_trait = education_intrigue_4
+						}							
+						1 = {
+							add_trait = education_intrigue_5
+						}						
+					}
+					
+					random_list = {
+						1 = {
+							add_intrigue_skill = 3
+						}
+						2 = {
+							add_intrigue_skill = 5
+						}						
+						1 = {
+							add_intrigue_skill = 7
+						}						
+						1 = {
+							add_intrigue_skill = 9
+						}						
+					}
+					
+				}
+
+				1 = {
+					modifier = {
+						primary_title = { is_mercenary_company = no }
+						factor = 0
+					}
+
+					random_list = {
+						10 = {
+							add_trait = education_learning_1
+						}
+						20 = {
+							add_trait = education_learning_2
+						}						
+						20 = {
+							add_trait = education_learning_3
+						}						
+						10 = {
+							add_trait = education_learning_4
+						}						
+						1 = {
+							add_trait = education_learning_5
+						}						
+					}
+					
+					random_list = {
+						1 = {
+							add_learning_skill = 3
+						}
+						2 = {
+							add_learning_skill = 5
+						}						
+						1 = {
+							add_learning_skill = 7
+						}						
+						1 = {
+							add_learning_skill = 9
+						}						
+					}
+					
+				}				
+			
+			}
+			
+			
+		}		
+		
+		while = {
+			limit = { number_of_personality_traits < 3 }
+			random_trait_in_category = {
+				category = personality
+				limit = {
+					NOR = { 
+						root = { has_trait = prev }
+						any_opposite_trait = { root = { has_trait = prev } } 
+					}
+				}
+				root = { add_trait = prev }
+			}
+		}
+		
+		#Keeping legacy script in place here just in case
+		#Nvm, check darkages_add_traits.03 for a better version of the same random_list
+		
+		random_list = {
+			100 = {
+			}
+			1 = {
+				add_trait = drunkard
+			}
+			1 = {
+				add_trait = rakish
+			}
+			1 = {
+				add_trait = irritable
+			}
+			1 = {
+				add_trait = one_eyed
+			}
+			1 = {
+				add_trait = scarred
+			}
+			1 = {
+				add_trait = beauty_bad_1
+			}
+			1 = {
+				add_trait = beauty_good_1
+			}
+			1 = {
+				add_trait = intellect_bad_1
+			}
+			1 = {
+				add_trait = intellect_good_1
+			}
+			1 = {
+				add_trait = physique_bad_1
+			}
+			1 = {
+				add_trait = physique_good_1
+			}
+			1 = {
+				add_trait = strong
+			}
+			1 = {
+				add_trait = weak
+			}
+			1 = {
+				add_trait = shrewd
+			}
+			1 = {
+				add_trait = dull
+			}
+			1 = {
+				add_trait = clubfooted
+			}
+			1 = {
+				add_trait = hunchbacked
+			}
+			1 = {
+				add_trait = dwarf
+			}
+			1 = {
+				add_trait = lifestyle_poet
+			}
+			1 = {
+				add_trait = deviant
+			}
+			1 = {
+				add_trait = murderer
+			}
+			1 = {
+				add_trait = adventurer
+			}
+			1 = {
+				add_trait = incestuous
+			}
+			1 = {
+				add_trait = sodomite
+			}		
+		}
+	}
+}
+
+
+darkages_add_traits.02 = {
+	type = character_event
+	title = darkages_add_shrewd.01.t
+	desc = darkages_add_shrewd.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		number_of_personality_traits > 3
+		is_adult = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {		
+		
+		while = {
+			limit = { number_of_personality_traits > 3 }
+			random_character_trait = {
+				limit = {
+					has_trait_category = personality
+				}
+				root = { remove_trait = prev }
+			}
+		}
+
+		#random_list = {
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = lustful }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = lustful
+		#		
+		#	}
+		#	
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = chaste }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = chaste
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = gluttonous }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = gluttonous
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = temperate }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = temperate
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = greedy }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = greedy
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = generous }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = generous
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = lazy }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = lazy
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = diligent }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = diligent
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = wrathful }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = wrathful
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = calm }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = calm
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = patient }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = patient
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = impatient }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = impatient
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = arrogant }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = arrogant
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = humble }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = humble
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = deceitful }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = deceitful
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = honest }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = honest
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = craven }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = craven
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = brave }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = brave
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = shy }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = shy
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = gregarious }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = gregarious
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = ambitious }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = ambitious
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = content }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = content
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = arbitrary }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = arbitrary
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = just }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = just
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = cynical }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = cynical
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = zealous }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = zealous
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = paranoid }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = paranoid
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = trusting }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = trusting
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = compassionate }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = compassionate
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = callous }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = callous
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = sadistic }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = sadistic
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = stubborn }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = stubborn
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = fickle }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = fickle
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = vengeful }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = vengeful
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = forgiving }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = forgiving
+		#		
+		#	}
+		#	
+		#	1 = {
+		#		modifier = {
+		#			NOT = { has_trait = eccentric }
+		#			factor = 0
+		#		}
+		#		
+		#		remove_trait = eccentric
+		#		
+		#	}			
+		#
+		#}
+
+		
+	}
+
+	
+}
+
+
+
+
+darkages_add_traits.03 = {
+	type = character_event
+	title = darkages_add_shrewd.01.t
+	desc = darkages_add_shrewd.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		number_of_personality_traits < 3
+		is_adult = yes
+		is_ai = no
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {	
+		
+		while = {
+			limit = { number_of_personality_traits < 3 }
+			random_trait_in_category = {
+				category = personality
+				limit = {
+					NOR = { 
+						root = { has_trait = prev }
+						any_opposite_trait = { root = { has_trait = prev } } 
+					}
+				}
+				root = { add_trait = prev }
+			}
+		}
+
+		#Hey, this random list is much better, it counts opposites now!
+		#I'll keep that one and clear the other similar one 
+		#random_list = {
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = lustful
+		#				has_trait = chaste
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = lustful
+		#		
+		#	}
+		#	
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = lustful
+		#				has_trait = chaste
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = chaste
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = gluttonous
+		#				has_trait = temperate
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = gluttonous
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = gluttonous
+		#				has_trait = temperate
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = temperate
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = greedy
+		#				has_trait = generous
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = greedy
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = greedy
+		#				has_trait = generous
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = generous
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = lazy
+		#				has_trait = diligent
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = lazy
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = lazy
+		#				has_trait = diligent
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = diligent
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = wrathful
+		#				has_trait = calm
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = wrathful
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = wrathful
+		#				has_trait = calm
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = calm
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = patient
+		#				has_trait = impatient
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = patient
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = patient
+		#				has_trait = impatient
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = impatient
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = arrogant
+		#				has_trait = humble
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = arrogant
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = arrogant
+		#				has_trait = humble
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = humble
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = deceitful
+		#				has_trait = honest
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = deceitful
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = deceitful
+		#				has_trait = honest
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = honest
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = craven
+		#				has_trait = brave
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = craven
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = craven
+		#				has_trait = brave
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = brave
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = shy
+		#				has_trait = gregarious
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = shy
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = shy
+		#				has_trait = gregarious
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = gregarious
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = ambitious
+		#				has_trait = content
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = ambitious
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = ambitious
+		#				has_trait = content
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = content
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = arbitrary
+		#				has_trait = just
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = arbitrary
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = arbitrary
+		#				has_trait = just
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = just
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = cynical
+		#				has_trait = zealous
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = cynical
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = cynical
+		#				has_trait = zealous
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = zealous
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = paranoid
+		#				has_trait = trusting
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = paranoid
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = paranoid
+		#				has_trait = trusting
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = trusting
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = compassionate
+		#				has_trait = callous
+		#				has_trait = sadistic
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = compassionate
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = compassionate
+		#				has_trait = callous
+		#				has_trait = sadistic
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = callous
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = compassionate
+		#				has_trait = callous
+		#				has_trait = sadistic
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = sadistic
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = stubborn
+		#				has_trait = fickle
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = stubborn
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = stubborn
+		#				has_trait = fickle
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = fickle
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = vengeful
+		#				has_trait = forgiving
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = vengeful
+		#		
+		#	}	
+		#
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = vengeful
+		#				has_trait = forgiving
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = forgiving
+		#		
+		#	}
+		#	
+		#	1 = {
+		#		modifier = {
+		#			OR = {
+		#				has_trait = stubborn
+		#				has_trait = eccentric
+		#			}
+		#			factor = 0
+		#		}
+		#		
+		#		add_trait = eccentric
+		#		
+		#	}			
+		#
+		#}
+	}
+}

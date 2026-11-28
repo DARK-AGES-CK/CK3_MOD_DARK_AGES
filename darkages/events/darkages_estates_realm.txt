@@ -1,0 +1,780 @@
+﻿namespace = darkages_estates_of_the_realm
+
+#######################################################################
+#
+#	ESTATES DEMAND BEING HEARD
+#
+#######################################################################
+
+darkages_estates_of_the_realm.01 = {
+
+	type = character_event
+	title = darkages_estates_of_the_realm.01.t
+	desc = darkages_estates_of_the_realm.01.desc
+	
+	theme = diplomacy
+	
+	right_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+		OR = {
+			AND = {
+				highest_held_title_tier = tier_duchy
+				gold > 299
+			}
+			AND = {
+				highest_held_title_tier = tier_kingdom
+				gold > 449
+			}
+			AND = {
+				highest_held_title_tier >= tier_empire
+				gold > 649
+			}			
+		}
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		is_at_war = no
+
+		NOT = { has_character_flag = darkages_recent_estates }
+		NOT = { has_character_flag = darkages_recent_estates_turn_off_decision }
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_character_flag = {
+			flag = darkages_recent_estates_turn_off_decision
+			years = 2
+		}
+	}
+	
+	option = {
+		name = darkages_estates_of_the_realm.01.opta
+		ai_chance = {
+			base = 75
+			
+			modifier = {
+				add = 25
+				has_trait = just
+			}
+			modifier = {
+				add = 25
+				has_trait = diligent
+			}
+			modifier = {
+				add = 25
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 25
+				has_trait = humble
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+	
+			if = {
+				limit = {
+					highest_held_title_tier = tier_duchy
+				}
+				remove_short_term_gold = 125
+			}
+			else_if = {
+				limit = {
+					highest_held_title_tier = tier_kingdom
+				}
+				remove_short_term_gold = 250
+			}
+			else_if = {
+				limit = {
+					highest_held_title_tier >= tier_empire
+				}
+				remove_short_term_gold = 500
+			}	
+		}		
+		
+		hidden_effect = {
+			add_character_flag = {
+				flag = darkages_recent_estates
+				years = 10
+			}
+			
+			every_held_county = {
+				remove_county_modifier = darkages_county_despondent
+			}
+		
+			random_list = {
+				100 = {	#SUCCESS
+					modifier = {
+						add = {
+							value = -12
+							add = diplomacy
+							divide = 3
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 35
+						}
+						diplomacy >= 12
+					}
+					modifier = {
+						add = {
+							value = -12
+							add = martial
+							divide = 3
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 35
+						}
+						martial >= 12
+					}
+					modifier = {
+						add = {
+							value = -12
+							add = stewardship
+							divide = 3
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 35
+						}
+						stewardship >= 12
+					}
+
+					modifier = {
+						add = {
+							value = -12
+							add = intrigue
+							divide = 3
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 35
+						}
+						intrigue >= 12
+					}
+					modifier = {
+						add = {
+							value = -12
+							add = learning
+							divide = 3
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 35
+						}
+						learning >= 12
+					}
+
+					trigger_event = {
+						id = darkages_estates_of_the_realm.02
+						days = { 90 120 }
+					}	
+				}
+				200 = {	#DRAW
+					modifier = {
+						add = 35
+
+						diplomacy >= 8
+						diplomacy < 12
+					}
+					modifier = {
+						add = 35
+
+						martial >= 8
+						martial < 12
+					}	
+					modifier = {
+						add = 35
+
+						stewardship >= 8
+						stewardship < 12
+					}
+					modifier = {
+						add = 35
+
+						intrigue >= 8
+						intrigue < 12
+					}
+					modifier = {
+						add = 35
+
+						learning >= 8
+						learning < 12
+					}
+
+					trigger_event = {
+						id = darkages_estates_of_the_realm.03
+						days = { 90 120 }
+					}
+				}
+				100 = {	#FAILURE
+					modifier = {
+						add = {
+							value = 7
+							subtract = diplomacy
+							divide = 2
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 25
+						}
+						diplomacy < 8
+					}
+					modifier = {
+						add = {
+							value = 7
+							subtract = martial
+							divide = 2
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 25
+						}
+						martial < 8
+					}
+					modifier = {
+						add = {
+							value = 7
+							subtract = stewardship
+							divide = 2
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 25
+						}
+						stewardship < 8
+					}
+					modifier = {
+						add = {
+							value = 7
+							subtract = intrigue
+							divide = 2
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 25
+						}
+						intrigue < 8
+					}
+					modifier = {
+						add = {
+							value = 7
+							subtract = learning
+							divide = 2
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 25
+						}
+						learning < 8
+					}
+
+					trigger_event = {
+						id = darkages_estates_of_the_realm.04
+						days = { 90 120 }
+					}
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_estates_of_the_realm.01.optb
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 50
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 50
+				has_trait = lazy
+			}
+			modifier = {
+				add = 50
+				has_trait = shy
+			}
+			modifier = {
+				add = 50
+				has_trait = arrogant
+			}
+		}
+		
+		custom_tooltip = darkages_estates_of_the_realm.01.tt1
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+			}
+			add_legitimacy = -25
+			add_prestige = -75		#Prestige penalty here is rather low i feel like...
+		}
+		else_if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+			}
+			add_legitimacy = -50
+			add_prestige = -100
+		}
+		else_if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+			}
+			add_legitimacy = -100
+			add_prestige = -125
+		}		
+
+		hidden_effect = {
+			every_vassal_or_below = {
+				add_opinion = {
+					modifier = darkages_opinion_incensed
+					target = root
+				}
+			}
+		}
+		
+		every_held_county = {
+			custom = custom.every_held_county
+			add_county_modifier = {
+				modifier = darkages_county_despondent
+				years = 10
+			}
+		}
+	}
+}
+
+
+###########################################################
+#
+#	ESTATES OF THE REALM WIN
+#
+###########################################################
+
+#Again, it would be way simpler to use a scaled modifier here.
+scripted_effect add_modifier_to_all_held_counties = {
+	every_held_county = {
+		add_county_modifier = {
+			modifier = $MODIFIER$
+			years = 5
+		}
+	}
+}
+
+darkages_estates_of_the_realm.02 = {
+	type = character_event
+	title = darkages_estates_of_the_realm.02.t
+	desc = darkages_estates_of_the_realm.02.desc
+	
+	theme = diplomacy
+	right_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = modifier_value
+					value = 1
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = modifier_value
+					value = 2
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = modifier_value
+					value = 3
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = modifier_value
+					value = 4
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = modifier_value
+					value = 5
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = modifier_value
+					value = 6
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = modifier_value
+					value = 7
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = modifier_value
+					value = 8
+				}
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_estates_of_the_realm.02.opta
+		custom_tooltip = darkages_estates_of_the_realm.02.tt1
+		
+		hidden_effect = {
+			every_vassal_or_below = {		
+				#If you were to un-hide this effect you can use this:
+				#custom = custom.every_vassal_or_below
+				add_opinion = {
+					modifier = darkages_opinion_happy
+					target = root
+				}
+				
+				switch = {
+					trigger = scope:modifier_value
+					1 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_1 } }
+					2 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_2 } }
+					3 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_3 } }
+					4 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_4 } }
+					5 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_5 } }
+					6 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_6 } }
+					7 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_7 } }
+					8 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_8 } }
+					fallback = { }
+				}
+			}
+		}
+		
+		add_prestige = 100
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+			}
+			add_legitimacy = 50	
+		}
+		else_if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+			}			
+			add_legitimacy = 100		
+		}
+		else_if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+			}
+			add_legitimacy = 150		
+		}
+		#come to think about it, you're giving this modifier to all counties of your realm... 
+		#so you could've just used every_sub_realm_county = { } instead
+		switch = {
+			trigger = scope:modifier_value
+			1 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_1 } }
+			2 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_2 } }
+			3 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_3 } }
+			4 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_4 } }
+			5 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_5 } }
+			6 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_6 } }
+			7 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_7 } }
+			8 = { add_modifier_to_all_held_counties = { MODIFIER = darkages_county_estates_8 } }
+			fallback = { }
+		}
+	}
+}
+
+
+
+###########################################################
+#
+#	ESTATES OF THE REALM DRAW
+#
+###########################################################
+
+darkages_estates_of_the_realm.03 = {
+	type = character_event
+	title = darkages_estates_of_the_realm.03.t
+	desc = darkages_estates_of_the_realm.03.desc
+	
+	theme = diplomacy
+	right_portrait = {
+		character = root
+		animation = worry
+	}
+
+	
+	trigger = {
+	
+
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		
+	}
+	
+	option = {
+		name = darkages_estates_of_the_realm.03.opta
+
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			stress_impact = {
+				diligent = 10
+				ambitious = 15
+				just = 5
+				administrator = 15
+				impatient = 5
+			}	
+		}
+	}
+}
+
+
+###########################################################
+#
+#	ESTATES OF THE REALM LOSE
+#
+###########################################################
+
+darkages_estates_of_the_realm.04 = {
+	type = character_event
+	title = darkages_estates_of_the_realm.04.t
+	desc = darkages_estates_of_the_realm.04.desc
+	
+	theme = diplomacy
+	
+	right_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_estates_of_the_realm.04.opta
+		ai_chance = {
+			base = 25
+		}
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			stress_impact = {
+				diligent = 20
+				ambitious = 30
+				just = 10
+				administrator = 30
+				impatient = 10
+			}
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_estates_realm_lost
+			years = 5			
+		}
+		
+		add_prestige_experience = -150
+		dynasty = { add_dynasty_prestige = -25 }
+	}
+	
+	option = {
+		name = darkages_estates_of_the_realm.04.optb
+		trigger = {
+			OR = {
+				dread >= 30
+				has_trait = callous
+				has_trait = sadistic
+				has_trait = vengeful
+				has_trait = arbitrary
+			}
+		}
+		reason = dread
+		ai_chance = {
+			base = 75
+		}
+		custom_tooltip = darkages_estates_of_the_realm.04.tt1
+		
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			stress_impact = {
+				just = 30
+				forgiving = 25
+				compassionate = 30
+				content = 20
+				lazy = 20
+			}
+			
+		}
+		add_dread = 20
+		add_prestige_experience = -150
+		dynasty = { add_dynasty_prestige = -25 }		
+	}
+}
+
+
+###########################################################
+#
+#	SPYMASTER WARNS ABOUT SUMMONING THE ESTATES OF THE REALM
+#
+###########################################################
+
+darkages_estates_of_the_realm.05 = {
+	type = character_event
+	title = darkages_estates_of_the_realm.05.t
+	desc = darkages_estates_of_the_realm.05.desc
+	
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = cp:councillor_spymaster
+		animation = scheme
+	}	
+
+	
+	trigger = {
+		
+		is_ai = no
+		
+		highest_held_title_tier >= tier_duchy
+		
+		#I think this is the same as "is_landed = yes"
+		any_held_county = {
+			count >= 1
+		}		
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes	
+
+		NOT = {	has_character_flag = darkages_recent_estates }
+		NOT = { has_character_flag = darkages_spymaster_warning_realm_assembly }		
+		
+		exists = cp:councillor_spymaster
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			cp:councillor_spymaster = {
+				intrigue >= 12
+			}
+		}
+		modifier = {
+			add = 3
+			cp:councillor_spymaster = {
+				intrigue >= 15
+			}
+		}
+		modifier = {
+			add = 5
+			cp:councillor_spymaster = {
+				intrigue >= 18
+			}
+		}		
+		modifier = {
+			add = 7
+			cp:councillor_spymaster = {
+				intrigue >= 21
+			}
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+	}
+	
+	option = {
+		name = darkages_estates_of_the_realm.05.opta
+		
+	}
+	
+	after = {
+		add_character_flag = {
+			flag = darkages_spymaster_warning_realm_assembly
+			days = 1825
+		}
+	}
+}

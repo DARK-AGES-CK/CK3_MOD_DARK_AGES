@@ -1,0 +1,770 @@
+﻿namespace = darkages_hooks
+
+
+###########################################
+#
+#	ASK FOR GOLD
+#
+###########################################
+
+darkages_hooks.01 = {
+	type = character_event
+	title = darkages_hooks.01.t
+	desc = darkages_hooks.01.desc
+	
+	theme = court
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:darkages_hooker
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		#Some triggers are in on action darkages_onaction_hooks
+		
+		any_living_character = {
+			has_usable_hook = root
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 1.25
+			any_living_character = {
+				has_usable_hook = root
+				count = 2
+			}			
+		}
+		modifier = {
+			factor = 1.5
+			any_living_character = {
+				has_usable_hook = root
+				count = 3
+			}			
+		}
+		modifier = {
+			factor = 3
+			any_living_character = {
+				has_usable_hook = root
+				count > 3
+			}			
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_living_character = {
+			limit = {
+				has_usable_hook = root
+			}
+			
+			save_scope_as = darkages_hooker
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_hooks.01.opta	#PAY
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_hooker
+				gold = 20
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_hooker
+				gold = 40
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_hooker
+				gold = 70
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_hooker
+				gold = 100
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_hooker
+				gold = 150
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_hooker
+				gold = 200
+			}
+
+		}
+		
+		scope:darkages_hooker = {
+			remove_hook = { target = root }
+		}
+
+	}
+
+	option = {
+		name = darkages_hooks.01.optb	#refuse to pay
+		custom_tooltip = darkages_hooks.01.tt1
+		
+		stress_impact = {
+			honest = 25
+			just = 20
+			temperate = 10
+			loyal = 25
+			generous = 20
+			compassionate = 15
+		}
+
+		add_prestige = { -150 -300 }
+		
+		if = {
+			limit = { 
+				NOR = { 
+					has_trait = disloyal
+					has_trait = loyal
+				}
+			}
+			
+			add_trait = disloyal
+			
+		}
+		
+		if = {
+			limit = { has_trait = loyal }
+			
+			remove_trait = loyal
+		}		
+		
+	
+		if = {
+			limit = {
+				highest_held_title_tier = tier_county
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -35 }
+		
+		}
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -75 }
+		
+		}	
+
+		if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -150 }
+		
+		}	
+
+		if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -300 }
+		
+		}
+	}
+	
+}
+
+
+###########################################
+#
+#	ASK FOR PRESTIGE
+#
+###########################################
+
+darkages_hooks.02 = {
+	type = character_event
+	title = darkages_hooks.02.t
+	desc = darkages_hooks.02.desc
+	
+	theme = court
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:darkages_hooker
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		#Some triggers are in on action darkages_onaction_hooks
+		
+		any_living_character = {
+			has_usable_hook = root
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 1.25
+			any_living_character = {
+				has_usable_hook = root
+				count = 2
+			}			
+		}
+		modifier = {
+			factor = 1.5
+			any_living_character = {
+				has_usable_hook = root
+				count = 3
+			}			
+		}
+		modifier = {
+			factor = 3
+			any_living_character = {
+				has_usable_hook = root
+				count > 3
+			}			
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_living_character = {
+			limit = {
+				has_usable_hook = root
+			}
+			
+			save_scope_as = darkages_hooker
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_hooks.02.opta	#PAY
+
+		if = {
+			limit = {
+				highest_held_title_tier = tier_county
+			}
+
+			add_prestige_experience = -75
+			
+			scope:darkages_hooker = {
+				add_prestige = 75
+			}
+
+		}
+		if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+			}
+
+			add_prestige_experience = -150
+			
+			scope:darkages_hooker = {
+				add_prestige = 150
+			}
+
+		}
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+			}
+
+			add_prestige_experience = -300
+			
+			scope:darkages_hooker = {
+				add_prestige = 300
+			}
+
+		}	
+
+		if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+			}
+
+			add_prestige_experience = -600
+			
+			scope:darkages_hooker = {
+				add_prestige = 600
+			}
+
+		}		
+		
+		scope:darkages_hooker = {
+			remove_hook = { target = root }
+		}
+
+	}
+
+	option = {
+		name = darkages_hooks.02.optb	#refuse to pay
+		custom_tooltip = darkages_hooks.02.tt1
+		
+		stress_impact = {
+			honest = 25
+			just = 20
+			temperate = 10
+			loyal = 25
+			generous = 20
+			compassionate = 15
+		}
+
+		add_prestige = { -150 -300 }
+		
+		if = {
+			limit = { 
+				NOR = { 
+					has_trait = disloyal
+					has_trait = loyal
+				}
+			}
+			
+			add_trait = disloyal
+			
+		}
+		
+		if = {
+			limit = { has_trait = loyal }
+			
+			remove_trait = loyal
+		}		
+	
+		if = {
+			limit = {
+				highest_held_title_tier = tier_county
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -35 }
+		
+		}
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -75 }
+		
+		}	
+
+		if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -150 }
+		
+		}	
+
+		if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -300 }
+		
+		}
+		
+	}
+	
+}
+
+
+###########################################
+#
+#	ASK FOR PIETY
+#
+###########################################
+
+darkages_hooks.03 = {
+	type = character_event
+	title = darkages_hooks.03.t
+	desc = darkages_hooks.03.desc
+	
+	theme = court
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:darkages_hooker
+		animation = scheme
+	}
+	
+	trigger = {
+	
+		#Some triggers are in on action darkages_onaction_hooks
+		
+		any_living_character = {
+			has_usable_hook = root
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 1.25
+			any_living_character = {
+				has_usable_hook = root
+				count = 2
+			}			
+		}
+		modifier = {
+			factor = 1.5
+			any_living_character = {
+				has_usable_hook = root
+				count = 3
+			}			
+		}
+		modifier = {
+			factor = 3
+			any_living_character = {
+				has_usable_hook = root
+				count > 3
+			}			
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_living_character = {
+			limit = {
+				has_usable_hook = root
+			}
+			
+			save_scope_as = darkages_hooker
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_hooks.03.opta	#PAY
+
+		if = {
+			limit = {
+				highest_held_title_tier = tier_county
+			}
+
+			add_piety_experience = -75
+			
+			scope:darkages_hooker = {
+				add_piety = 75
+			}
+
+		}
+		if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+			}
+
+			add_piety_experience = -150
+			
+			scope:darkages_hooker = {
+				add_piety = 150
+			}
+
+		}
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+			}
+
+			add_piety_experience = -300
+			
+			scope:darkages_hooker = {
+				add_piety = 300
+			}
+
+		}	
+
+		if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+			}
+
+			add_piety_experience = -600
+			
+			scope:darkages_hooker = {
+				add_piety = 600
+			}
+
+		}		
+		
+		scope:darkages_hooker = {
+			remove_hook = { target = root }
+		}
+
+	}
+
+	option = {
+		name = darkages_hooks.03.optb	#refuse to pay
+		custom_tooltip = darkages_hooks.03.tt1
+		
+		stress_impact = {
+			honest = 25
+			just = 20
+			temperate = 10
+			loyal = 25
+			generous = 20
+			compassionate = 15
+		}
+
+		add_prestige = { -150 -300 }
+		
+		if = {
+			limit = { 
+				NOR = { 
+					has_trait = disloyal
+					has_trait = loyal
+				}
+			}
+			
+			add_trait = disloyal
+			
+		}
+		
+		if = {
+			limit = { has_trait = loyal }
+			
+			remove_trait = loyal
+		}		
+	
+		if = {
+			limit = {
+				highest_held_title_tier = tier_county
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -35 }
+		
+		}
+		
+		if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -75 }
+		
+		}	
+
+		if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -150 }
+		
+		}	
+
+		if = {
+			limit = {
+				highest_held_title_tier >= tier_empire
+				NOT = { scope:darkages_hooker.dynasty = root.dynasty }
+			}
+		
+			dynasty = { add_dynasty_prestige = -300 }
+		
+		}
+		
+	}
+	
+}
+
+################################################
+#
+#	CHARACTER FORFEITS HOOK
+#
+################################################
+
+darkages_hooks.04 = {
+	type = character_event
+	title = darkages_hooks.04.t
+	desc = darkages_hooks.04.desc
+	
+	theme = court
+
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:darkages_hooker
+		animation = happiness
+	}
+	
+	trigger = {
+	
+		#Some triggers are in on action darkages_onaction_hooks
+		
+		any_living_character = {
+			has_usable_hook = root
+			NOR = {
+				has_trait = ambitious
+				has_trait = callous
+				has_trait = greedy
+				has_trait = disloyal
+			}
+		}
+	
+	}
+	
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 4
+			scope:darkages_hooker = {
+				has_trait = generous
+			}
+		}
+		modifier = {
+			factor = 2
+			scope:darkages_hooker = {
+				has_trait = compassionate
+			}
+		}
+		modifier = {
+			factor = 1.5
+			scope:darkages_hooker = {
+				has_trait = content
+			}
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		random_living_character = {
+			limit = {
+				has_usable_hook = root
+				NOR = {
+					has_trait = ambitious
+					has_trait = callous
+					has_trait = greedy
+					has_trait = disloyal				
+				}
+			}
+			
+			save_scope_as = darkages_hooker
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_hooks.04.opta
+		custom_tooltip = darkages_hooks.04.tt1
+		
+		scope:darkages_hooker = {
+			remove_hook = { target = root }
+		}
+
+		add_opinion = {
+			modifier = darkages_opinion_grateful
+			target = scope:darkages_hooker
+		}
+		
+		add_stress = -15
+
+	}	
+	
+}

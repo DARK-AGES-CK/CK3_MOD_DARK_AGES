@@ -1,0 +1,186 @@
+﻿NChildbirth = {
+	BASE_NR_OF_CHILDREN_PER_COUPLE = { 1 1 4 4 5 5 8 } # Based on tier of character or parents; whichever is higher Unlanded, Baron, Count, ..., Emperor
+#	FEMALE_FERTILITY_MULTIPLIER = { 0.1 0.25 0.4 0.6 0.8 1.0 } # Multiplier values based on age limits from FERTILITY_MULTIPLIER_LIMITS should have an extra value at the beginning for characters older than first limit
+#	MOTHER_FERTILITY_REDUCTION_PER_PREVIOUS_CHILD = 0.5
+#	PRIMARY_SPOUSE_FERTILITY_MULTIPLIER = 1	#vanilla
+#	SECONDARY_SPOUSE_FERTILITY_MULTIPLIER = 0.3
+#	CONCUBINE_FERTILITY_MULTIPLIER = 0.3
+#	NOT_SPOUSE_FERTILITY_MULTIPLIER = 1	#vanilla
+#	MIN_FERTILITY_CHANCE = 0.5
+#	MAX_FERTILITY_CHANCE = 25	#vanilla
+#	FERTILITY_CHANCE_MULTIPLIER = 4.75
+	
+#	EXTRA_CHILDREN_FOR_PLAYERS = 0 # Num of extra children players can have before reaching living child limit
+#	FERTILITY_IN_POOL_MULTIPLIER = 0.5	# Characters in the pool will have their fertility multiplied by this
+#	EXTRA_FERTILITY_FOR_FIRST_RULER_CHILD = 0.0
+	
+	INBRED_RELATEDNESS_MULT = 1.5
+
+}
+
+NCharacter = {
+	RANDOM_CHARACTER_MAX_HEALTH = 6.0	#Cardolan
+	MAXIMUM_DIPLOMATIC_RANGE_RESTRICTED = 750
+	PERCENTAGE_HOMOSEXUAL = 5				# chance (0-100%) of a randomly created character being homosexual
+	PERCENTAGE_BISEXUAL = 5					# chance (0-100%) of a randomly created character being bisexual
+	PERCENTAGE_ASEXUAL	= 5	
+	
+	MONTHLY_INFLUENCE_GAIN_ALLIED_TO_TOP_LIEGE = 0.5 # Monthly influence gained for admin rulers in admin realm if you are allied to your top liege
+	MONTHLY_INFLUENCE_GAIN_ALLIED_TO_HOUSE_HEAD = 0.25 # Monthly influence gained for admin rulers when are allied to admin ruler house head
+	MONTHLY_INFLUENCE_GAIN_BEING_GOVERNOR = 0.5 # Monthly influence gained in admin realm from being a governor	
+	FOCUS_ADULT_COOLDOWN_MONTHS = 60
+	DESIRED_CONCUBINES_PER_TIER = { 0 1 2 2 3 3 3 }
+	MONTHLY_INFLUENCE_GAIN_ALLIED_TO_HOUSE_HEAD = 0.5 # Monthly influence gained for admin rulers when are allied to admin ruler house head
+	MONTHLY_INFLUENCE_GAIN_BEING_GOVERNOR = 0.5 # Monthly influence gained in admin realm from being a governor	
+	
+}
+
+NSkills = {
+	MAX_DIPLOMACY = 100		# Maximum possible diplomacy skill points per character
+	MAX_MARTIAL = 100		# Maximum possible martial skill points per character
+	MAX_STEWARDSHIP = 100	# Maximum possible stewardship skill points per character
+	MAX_INTRIGUE = 100		# Maximum possible intrigue skill points per character
+	MAX_LEARNING = 100		# Maximum possible learning skill points per character
+	MAX_PROWESS = 100		# Maximum possible prowess skill points per character
+}
+
+NFleet = {
+	EMBARK_GOLD_COST_PER_HUNDRED = 1.5	#Cardolan		# Embark cost for every hundred units
+	FLEET_SPEED = 6						# Fleet speed
+	GOLD_COST_MAINTENANCE_MULT = 0.1		# Increase in the gold maintenance for armies that are embarked
+	ATTRITION_AFTER_DAYS = 75				# After embarking the army can expend this time without getting attrition	
+}
+
+NWar = {
+	ATTACKER_TICKING_WAR_SCORE = 0.055	#Same as vanilla, placed here to counter More Interactive Vassals mod
+	DEFENDER_TICKING_WAR_SCORE = 0.055	#Same as vanilla, placed here to counter More Interactive Vassals mod
+	CAPTURED_HEIR_WAR_SCORE = { 50 25 10 } #Same as vanilla, placed here to counter More Interactive Vassals mod
+	MAX_ATTACKER_BATTLES_WAR_SCORE = 50	#Same as vanilla, placed here to counter More Interactive Vassals mod
+	CAPTURED_VASSAL_WAR_SCORE = 10	#Cardolan		# War Score for each direct vassal of the war leader
+	CAPTURED_SPOUSE_WAR_SCORE = 5	#Cardolan		# War Score from capturing one or more spouses
+}
+
+NCombat = {
+    LEVY_TOUGHNESS = 10							# How much toughness does each levy soldier have (Unmodded)
+    LEVY_ATTACK = 10								# How much attack does each levy soldier have (Unmodded)
+	KNIGHT_DAMAGE_PER_PROWESS = 50					# How much "Damage" stat does a knight get per prowess? 
+	KNIGHT_TOUGHNESS_PER_PROWESS = 7				# How much "Toughness" stat does a knight get per prowess?
+	UNRAISED_LEVY_REGIMENTS_SPEED = 5.0				# How many distance units do unraised regiments travel per day when gathering
+	ADVANTAGE_DAMAGE_SCALING_FACTOR = 8 			# How much should the advantage affect damage given (10)	
+	COMBAT_ROLL_DAYS = 15							# How many days are there between rolls? (3)
+	COMMANDER_MAX_ROLL = 50							# (10)
+}
+
+NPathFinding = {
+	EMBARK_COST = 45	#Cardolan								# This value will be set as pathfinding cost if it goes from land to sea
+	DISEMBARK_COST = 15	#Cardolan								# This value will be set as pathfinding cost if it goes from sea to land
+}
+
+NPlayer = {
+	MIN_PATH_COST_SAVINGS_TO_CONSIDER_WATER_PATH = 60	#Cardolan	# Number of travel days saved before right-clicking considers going through water instead
+}
+
+NCharacterOpinion = {
+
+	CONCUBINE = 5
+
+	SAME_TRAIT = 10
+	OPPOSITE_TRAIT = -10
+	
+	PIOUS = { -10 -5 0 5 10 15 20 25 30}
+	
+	PRESTIGIOUS = { -10 -5 0 5 10 20 }
+	
+	OFFENSIVE_WAR_PENALTY_PER_MONTH = 1		# How much of a penalty gets added each month?
+	OFFENSIVE_WAR_PENALTY_DECAY_PER_MONTH = 0.5	# How much of a penalty decays each month when no longer gaining it?	
+	
+	COUNT_LIEGE_HOLDS_MY_DUCHY = -30					# Penalty with count vassals for whom you hold their dejure duchy (and you're above duchy tier)
+
+	PREDECESSOR_OPINION_SCALE_POSITIVE = 0.3			# How we scale the current opinion if positive for calculating predecessor opinion
+	PREDECESSOR_OPINION_SCALE_NEGATIVE = 0.6			# How we scale the current opinion if negative for calculating predecessor opinion
+	TOO_MANY_DUCHIES_OPINION = -50						# Penalty per duchy too many
+}
+
+NDomain = {
+	ABOVE_LIMIT_TAX_INCOME_PENALTY = 0.33		# How much tax income from domain is reduced per holding over the limit
+	ABOVE_LIMIT_LEVY_PENALTY = 0.33				# How much levies are reduced per holding over the limit (0.2)
+	ABOVE_LIMIT_MAX_TAX_INCOME_PENALTY = 1		# How much tax income from domain can be reduced at most
+	STEWARDSHIP_SKILL_FOR_DOMAIN_LIMIT_INCREASE = 200 # domain limit += floor( <stewardship skill> / STEWARDSHIP_SKILL_FOR_DOMAIN_LIMIT_INCREASE )
+	TAX_AT_ZERO_COUNTY_CONTROL = 0.33			# How much % tax do you get at 0 county control? Interpolated between this value and 100% when between 0 and 100 (0)
+	LEVIES_AT_MAX_COUNTY_DEVELOPMENT = 0.66		# How many % levies bonus do you get at 100 county development? Interpolated between this value and 0% when between 0 and 100	
+	TAX_AT_MAX_COUNTY_DEVELOPMENT = 0.25		# How much % tax bonus do you get at 100 county development? Interpolated between this value and 0% when between 0 and 100
+}
+
+NArmy = {
+	MOVEMENT_SPEED_RETREAT = 3					# Movement speed while retreating
+	MOVEMENT_SPEED = 2								# Normal movement speed
+	MOVEMENT_SPEED_BONUS_FRIENDLY_AREA = 0.2		# In friendly areas you get a 20% speed bonus
+	REGIMENT_MONTHLY_REINFORCE_SPEED = 0.02			# Monthly reinforcement percentage of unraised chunks [0-1]
+	REGIMENT_MONTHLY_MAA_REINFORCE_SPEED = 0.05		# Monthly reinforcement percentage of unraised MAA chunks [0-1]
+}
+
+NCounty = {
+	COUNTY_CONTROL_LOSS_ON_HOSTILE_OWNER_CHANGE = 25	# County control is reduced by this amount when the county changes hands due to conquest (75)
+}
+
+NRoyalCourt = {
+	MIN_MONTHS_BETWEEN_COURT_EVENTS = 96 # How many months must pass at a minimum before a new court can be triggered/added as pending
+	RANDOM_MONTHS_BETWEEN_COURT_EVENTS = 32 # Random extra months that must pass before a new court event can be triggered/added as pending
+	MAX_NUM_PENDING_COURT_EVENTS = 3 # How many court events can be added and pending to be triggered (unmodded)
+	MONTHS_FOR_ABSENT_FROM_COURT = 120 # How many months must you have not visited your court to be considered absent
+}
+
+NInventory = {
+	ARTIFACT_DURABILITY_DECAY_DISPLAY = 1.0 # yearly decay, on display in court
+
+	# combined quality and wealth ( 0 - 100 each ) scores determine rarity based on these thresholds
+	ARTIFACT_THRESHOLD_MASTERWORK = 100 #was 50
+	ARTIFACT_THRESHOLD_FAMED  = 150	#(was 130)
+	ARTIFACT_THRESHOLD_ILLUSTRIOUS = 200	#(was 180)
+}
+
+NTravel = {
+	TRAVEL_DANGER_MINIMUM = 10 # The minimum chance of danger happening in any province
+	
+	DANGER_TYPE_SCORES = {
+		10 # Default - some bandits
+		85 # Ongoing battle
+		70 # Raid
+		60 # Siege
+		50 # Army in province
+		50 # Occupied
+		70 # Epidemic
+		40 # Country control
+		40 # County opinion
+		30 # Province owner opinion
+	}	
+}
+
+NMercenary = {
+	LEVIES = { 300 600 900 }
+}
+
+NTitle = {
+	CREATE_TITLE_MIN_COST_FACTOR = 0.2 #Same as vanilla, placed here to counter More Interactive Vassals mod
+	#CREATE_TITLE_COUNTIES_PERCENTAGE = { 0 0 0 0.5 0.5 0.7 } # from 0.8
+}
+
+NOldAge = {
+	LOWER_PROWESS_START_AGE = 40 # At this age characters start getting the chance to lose prowess each year
+	LOWER_PROWESS_BASE_CHANCE = 0.1 # This is the base chance of losing prowess at the START_AGE
+	LOWER_PROWESS_YEARLY_INCREASE = 0.015 # This is the yearly increase of the chance to lose prowess
+	LOWER_PROWESS_MAX_CHANCE = 0.90 # This is the maximum chance to lose prowess
+	LOWER_PROWESS_FACTOR = 0.15 # This is the prowess change mutliplier on each failed yearly roll
+	
+}
+
+NMercenary = {
+	MIN_HIRE_MONTHS = 12 					# Minimum length of time mercenaries can be hired for in months
+	MAX_HIRE_MONTHS = 120 					# Maximum length of time mercenaries can be hired for in months
+	
+	ALLOWED_DEBT_MONTHS = 36				# How many months of monthly income in dept are characters allowed to have before being blocked from hiring mercenaries
+}
+
+NScheme = {
+	CONTRACT_SCHEME_MAX_SUCCESS_CHANCE = 95		# The absolute max success chance a contract scheme can have
+}

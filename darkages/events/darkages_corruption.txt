@@ -1,0 +1,1148 @@
+﻿namespace = darkages_corruption
+
+#I hate declaring scripted effects in event files but this reduces code duplication by a lot
+scripted_effect give_corruption_modifier = {
+	switch = {
+		trigger = scope:corruption_value
+		1 = {
+			add_character_modifier = {
+				modifier = darkages_corrupt1
+				years = 5
+			}
+		}
+		2 = {
+			add_character_modifier = {
+				modifier = darkages_corrupt2
+				years = 5
+			}
+		}
+		3 = {
+			add_character_modifier = {
+				modifier = darkages_corrupt3
+				years = 5
+			}
+		}
+		4 = {
+			add_character_modifier = {
+				modifier = darkages_corrupt4
+				years = 5
+			}
+		}
+		fallback = { }
+	}
+}
+
+darkages_corruption.01 = {
+	type = character_event
+	title = darkages_corruption.01.t
+	desc = darkages_corruption.01.desc
+	
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_corruption.01.opta	#GOLD
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_corruption.01.tt1
+		
+		hidden_effect = {
+			trigger_event = {
+				id = darkages_corruption.02
+				days = { 30 90 }
+			}
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_corruption.01.optb	#PRESTIGE
+		ai_chance = {
+			base = 5
+		}		
+		custom_tooltip = darkages_corruption.01.tt1
+		
+		hidden_effect = {
+			trigger_event = {
+				id = darkages_corruption.03
+				days = { 30 90 }
+			}
+		}
+				
+	}
+
+	option = {
+		name = darkages_corruption.01.optc	#PIETY
+		ai_chance = {
+			base = 5
+		}		
+		custom_tooltip = darkages_corruption.01.tt1
+		
+		hidden_effect = {
+			trigger_event = {
+				id = darkages_corruption.04
+				days = { 30 90 }
+			}
+		}
+				
+	}
+
+	option = {
+		name = darkages_corruption.01.optd	#LEGITIMACY
+		ai_chance = {
+			base = 25
+		}
+		custom_tooltip = darkages_corruption.01.tt1
+		
+		hidden_effect = {
+			trigger_event = {
+				id = darkages_corruption.05
+				days = { 30 90 }
+			}
+		}
+				
+	}
+
+	option = {
+		name = darkages_corruption.01.opte	#INFLUENCE
+		trigger = {
+			government_has_flag = government_is_administrative
+		}
+		ai_chance = {
+			base = 25
+		}		
+		custom_tooltip = darkages_corruption.01.tt1
+		
+		hidden_effect = {
+			trigger_event = {
+				id = darkages_corruption.06
+				days = { 30 90 }
+			}
+		}
+				
+	}	
+	
+}
+
+##########################
+#
+#	GOLD
+#
+##########################
+
+
+darkages_corruption.02 = {
+	type = character_event
+	title = darkages_corruption.02.t
+	desc = darkages_corruption.02.desc
+	
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_value_as = {
+			name = corruption_value
+			value = {
+				integer_range = {
+					min = 1
+					max = 4
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_corruption.02.opta
+		
+		if = {
+			limit = { highest_held_title_tier = tier_county }
+			add_gold = { 25 75 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			add_gold = { 40 125 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			add_gold = { 75 175 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			add_gold = { 125 225 }
+		}		
+		
+		give_corruption_modifier = yes
+	}
+}
+
+##########################
+#
+#	PRESTIGE
+#
+##########################
+
+
+darkages_corruption.03 = {
+	type = character_event
+	title = darkages_corruption.03.t
+	desc = darkages_corruption.03.desc
+	
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_value_as = {
+			name = corruption_value
+			value = {
+				integer_range = {
+					min = 1
+					max = 4
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_corruption.03.opta
+		
+		if = {
+			limit = { highest_held_title_tier = tier_county }
+			add_prestige = { 100 200 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			add_prestige = { 150 250 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			add_prestige = { 200 300 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			add_prestige = { 250 350 }
+		}		
+		
+		give_corruption_modifier = yes	
+	}
+}
+
+
+##########################
+#
+#	PIETY
+#
+##########################
+
+
+darkages_corruption.04 = {
+	type = character_event
+	title = darkages_corruption.04.t
+	desc = darkages_corruption.04.desc
+	
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_value_as = {
+			name = corruption_value
+			value = {
+				integer_range = {
+					min = 1
+					max = 4
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_corruption.04.opta
+		
+		if = {
+			limit = { highest_held_title_tier = tier_county }
+			add_piety = { 75 150 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			add_piety = { 125 200 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			add_piety = { 175 250 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			add_piety = { 225 300 }
+		}		
+		
+		give_corruption_modifier = yes
+	}
+}
+
+
+##########################
+#
+#	LEGITIMACY
+#
+##########################
+
+
+darkages_corruption.05 = {
+	type = character_event
+	title = darkages_corruption.05.t
+	desc = darkages_corruption.05.desc
+	
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_value_as = {
+			name = corruption_value
+			value = {
+				integer_range = {
+					min = 1
+					max = 4
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_corruption.05.opta
+		
+		if = {
+			limit = { highest_held_title_tier = tier_county }
+			add_legitimacy = 100
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			add_legitimacy = 150
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			add_legitimacy = 200
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			add_legitimacy = 250
+		}		
+		
+		give_corruption_modifier = yes
+	}
+}
+
+
+##########################
+#
+#	INFLUENCE
+#
+##########################
+
+
+darkages_corruption.06 = {
+	type = character_event
+	title = darkages_corruption.06.t
+	desc = darkages_corruption.06.desc
+	
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_value_as = {
+			name = corruption_value
+			value = {
+				integer_range = {
+					min = 1
+					max = 4
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_corruption.06.opta
+		
+		if = {
+			limit = { highest_held_title_tier = tier_county }
+			change_influence = { 50 100 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			change_influence = { 100 150 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			change_influence = { 150 200 }
+		}
+		else_if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			change_influence = { 200 250 }
+		}		
+		
+		give_corruption_modifier = yes
+	}
+}
+
+############################################
+#
+#	HOOK GAINED ON PLAYER
+#
+############################################
+
+darkages_corruption.07 = {
+	type = character_event
+	title = darkages_corruption.07.t
+	desc = darkages_corruption.07.desc
+
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:char_darkages
+		animation = scheme
+	}
+	
+	trigger = {
+		OR = {
+			any_vassal = {
+				is_imprisoned = no
+				is_incapable = no
+				is_adult = yes			
+			}
+			
+			any_courtier = {
+				is_imprisoned = no
+				is_incapable = no
+				is_adult = yes			
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.75
+		
+			intrigue >= 12
+			intrigue < 15
+			
+		}
+
+		modifier = {
+			factor = 0.66
+		
+			intrigue >= 15
+			intrigue < 18
+			
+		}
+
+		modifier = {
+			factor = 0.5
+		
+			intrigue >= 18
+			intrigue < 21
+			
+		}
+
+		modifier = {
+			factor = 0.33
+		
+			intrigue >= 21
+			
+		}
+
+		modifier = {
+			factor = 1.25
+		
+			intrigue < 8
+			intrigue >=6
+			
+		}
+
+		modifier = {
+			factor = 1.33
+		
+			intrigue < 6
+			intrigue >=4
+			
+		}
+
+		modifier = {
+			factor = 1.5
+		
+			intrigue < 4
+			intrigue >=2
+			
+		}
+
+		modifier = {
+			factor = 1.75
+		
+			intrigue < 2
+			
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		if = {
+			limit = {
+				any_vassal = {
+					is_imprisoned = no
+					is_incapable = no
+					is_adult = yes					
+				}
+			}
+				
+			random_vassal = {
+				limit = {
+					is_imprisoned = no
+					is_incapable = no
+					is_adult = yes						
+				}
+				save_scope_as = char_darkages
+			}
+				
+		}
+		else = {
+			random_courtier = {
+				limit = {
+					is_imprisoned = no
+					is_incapable = no
+					is_adult = yes						
+				}
+				save_scope_as = char_darkages
+			}			
+		}
+	}
+	
+	option = {
+		name = darkages_corruption.07.opta
+		
+		scope:char_darkages = {
+			add_hook = {
+				target = root
+				type = favor_hook
+			}		
+		}		
+
+	}
+
+	
+}
+
+
+############################################
+#
+#	PRESTIGE SUFFERS
+#
+############################################
+
+darkages_corruption.08 = {
+	type = character_event
+	title = darkages_corruption.08.t
+	desc = darkages_corruption.08.desc
+
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.75
+		
+			intrigue >= 12
+			intrigue < 15
+			
+		}
+
+		modifier = {
+			factor = 0.66
+		
+			intrigue >= 15
+			intrigue < 18
+			
+		}
+
+		modifier = {
+			factor = 0.5
+		
+			intrigue >= 18
+			intrigue < 21
+			
+		}
+
+		modifier = {
+			factor = 0.33
+		
+			intrigue >= 21
+			
+		}
+
+		modifier = {
+			factor = 1.25
+		
+			intrigue < 8
+			intrigue >=6
+			
+		}
+
+		modifier = {
+			factor = 1.33
+		
+			intrigue < 6
+			intrigue >=4
+			
+		}
+
+		modifier = {
+			factor = 1.5
+		
+			intrigue < 4
+			intrigue >=2
+			
+		}
+
+		modifier = {
+			factor = 1.75
+		
+			intrigue < 2
+			
+		}	
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_corruption.08.opta
+		
+		add_prestige = { -25 -200 }
+
+	}
+
+	
+}
+
+############################################
+#
+#	FRIENDSHIP LOST
+#
+############################################
+
+darkages_corruption.09 = {
+	type = character_event
+	title = darkages_corruption.09.t
+	desc = darkages_corruption.09.desc
+
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:darkages_friend
+		animation = sadness
+	}	
+	
+	trigger = {
+		#"any_friend" is not a thing?..
+		#any_friend = {
+		#	count > 0
+		#}
+		num_of_relation_friend > 0
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.75
+		
+			intrigue >= 12
+			intrigue < 15
+			
+		}
+
+		modifier = {
+			factor = 0.66
+		
+			intrigue >= 15
+			intrigue < 18
+			
+		}
+
+		modifier = {
+			factor = 0.5
+		
+			intrigue >= 18
+			intrigue < 21
+			
+		}
+
+		modifier = {
+			factor = 0.33
+		
+			intrigue >= 21
+			
+		}
+
+		modifier = {
+			factor = 1.25
+		
+			intrigue < 8
+			intrigue >=6
+			
+		}
+
+		modifier = {
+			factor = 1.33
+		
+			intrigue < 6
+			intrigue >=4
+			
+		}
+
+		modifier = {
+			factor = 1.5
+		
+			intrigue < 4
+			intrigue >=2
+			
+		}
+
+		modifier = {
+			factor = 1.75
+		
+			intrigue < 2
+			
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		#Holy overkill!
+		#random_living_character = {
+		#	limit = {
+		#		has_relation_friend = root
+		#	}
+		#	save_scope_as = darkages_friend
+		#}
+		random_relation = {
+			type = friend
+			save_scope_as = darkages_friend
+		}
+
+	}
+	
+	option = {
+		name = darkages_corruption.09.opta
+		
+		remove_relation_friend = scope:darkages_friend
+
+	}
+
+	
+}
+
+############################################
+#
+#	PIETY SUFFERS
+#
+############################################
+
+darkages_corruption.10 = {
+	type = character_event
+	title = darkages_corruption.10.t
+	desc = darkages_corruption.10.desc
+
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:darkages_chaplain
+		animation = sadness
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.75
+		
+			intrigue >= 12
+			intrigue < 15
+			
+		}
+
+		modifier = {
+			factor = 0.66
+		
+			intrigue >= 15
+			intrigue < 18
+			
+		}
+
+		modifier = {
+			factor = 0.5
+		
+			intrigue >= 18
+			intrigue < 21
+			
+		}
+
+		modifier = {
+			factor = 0.33
+		
+			intrigue >= 21
+			
+		}
+
+		modifier = {
+			factor = 1.25
+		
+			intrigue < 8
+			intrigue >=6
+			
+		}
+
+		modifier = {
+			factor = 1.33
+		
+			intrigue < 6
+			intrigue >=4
+			
+		}
+
+		modifier = {
+			factor = 1.5
+		
+			intrigue < 4
+			intrigue >=2
+			
+		}
+
+		modifier = {
+			factor = 1.75
+		
+			intrigue < 2
+			
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		cp:councillor_court_chaplain = {
+			save_scope_as = darkages_chaplain
+		}
+
+	}
+	
+	option = {
+		name = darkages_corruption.10.opta
+		custom_tooltip = darkages_corruption.10.tt1
+		
+		add_piety = { -20 -150 }
+		
+		if = {
+			limit = {
+				exists = faith.religious_head
+				NOT = { faith.religious_head = root }
+			}
+			
+			faith.religious_head = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_impious
+				}
+			}
+		}
+		
+		cp:councillor_court_chaplain = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_impious
+			}
+		}
+
+		every_courtier_or_guest = {
+			custom = custom.every_zealous_courtier_and_guest
+			limit = {
+				has_trait = zealous
+				NOT = { has_council_position = councillor_court_chaplain }
+			}
+				
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_impious
+			}
+			
+		}		
+
+	}
+
+	
+}
+
+############################################
+#
+#	LEGITIMACY SUFFERS
+#
+############################################
+
+darkages_corruption.11 = {
+	type = character_event
+	title = darkages_corruption.11.t
+	desc = darkages_corruption.11.desc
+
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 10
+		
+		modifier = {
+			factor = 0.75
+		
+			intrigue >= 12
+			intrigue < 15
+			
+		}
+
+		modifier = {
+			factor = 0.66
+		
+			intrigue >= 15
+			intrigue < 18
+			
+		}
+
+		modifier = {
+			factor = 0.5
+		
+			intrigue >= 18
+			intrigue < 21
+			
+		}
+
+		modifier = {
+			factor = 0.33
+		
+			intrigue >= 21
+			
+		}
+
+		modifier = {
+			factor = 1.25
+		
+			intrigue < 8
+			intrigue >=6
+			
+		}
+
+		modifier = {
+			factor = 1.33
+		
+			intrigue < 6
+			intrigue >=4
+			
+		}
+
+		modifier = {
+			factor = 1.5
+		
+			intrigue < 4
+			intrigue >=2
+			
+		}
+
+		modifier = {
+			factor = 1.75
+		
+			intrigue < 2
+			
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_corruption.11.opta
+		custom_tooltip = darkages_corruption.11.tt1
+		
+		add_legitimacy = { -50 -250 }
+		
+		hidden_effect = {
+		
+			every_courtier = {
+				limit = {
+					is_adult = yes
+					is_imprisoned = no
+				}
+
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_wary
+				}
+			
+			}
+			
+		}
+
+	}
+
+	
+}

@@ -1,0 +1,4 @@
+﻿extreme_malnourishment = {
+	icon = health_negative
+	health = -2.75
+}

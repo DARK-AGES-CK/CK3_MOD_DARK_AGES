@@ -1,0 +1,104 @@
+﻿namespace = darkages_special_contribution
+
+darkages_special_contribution.01 = {
+	type = character_event
+	title = darkages_special_contribution.01.t
+	desc = darkages_special_contribution.01.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = obsequious_bow
+	}	
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		random_list = {
+		
+			1 = { add_character_flag = darkages_a }
+			1 = { add_character_flag = darkages_b }
+			1 = { add_character_flag = darkages_c }
+			1 = { add_character_flag = darkages_d }
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_special_contribution.01.opta
+		custom_tooltip = darkages_special_contribution.01.tt1
+		
+		if = {
+			limit = { highest_held_title_tier = tier_county }
+			add_gold = { 25 50 }
+		}
+		if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			add_gold = { 35 75 }
+		}
+		if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			add_gold = { 50 100 }
+		}
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			add_gold = { 75 125 }
+		}
+
+		switch = {
+			trigger = has_character_flag
+			
+			darkages_a = {
+				add_tyranny = 10
+			}
+			darkages_b = {
+				add_tyranny = 15
+			}		
+			darkages_c = {
+				add_tyranny = 20
+			}		
+			darkages_d = {
+				add_tyranny = 30
+			}			
+			
+		}
+		
+	
+		every_vassal = {
+			limit = {
+				OR = {
+					has_trait = greedy
+					has_trait = disloyal
+				}
+			}
+	
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_irritated
+			}
+	
+		}		
+
+	}
+
+	after = {
+		remove_character_flag = darkages_a
+		remove_character_flag = darkages_b
+		remove_character_flag = darkages_c
+		remove_character_flag = darkages_d
+	}
+	
+}

@@ -1,0 +1,768 @@
+﻿namespace = darkages_focus
+
+
+#####################################################################
+#
+#
+#	EVENT OFFERING FOCUS CHOICES
+#
+#
+####################################################################
+
+darkages_focus.01 = {
+	type = character_event
+	title = darkages_focus.01.t
+	desc = darkages_focus.01.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+
+		is_adult = yes
+		
+		NOR = { 
+			has_character_modifier = darkages_focus_prestige1
+			has_character_modifier = darkages_focus_prestige2
+			has_character_modifier = darkages_focus_prestige3
+			has_character_modifier = darkages_focus_piety1
+			has_character_modifier = darkages_focus_piety2
+			has_character_modifier = darkages_focus_piety3
+			has_character_modifier = darkages_focus_lifestyle1
+			has_character_modifier = darkages_focus_lifestyle2
+			has_character_modifier = darkages_focus_lifestyle3
+			has_character_modifier = darkages_focus_lifestyle4
+			has_character_flag = darkages_focus_none
+			has_character_flag = darkages_focus_people
+			has_character_flag = darkages_focus_lifestyle
+		}
+	
+		#in on_action darkages_onaction_long_term_focus
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {	#lifestyle
+			1 = {
+				add_character_flag = darkages_focus_lifestyle_a
+			}
+			1 = {
+				add_character_flag = darkages_focus_lifestyle_b
+			}
+			1 = {
+				add_character_flag = darkages_focus_lifestyle_c
+			}			
+			1 = {
+				add_character_flag = darkages_focus_lifestyle_d
+			}			
+		}	
+	
+		random_list = {	#PEOPLE
+			1 = {
+				add_character_flag = darkages_focus_people_a
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_trait = wrathful
+						has_trait = sadistic
+						has_trait = callous
+					}
+				}
+				add_character_flag = darkages_focus_people_b
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_trait = wrathful
+						has_trait = sadistic
+						has_trait = callous
+					}
+				}			
+				add_character_flag = darkages_focus_people_c
+			}			
+		}
+		
+		random_list = {	#Prestige
+			1 = {
+				add_character_flag = darkages_focus_prestige_a
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_trait = humble
+				}
+				add_character_flag = darkages_focus_prestige_b
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_trait = humble
+				}			
+				add_character_flag = darkages_focus_prestige_c
+			}			
+		}	
+
+		random_list = {	#Piety
+			1 = {
+				add_character_flag = darkages_focus_piety_a
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_trait = cynical
+				}
+				add_character_flag = darkages_focus_piety_b
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_trait = cynical
+				}			
+				add_character_flag = darkages_focus_piety_c
+			}			
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_focus.01.opta
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0.2
+				OR = {
+					has_trait = wrathful
+					has_trait = sadistic
+					has_trait = callous
+				}
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = greedy
+			}			
+		}
+		
+		stress_impact = {
+			humble = -10
+			generous = -25
+			just = -10
+			arrogant = 25
+			greedy = 15			
+		}
+
+		add_dread = -15
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 20 40 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 35 60 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 50 100 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 85 140 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 120 200 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 200 350 }
+			}
+		}
+		
+	
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_people_a
+			}
+			
+			every_held_county = {
+				add_county_modifier = {
+					modifier = darkages_opinion_focus_people1
+					years = 10					
+				}
+			}
+			
+			add_character_flag = {
+				flag = darkages_focus_people
+				years = 10
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_people
+				years = 10
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_people_b
+			}
+			
+			every_held_county = {
+				add_county_modifier = {
+					modifier = darkages_opinion_focus_people2
+					years = 10					
+				}
+			}
+			
+			add_character_flag = {
+				flag = darkages_focus_people
+				years = 10
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_people
+				years = 10
+			}			
+			
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_people_c
+			}
+			
+			every_held_county = {
+				add_county_modifier = {
+					modifier = darkages_opinion_focus_people3
+					years = 10					
+				}
+			}
+			
+			add_character_flag = {
+				flag = darkages_focus_people
+				years = 10
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_people
+				years = 10
+			}			
+			
+		}		
+	
+	}	
+	
+	option = {
+		name = darkages_focus.01.optb
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0.2
+				has_trait = humble
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = greedy
+			}			
+		}
+
+		stress_impact = {
+			arrogant = -25
+			humble = 20
+			greedy = 15			
+		}		
+
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 20 40 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 35 60 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 50 100 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 85 140 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 120 200 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 200 350 }
+			}
+		}
+
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_prestige_a
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_prestige1
+				years = 10
+			}
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_prestige_b
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_prestige2
+				years = 10
+			}
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_prestige_c
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_prestige3
+				years = 10
+			}
+		}		
+	
+	}	
+	
+	option = {
+		name = darkages_focus.01.optc
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0.2
+				has_trait = cynical
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = greedy
+			}			
+		}
+		
+		stress_impact = {
+			zealous = -25
+			cynical = 20
+			greedy = 15
+		}
+
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 20 40 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 35 60 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 50 100 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 85 140 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 120 200 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 200 350 }
+			}
+		}
+
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_piety_a
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_piety1
+				years = 10
+			}
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_piety_b
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_piety2
+				years = 10
+			}
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_piety_c
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_piety3
+				years = 10
+			}
+		}		
+	
+	}	
+
+	option = {
+		name = darkages_focus.01.opte
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0.2
+				has_trait = lazy
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = content
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = greedy
+			}
+			
+		}
+		
+		stress_impact = {
+			lazy = 20
+			content = 15
+			humble = 10
+			greedy = 15
+		}
+
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 20 40 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 35 60 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 50 100 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 85 140 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 120 200 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 200 350 }
+			}
+		}
+		
+		change_current_court_grandeur = 5		
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = 25
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = 40
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = 75
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = 125
+					
+		}		
+
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_lifestyle_a
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_lifestyle1
+				years = 10
+			}
+		}
+		
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_lifestyle_b
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_lifestyle2
+				years = 10
+			}
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_lifestyle_c
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_lifestyle3
+				years = 10
+			}
+		}
+
+		if = {
+			limit = {
+				has_character_flag = darkages_focus_lifestyle_d
+			}
+			
+			add_character_modifier = {
+				modifier = darkages_focus_lifestyle4
+				years = 10
+			}
+			
+		}
+
+	
+	
+	}
+	
+
+	option = {
+		name = darkages_focus.01.optd
+		ai_chance = {
+			base = 20
+			
+			modifier = {
+				factor = 3
+				has_trait = greedy
+			}			
+		}
+		custom_tooltip = darkages_focus.01.tt1
+		
+		if = {
+			limit = {
+				is_ai = no
+				NOR = { 
+					has_trait = greedy
+					has_trait = lazy
+				}
+			}
+			
+			stress_impact = {
+				base = 20
+			}		
+		}
+		
+		add_character_flag = {
+			flag = darkages_focus_none
+			years = 10
+		}
+		
+	
+	}
+	
+	after = {
+		remove_character_flag = darkages_focus_people_a
+		remove_character_flag = darkages_focus_people_b
+		remove_character_flag = darkages_focus_people_c
+		remove_character_flag = darkages_focus_prestige_a
+		remove_character_flag = darkages_focus_prestige_b
+		remove_character_flag = darkages_focus_prestige_c
+		remove_character_flag = darkages_focus_piety_a
+		remove_character_flag = darkages_focus_piety_b
+		remove_character_flag = darkages_focus_piety_c
+		remove_character_flag = darkages_focus_lifestyle_a
+		remove_character_flag = darkages_focus_lifestyle_b
+		remove_character_flag = darkages_focus_lifestyle_c
+		remove_character_flag = darkages_focus_lifestyle_d
+	}
+	
+}
+
+################################################################
+#
+# MAINTENANCE EVENT TO REMOVE FOCUS PROVINCE MODIFER ON DEATH
+#
+################################################################
+
+
+darkages_focus.02 = {
+	type = character_event
+	title = darkages_focus.01.t
+	desc = darkages_focus.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		primary_title.tier >= tier_county
+		
+		any_held_county = {
+			OR = {
+				has_county_modifier = darkages_opinion_focus_people1
+				has_county_modifier = darkages_opinion_focus_people2
+				has_county_modifier = darkages_opinion_focus_people3
+			}
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		every_held_county = {
+			remove_county_modifier = darkages_opinion_focus_people1
+			remove_county_modifier = darkages_opinion_focus_people2
+			remove_county_modifier = darkages_opinion_focus_people3
+		}
+		
+	}
+	
+	
+}

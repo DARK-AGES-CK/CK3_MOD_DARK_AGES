@@ -1,0 +1,571 @@
+﻿namespace = darkages_less_warfare_women
+
+
+darkages_less_warfare_women.01 = {
+	type = character_event
+	title = darkages_less_warfare_women.01.t
+	desc = darkages_less_warfare_women.01.desc
+	hidden = yes
+
+	theme = mental_health
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	
+	trigger = {
+	
+		#in on_action da_less_warfare_women
+
+	}
+
+	weight_multiplier = {
+
+	}
+
+	widget = {
+
+	}
+	immediate = {
+		add_character_flag = darkages_womennomartial_female
+	}
+
+	# 
+	option = {
+		name = darkages_stress_lunacy.01.opta
+		trigger = {
+			has_trait = education_martial_1
+		}
+		
+		random_list = {
+			5 = {
+		
+			}	
+				
+			95 = {	
+				modifier = {
+					factor = 0
+					
+					father ?= {
+						is_ai = no
+					}					
+				}
+				modifier = {
+					factor = 0
+					
+					mother ?= {
+						is_ai = no
+					}					
+				}				
+				modifier = {
+					factor = 0
+					
+					any_close_family_member = {
+						OR = {
+							is_grandparent_of = root
+							is_great_grandparent_of = root
+						}
+						is_ai = no
+					}
+				}		
+
+				remove_trait = logistician
+				remove_trait = military_engineer
+				remove_trait = aggressive_attacker
+				remove_trait = unyielding_defender
+				remove_trait = forder
+				remove_trait = flexible_leader
+				remove_trait = desert_warrior
+				remove_trait = jungle_stalker
+				remove_trait = reaver
+				remove_trait = reckless
+				remove_trait = holy_warrior
+				remove_trait = open_terrain_expert
+				remove_trait = rough_terrain_expert
+				remove_trait = forest_fighter
+				remove_trait = cautious_leader
+				remove_trait = organizer
+				remove_trait = winter_soldier
+
+				
+				random_list = {
+					1 = {
+						remove_trait = education_martial_1
+						add_trait = education_diplomacy_1
+						add_martial_skill = { -1 -3 }
+						add_diplomacy_skill = { 1 3 }
+					}
+					
+					1 = {
+						remove_trait = education_martial_1
+						add_trait = education_stewardship_1
+						
+						add_martial_skill = { -1 -3 }
+						add_stewardship_skill = { 1 3 }						
+						
+					}	
+
+					1 = {
+						remove_trait = education_martial_1
+						add_trait = education_intrigue_1
+						
+						add_martial_skill = { -1 -3 }
+						add_intrigue_skill = { 1 3 }						
+						
+					}					
+					
+					1 = {
+						remove_trait = education_martial_1
+						add_trait = education_learning_1
+						
+						add_martial_skill = { -1 -3 }
+						add_learning_skill = { 1 3 }								
+						
+					}					
+				}
+			
+			}
+	
+		}	
+
+	}
+	
+	option = {
+		name = darkages_stress_lunacy.01.opta
+		trigger = {
+			has_trait = education_martial_2
+		}
+		
+		random_list = {
+			5 = {
+		
+			}	
+				
+			95 = {	
+			
+				modifier = {
+					factor = 0
+					
+					father ?= {
+						is_ai = no
+					}					
+				}
+				modifier = {
+					factor = 0
+					
+					mother ?= {
+						is_ai = no
+					}					
+				}				
+				modifier = {
+					factor = 0
+					
+					any_close_family_member = {
+						OR = {
+							is_grandparent_of = root
+							is_great_grandparent_of = root
+						}
+						is_ai = no
+					}
+				}				
+
+
+				remove_trait = logistician
+				remove_trait = military_engineer
+				remove_trait = aggressive_attacker
+				remove_trait = unyielding_defender
+				remove_trait = forder
+				remove_trait = flexible_leader
+				remove_trait = desert_warrior
+				remove_trait = jungle_stalker
+				remove_trait = reaver
+				remove_trait = reckless
+				remove_trait = holy_warrior
+				remove_trait = open_terrain_expert
+				remove_trait = rough_terrain_expert
+				remove_trait = forest_fighter
+				remove_trait = cautious_leader
+				remove_trait = organizer
+				remove_trait = winter_soldier
+			
+			
+				random_list = {
+					1 = {
+						remove_trait = education_martial_2
+						add_trait = education_diplomacy_2
+						
+						add_martial_skill = { -1 -3 }
+						add_diplomacy_skill = { 1 3 }						
+					}
+					
+					1 = {
+						remove_trait = education_martial_2
+						add_trait = education_stewardship_2
+						
+						add_martial_skill = { -1 -3 }
+						add_stewardship_skill = { 1 3 }						
+						
+					}	
+
+					1 = {
+						remove_trait = education_martial_2
+						add_trait = education_intrigue_2
+				
+						add_martial_skill = { -1 -3 }
+						add_intrigue_skill = { 1 3 }				
+						
+					}					
+					
+					1 = {
+						remove_trait = education_martial_2
+						add_trait = education_learning_2
+						
+						add_martial_skill = { -1 -3 }
+						add_learning_skill = { 1 3 }								
+						
+					}					
+				}
+			
+			}
+	
+		}	
+
+	}
+
+	option = {
+		name = darkages_stress_lunacy.01.opta
+		trigger = {
+			has_trait = education_martial_3
+		}
+		
+		random_list = {
+			5 = {
+		
+			}	
+				
+			95 = {	
+			
+				modifier = {
+					factor = 0
+					
+					father ?= {
+						is_ai = no
+					}					
+				}
+				modifier = {
+					factor = 0
+					
+					mother ?= {
+						is_ai = no
+					}					
+				}				
+				modifier = {
+					factor = 0
+					
+					any_close_family_member = {
+						OR = {
+							is_grandparent_of = root
+							is_great_grandparent_of = root
+						}
+						is_ai = no
+					}
+				}	
+
+				remove_trait = logistician
+				remove_trait = military_engineer
+				remove_trait = aggressive_attacker
+				remove_trait = unyielding_defender
+				remove_trait = forder
+				remove_trait = flexible_leader
+				remove_trait = desert_warrior
+				remove_trait = jungle_stalker
+				remove_trait = reaver
+				remove_trait = reckless
+				remove_trait = holy_warrior
+				remove_trait = open_terrain_expert
+				remove_trait = rough_terrain_expert
+				remove_trait = forest_fighter
+				remove_trait = cautious_leader
+				remove_trait = organizer
+				remove_trait = winter_soldier
+			
+			
+				random_list = {
+					1 = {
+						remove_trait = education_martial_3
+						add_trait = education_diplomacy_3
+						
+						add_martial_skill = { -1 -3 }
+						add_diplomacy_skill = { 1 3 }						
+						
+					}
+					
+					1 = {
+						remove_trait = education_martial_3
+						add_trait = education_stewardship_3
+						
+						add_martial_skill = { -1 -3 }
+						add_stewardship_skill = { 1 3 }						
+						
+					}	
+
+					1 = {
+						remove_trait = education_martial_3
+						add_trait = education_intrigue_3
+						
+						add_martial_skill = { -1 -3 }
+						add_intrigue_skill = { 1 3 }						
+						
+					}					
+					
+					1 = {
+						remove_trait = education_martial_3
+						add_trait = education_learning_3
+						
+						add_martial_skill = { -1 -3 }
+						add_learning_skill = { 1 3 }								
+						
+					}					
+				}
+			
+			}
+	
+		}	
+
+	}
+
+	option = {
+		name = darkages_stress_lunacy.01.opta
+		trigger = {
+			has_trait = education_martial_4
+		}
+		
+		random_list = {
+			5 = {
+		
+			}	
+				
+			95 = {	
+			
+				modifier = {
+					factor = 0
+					
+					father ?= {
+						is_ai = no
+					}					
+				}
+				modifier = {
+					factor = 0
+					
+					mother ?= {
+						is_ai = no
+					}					
+				}				
+				modifier = {
+					factor = 0
+					
+					any_close_family_member = {
+						OR = {
+							is_grandparent_of = root
+							is_great_grandparent_of = root
+						}
+						is_ai = no
+					}
+				}					
+
+				remove_trait = logistician
+				remove_trait = military_engineer
+				remove_trait = aggressive_attacker
+				remove_trait = unyielding_defender
+				remove_trait = forder
+				remove_trait = flexible_leader
+				remove_trait = desert_warrior
+				remove_trait = jungle_stalker
+				remove_trait = reaver
+				remove_trait = reckless
+				remove_trait = holy_warrior
+				remove_trait = open_terrain_expert
+				remove_trait = rough_terrain_expert
+				remove_trait = forest_fighter
+				remove_trait = cautious_leader
+				remove_trait = organizer
+				remove_trait = winter_soldier
+			
+				random_list = {
+					1 = {
+						remove_trait = education_martial_4
+						add_trait = education_diplomacy_4
+						
+						add_martial_skill = { -1 -3 }
+						add_diplomacy_skill = { 1 3 }						
+						
+					}
+					
+					1 = {
+						remove_trait = education_martial_4
+						add_trait = education_stewardship_4
+						
+						add_martial_skill = { -1 -3 }
+						add_stewardship_skill = { 1 3 }						
+						
+					}	
+
+					1 = {
+						remove_trait = education_martial_4
+						add_trait = education_intrigue_4
+						
+						add_martial_skill = { -1 -3 }
+						add_intrigue_skill = { 1 3 }						
+						
+					}					
+					
+					1 = {
+						remove_trait = education_martial_4
+						add_trait = education_learning_4
+						
+						add_martial_skill = { -1 -3 }
+						add_learning_skill = { 1 3 }						
+						
+					}					
+				}
+			
+			}
+	
+		}	
+
+	}
+	
+	option = {
+		name = darkages_stress_lunacy.01.opta
+		trigger = {
+			has_trait = education_martial_5
+		}
+		
+		random_list = {
+			5 = {
+		
+			}	
+				
+			95 = {	
+			
+				modifier = {
+					factor = 0
+					
+					father ?= {
+						is_ai = no
+					}					
+				}
+				modifier = {
+					factor = 0
+					
+					mother ?= {
+						is_ai = no
+					}					
+				}				
+				modifier = {
+					factor = 0
+					
+					any_close_family_member = {
+						OR = {
+							is_grandparent_of = root
+							is_great_grandparent_of = root
+						}
+						is_ai = no
+					}
+				}					
+
+				remove_trait = logistician
+				remove_trait = military_engineer
+				remove_trait = aggressive_attacker
+				remove_trait = unyielding_defender
+				remove_trait = forder
+				remove_trait = flexible_leader
+				remove_trait = desert_warrior
+				remove_trait = jungle_stalker
+				remove_trait = reaver
+				remove_trait = reckless
+				remove_trait = holy_warrior
+				remove_trait = open_terrain_expert
+				remove_trait = rough_terrain_expert
+				remove_trait = forest_fighter
+				remove_trait = cautious_leader
+				remove_trait = organizer
+				remove_trait = winter_soldier
+			
+				random_list = {
+					1 = {
+						remove_trait = education_martial_5
+						add_trait = education_diplomacy_5
+						
+						add_martial_skill = { -1 -3 }
+						add_diplomacy_skill = { 1 3 }						
+						
+					}
+					
+					1 = {
+						remove_trait = education_martial_5
+						add_trait = education_stewardship_5
+						
+						add_martial_skill = { -1 -3 }
+						add_stewardship_skill = { 1 3 }						
+						
+					}	
+
+					1 = {
+						remove_trait = education_martial_5
+						add_trait = education_intrigue_5
+						
+						add_martial_skill = { -1 -3 }
+						add_intrigue_skill = { 1 3 }						
+						
+					}					
+					
+					1 = {
+						remove_trait = education_martial_5
+						add_trait = education_learning_5
+						
+						add_martial_skill = { -1 -3 }
+						add_learning_skill = { 1 3 }						
+						
+					}					
+				}
+			
+			}
+	
+		}	
+
+	}	
+
+	after = {
+	
+		if = {
+			limit = {
+				NOR = {
+					has_trait = education_martial_1
+					has_trait = education_martial_2
+					has_trait = education_martial_3
+					has_trait = education_martial_4
+					has_trait = education_martial_5
+				}
+			}
+			
+			remove_trait = logistician
+			remove_trait = military_engineer
+			remove_trait = aggressive_attacker
+			remove_trait = unyielding_defender
+			remove_trait = forder
+			remove_trait = flexible_leader
+			remove_trait = desert_warrior
+			remove_trait = jungle_stalker
+			remove_trait = reaver
+			remove_trait = reckless
+			remove_trait = holy_warrior
+			remove_trait = open_terrain_expert
+			remove_trait = rough_terrain_expert
+			remove_trait = forest_fighter
+			remove_trait = cautious_leader
+			remove_trait = organizer
+			remove_trait = winter_soldier
+		}
+	}
+}

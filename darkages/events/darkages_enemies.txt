@@ -1,0 +1,1778 @@
+﻿namespace = darkages_enemies
+
+#########################################
+#
+#	RIVAL INFLUENCES PLAYER'S VASSALS TO HAVE POOR OPINION OF HIM
+#
+#########################################
+
+darkages_enemies.01 = {
+	type = character_event
+	title = darkages_enemies.01.t
+	desc = darkages_enemies.01.desc
+	
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:darkages_intriguer
+		animation = scheme
+	}
+	
+	trigger = {
+		NOT = { has_global_variable = darkages_startup_gp }
+		
+		OR = {
+			num_of_relation_rival >= 1
+			num_of_relation_nemesis >= 1
+		}
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_enemies_01 }	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_character_flag = {
+			flag = darkages_enemies_01
+			days = 3650		#could use years = 10 instead
+		}
+		
+		if = {
+			limit = {
+				any_relation = {
+					type = nemesis
+					count > 0
+				}				
+			}
+			random_relation = {
+				type = nemesis
+				save_scope_as = darkages_intriguer
+			}
+		}
+		else = {
+			random_relation = {
+				type = rival
+				save_scope_as = darkages_intriguer
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_enemies.01.opta	#Accept the fate
+		ai_chance = {
+			base = 50
+		}
+		custom_tooltip = darkages_enemies.01.tt1
+	
+		hidden_effect = {
+			every_vassal_or_below = {
+				limit = {
+					NOT = { has_trait = loyal }
+				}
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_despondent
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_enemies.01.optb	#Diplomacy
+		trigger = {
+			OR = {
+				has_trait = diplomat
+				has_trait = gregarious
+				has_trait = just
+				has_trait = honest
+				has_trait = calm
+				has_trait = patient
+				#Are you sure you dont want to unlock those options for characters with high diplomacy?..
+			}
+		}
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 25
+				diplomacy >= 12
+			}
+			modifier = {
+				add = 25
+				diplomacy >= 15
+			}
+			modifier = {
+				add = 25
+				diplomacy >= 18
+			}
+			modifier = {
+				add = 25
+				diplomacy >= 21
+			}			
+		}		
+		custom_tooltip = darkages_enemies.01.tt2
+		
+		random_list = {
+			40 = {	#SUCCESS
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 20
+					diplomacy >= 12
+				}
+				modifier = {
+					add = 20
+					diplomacy >= 15
+				}				
+				modifier = {
+					add = 25
+					diplomacy >= 18
+				}			
+				modifier = {
+					add = 30
+					diplomacy >= 21
+				}
+				modifier = {
+					add = 30
+					has_trait = diplomat
+				}
+				modifier = {
+					add = 20
+					has_trait = gregarious
+				}
+				#NO EFFECTS
+				custom_tooltip = darkages_success.toast
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_intriguer
+						custom_tooltip = darkages_enemies.01.toast1
+					}
+				}
+			}
+			60 = { #FAILURE
+				desc = darkages_rl_failure
+				show_chance = no
+			
+				modifier = {
+					add = 10
+					diplomacy < 8
+				}
+				modifier = {
+					add = 10
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 15
+					diplomacy < 4
+				}			
+				modifier = {
+					add = 20
+					diplomacy < 2
+				}
+				
+				custom_tooltip = darkages_failure.toast
+				
+				add_prestige = { -50 -150 }		#This could go down to the toast
+				
+				hidden_effect = {
+					every_vassal_or_below = {
+						limit = {
+							NOT = { has_trait = loyal }
+						}
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_despondent
+						}
+					}
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_intriguer
+						custom_tooltip = darkages_enemies.01.toast2
+						#Like prestige adding could go there
+					}						
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_enemies.01.optc	#INTRIGUE
+		trigger = {
+			OR = {
+				has_trait = schemer
+				has_trait = deceitful
+				has_trait = ambitious
+				has_trait = arbitrary
+				has_trait = calm
+				has_trait = patient
+				#Are you sure you dont want to unlock those options for characters with high intrigue?..
+			}
+		}
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 25
+				intrigue >= 12
+			}
+			modifier = {
+				add = 25
+				intrigue >= 15
+			}
+			modifier = {
+				add = 25
+				intrigue >= 18
+			}
+			modifier = {
+				add = 25
+				intrigue >= 21
+			}			
+		}		
+		custom_tooltip = darkages_enemies.01.tt3
+		
+		random_list = {
+			40 = {	#SUCCESS
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 20
+					intrigue >= 12
+				}
+				modifier = {
+					add = 20
+					intrigue >= 15
+				}				
+				modifier = {
+					add = 25
+					intrigue >= 18
+				}			
+				modifier = {
+					add = 30
+					intrigue >= 21
+				}
+				modifier = {
+					add = 30
+					has_trait = schemer
+				}
+				modifier = {
+					add = 20
+					has_trait = deceitful
+				}	
+				#NO EFFECTS
+				custom_tooltip = darkages_success.toast
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_intriguer
+						custom_tooltip = darkages_enemies.01.toast3
+					}
+				}
+			}
+			60 = { #FAILURE
+				desc = darkages_rl_failure
+				show_chance = no
+				
+				modifier = {
+					add = 10
+					diplomacy < 8
+				}
+				modifier = {
+					add = 10
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 15
+					diplomacy < 4
+				}			
+				modifier = {
+					add = 20
+					diplomacy < 2
+				}
+				
+				custom_tooltip = darkages_failure.toast
+				
+				add_piety = { -35 -130 }
+				
+				hidden_effect = {
+					every_vassal_or_below = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_incensed
+						}
+					}
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_intriguer
+						custom_tooltip = darkages_enemies.01.toast4
+					}
+				}
+			}
+		}
+	}
+}
+
+#######################################
+#
+#	RIVAL STEALS GOLD FROM PLAYER
+#
+#######################################
+
+darkages_enemies.02 = {
+	type = character_event
+	title = darkages_enemies.02.t
+	desc = darkages_enemies.02.desc
+	
+	theme = stewardship_wealth_focus
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	right_portrait = {
+		character = scope:darkages_robber
+		animation = scheme
+	}
+	
+	trigger = {
+
+		NOT = { has_global_variable = darkages_startup_gp }
+	
+		OR = {
+			num_of_relation_rival >= 1
+			num_of_relation_nemesis >= 1	#im pretty sure rivals are counted as nemesis too
+		}
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_enemies_02 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_steward = {
+			save_scope_as = darkages_stw
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = darkages_spm
+		}		
+
+		add_character_flag = {
+			flag = darkages_enemies_02
+			days = 3650
+		}
+		
+		if = {
+			limit = {
+				any_relation = {
+					type = nemesis
+					count > 0
+				}				
+			}
+			random_relation = {
+				type = nemesis
+				save_scope_as = darkages_robber
+			}
+			
+		}
+		else = {
+			random_relation = {
+				type = rival
+				save_scope_as = darkages_robber
+			}		
+			
+		}
+			
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = 13
+			}
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = 24
+			}
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = 37
+			}
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = 46
+			}
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = 54
+			}
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = 81
+			}
+		}
+		
+		random_list = {
+			1 = {
+				#nothing
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = {
+						value = scope:gold_to_pay
+						multiply = 1.25
+					}
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = {
+						value = scope:gold_to_pay
+						multiply = 1.5
+					}
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = {
+						value = scope:gold_to_pay
+						multiply = 2
+					}
+				}
+			}
+		}
+		
+		pay_short_term_gold = {
+			target = scope:darkages_robber
+			gold = scope:gold_to_pay
+		}		
+	
+	}
+	
+	option = {
+		name = darkages_enemies.02.opta	#Accept the fate
+		ai_chance = {
+			base = 66
+			
+			modifier = {
+				add = 50
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 20
+				has_trait = honest
+			}			
+			modifier = {
+				add = 25
+				has_trait = lazy
+			}			
+			modifier = {
+				add = 25
+				has_trait = content
+			}			
+			modifier = {
+				add = 30
+				has_trait = temperate
+			}			
+			
+		}		
+		custom_tooltip = darkages_enemies.02.tt1
+		
+		stress_impact = {
+			humble = -15
+			content = -15
+			temperate = -10
+			lazy = -20
+			calm = -15
+			patient = -10
+		}		
+	
+	}
+	
+	option = {
+		name = darkages_enemies.02.optb	#Plan revenge
+		ai_chance = {
+			base = 34
+			
+			modifier = {
+				add = 100
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 25
+				has_trait = callous
+			}			
+			modifier = {
+				add = 20
+				has_trait = arbitrary
+			}			
+			modifier = {
+				add = 34
+				has_trait = sadistic
+			}			
+			modifier = {
+				add = 25
+				has_trait = wrathful
+			}			
+
+		}		
+		custom_tooltip = darkages_enemies.02.tt2
+
+		remove_short_term_gold = { 25 75 }
+		add_prestige = { 75 150 }
+		add_dread = 20
+		
+		scope:darkages_robber = {
+			add_prestige = { -50 -150 }
+		}
+	}
+}
+
+#########################################
+#
+#	RIVAL INFLUENCES COUNTY TO HAVE POOR OPINION OF PLAYER
+#
+#########################################
+
+darkages_enemies.03 = {
+	type = character_event
+	title = darkages_enemies.03.t
+	desc = darkages_enemies.03.desc
+	
+	theme = intrigue_skulduggery_focus
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:darkages_enemy
+		animation = scheme
+	}
+	
+	trigger = {
+
+		NOT = { has_global_variable = darkages_startup_gp }
+		
+		OR = {
+			num_of_relation_rival >= 1
+			num_of_relation_nemesis >= 1
+		}
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_enemies_03 }
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_enemies_03
+			days = 3650
+		}
+		
+		if = {
+			limit = {
+				any_relation = {
+					type = nemesis
+					count > 0
+				}				
+			}
+			random_relation = {
+				type = nemesis
+				save_scope_as = darkages_enemy
+			}
+		}
+		else = {
+			random_relation = {
+				type = rival
+				save_scope_as = darkages_enemy
+			}
+		}	
+		
+		random_held_county = {
+			save_scope_as = darkages_county_enemy
+		}
+
+	}
+	
+	option = {
+		name = darkages_enemies.03.opta	#Accept the fate
+		ai_chance = {
+			base = 40
+			
+			modifier = {
+				factor = 2
+				
+				OR = {
+					has_trait = diligent
+					has_trait = just
+					has_trait = ambitious
+					has_trait = arrogant
+					has_trait = wrathful
+				}
+			}
+			modifier = {
+				add = 25
+				has_trait = content
+			}
+			
+		}
+		
+		#Tbh I tend to put stress impacts last in any given option but you do you
+		stress_impact = {
+			diligent = 25
+			just = 20
+			ambitious = 25
+			arrogant = 20
+			wrathful = 25
+		}
+		
+		scope:darkages_county_enemy = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_enemy
+				years = 7			
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_enemies.03.optb	#Use Diplomacy
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 25
+				has_trait = compassionate
+			}
+			modifier = {
+				add = 25
+				has_trait = honest
+			}			
+			modifier = {
+				add = 25
+				has_trait = just
+			}
+			modifier = {
+				add = 25
+				has_trait = diplomat
+			}
+			modifier = {
+				add = 25
+				diplomacy >= 12
+			}			
+			modifier = {
+				factor = 0.5
+				diplomacy < 8
+			}			
+			modifier = {
+				factor = 0.5
+				has_trait = callous
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = deceitful
+			}			
+			modifier = {
+				factor = 0.5
+				has_trait = arbitrary
+			}			
+			modifier = {
+				factor = 0.5
+				has_trait = sadistic
+			}			
+			
+		}		
+		custom_tooltip = darkages_enemies.03.tt1
+		#Would be real nice to at least see more than just this explanation in the option
+		hidden_effect = {
+			random_list = {
+				50 = {
+					modifier = {
+						add = {
+							value = -12
+							add = diplomacy
+							divide = 3
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 25
+							add = -5 #Because for some reason it used 20 for the >= 12 and 25 for the rest of them
+						}
+						diplomacy >= 12
+					}
+					modifier = {
+						add = 25
+						has_trait = compassionate
+					}
+					modifier = {
+						add = 20
+						has_trait = honest
+					}
+					modifier = {
+						add = 20
+						has_trait = just
+					}
+					modifier = {
+						add = 30
+						has_trait = diplomat
+					}
+					
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.03.toast1
+					}					
+				}
+				50 = {
+					modifier = {
+						add = {
+							value = 7
+							subtract = diplomacy
+							divide = 2
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 25
+							add = -5 #Because for some reason it used 20 for the < 8 and 25 for the rest of them
+						}
+						diplomacy < 8
+					}
+					modifier = {
+						add = 25
+						has_trait = callous
+					}
+					modifier = {
+						add = 20
+						has_trait = deceitful
+					}
+					modifier = {
+						add = 20
+						has_trait = arbitrary
+					}
+					modifier = {
+						add = 30
+						has_trait = sadistic
+					}
+				
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.03.toast2
+					}
+					
+					#IMO all of this should go IN THE TOAST ITSELF. 
+					scope:darkages_county_enemy = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_enemy
+							years = 10		
+						}
+					}
+					
+					add_prestige = { -50 -100 }
+					
+				}
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_enemies.03.optc	#Use Martial
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 25
+				has_trait = brave
+			}
+			modifier = {
+				add = 25
+				has_trait = arrogant
+			}			
+			modifier = {
+				add = 25
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 25
+				has_trait = overseer
+			}
+			modifier = {
+				add = 25
+				martial >= 12
+			}			
+			modifier = {
+				factor = 0.5
+				martial < 8
+			}			
+			modifier = {
+				factor = 0.5
+				has_trait = craven
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = humble
+			}			
+			modifier = {
+				factor = 0.5
+				has_trait = forgiving
+			}			
+			modifier = {
+				factor = 0.5
+				has_trait = temperate
+			}			
+			
+		}	
+		custom_tooltip = darkages_enemies.03.tt2
+		
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						add = {
+							value = -12
+							add = martial
+							divide = 3
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 25
+							add = -5 #Because for some reason it used 20 for the >= 12 and 25 for the rest of them
+						}
+						martial >= 12
+					}
+					modifier = {
+						add = 25
+						has_trait = brave
+					}
+					modifier = {
+						add = 20
+						has_trait = arrogant
+					}
+					modifier = {
+						add = 20
+						has_trait = wrathful
+					}
+					modifier = {
+						add = 30
+						has_trait = overseer
+					}
+					
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.03.toast3
+					}					
+				}
+				60 = {
+					modifier = {
+						add = {
+							value = 7
+							subtract = martial
+							divide = 2
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 25
+							add = -5 #Because for some reason it used 20 for the < 8 and 25 for the rest of them
+						}
+						martial < 8
+					}
+					modifier = {
+						add = 25
+						has_trait = craven
+					}
+					modifier = {
+						add = 20
+						has_trait = humble
+					}
+					modifier = {
+						add = 30
+						has_trait = forgiving
+					}
+					modifier = {
+						add = 20
+						has_trait = temperate
+					}
+				
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.03.toast4
+					}
+
+					#IMO all of this should go IN THE TOAST ITSELF. 
+					scope:darkages_county_enemy = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_enemy
+							years = 10		
+						}
+					}
+					
+					add_prestige = { -50 -100 }
+					
+				}
+			}
+		}
+	}
+}
+
+############################################
+#
+#	RIVAL MAKES THE PC LOSE PIETY
+#
+###########################################
+
+darkages_enemies.04 = {
+	type = character_event
+	title = darkages_enemies.04.t
+	desc = darkages_enemies.04.desc
+	
+	theme = learning_theology_focus
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:darkages_enemy
+		animation = scheme
+	}
+	
+	trigger = {
+
+		NOT = { has_global_variable = darkages_startup_gp }
+	
+		OR = {
+			num_of_relation_rival >= 1
+			num_of_relation_nemesis >= 1
+		}
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_enemies_04 }
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_enemies_04
+			days = 3650
+		}
+		
+		if = {
+			limit = {
+				any_relation = {
+					type = nemesis
+					count > 0
+				}				
+			}
+			random_relation = {
+				type = nemesis
+				save_scope_as = darkages_enemy
+			}
+		}
+		else = {
+			random_relation = {
+				type = rival
+				save_scope_as = darkages_enemy
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_enemies.04.opta	#ACCEPT THE FATE
+	
+		add_piety = { -25 -200 }
+	
+	}
+	
+	option = {
+		name = darkages_enemies.04.optb	#MEET WITH THE RELIGIOUS AUTHORITIES
+		custom_tooltip = darkages_enemies.04.tt1
+		
+		stress_impact = {
+			lazy = 15
+			content = 10
+			humble = 10
+			cynical = 15
+		}
+	
+		random_list = {
+		
+			40 = {	#SUCCESS
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = {
+						value = -12
+						add = learning
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 25
+					}
+					learning >= 12
+				}
+				modifier = {
+					add = 20
+					has_trait = lifestyle_scholar
+				}
+				modifier = {
+					add = 30
+					has_trait = theologian
+				}
+				modifier = {
+					add = 25
+					has_trait = zealous
+				}
+				modifier = {
+					add = 15
+					num_virtuous_traits >= 1
+				}	
+				modifier = {
+					add = 25
+					num_virtuous_traits >= 2
+				}
+				modifier = {
+					add = 40
+					num_virtuous_traits >= 3
+				}				
+				
+				custom_tooltip = darkages_success.toast
+
+				#NO EFFECTS
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.04.toast1
+					}
+				}
+			}
+			60 = { #FAILURE
+				desc = darkages_rl_failure
+				show_chance = no
+			
+				modifier = {
+					add = {
+						value = 7
+						subtract = learning
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 20
+					}
+					learning < 8
+				}
+				modifier = {
+					add = 20
+					has_trait = cynical
+				}				
+				modifier = {
+					add = 20
+					num_sinful_traits >= 1
+				}	
+				modifier = {
+					add = 30
+					num_sinful_traits >= 2
+				}
+				modifier = {
+					add = 40
+					num_sinful_traits >= 3
+				}				
+				
+				custom_tooltip = darkages_failure.toast
+				
+				add_piety = { -25 -200 }
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.04.toast2
+					}
+				}
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_enemies.04.optc	#LIE TO IMPROVE YOUR SITUATION
+		custom_tooltip = darkages_enemies.04.tt2
+		
+		stress_impact = {
+			lazy = 15
+			content = 10
+			just = 10
+			honest = 15
+		}
+	
+		random_list = {
+		
+			40 = {	#SUCCESS
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = {
+						value = -12
+						add = intrigue
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 25
+					}
+					intrigue >= 12
+				}
+				modifier = {
+					add = 20
+					has_trait = seducer
+				}
+				modifier = {
+					add = 30
+					has_trait = schemer
+				}
+				modifier = {
+					add = 25
+					has_trait = deceitful
+				}
+				modifier = {
+					add = 20
+					has_education_intrigue_trigger = yes
+				}	
+				
+				custom_tooltip = darkages_success.toast
+
+				#NO EFFECTS
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.04.toast3
+					}
+				}
+			}
+			60 = { #FAILURE
+				desc = darkages_rl_failure
+				show_chance = no
+			
+				modifier = {
+					add = {
+						value = 7
+						subtract = intrigue
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 20
+					}
+					intrigue < 8
+				}
+				modifier = {
+					add = 25
+					has_trait = honest
+				}				
+				modifier = {
+					add = 20
+					has_trait = just
+				}							
+				
+				custom_tooltip = darkages_failure.toast
+				
+				add_piety = { -25 -200 }
+				add_prestige = { -25 -125 }
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.04.toast4
+					}
+				}
+			}
+		}
+	}
+}
+
+
+############################################
+#
+#	RIVAL MAKES THE PC LOSE PRESTIGE
+#
+###########################################
+
+darkages_enemies.05 = {
+	type = character_event
+	title = darkages_enemies.05.t
+	desc = darkages_enemies.05.desc
+	
+	theme = learning_scholarship_focus
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = scope:darkages_enemy
+		animation = scheme
+	}
+	
+	trigger = {
+
+		NOT = { has_global_variable = darkages_startup_gp }
+	
+		OR = {
+			num_of_relation_rival >= 1
+			num_of_relation_nemesis >= 1
+		}
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_enemies_05 }
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_enemies_05
+			days = 3650
+		}
+		
+		if = {
+			limit = {
+				any_relation = {
+					type = nemesis
+					count > 0
+				}				
+			}
+			random_relation = {
+				type = nemesis
+				save_scope_as = darkages_enemy
+			}
+		}
+		else = {
+			random_relation = {
+				type = rival
+				save_scope_as = darkages_enemy
+			}
+		}	
+		
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_lose
+					value = -25
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_lose
+					value = -50
+				}
+			}			
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_lose
+					value = -75
+				}
+			}			
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_lose
+					value = -100
+				}
+			}			
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_lose
+					value = -125
+				}
+			}			
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_lose
+					value = -150
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_enemies.05.opta	#ACCEPT THE FATE
+		ai_chance = {
+			base = 40
+			
+			modifier = {
+				add = 40
+				has_trait = content
+			}
+			modifier = {
+				add = 30
+				has_trait = humble
+			}
+			modifier = {
+				add = 20
+				has_trait = lazy
+			}			
+			modifier = {
+				add = 40
+				stress >= 75
+			}			
+			modifier = {
+				factor = 0.25
+				has_trait = arrogant
+			}			
+			modifier = {
+				factor = 0.5
+				has_trait = diligent
+			}						
+			modifier = {
+				factor = 0.5
+				has_trait = ambitious
+			}							
+		}
+	
+		add_prestige = { -25 -200 }
+		
+		dynasty = { add_dynasty_prestige = scope:renown_to_lose }
+		
+	}
+	
+	option = {
+		name = darkages_enemies.05.optb	#MEET WITH YOUR PEERS
+		ai_chance = {
+			base = 30
+
+			modifier = {
+				factor = 0.5
+				learning < 8
+			}			
+			modifier = {
+				factor = 0
+				learning < 6
+			}						
+			modifier = {
+				add = 10
+				learning >= 12
+			}
+			modifier = {
+				add = 20
+				learning >= 15
+			}			
+			modifier = {
+				add = 30
+				learning >= 18
+			}			
+			modifier = {
+				add = 40
+				learning >= 21
+			}			
+			modifier = {
+				add = 20
+				
+				OR = {
+					has_trait = diplomat
+					has_trait = lifestyle_scholar
+					has_trait = lifestyle_poet
+				}
+			}	
+			modifier = {
+				factor = 0.5
+				
+				OR = {
+					has_trait = dull
+					has_trait = wrathful
+				}
+			}			
+							
+		}		
+		custom_tooltip = darkages_enemies.05.tt1
+		
+		stress_impact = {
+			lazy = 15
+			content = 10
+			humble = 10
+			wrathful = 15
+		}
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 15 30 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 25 50 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 40 80 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 70 125 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 125 200 }
+		}	
+	
+		#Are you totally sure this should be base 40/60 when you're paying gold?..
+		random_list = {
+		
+			40 = {	#SUCCESS
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = {
+						value = -12
+						add = learning
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 25
+					}
+					learning >= 12
+				}
+				modifier = {
+					add = 20
+					has_trait = lifestyle_scholar
+				}
+				modifier = {
+					add = 30
+					has_trait = diplomat
+				}
+				modifier = {
+					add = 25
+					has_trait = lifestyle_poet
+				}
+				modifier = {
+					add = 25
+					has_education_learning_trigger = yes
+				}	
+				
+				custom_tooltip = darkages_success.toast
+
+				#NO EFFECTS
+				hidden_effect = {
+				
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.05.toast1
+					}
+				}
+			}
+			60 = { #FAILURE
+				desc = darkages_rl_failure
+				show_chance = no
+			
+				modifier = {
+					add = {
+						value = 7
+						subtract = learning
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 20
+					}
+					learning < 8
+				}
+				modifier = {
+					add = 20
+					has_trait = wrathful
+				}				
+				modifier = {
+					add = 30
+					has_trait = dull
+				}
+				
+				custom_tooltip = darkages_failure.toast
+				
+				add_prestige = { -25 -200 }
+				
+				dynasty = { add_dynasty_prestige = scope:renown_to_lose }
+				
+				hidden_effect = {
+					
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.05.toast2
+					}	
+				}
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_enemies.05.optc	#LIE TO IMPROVE YOUR SITUATION
+		ai_chance = {
+			base = 30
+
+			modifier = {
+				factor = 0
+				intrigue < 8
+			}			
+			modifier = {
+				add = 10
+				intrigue >= 12
+			}
+			modifier = {
+				add = 15
+				intrigue >= 15
+			}			
+			modifier = {
+				add = 20
+				intrigue >= 18
+			}			
+			modifier = {
+				add = 25
+				intrigue >= 21
+			}			
+			modifier = {
+				add = 30
+				
+				OR = {
+					has_trait = schemer
+					has_trait = deceitful
+					has_trait = seducer
+				}
+			}	
+			modifier = {
+				factor = 0.1
+				
+				OR = {
+					has_trait = honest
+					has_trait = just
+				}
+			}			
+		}		
+		custom_tooltip = darkages_enemies.05.tt2
+		
+		stress_impact = {
+			lazy = 15
+			content = 10
+			just = 10
+			honest = 15
+		}
+	
+		random_list = {
+			40 = {	#SUCCESS
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = {
+						value = -12
+						add = intrigue
+						divide = 3
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 25
+					}
+					intrigue >= 12
+				}
+				modifier = {
+					add = 20
+					has_trait = seducer
+				}
+				modifier = {
+					add = 30
+					has_trait = schemer
+				}
+				modifier = {
+					add = 25
+					has_trait = deceitful
+				}
+				modifier = {
+					add = 20
+					has_education_intrigue_trigger = yes
+				}	
+				
+				custom_tooltip = darkages_success.toast
+
+				#NO EFFECTS
+				hidden_effect = {
+				
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.05.toast3
+					}
+				}
+			}
+			60 = { #FAILURE
+				desc = darkages_rl_failure
+				show_chance = no
+			
+				modifier = {
+					add = {
+						value = 7
+						subtract = intrigue
+						divide = 2
+						floor = yes
+						add = 1
+						max = 4
+						multiply = 20
+					}
+					intrigue < 8
+				}
+				modifier = {
+					add = 25
+					has_trait = honest
+				}				
+				modifier = {
+					add = 20
+					has_trait = just
+				}							
+				
+				custom_tooltip = darkages_failure.toast
+				
+				add_prestige = { -25 -200 }
+			
+				dynasty = { 
+					add_dynasty_prestige = {
+						value = scope:renown_to_lose 
+						multiply = 1.2
+					}
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_enemy
+						custom_tooltip = darkages_enemies.05.toast4
+					}
+				}
+			}
+		}
+	}
+}

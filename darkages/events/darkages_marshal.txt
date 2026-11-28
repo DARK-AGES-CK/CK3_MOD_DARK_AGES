@@ -1,0 +1,1495 @@
+﻿namespace = darkages_marshal
+
+#####################################################
+#
+#	MARSHAL OFFERS TO TEACH THE PLAYER GUERRILLA TACTICS
+#
+####################################################
+
+darkages_marshal.01 = {
+	type = character_event
+	title = darkages_marshal.01.t
+	desc = darkages_marshal.01.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = scheme
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_marshal
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_martial_01 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_martial_01
+			days = 7300
+		}
+
+		cp:councillor_marshal = {
+			save_scope_as = marshal
+		}
+		
+	}
+	
+	option = {
+		name = darkages_marshal.01.opta
+		custom_tooltip = darkages_marshal.01.tt1
+		ai_chance = {
+			base = 75
+
+			modifier = {
+				add = 50
+				has_education_martial_trigger = yes
+			}	
+			modifier = {
+				add = 50
+				martial >= 12
+			}
+			
+		}
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 10 20 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 20 35 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 35 70 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 70 100 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 150 200 }
+		}
+
+		
+		hidden_effect = {
+		
+			random_list = {
+			
+				50 = {	#WIN
+					modifier = {
+						add = 15
+						learning >= 12
+					}
+					modifier = {
+						add = 15
+						learning >= 15
+					}				
+					modifier = {
+						add = 20
+						learning >= 18
+					}
+					modifier = {
+						add = 20
+						learning >= 21
+					}	
+					modifier = {
+						add = 15
+						has_trait = patient
+					}
+					modifier = {
+						add = 15
+						has_trait = diligent
+					}					
+					modifier = {
+						add = 20
+						has_trait = lifestyle_scholar
+					}
+					modifier = {
+						add = 15
+						has_trait = intellect_good_1
+					}
+					modifier = {
+						add = 20
+						has_trait = intellect_good_2
+					}
+					modifier = {
+						add = 25
+						has_trait = intellect_good_3
+					}
+					
+					trigger_event = {
+						id = darkages_marshal.02
+						days = 90
+					}
+				}
+				
+				50 = {	#LOSE
+					modifier = {
+						add = 15
+						learning < 8
+					}
+					modifier = {
+						add = 15
+						learning < 6
+					}				
+					modifier = {
+						add = 20
+						learning < 4
+					}
+					modifier = {
+						add = 20
+						learning < 2
+					}	
+					modifier = {
+						add = 20
+						has_trait = impatient
+					}
+					modifier = {
+						add = 20
+						has_trait = lazy
+					}					
+					modifier = {
+						add = 15
+						has_trait = intellect_bad_1
+					}
+					modifier = {
+						add = 20
+						has_trait = intellect_bad_2
+					}
+					modifier = {
+						add = 25
+						has_trait = intellect_bad_3
+					}
+					
+					trigger_event = {
+						id = darkages_marshal.03
+						days = 90
+					}
+					
+				}
+			
+			}
+		
+		}
+	}
+	
+	option = {
+		name = darkages_marshal.01.optb
+		ai_chance = {
+			base = 25
+
+			modifier = {
+				add = 275
+				gold < 100
+			}
+			modifier = {
+				add = 75
+				gold < 150
+			}
+			
+		}
+
+		add_prestige = { -80 -120 }
+	
+	}	
+	
+	after = {
+	
+	}	
+	
+}
+
+
+###### WIN!! ########################
+
+darkages_marshal.02 = {
+	type = character_event
+	title = darkages_marshal.02.t
+	desc = darkages_marshal.02.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = happiness
+	}
+	
+	trigger = {
+
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		
+	}
+	
+
+	option = {
+		name = darkages_marshal.02.opta
+	
+		add_character_modifier = {
+			modifier = darkages_marshal_guerrilla
+			years = 10
+		}
+	
+	}	
+	
+	
+}
+
+
+###### LOSE!! ########################
+
+darkages_marshal.03 = {
+	type = character_event
+	title = darkages_marshal.03.t
+	desc = darkages_marshal.03.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = sadness
+	}
+	
+	trigger = {
+
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		
+	}
+	
+
+	option = {
+		name = darkages_marshal.03.opta
+		custom_tooltip = darkages_marshal.03.tt1	
+		
+		add_prestige = { -125 -175 }
+		add_stress = 15
+		
+		
+		every_councillor = {
+			limit = {
+				NOR = { 
+					has_trait = compassionate 
+					has_trait = forgiving
+				}
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+		}
+		
+		every_vassal = {
+			limit = {
+				NOR = { 
+					has_trait = compassionate 
+					has_trait = forgiving
+				}
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_unimpressed
+			}
+			
+		}		
+	
+	}	
+	
+	
+}
+
+################################################################
+#
+#	MARSHAL OFFERS TO INCREASE LEVY SIZE BY 25%
+#
+################################################################
+
+darkages_marshal.04 = {
+	type = character_event
+	title = darkages_marshal.04.t
+	desc = darkages_marshal.04.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = scheme
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_marshal
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_martial_02 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_martial_02
+			days = 7300
+		}
+
+		cp:councillor_marshal = {
+			save_scope_as = marshal
+		}
+		
+	}
+	
+	option = {
+		name = darkages_marshal.04.opta
+		custom_tooltip = darkages_marshal.02.tt1
+		ai_chance = {
+			base = 75
+
+			modifier = {
+				add = 50
+				has_education_martial_trigger = yes
+			}	
+			modifier = {
+				add = 50
+				martial >= 12
+			}
+			
+		}
+
+		if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 10 40 }
+		}
+		else = {
+			remove_short_term_gold = { 30 130 }
+		}
+		
+		
+		hidden_effect = {
+		
+			random_list = {
+			
+				40 = {	#WIN
+					modifier = {
+						add = 15
+						scope:marshal = { martial >= 12 }
+					}
+					modifier = {
+						add = 15
+						scope:marshal = { martial >= 15 }
+					}
+					modifier = {
+						add = 15
+						scope:marshal = { martial >= 18 }
+					}					
+					modifier = {
+						add = 15
+						scope:marshal = { martial >= 21 }
+					}	
+					modifier = {
+						add = 15
+						scope:marshal = { diplomacy >= 12 }
+					}
+					modifier = {
+						add = 15
+						scope:marshal = { diplomacy >= 15 }
+					}
+					modifier = {
+						add = 15
+						scope:marshal = { diplomacy >= 18 }
+					}					
+					modifier = {
+						add = 15
+						scope:marshal = { diplomacy >= 21 }
+					}					
+					modifier = {
+						add = 25
+						scope:marshal = { dread > 20 }
+					}
+					
+					trigger_event = {
+						id = darkages_marshal.05
+						days = { 60 120 }
+					}
+				}
+				
+				60 = {	#LOSE
+					modifier = {
+						add = 15
+						scope:marshal = { martial < 12 }
+					}
+					modifier = {
+						add = 15
+						scope:marshal = { martial < 8 }
+					}
+					modifier = {
+						add = 15
+						scope:marshal = { martial < 6 }
+					}					
+					modifier = {
+						add = 15
+						scope:marshal = { martial < 4 }
+					}	
+					modifier = {
+						add = 15
+						scope:marshal = { martial < 2 }
+					}					
+					modifier = {
+						add = 15
+						scope:marshal = { diplomacy < 8 }
+					}
+					modifier = {
+						add = 15
+						scope:marshal = { diplomacy < 6 }
+					}					
+					modifier = {
+						add = 15
+						scope:marshal = { diplomacy < 4 }
+					}	
+					modifier = {
+						add = 15
+						scope:marshal = { diplomacy < 2 }
+					}
+					
+					trigger_event = {
+						id = darkages_marshal.06
+						days = { 60 120 }
+					}
+					
+				}
+			
+			}
+		
+		}
+	}
+	
+	option = {
+		name = darkages_marshal.04.optb
+		ai_chance = {
+			base = 25
+
+			modifier = {
+				add = 275
+				gold < 100
+			}
+			modifier = {
+				add = 75
+				gold < 150
+			}
+			
+		}	
+	
+	}	
+	
+	after = {
+	
+	}	
+	
+}
+
+###### WIN!! ########################
+
+darkages_marshal.05 = {
+	type = character_event
+	title = darkages_marshal.05.t
+	desc = darkages_marshal.05.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = happiness
+	}
+	
+	trigger = {
+
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		
+	}
+	
+
+	option = {
+		name = darkages_marshal.05.opta
+	
+		add_character_modifier = {
+			modifier = darkages_marshal_levies
+			years = 10
+		}
+	
+	}	
+	
+	
+}
+
+
+###### LOSE!! ########################
+
+darkages_marshal.06 = {
+	type = character_event
+	title = darkages_marshal.06.t
+	desc = darkages_marshal.06.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = sadness
+	}
+	
+	trigger = {
+
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		
+	}
+	
+
+	option = {
+		name = darkages_marshal.06.opta
+		
+		add_stress = 15
+		
+		every_vassal = {
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_irritated
+			}
+			
+		}		
+	
+	}	
+	
+	
+}
+
+#########################################################
+#
+#	MARSHAL OFFERS TO TEACH PLAYER
+#
+#########################################################
+
+darkages_marshal.07 = {
+	type = character_event
+	title = darkages_marshal.07.t
+	desc = darkages_marshal.07.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = scheme
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_marshal
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_martial_03 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_martial_03
+			days = 7300
+		}
+		
+		cp:councillor_marshal = {
+			save_scope_as = marshal
+		}	
+		
+	}
+	
+
+	option = {
+		name = darkages_marshal.07.opta
+		ai_chance = {
+			base = 66
+		}
+		
+		add_martial_lifestyle_xp = 1000
+		
+		add_character_modifier = {
+			modifier = darkages_marshal_martial_focus
+			years = 5
+		}
+		
+		every_councillor = {
+			limit = { 
+				NOT = { has_council_position = councillor_marshal }
+			}
+
+			add_opinion = {
+				modifier = darkages_opinion_envy
+				target = root
+			}
+			
+		}
+
+		scope:marshal = {
+			add_opinion = {
+				modifier = darkages_opinion_grateful
+				target = root
+			}			
+		}
+	
+	}
+
+	option = {
+		name = darkages_marshal.07.optb
+		ai_chance = {
+			base = 34
+			
+			modifier = {
+			
+				add = 20
+				any_councillor = {
+					has_council_position = councillor_chancellor
+					opinion = {
+						target = root
+						value < 20
+					}
+				}
+			}
+			modifier = {
+			
+				add = 20
+				any_councillor = {
+					has_council_position = councillor_steward
+					opinion = {
+						target = root
+						value < 20
+					}
+				}
+			}	
+			modifier = {
+			
+				add = 20
+				any_councillor = {
+					has_council_position = councillor_spymaster
+					opinion = {
+						target = root
+						value < 20
+					}
+				}
+			}
+			modifier = {
+			
+				add = 20
+				any_councillor = {
+					has_council_position = councillor_court_chaplain
+					opinion = {
+						target = root
+						value < 20
+					}
+				}
+			}			
+			
+		}		
+		
+		custom_tooltip = darkages_marshal.07.tt1
+		
+		add_martial_lifestyle_xp = -500
+
+		scope:marshal = {
+			add_opinion = {
+				modifier = darkages_opinion_crestfallen
+				target = root
+			}			
+		}
+
+	}
+
+	after = {
+
+	}
+	
+	
+}
+
+
+
+#########################################################
+#
+#	MARSHAL OFFERS TO IMPROVE LOW LEVEL KNIGHTS
+#
+#########################################################
+
+darkages_marshal.08 = {
+	type = character_event
+	title = darkages_marshal.08.t
+	desc = darkages_marshal.08.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = scheme
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_marshal
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_martial_04 }
+		
+		any_knight = {
+			prowess < 17
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_martial_04
+			days = 7300
+		}
+		
+		cp:councillor_marshal = {
+			save_scope_as = marshal
+		}	
+		
+	}
+	
+
+	option = {
+		name = darkages_marshal.08.opta
+		ai_chance = {
+			base = 66
+			
+			modifier = {
+				add = 34
+				gold > 399
+			}
+			modifier = {
+				factor = 0
+				gold < 150
+			}			
+			modifier = {
+				factor = 0
+				
+				NOT = {
+					any_knight = {
+						count >= 3
+						prowess < 16
+					}
+				}
+			}			
+			
+			
+		}
+		custom_tooltip = darkages_marshal.08.tt1
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 15 30 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 25 50 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 50 75 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 75 100 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 100 125 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 125 175 }
+		}				
+		
+	
+		
+		hidden_effect = {
+			trigger_event = {
+				id = darkages_marshal.09
+				days = 30
+			}			
+		}
+	
+	}
+
+	option = {
+		name = darkages_marshal.08.optb
+		ai_chance = {
+			base = 34
+			
+			modifier = {
+				add = 50
+				gold < 250
+			}
+			modifier = {
+				add = 50
+				gold < 200
+			}			
+		}
+
+		add_prestige = { -40 -60 }
+		
+		scope:marshal = {
+			add_opinion = {
+				modifier = darkages_opinion_crestfallen
+				target = root
+			}			
+		}
+
+	}
+
+	after = {
+
+	}
+	
+	
+}
+
+###### THE TRAIN OF THE KNIGHTS ########################
+
+darkages_marshal.09 = {
+	type = character_event
+	title = darkages_marshal.09.t
+	desc = darkages_marshal.09.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = happiness
+	}
+	
+	trigger = {
+
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		
+	}
+	
+
+	option = {
+		name = darkages_marshal.09.opta
+		custom_tooltip = darkages_marshal.09.tt1
+		
+		hidden_effect = {
+		
+			every_knight = {
+				limit = { prowess < 17 }
+
+				random_list = {
+					10 = {
+						modifier = {
+							add = 15
+							learning < 8
+						}
+						modifier = {
+							add = 15
+							learning < 6
+						}
+						modifier = {
+							add = 15
+							learning < 4
+						}
+						modifier = {
+							add = 15
+							learning < 2
+						}						
+					}
+					
+					40 = {
+						modifier = {
+							add = 30
+							learning >= 12
+						}						
+
+						add_prowess_skill = 1
+					}
+					
+					30 = {
+						modifier = {
+							add = 40
+							learning >= 15
+						}					
+					
+						add_prowess_skill = 2
+					}					
+					
+					20 = {
+						modifier = {
+							add = 50
+							learning >= 18
+						}					
+						add_prowess_skill = 3
+					}					
+				}
+				
+			}
+		}
+	
+	}	
+	
+	
+}
+
+
+#########################################################
+#
+#	MARSHAL WARNS TROOPS LACK CONNECTION WITH LEADERS
+#
+#########################################################
+
+darkages_marshal.10 = {
+	type = character_event
+	title = darkages_marshal.10.t
+	desc = darkages_marshal.10.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_marshal
+		animation = scheme
+	}
+	
+	trigger = {
+
+		exists = cp:councillor_marshal
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_martial_05 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_martial_05
+			days = 7300
+		}
+		
+		cp:councillor_marshal = {
+			save_scope_as = marshal
+		}	
+		
+		
+	}
+	
+
+	option = {
+		name = darkages_marshal.10.opta
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 50
+				has_trait = generous
+			}
+			modifier = {
+				factor = 50
+				gold > 600
+			}
+			modifier = {
+				add = 50
+				has_education_martial_trigger = yes
+			}			
+			modifier = {
+				factor = 0
+				gold < 300
+			}			
+			
+			
+			
+		}
+		
+		if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 40 75 }
+		}
+		else = {
+			remove_short_term_gold = { 100 180 }
+		}
+
+		add_prestige = { 40 60 }
+	
+	}
+
+	option = {
+		name = darkages_marshal.10.optb
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 100
+				has_trait = greedy
+			}
+			modifier = {
+				add = 50
+				has_education_martial_trigger = no
+			}
+			modifier = {
+				add = 100
+				is_at_war = yes	#Counterintuitive but to save money
+			}			
+			
+		}
+
+		add_prestige = { -40 -60 }
+		
+		add_character_modifier = {
+			modifier = darkages_lack_of_cohesive_strength
+			years = 10
+		}
+		
+		hidden_effect = {
+			every_courtier_or_guest = {
+				add_character_modifier = {
+					modifier = darkages_lack_of_cohesive_strength
+					years = 10
+				}				
+			}
+		}
+
+	}
+
+	after = {
+
+	}
+	
+	
+}
+
+#########################
+#	MARSHAL INTRODUCES COMPETENT STEWARD
+#########################
+
+darkages_marshal.11 = {
+	type = character_event
+	title = darkages_marshal.11.t
+	desc = darkages_marshal.11.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:marshal
+		animation = scheme
+	}
+
+	lower_left_portrait = scope:candidate
+	
+	trigger = {
+
+		exists = cp:councillor_marshal
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_martial_06 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_martial_06
+			days = 7300
+		}
+		
+		cp:councillor_marshal = {
+			save_scope_as = marshal
+		}
+		
+		create_character = {
+			age = { 23 52 }
+			random_traits = yes
+
+			gender = male
+			dynasty = generate
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+				add_prestige = { 400 600 }
+				add_piety = { 300 400 }
+
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4
+				
+				
+				add_trait = education_stewardship_4
+				
+				random_list = {
+					1 = {
+						add_trait = avaricious
+					}
+					1 = {
+						add_trait = administrator
+					}
+					1 = {
+						add_trait = architect
+					}
+				}
+				
+				random_list = {
+					1 = {
+						add_stewardship_skill = 1
+					}
+					1 = {
+						add_stewardship_skill = 2
+					}
+					1 = {
+						add_stewardship_skill = 3
+					}
+					1 = {
+						add_stewardship_skill = 4
+					}
+					1 = {
+						add_stewardship_skill = 5
+					}
+					1 = {
+						add_stewardship_skill = 6
+					}					
+				}				
+				
+			
+				save_scope_as = candidate
+				
+			}
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_marshal.11.opta
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 5 15 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 15 30 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 25 60 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 50 100 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 75 120 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		
+		scope:marshal = {
+			add_hook = {
+				target = root
+				type = favor_hook
+			}		
+		}
+
+		add_courtier = scope:candidate
+		
+		hidden_effect = {
+			scope:marshal = {
+				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
+			}	
+		}
+	
+	
+	}
+	
+	option = {
+		name = darkages_marshal.11.optb
+		
+		scope:marshal = {
+			add_opinion = {
+				modifier = darkages_opinion_irritated
+				target = root
+			}
+		}		
+	
+		hidden_effect = {
+		
+			scope:candidate = {
+				death = { death_reason = death_vanished }
+			}
+		
+		}
+	}	
+	
+	after = {
+	
+
+	}
+	
+}
+
+

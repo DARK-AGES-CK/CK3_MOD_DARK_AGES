@@ -1,0 +1,2456 @@
+﻿namespace = darkages_renown
+
+darkages_renown.01 = {
+	type = character_event
+	title = darkages_renown.01.t
+	desc = darkages_renown.01.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+	
+		is_ai = no
+
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		NOT = { has_character_flag = darkages_renown_1 }	
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_renown_1
+			years = 20			
+		}
+	
+		random_neighboring_and_across_water_top_liege_realm_owner = {
+		
+			save_scope_as = neighbour
+		}
+	}
+	
+	option = {
+		name = darkages_renown.01.opta	#Pay the requested gold
+		custom_tooltip = darkages_renown.01.tt1
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 15 25 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 35 70 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 60 95 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 140 200 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 250 380 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 400 426 }
+		}		
+
+
+		hidden_effect = {
+			dynasty = {
+				every_dynasty_member = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_grateful
+					}
+				}
+			}
+		
+		}
+	
+	}
+	
+	option = {
+		name = darkages_renown.01.optb #Refuse to pay the requested gold
+		custom_tooltip = darkages_renown.01.tt2
+		
+		dynasty = { add_dynasty_prestige = -125 }
+		
+		add_character_modifier = {
+			modifier = darkages_dynasty_slandered
+			years = 10
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_renown.01.optc #Pay more than demanded and subtly promote your interests
+		custom_tooltip = darkages_renown.01.tt3
+		
+		trigger = {
+			OR = {
+				intrigue >= 21
+				has_trait = schemer
+				has_trait = deceitful
+				has_lifestyle = intrigue_lifestyle
+			}
+		}
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 30 45 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 75 110 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 100 130 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 205 230 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 385 420 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 440 490 }
+		}
+		
+		dynasty = { add_dynasty_prestige = 125 }
+		add_prestige = { 50 75 }
+	
+	}	
+	
+	option = {
+		name = darkages_renown.01.optd #Uncover the mastermind
+		custom_tooltip = darkages_renown.01.tt4
+		
+		remove_short_term_gold = { 35 65 }
+		
+		hidden_effect = {
+			
+			random_list = {
+			
+				50 = {	#Success!
+					modifier = {
+						add = 20 
+						intrigue >= 12
+					}
+					modifier = {
+						add = 30
+						intrigue >= 15
+					}					
+					modifier = {
+						add = 40
+						intrigue >= 18
+					}			
+					modifier = {
+						add = 50
+						intrigue >= 21
+					}
+					modifier = {
+						add = 50
+						has_trait = schemer
+					}
+					modifier = {
+						add = 30 
+						has_trait = deceitful
+					}
+					modifier = {
+						add = 20
+						dread >= 20
+					}
+					modifier = {
+						add = 30
+						dread >= 40
+					}				
+					modifier = {
+						add = 40
+						dread >= 60
+					}				
+					modifier = {
+						add = 50 
+						dread >= 80
+					}
+					modifier = {
+						add = 50 
+						cp:councillor_spymaster = {
+							intrigue >= 21
+						}
+					}
+					
+					trigger_event = {
+						id = darkages_renown.02
+						days = { 60 180 }
+					}					
+					
+				}
+				
+				100 = {	#Failure
+					modifier = {
+						add = 20 
+						intrigue < 8
+					}
+					modifier = {
+						add = 30 
+						intrigue < 6
+					}					
+					modifier = {
+						add = 40 
+						intrigue < 4
+					}			
+					modifier = {
+						add = 50
+						intrigue < 2
+					}
+					modifier = {
+						add = 30
+						has_trait = content
+					}	
+					modifier = {
+						add = 50
+						has_trait = forgiving
+					}
+					modifier = {
+						add = 40
+						has_trait = lazy
+					}
+					modifier = {
+						add = 30
+						dread < 1
+					}					
+
+					trigger_event = {
+						id = darkages_renown.03
+						days = { 60 180 }
+					}
+					
+				}
+			
+			}
+		
+		}
+		
+	}
+	
+}
+
+
+darkages_renown.02 = {
+	type = character_event
+	title = darkages_renown.02.t
+	desc = darkages_renown.02.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_renown.02.opta	#Excellent!
+		custom_tooltip = darkages_renown.02.tt1
+		
+		add_prestige = { 100 125 }
+		
+		set_relation_rival = {
+			target = scope:neighbour
+			reason = darkages_rival_taint_dynasty_reputation
+		}
+		
+		hidden_effect = {
+			dynasty = {
+				every_dynasty_member = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_grateful
+					}
+				}
+			}
+		}
+	
+	}
+	
+}
+
+
+darkages_renown.03 = {
+	type = character_event
+	title = darkages_renown.03.t
+	desc = darkages_renown.03.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_renown.03.opta	#Unfortunately...
+		custom_tooltip = darkages_renown.03.tt1
+		add_prestige = { -80 -120 }
+		
+		dynasty = { add_dynasty_prestige = -250 }
+		
+		add_character_modifier = {
+			modifier = darkages_dynasty_slandered
+			years = 15
+		}
+	
+	}
+	
+}
+
+
+
+darkages_renown.04 = {
+	type = character_event
+	title = darkages_renown.04.t
+	desc = darkages_renown.04.desc
+	
+	theme = dynasty
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:dynasty_member
+		animation = scheme
+	}	
+
+	
+	trigger = {
+		is_ai = no
+
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		
+		root.dynasty = {
+			any_dynasty_member = {
+				is_ai = yes
+				is_adult = yes
+				count > 0
+			}
+		}		
+	
+		NOT = { has_character_flag = darkages_renown_2 }	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		add_character_flag = {
+			flag = darkages_renown_2
+			years = 20			
+		}
+		
+		root.dynasty = {
+			random_dynasty_member = {
+				limit = { 
+					is_ai = yes
+					is_adult = yes
+				}
+				
+				save_scope_as = dynasty_member
+				
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_renown.04.opta	#Give your contribution
+
+		if = {
+			limit = {
+				gold < 125
+			}
+			
+			remove_short_term_gold = { 70 80 }
+			dynasty = { add_dynasty_prestige = 50 }
+			
+		}
+		
+		if = {
+			limit = {
+				gold < 300
+				gold >= 125
+			}
+			
+			remove_short_term_gold = { 100 175 }
+			dynasty = { add_dynasty_prestige = 100 }			
+		}	
+
+		if = {
+			limit = {
+				gold < 500
+				gold >= 300
+			}
+			
+			remove_short_term_gold = { 250 265 }
+			dynasty = { add_dynasty_prestige = 150 }
+
+			random = {
+				chance = 25
+			
+				add_prestige_level = 1
+			}			
+		}
+
+		if = {
+			limit = {
+				gold >= 500
+			}
+			
+			remove_short_term_gold = { 440 460 }
+			dynasty = { add_dynasty_prestige = 250 }
+			
+			random = {
+				chance = 33
+			
+				add_prestige_level = 1
+			}			
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_renown.04.optb	#Refuse to contribute
+		custom_tooltip = darkages_renown.04.tt0
+		
+		hidden_effect = {
+			dynasty = {
+				every_dynasty_member = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_incensed
+					}
+				}	
+			}	
+		}
+		
+	}	
+
+	option = {
+		name = darkages_renown.04.optc	#Use your Diplomacy instead
+		trigger = {
+			OR = {
+				diplomacy >= 21
+				has_focus_or_focus_trait_trigger = { FOCUS = diplomacy_majesty_focus }
+			}
+		}
+		custom_tooltip = darkages_renown.04.tt1		
+
+		dynasty = { add_dynasty_prestige = 125 }
+		
+	}
+
+	option = {
+		name = darkages_renown.04.optd	#Use your Learning instead
+		trigger = {
+			OR = {
+				learning >= 21
+				has_focus_or_focus_trait_trigger = { FOCUS = learning_scholarship_focus }
+			}
+			NOR = {
+				diplomacy >= 21
+				has_focus_or_focus_trait_trigger = { FOCUS = diplomacy_majesty_focus }			
+			}
+		}
+		custom_tooltip = darkages_renown.04.tt2
+
+		dynasty = { add_dynasty_prestige = 125 }
+		
+	}	
+	
+	option = {
+		name = darkages_renown.04.opte	#Instill Fear
+		trigger = {
+			OR = {
+				dread >= 30
+				has_focus_or_focus_trait_trigger = { FOCUS = intrigue_intimidation_focus }
+			}
+		}
+		custom_tooltip = darkages_renown.04.tt3
+
+		
+	}	
+	
+}
+
+
+darkages_renown.05 = {
+	type = character_event
+	title = darkages_renown.05.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_a
+				}
+				desc = darkages_renown.05.desc1
+			}
+
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_b
+				}
+				desc = darkages_renown.05.desc2
+			}			
+			
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_c
+				}
+				desc = darkages_renown.05.desc3
+			}			
+			
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_d
+				}
+				desc = darkages_renown.05.desc4
+			}			
+			
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_e
+				}
+				desc = darkages_renown.05.desc5
+			}			
+		}
+	}
+	
+	theme = dynasty
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	
+	trigger = {
+		is_ai = no
+
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+	
+		NOT = { has_character_flag = darkages_renown_3 }	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+	
+	immediate = {
+		add_character_flag = {
+			flag = darkages_renown_3
+			years = 20			
+		}
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_a
+				
+				random_list = {
+					50 = { #win
+						modifier = {
+							add = 10
+							diplomacy >= 12
+						}
+						modifier = {
+							add = 15
+							diplomacy >= 15
+						}					
+						modifier = {
+							add = 20
+							diplomacy >= 18
+						}			
+						modifier = {
+							add = 25
+							diplomacy >= 21
+						}
+						modifier = {
+							add = 15
+							has_education_diplomacy_trigger = yes
+						}	
+						modifier = {
+							add = 10
+							has_lifestyle = diplomacy_lifestyle
+						}	
+						modifier = {
+							add = 15
+							has_trait = gregarious
+						}	
+
+						add_character_flag = darkages_win
+
+					}
+					
+					50 = { #Lose
+						modifier = {
+							add = 10
+							diplomacy < 8
+						}
+						modifier = {
+							add = 15
+							diplomacy < 6
+						}					
+						modifier = {
+							add = 20
+							diplomacy < 4
+						}			
+						modifier = {
+							add = 25
+							diplomacy < 2
+						}
+						modifier = {
+							add = 15
+							has_education_martial_trigger = yes
+						}	
+						modifier = {
+							add = 10
+							has_lifestyle = martial_lifestyle
+						}	
+						modifier = {
+							add = 15
+							has_trait = shy
+						}	
+
+						add_character_flag = darkages_lose					
+					}					
+				
+				}
+			}
+			
+			1 = {
+				add_character_flag = darkages_b
+				
+				random_list = {
+					50 = { #win
+						modifier = {
+							add = 10
+							martial >= 12
+						}
+						modifier = {
+							add = 15
+							martial >= 15
+						}					
+						modifier = {
+							add = 20
+							martial >= 18
+						}			
+						modifier = {
+							add = 25
+							martial >= 21
+						}
+						modifier = {
+							add = 15
+							has_education_martial_trigger = yes
+						}	
+						modifier = {
+							add = 10
+							has_lifestyle = martial_lifestyle
+						}	
+						modifier = {
+							add = 15
+							has_trait = brave
+						}	
+
+						add_character_flag = darkages_win
+
+					}
+					
+					50 = { #Lose
+						modifier = {
+							add = 10
+							martial < 8
+						}
+						modifier = {
+							add = 15
+							martial < 6
+						}					
+						modifier = {
+							add = 20
+							martial < 4
+						}			
+						modifier = {
+							add = 25
+							martial < 2
+						}
+						modifier = {
+							add = 15
+							has_education_diplomacy_trigger = yes
+						}	
+						modifier = {
+							add = 10
+							has_lifestyle = diplomacy_lifestyle
+						}	
+						modifier = {
+							add = 15
+							has_trait = craven
+						}	
+
+						add_character_flag = darkages_lose					
+					}					
+				
+				}				
+				
+				
+			}			
+			
+			1 = {
+				add_character_flag = darkages_c
+				
+				random_list = {
+					50 = { #win
+						modifier = {
+							add = 10
+							stewardship >= 12
+						}
+						modifier = {
+							add = 15
+							stewardship >= 15
+						}					
+						modifier = {
+							add = 20
+							stewardship >= 18
+						}			
+						modifier = {
+							add = 25
+							stewardship >= 21
+						}
+						modifier = {
+							add = 15
+							has_education_stewardship_trigger = yes
+						}	
+						modifier = {
+							add = 10
+							has_lifestyle = stewardship_lifestyle
+						}	
+						modifier = {
+							add = 15
+							has_trait = greedy
+						}	
+
+						add_character_flag = darkages_win
+
+					}
+					
+					50 = { #Lose
+						modifier = {
+							add = 10
+							stewardship < 8
+						}
+						modifier = {
+							add = 15
+							stewardship < 6
+						}					
+						modifier = {
+							add = 20
+							stewardship < 4
+						}			
+						modifier = {
+							add = 25
+							stewardship < 2
+						}
+						modifier = {
+							add = 15
+							has_education_intrigue_trigger = yes
+						}	
+						modifier = {
+							add = 10
+							has_lifestyle = intrigue_lifestyle
+						}	
+						modifier = {
+							add = 15
+							has_trait = generous
+						}	
+
+						add_character_flag = darkages_lose					
+					}					
+				
+				}				
+				
+			}			
+			
+			1 = {
+				add_character_flag = darkages_d
+				
+				random_list = {
+					50 = { #win
+						modifier = {
+							add = 10
+							intrigue >= 12
+						}
+						modifier = {
+							add = 15
+							intrigue >= 15
+						}					
+						modifier = {
+							add = 20
+							intrigue >= 18
+						}			
+						modifier = {
+							add = 25
+							intrigue >= 21
+						}
+						modifier = {
+							add = 15
+							has_education_intrigue_trigger = yes
+						}	
+						modifier = {
+							add = 10
+							has_lifestyle = intrigue_lifestyle
+						}	
+						modifier = {
+							add = 15
+							has_trait = deceitful
+						}	
+
+						add_character_flag = darkages_win
+
+					}
+					
+					50 = { #Lose
+						modifier = {
+							add = 10
+							intrigue < 8
+						}
+						modifier = {
+							add = 15
+							intrigue < 6
+						}					
+						modifier = {
+							add = 20
+							intrigue < 4
+						}			
+						modifier = {
+							add = 25
+							intrigue < 2
+						}
+						modifier = {
+							add = 15
+							has_education_stewardship_trigger = yes
+						}	
+						modifier = {
+							add = 10
+							has_lifestyle = stewardship_lifestyle
+						}	
+						modifier = {
+							add = 15
+							has_trait = honest
+						}	
+
+						add_character_flag = darkages_lose					
+					}					
+				
+				}				
+				
+			}			
+			
+			1 = {
+				add_character_flag = darkages_e
+				
+				random_list = {
+					50 = { #win
+						modifier = {
+							add = 10
+							learning >= 12
+						}
+						modifier = {
+							add = 15
+							learning >= 15
+						}					
+						modifier = {
+							add = 20
+							learning >= 18
+						}			
+						modifier = {
+							add = 25
+							learning >= 21
+						}
+						modifier = {
+							add = 15
+							has_education_learning_trigger = yes
+						}	
+						modifier = {
+							add = 10
+							has_trait = diligent
+						}	
+						modifier = {
+							add = 15
+							OR = {
+								has_trait = intellect_good_1
+								has_trait = intellect_good_2
+								has_trait = intellect_good_3
+								has_trait = shrewd
+							}
+						}	
+
+						add_character_flag = darkages_win
+
+					}
+					
+					50 = { #Lose
+						modifier = {
+							add = 10
+							learning < 8
+						}
+						modifier = {
+							add = 15
+							learning < 6
+						}					
+						modifier = {
+							add = 20
+							learning < 4
+						}			
+						modifier = {
+							add = 25
+							learning < 2
+						}
+	
+						modifier = {
+							add = 10
+							has_trait = lifestyle_reveler
+						}	
+						modifier = {
+							add = 15
+							has_trait = impatient
+						}	
+
+						add_character_flag = darkages_lose					
+					}					
+				
+				}				
+				
+			}			
+		}
+
+	}
+	
+	option = {
+		name = darkages_renown.05.opta	#Give your contribution
+		custom_tooltip = darkages_renown.05.tt
+		
+		if = {
+			limit = {
+				gold < 125
+			}
+			
+			remove_short_term_gold = { 90 98 }
+			dynasty = { add_dynasty_prestige = 50 }
+
+			add_prestige = { -60 -90 }
+			
+			
+		}
+		
+		if = {
+			limit = {
+				gold < 300
+				gold >= 125
+			}
+			
+			remove_short_term_gold = { 160 170 }
+			dynasty = { add_dynasty_prestige = 75 }
+
+			add_prestige = { -60 -90 }
+
+
+		}	
+
+		if = {
+			limit = {
+				gold < 500
+				gold >= 300
+			}
+			
+			remove_short_term_gold = { 270 280 }
+			dynasty = { add_dynasty_prestige = 125 }
+
+			add_prestige = { -60 -90 }
+
+		}
+
+		if = {
+			limit = {
+				gold >= 500
+			}
+			
+			remove_short_term_gold = { 430 450 }
+			dynasty = { add_dynasty_prestige = 175 }
+			
+			add_prestige = { -60 -90 }
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_renown.05.optb	#Refuse to contribute
+		custom_tooltip = darkages_renown.05.tt0
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+		
+			change_county_control = -30
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_social_tumults
+				years = 10
+			}
+		
+		}
+		
+		add_prestige = { 80 120 }
+	}	
+	
+	option = {
+		name = darkages_renown.05.optc	#Diplomacy
+		custom_tooltip = darkages_renown.05.tt1
+		trigger = {
+			has_character_flag = darkages_a
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_win }
+			
+			trigger_event = darkages_renown.06
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_lose }
+			
+			trigger_event = darkages_renown.07
+		}
+	}
+
+	option = {
+		name = darkages_renown.05.optd	#Martial
+		custom_tooltip = darkages_renown.05.tt2
+		trigger = {
+			has_character_flag = darkages_b
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_win }
+			
+			trigger_event = darkages_renown.06
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_lose }
+			
+			trigger_event = darkages_renown.07
+		}
+	}
+
+	option = {
+		name = darkages_renown.05.opte	#Stewardship
+		custom_tooltip = darkages_renown.05.tt3
+		trigger = {
+			has_character_flag = darkages_c
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_win }
+			
+			trigger_event = darkages_renown.06
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_lose }
+			
+			trigger_event = darkages_renown.07
+		}
+	}
+
+	option = {
+		name = darkages_renown.05.optf	#Intrigue
+		custom_tooltip = darkages_renown.05.tt4
+		trigger = {
+			has_character_flag = darkages_d
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_win }
+			
+			trigger_event = darkages_renown.06
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_lose }
+			
+			trigger_event = darkages_renown.07
+		}
+	}
+
+	option = {
+		name = darkages_renown.05.optg	#Learning
+		custom_tooltip = darkages_renown.05.tt5
+		trigger = {
+			has_character_flag = darkages_e
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_win }
+			
+			trigger_event = darkages_renown.06
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_lose }
+			
+			trigger_event = darkages_renown.07
+		}
+	}	
+
+	after = {
+		remove_character_flag = darkages_a
+		remove_character_flag = darkages_b
+		remove_character_flag = darkages_c
+		remove_character_flag = darkages_d
+		remove_character_flag = darkages_e
+		
+		remove_character_flag = darkages_win
+		remove_character_flag = darkages_lose
+	}
+
+}
+
+
+darkages_renown.06 = {
+	type = character_event
+	title = darkages_renown.06.t
+	desc = darkages_renown.06.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_renown.06.opta	#Pay
+		custom_tooltip = darkages_renown.06.tt1
+
+		remove_short_term_gold = { 25 50 }
+		
+		add_prestige = { -40 -60 }
+		dynasty = { add_dynasty_prestige = 125 }		
+	
+	}
+
+	option = {
+		name = darkages_renown.06.optb	#refuse to pay
+		custom_tooltip = darkages_renown.06.tt2
+		
+		add_prestige = { 225 275 }
+		
+
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+		
+			change_county_control = -20
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_social_tumults
+				years = 5
+			}
+		
+		}
+	
+	}
+	
+}
+
+darkages_renown.07 = {
+	type = character_event
+	title = darkages_renown.07.t
+	desc = darkages_renown.07.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_renown.07.opta	#My best was not enough...
+		custom_tooltip = darkages_renown.07.tt1
+		
+		add_prestige = { -225 -275 }
+		dynasty = { add_dynasty_prestige = -125 }		
+		
+		every_held_title = {
+			limit = {
+				tier = tier_county
+			}
+		
+			change_county_control = -30
+			
+			add_county_modifier = {
+				modifier = darkages_opinion_county_social_tumults
+				years = 15
+			}
+		
+		}		
+	
+	}
+
+}
+
+
+darkages_renown.08 = {
+	type = character_event
+	title = darkages_renown.08.t
+	desc = darkages_renown.08.desc
+	
+	theme = dynasty
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	
+	trigger = {
+		is_ai = no
+
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+	
+		NOT = { has_character_flag = darkages_renown_4 }	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_renown_4
+			years = 20			
+		}	
+	
+		random_list = {
+		
+			50 = { #WIN
+				modifier = {
+					add = 10
+					diplomacy >= 12				
+				}
+				modifier = {
+					add = 15
+					diplomacy >= 15
+				}				
+				modifier = {
+					add = 20
+					diplomacy >= 18
+				}				
+				modifier = {
+					add = 25
+					diplomacy >= 21
+				}	
+				modifier = {
+					add = 10
+					learning >= 12				
+				}
+				modifier = {
+					add = 15
+					learning >= 15
+				}				
+				modifier = {
+					add = 20
+					learning >= 18
+				}				
+				modifier = {
+					add = 25
+					learning >= 21
+				}
+				modifier = {
+					add = 25
+					has_trait = patient
+				}				
+				modifier = {
+					add = 25
+					has_trait = gregarious
+				}				
+				modifier = {
+					add = 25
+					has_trait = calm
+				}
+				modifier = {
+					add = 25
+					has_trait = arrogant
+				}
+				modifier = {
+					add = 50
+					has_trait = shrewd
+				}
+
+				add_character_flag = darkages_win
+				
+			}
+			
+			50 = {	#LOSE
+			
+				modifier = {
+					add = 10
+					diplomacy < 8				
+				}
+				modifier = {
+					add = 15
+					diplomacy < 6
+				}				
+				modifier = {
+					add = 20
+					diplomacy < 4
+				}				
+				modifier = {
+					add = 25
+					diplomacy < 2
+				}	
+				modifier = {
+					add = 10
+					learning < 8				
+				}
+				modifier = {
+					add = 15
+					learning < 6
+				}				
+				modifier = {
+					add = 20
+					learning < 4
+				}				
+				modifier = {
+					add = 25
+					learning < 2
+				}
+				modifier = {
+					add = 25
+					has_trait = impatient
+				}				
+				modifier = {
+					add = 25
+					has_trait = shy
+				}				
+				modifier = {
+					add = 25
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 25
+					has_trait = humble
+				}
+				modifier = {
+					add = 50
+					has_trait = dull
+				}				
+
+				add_character_flag = darkages_lose
+
+			}
+			
+		}
+
+	}
+	
+	option = {
+		name = darkages_renown.08.opta	#Accept the challenge
+		custom_tooltip = darkages_renown.08.tt1
+		
+		
+		hidden_effect = {
+		
+			if = {
+				limit = { has_character_flag = darkages_win }
+				
+				trigger_event = {
+					id = darkages_renown.09
+					days = { 23 51 }
+				}				
+			
+			}
+			
+			if = {
+				limit = { has_character_flag = darkages_lose }
+				
+				trigger_event = {
+					id = darkages_renown.10
+					days = { 23 51 }
+				}				
+			
+			}
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_renown.08.optb	#Refuse to take the speech
+		custom_tooltip = darkages_renown.08.tt2
+	
+		add_prestige = { -75 -150 }
+		
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level < 1 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -20 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 1 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 3 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -40 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 3 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 5 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -75 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 5 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 8 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -100 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 8 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -150 }
+		}
+		
+	}
+	
+	option = {
+		name = darkages_renown.08.optc	#Creatively find a way out
+		trigger = {
+			OR = {
+				intrigue >= 18
+				has_trait = eccentric
+			}
+		}
+		custom_tooltip = darkages_renown.08.tt3
+		
+		if = {
+			limit = {
+				intrigue >= 21
+			}
+			
+			#No consequences
+			
+		}
+		else = {
+			add_prestige = { -25 -75 }
+			
+			if = {
+				limit = {
+					dynasty = { dynasty_prestige_level < 1 } #Dynasty prestige levels goes from 0 to 10
+				}
+				
+				dynasty = { add_dynasty_prestige = -10 }
+			}
+
+			if = {
+				limit = {
+					dynasty = { dynasty_prestige_level >= 1 } #Dynasty prestige levels goes from 0 to 10
+					dynasty = { dynasty_prestige_level < 3 } #Dynasty prestige levels goes from 0 to 10
+				}
+				
+				dynasty = { add_dynasty_prestige = -20 }
+			}
+
+			if = {
+				limit = {
+					dynasty = { dynasty_prestige_level >= 3 } #Dynasty prestige levels goes from 0 to 10
+					dynasty = { dynasty_prestige_level < 5 } #Dynasty prestige levels goes from 0 to 10
+				}
+				
+				dynasty = { add_dynasty_prestige = -35 }
+			}
+
+			if = {
+				limit = {
+					dynasty = { dynasty_prestige_level >= 5 } #Dynasty prestige levels goes from 0 to 10
+					dynasty = { dynasty_prestige_level < 8 } #Dynasty prestige levels goes from 0 to 10
+				}
+				
+				dynasty = { add_dynasty_prestige = -50 }
+			}
+
+			if = {
+				limit = {
+					dynasty = { dynasty_prestige_level >= 8 } #Dynasty prestige levels goes from 0 to 10
+				}
+				
+				dynasty = { add_dynasty_prestige = -75 }
+			}
+		}
+	}
+
+	option = {
+		name = darkages_renown.08.optd	#Intimidate everyone
+		trigger = {
+			dread >= 30
+		}
+		custom_tooltip = darkages_renown.08.tt4
+		add_dread = 15
+	}	
+	
+	after = {
+		remove_character_flag = darkages_win
+		remove_character_flag = darkages_lose		
+	}
+	
+	
+}
+
+darkages_renown.09 = {
+	type = character_event
+	title = darkages_renown.09.t
+	desc = darkages_renown.09.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_renown.09.opta	#Great!
+		
+		add_prestige = { 75 150 }
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level < 1 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 75 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 1 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 3 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 100 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 3 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 5 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 125 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 5 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 8 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 150 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 8 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = 200 }
+		}
+		
+		
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { 25 50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { 50 75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { 75 100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { 100 125 }
+					
+		}		
+	
+	}
+
+}
+
+darkages_renown.10 = {
+	type = character_event
+	title = darkages_renown.10.t
+	desc = darkages_renown.10.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_renown.10.opta	# A pity...
+		
+		add_prestige = { -100 -175 }
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level < 1 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -50 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 1 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 3 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -100 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 3 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 5 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -150 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 5 } #Dynasty prestige levels goes from 0 to 10
+				dynasty = { dynasty_prestige_level < 8 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -200 }
+		}
+
+		if = {
+			limit = {
+				dynasty = { dynasty_prestige_level >= 8 } #Dynasty prestige levels goes from 0 to 10
+			}
+			
+			dynasty = { add_dynasty_prestige = -300 }
+		}
+
+
+
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { -25 -50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { -50 -75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { -75 -100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { -100 -125 }
+					
+		}		
+	
+	}
+
+}
+
+
+darkages_renown.11 = {
+	type = character_event
+	title = darkages_renown.11.t
+	desc = darkages_renown.11.desc
+	
+	theme = dynasty
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:darkages_poet
+		animation = personality_rational
+	}	
+
+	
+	trigger = {
+		is_ai = no
+
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+	
+		NOT = { has_character_flag = darkages_renown_5 }	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_renown_5
+			years = 20			
+		}
+	
+		create_character = {
+			age = { 28 59 }
+			gender = male
+			random_traits = yes
+
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+			save_scope_as = darkages_poet
+
+			after_creation = {
+			
+				remove_trait = education_learning_1
+				remove_trait = education_learning_2
+				remove_trait = education_learning_3
+				remove_trait = education_learning_4
+				remove_trait = education_martial_1
+				remove_trait = education_martial_2
+				remove_trait = education_martial_3
+				remove_trait = education_martial_4
+				remove_trait = education_diplomacy_1
+				remove_trait = education_diplomacy_2
+				remove_trait = education_diplomacy_3
+				remove_trait = education_diplomacy_4
+				remove_trait = education_intrigue_1
+				remove_trait = education_intrigue_2
+				remove_trait = education_intrigue_3
+				remove_trait = education_intrigue_4
+				remove_trait = education_stewardship_1
+				remove_trait = education_stewardship_2
+				remove_trait = education_stewardship_3
+				remove_trait = education_stewardship_4
+			
+				random_list = {
+					15 = {
+						add_trait = education_learning_1
+					}
+					
+					35 = {
+						add_trait = education_learning_2
+					}
+					
+					35 = {
+						add_trait = education_learning_3
+					}					
+				
+					15 = {
+						add_trait = education_learning_4
+					}				
+				
+				}
+				
+				random_list = {
+					15 = {
+						
+					}
+					
+					35 = {
+						add_learning_skill = 3
+					}
+					
+					35 = {
+						add_learning_skill = 6
+					}					
+				
+					15 = {
+						add_learning_skill = 9
+					}				
+				
+				}
+
+				random_list = {
+					50 = {
+						
+					}
+					
+					25 = {
+						add_trait = intellect_good_1
+					}	
+
+					15 = {
+						add_trait = intellect_good_2
+					}
+
+					10 = {
+						add_trait = intellect_good_3
+					}
+					
+				}
+				
+				random_list = {
+					50 = {
+						
+					}
+					
+					50 = {
+						add_trait = lifestyle_poet
+					}	
+				
+				}				
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_renown.11.opta	# Commission the work
+		custom_tooltip = darkages_renown.11.tt1
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 30 50 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 75 100 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 115 135 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 150 250 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 275 350 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 400 600 }
+		}		
+		
+		hidden_effect = {
+		
+			random_list = {
+		
+				100 = {	#FAILURE
+				
+					modifier = {
+						add = 15
+						scope:darkages_poet = {
+							learning < 8
+						}
+					}
+
+					modifier = {
+						add = 20
+						scope:darkages_poet = {
+							learning < 6
+						}
+					}
+					
+					modifier = {
+						add = 25
+						scope:darkages_poet = {
+							learning < 4
+						}
+					}
+
+					modifier = {
+						add = 30
+						scope:darkages_poet = {
+							learning < 2
+						}
+					}
+
+					modifier = {
+						add = 20
+						scope:darkages_poet = {
+							NOR = {
+								has_trait = intellect_good_1
+								has_trait = intellect_good_2
+								has_trait = intellect_good_3
+							
+							}
+						}
+					}
+					
+					modifier = {
+						add = 20
+						scope:darkages_poet = {
+							NOT = { has_trait = lifestyle_poet }
+						}
+					}
+					
+					trigger_event = {
+						id = darkages_renown.12
+						days = { 320 559 }
+					}
+					
+				}
+
+				25 = {	#GOOD JOB
+					modifier = {
+						add = 15
+						scope:darkages_poet = {
+							learning >= 12
+						}
+					}
+
+					modifier = {
+						add = 20
+						scope:darkages_poet = {
+							learning >= 15
+						}
+					}
+					
+					modifier = {
+						add = 25
+						scope:darkages_poet = {
+							learning >= 18
+						}
+					}
+
+					modifier = {
+						add = 30
+						scope:darkages_poet = {
+							learning >= 21
+						}
+					}	
+
+					modifier = {
+						add = 50
+						scope:darkages_poet = {
+							has_trait = intellect_good_1
+						}
+					}	
+
+					modifier = {
+						add = 33
+						scope:darkages_poet = {
+							has_trait = intellect_good_2
+						}
+					}	
+
+					modifier = {
+						add = 25
+						scope:darkages_poet = {
+							has_trait = intellect_good_3
+						}
+					}
+
+					modifier = {
+						add = 33
+						scope:darkages_poet = {
+							has_trait = lifestyle_poet
+						}
+					}				
+				
+					trigger_event = {
+						id = darkages_renown.13
+						days = { 320 559 }
+					}
+				}		
+
+				10 = {	#Masterpiece!
+				
+					modifier = {
+						add = 10
+						scope:darkages_poet = {
+							learning >= 12
+						}
+					}
+
+					modifier = {
+						add = 15
+						scope:darkages_poet = {
+							learning >= 15
+						}
+					}
+					
+					modifier = {
+						add = 20
+						scope:darkages_poet = {
+							learning >= 18
+						}
+					}
+
+					modifier = {
+						add = 40
+						scope:darkages_poet = {
+							learning >= 21
+						}
+					}
+
+					modifier = {
+						add = 25
+						scope:darkages_poet = {
+							has_trait = intellect_good_1
+						}
+					}	
+
+					modifier = {
+						add = 33
+						scope:darkages_poet = {
+							has_trait = intellect_good_2
+						}
+					}	
+
+					modifier = {
+						add = 75
+						scope:darkages_poet = {
+							has_trait = intellect_good_3
+						}
+					}
+
+					modifier = {
+						add = 40
+						scope:darkages_poet = {
+							has_trait = lifestyle_poet
+						}
+					}				
+				
+					trigger_event = {
+						id = darkages_renown.14
+						days = { 320 559 }
+					}
+				}
+			}
+		}
+	
+	}
+	
+	option = {
+		name = darkages_renown.11.optb	# I am not a Patron of the Arts...
+		
+		dynasty = { add_dynasty_prestige = -75 }
+	
+	}	
+
+}
+
+
+darkages_renown.12 = {
+	type = character_event
+	title = darkages_renown.12.t
+	desc = darkages_renown.12.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	right_portrait = {
+		character = scope:darkages_poet
+		animation = fear
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_renown.12.opta	# Damn!
+		
+		dynasty = { add_dynasty_prestige = -150 }		
+	
+	}
+	
+	after = {
+	
+		hidden_effect = {
+			scope:darkages_poet = {
+				death = { death_reason = death_vanished }
+			}
+		}
+	}
+
+}
+
+darkages_renown.13 = {
+	type = character_event
+	title = darkages_renown.13.t
+	desc = darkages_renown.13.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:darkages_poet
+		animation = happiness
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_renown.13.opta	# Not bad at all...
+		
+		dynasty = { add_dynasty_prestige = 125 }		
+	
+	}
+	
+	after = {
+	
+		hidden_effect = {
+			scope:darkages_poet = {
+				death = { death_reason = death_vanished }
+			}
+		}
+	}	
+
+}
+
+darkages_renown.14 = {
+	type = character_event
+	title = darkages_renown.14.t
+	desc = darkages_renown.14.desc
+	
+	theme = dynasty
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+
+	right_portrait = {
+		character = scope:darkages_poet
+		animation = ecstasy
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_renown.14.opta	# Excellent!
+		
+		dynasty = { add_dynasty_prestige = 200 }
+		add_prestige = { 80 120 }
+	
+	}
+	
+	after = {
+	
+		hidden_effect = {
+			scope:darkages_poet = {
+				death = { death_reason = death_vanished }
+			}
+		}
+	}	
+
+}
+

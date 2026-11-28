@@ -1,0 +1,130 @@
+﻿namespace = darkages_train_knights
+
+darkages_train_knights.01 = {
+	type = character_event
+	title = darkages_train_knights.01.t
+	desc = darkages_train_knights.01.desc
+	
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_train_knights.01.opta
+		custom_tooltip = darkages_train_knights.01.tt
+		
+		hidden_effect = {
+			every_knight = {
+				limit = {
+					prowess < 21
+				}
+				random_list = {
+					2 = {
+						add_prowess_skill = 1
+					}
+					3 = {
+						add_prowess_skill = 2
+					}				
+					4 = {
+						add_prowess_skill = 3
+					}
+					2 = {
+						add_prowess_skill = 4
+					}
+					1 = {
+						add_prowess_skill = 5
+					}				
+				}
+			}
+			
+			every_knight = {
+				limit = {
+					prowess < 21
+				}
+
+				save_scope_as = darkages_train_knight
+
+				random_list = {
+					70 = {
+						
+					}
+					15 = {
+						add_trait = wounded_1
+						
+						liege = {
+							send_interface_toast = {
+								type = event_toast_effect_bad
+								title = darkages_train_knights_toast.1.t
+								left_icon = scope:darkages_train_knight
+								custom_tooltip = darkages_train_knights_toast.1.tt
+							}
+						}							
+					}				
+					7 = {
+						add_trait = wounded_2
+						
+						liege = {
+							send_interface_toast = {
+								type = event_toast_effect_bad
+								title = darkages_train_knights_toast.1.t
+								left_icon = scope:darkages_train_knight
+								custom_tooltip = darkages_train_knights_toast.1.tt
+							}
+						}						
+						
+					}
+					5 = {
+						add_trait = wounded_3
+						
+						liege = {
+							send_interface_toast = {
+								type = event_toast_effect_bad
+								title = darkages_train_knights_toast.1.t
+								left_icon = scope:darkages_train_knight
+								custom_tooltip = darkages_train_knights_toast.1.tt
+							}
+						}			
+			
+					}
+					3 = {
+						death = { 
+							death_reason = death_training_accident
+						}
+						
+						liege = {
+							send_interface_toast = {
+								type = event_toast_effect_bad
+								title = darkages_train_knights_toast.2.t
+								left_icon = scope:darkages_train_knight
+								custom_tooltip = darkages_train_knights_toast.2.tt
+							}
+						}						
+						
+					}				
+				}
+			}			
+			
+		}
+	
+	}
+
+}

@@ -1,0 +1,86 @@
+﻿namespace = darkages_sexuality
+
+darkages_sexuality.01 = {
+	type = character_event
+	title = darkages_startup.02.t
+	desc = darkages_startup.02.desc
+	
+	hidden = yes
+	
+	trigger = {
+		#Included in on_action darkages_oa_sodomites
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		if = {
+			limit = {
+				has_sexuality = heterosexual
+			}
+			set_sexuality = bisexual
+		}
+		else = { # asexual
+			set_sexuality = homosexual
+		}
+		
+	}
+	
+	
+	
+}
+
+darkages_sexuality.02 = {
+	type = character_event
+	title = darkages_startup.02.t
+	desc = darkages_startup.02.desc
+	
+	hidden = yes
+	
+	trigger = {
+		#Included in on_action darkages_normal_sexuality_distribution
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+		
+			85 = {
+				set_sexuality = heterosexual
+			}
+			
+			5 = {
+				set_sexuality = homosexual
+			}
+
+			5 = {
+				set_sexuality = bisexual
+			}
+			
+			5 = {
+				set_sexuality = asexual
+			}			
+		
+		}
+
+		
+	}
+	
+	
+	
+}

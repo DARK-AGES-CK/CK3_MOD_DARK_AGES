@@ -1,0 +1,1758 @@
+﻿namespace = darkages_fabricate_claim_brings_death
+					
+darkages_fabricate_claim_brings_death.01 = {
+	type = character_event
+	title = darkages_fabricate_claim_brings_death.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}	
+					NOT = { has_character_flag = darkages_save_roll }
+				}
+				desc = darkages_fabricate_claim_brings_death.01.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+					NOT = { has_character_flag = darkages_save_roll }
+				}
+				desc = darkages_fabricate_claim_brings_death.01.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+					NOT = { has_character_flag = darkages_save_roll }					
+				}
+				desc = darkages_fabricate_claim_brings_death.01.desc3
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_save_roll
+				}
+				desc = darkages_fabricate_claim_brings_death.desc4
+			}			
+		}
+	}
+	
+	theme = murder_scheme
+	override_background = { reference = terrain }
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		NOT = { has_character_flag = darkages_life_attempt_claim }
+		any_councillor = {
+			is_performing_council_task = task_fabricate_claim
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 1.73
+			has_trait = callous
+		}
+		modifier = {
+			factor = 1.6
+			has_trait = wrathful
+		}
+		modifier = {
+			factor = 1.4
+			has_trait = sadistic
+		}
+		modifier = {
+			factor = 1.73
+			has_trait = vengeful
+		}		
+		modifier = {
+			factor = 0.6
+			has_trait = deceitful
+		}		
+		modifier = {
+			factor = 0.75
+			has_trait = schemer
+		}
+		modifier = {
+			factor = 0.88
+			has_perk = smooth_operator_perk
+		}
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+ 		
+	}
+
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+	immediate = {
+	
+		random_list = {
+			2 = { 
+				add_character_flag = darkages_a_claim 
+				add_character_flag = darkages_e_claim 
+				add_character_flag = darkages_i_claim 
+				
+			}
+			
+			3 = { 
+				add_character_flag = darkages_b_claim 
+				add_character_flag = darkages_f_claim 
+				add_character_flag = darkages_j_claim 
+			}			
+			
+			2 = { 
+				add_character_flag = darkages_c_claim 
+				add_character_flag = darkages_g_claim 
+				add_character_flag = darkages_k_claim 
+			}
+
+			1 = { 
+				add_character_flag = darkages_d_claim 
+				add_character_flag = darkages_h_claim 
+				add_character_flag = darkages_l_claim 
+			}			
+
+		}
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = chaplain
+		}		
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}		
+		
+		random = {
+			
+			chance = 33
+
+			modifier = {
+				add = -5
+				intrigue < 8
+			}
+			modifier = {
+				add = -5
+				intrigue < 6
+			}
+			modifier = {
+				add = -5
+				intrigue < 4
+			}				
+			modifier = {
+				add = -5
+				intrigue < 2
+			}
+			modifier = {
+				add = 5
+				intrigue >= 12
+			}
+			modifier = {
+				add = 5
+				intrigue >= 15
+			}
+			modifier = {
+				add = 5
+				intrigue >= 18
+			}
+			modifier = {
+				add = 5
+				intrigue >= 21
+			}
+			modifier = {
+				add = -10
+				cp:councillor_spymaster = {
+					intrigue < 15
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 18
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 21
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					has_trait = schemer
+				}
+			}
+
+			add_character_flag = darkages_save_roll
+				
+		}	
+
+		if = {
+			limit = { 
+				NOT = { has_character_flag = darkages_save_roll }
+			}
+			
+			add_character_flag = {
+				flag = darkages_life_attempt_claim
+				days = 1825
+			}
+		}
+		
+	}
+
+	# 
+	
+	option = {
+		name = darkages_dread_brings_death.01.optz	#Uses this token for every save roll
+		trigger = {
+			has_character_flag = darkages_save_roll
+		}
+		custom_tooltip = darkages_save_roll.tt
+		
+		stress_impact = {
+			wrathful = 20
+			impatient = 10
+			craven = 25
+			paranoid = 25
+			vengeful = 15
+		}
+		
+	}	
+	
+	
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.opta
+		trigger = {
+			has_character_flag = darkages_a_claim
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.01.tt
+
+
+		random = {
+			chance = 24
+			modifier = {
+				add = 6
+				intrigue < 8
+			}
+			
+			modifier = {
+				add = 3
+				intrigue < 6
+			}
+
+			modifier = {
+				add = 3
+				intrigue < 4
+			}
+			
+			modifier = {
+				add = 3
+				intrigue < 2
+			}			
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				add = -3
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -12
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -5
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -7
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -9
+				prowess >= 20
+			}
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}
+			
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 25
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}	
+
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.opta
+		trigger = {
+			has_character_flag = darkages_b_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.01.tt
+
+
+		random = {
+			chance = 37
+			modifier = {
+				add = 7
+				intrigue < 8
+			}
+			
+			modifier = {
+				add = 3
+				intrigue < 6
+			}
+
+			modifier = {
+				add = 3
+				intrigue < 4
+			}
+			
+			modifier = {
+				add = 3
+				intrigue < 2
+			}			
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				add = -5
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -9
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -12
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -14
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -4
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -12
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 35
+				random_court_position_holder = {
+					type = bodyguard_court_position
+
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.opta
+		trigger = {
+			has_character_flag = darkages_c_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.01.tt
+
+
+		random = {
+			chance = 49
+			modifier = {
+				add = 2
+				intrigue < 8
+			}
+			
+			modifier = {
+				add = 4
+				intrigue < 6
+			}
+
+			modifier = {
+				add = 6
+				intrigue < 4
+			}
+			
+			modifier = {
+				add = 8
+				intrigue < 2
+			}			
+					
+			modifier = {
+				add = 10
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -7
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -11
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -15
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 45
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+	
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.opta
+		trigger = {
+			has_character_flag = darkages_d_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.01.tt
+
+
+		random = {
+			chance = 60
+			modifier = {
+				add = 9
+				intrigue < 8
+			}
+
+			modifier = {
+				add = 2
+				intrigue < 6
+			}
+
+			modifier = {
+				add = 2
+				intrigue < 4
+			}
+			
+			modifier = {
+				add = 2
+				intrigue < 2
+			}
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -6
+				intrigue >= 12
+				intrigue < 15
+			}
+
+			modifier = {
+				add = -10
+				intrigue >= 15
+				intrigue < 18
+			}
+
+			modifier = {
+				add = -14
+				intrigue >= 18
+				intrigue < 21
+			}
+			
+			modifier = {
+				add = -20
+				intrigue >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		
+		}
+
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 65
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+
+
+	}
+	
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.optb
+		trigger = {
+			has_character_flag = darkages_e_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.02.tt
+
+
+		random = {
+			chance = 24
+			modifier = {
+				add = 6
+				diplomacy < 8
+			}
+			
+			modifier = {
+				add = 3
+				diplomacy < 6
+			}
+
+			modifier = {
+				add = 3
+				diplomacy < 4
+			}
+			
+			modifier = {
+				add = 3
+				diplomacy < 2
+			}			
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				add = -3
+				diplomacy >= 12
+				diplomacy < 15
+			}
+
+			modifier = {
+				add = -6
+				diplomacy >= 15
+				diplomacy < 18
+			}
+
+			modifier = {
+				add = -9
+				diplomacy >= 18
+				diplomacy < 21
+			}
+			
+			modifier = {
+				add = -12
+				diplomacy >= 21
+			}
+
+			modifier = {
+				add = -5
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -7
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -9
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 25
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.optb
+		trigger = {
+			has_character_flag = darkages_f_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.02.tt
+
+
+		random = {
+			chance = 37
+			modifier = {
+				add = 7
+				diplomacy < 8
+			}
+
+			modifier = {
+				add = 3
+				diplomacy < 6
+			}
+
+			modifier = {
+				add = 3
+				diplomacy < 4
+			}
+			
+			modifier = {
+				add = 3
+				diplomacy < 2
+			}
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				add = -5
+				diplomacy >= 12
+				diplomacy < 15
+			}
+
+			modifier = {
+				add = -9
+				diplomacy >= 15
+				diplomacy < 18
+			}
+
+			modifier = {
+				add = -12
+				diplomacy >= 18
+				diplomacy < 21
+			}
+			
+			modifier = {
+				add = -14
+				diplomacy >= 21
+			}
+
+			modifier = {
+				add = -4
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -12
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 35
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.optb
+		trigger = {
+			has_character_flag = darkages_g_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.02.tt
+
+
+		random = {
+			chance = 49
+			modifier = {
+				add = 2
+				diplomacy < 8
+			}
+			
+			modifier = {
+				add = 4
+				diplomacy < 6
+			}
+
+			modifier = {
+				add = 6
+				diplomacy < 4
+			}
+			
+			modifier = {
+				add = 8
+				diplomacy < 2
+			}			
+					
+			modifier = {
+				add = 10
+				prowess < 6
+			}
+
+			modifier = {
+				add = -4
+				diplomacy >= 12
+				diplomacy < 15
+			}
+
+			modifier = {
+				add = -7
+				diplomacy >= 15
+				diplomacy < 18
+			}
+
+			modifier = {
+				add = -11
+				diplomacy >= 18
+				diplomacy < 21
+			}
+			
+			modifier = {
+				add = -15
+				diplomacy >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 45
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.optb
+		trigger = {
+			has_character_flag = darkages_h_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.02.tt
+
+
+		random = {
+			chance = 60
+			modifier = {
+				add = 9
+				diplomacy < 8
+			}
+			
+			modifier = {
+				add = 2
+				diplomacy < 6
+			}
+
+			modifier = {
+				add = 2
+				diplomacy < 4
+			}
+			
+			modifier = {
+				add = 2
+				diplomacy < 2
+			}			
+					
+			modifier = {
+				add = 6
+				prowess < 6
+			}
+
+			modifier = {
+				add = -6
+				diplomacy >= 12
+				diplomacy < 15
+			}
+
+			modifier = {
+				add = -10
+				diplomacy >= 15
+				diplomacy < 18
+			}
+
+			modifier = {
+				add = -14
+				diplomacy >= 18
+				diplomacy < 21
+			}
+			
+			modifier = {
+				add = -20
+				diplomacy >= 21
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 65
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}	
+	
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.optc
+		trigger = {
+			has_character_flag = darkages_i_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.03.tt
+
+
+		random = {
+			chance = 24
+			modifier = {
+				add = 6
+				martial < 8
+			}
+			
+			modifier = {
+				add = 3
+				martial < 6
+			}
+
+			modifier = {
+				add = 3
+				martial < 4
+			}
+			
+			modifier = {
+				add = 3
+				martial < 2
+			}			
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				factor = 0.85
+				martial >= 12
+				martial < 15
+			}
+
+			modifier = {
+				factor = 0.75
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				factor = 0.65
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				factor = 0.55
+				martial >= 21
+			}
+
+			modifier = {
+				add = -3
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -9
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 25
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}	
+	
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.optc
+		trigger = {
+			has_character_flag = darkages_j_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.03.tt
+
+
+		random = {
+			chance = 37
+			modifier = {
+				add = 7
+				martial < 8
+			}
+			
+			modifier = {
+				add = 3
+				martial < 6
+			}
+
+			modifier = {
+				add = 3
+				martial < 4
+			}
+			
+			modifier = {
+				add = 3
+				martial < 2
+			}			
+					
+			modifier = {
+				add = 8
+				prowess < 6
+			}
+
+			modifier = {
+				factor = 0.85
+				martial >= 12
+				martial < 15
+			}
+
+			modifier = {
+				factor = 0.75
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				factor = 0.65
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				factor = 0.55
+				martial >= 21
+			}
+
+			modifier = {
+				add = -4
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -12
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 35
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+
+	
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.optc
+		trigger = {
+			has_character_flag = darkages_k_claim
+			NOT = { has_character_flag = darkages_save_roll }			
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.03.tt
+
+
+		random = {
+			chance = 49
+			modifier = {
+				add = 2
+				martial < 8
+			}
+			
+			modifier = {
+				add = 4
+				martial < 6
+			}
+
+			modifier = {
+				add = 6
+				martial < 4
+			}
+			
+			modifier = {
+				add = 8
+				martial < 2
+			}			
+					
+			modifier = {
+				add = 10
+				prowess < 6
+			}
+
+			modifier = {
+				factor = 0.85
+				martial >= 12
+				martial < 15
+			}
+
+			modifier = {
+				factor = 0.75
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				factor = 0.65
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				factor = 0.55
+				martial >= 21
+			}
+
+			modifier = {
+				add = -6
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -10
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -20
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 45
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+	}
+	
+	option = {
+		name = darkages_fabricate_claim_brings_death.01.optc
+		trigger = {
+			has_character_flag = darkages_l_claim 
+			NOT = { has_character_flag = darkages_save_roll }
+		}		
+		
+		custom_tooltip = darkages_fabricate_claim_brings_death.03.tt
+
+
+		random = {
+			chance = 60
+			modifier = {
+				factor = 1.23
+				martial < 8
+			}
+
+			modifier = {
+				factor = 1.1
+				martial < 6
+			}
+
+			modifier = {
+				factor = 1.1
+				martial < 4
+			}
+			
+			modifier = {
+				factor = 1.1
+				martial < 2
+			}
+					
+			modifier = {
+				add = 12
+				prowess < 6
+			}
+
+			modifier = {
+				factor = 0.85
+				martial >= 12
+				martial < 15
+			}
+
+			modifier = {
+				factor = 0.75
+				martial >= 15
+				martial < 18
+			}
+
+			modifier = {
+				factor = 0.65
+				martial >= 18
+				martial < 21
+			}
+			
+			modifier = {
+				factor = 0.55
+				martial >= 21
+			}
+
+			modifier = {
+				add = -8
+				prowess >= 10
+				prowess < 15						
+			}
+
+			modifier = {
+				add = -12
+				prowess >= 15
+				prowess < 20						
+			}
+
+			modifier = {
+				add = -15
+				prowess >= 20
+			}	
+
+			modifier = {
+				factor = 0.75
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 1			
+				}	
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count < 2			
+				}				
+			}
+			modifier = {
+				factor = 0.6
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count >= 2
+				}	
+			}			
+					
+			death = { 
+				death_reason = death_murder
+			}
+		}
+		
+		if = {
+			limit = {
+				any_court_position_holder = {
+					type = bodyguard_court_position
+					count > 0
+				}				
+			}
+			random = {
+				chance = 65
+				random_court_position_holder = {
+					type = bodyguard_court_position
+					
+					death = { 
+						death_reason = death_murder
+					}					
+					
+				}
+			}
+		}		
+
+
+
+	}		
+	
+
+	after = {
+		remove_character_flag = darkages_a_claim
+		remove_character_flag = darkages_b_claim
+		remove_character_flag = darkages_c_claim
+		remove_character_flag = darkages_d_claim
+
+		remove_character_flag = darkages_e_claim 
+		remove_character_flag = darkages_f_claim 		
+		remove_character_flag = darkages_g_claim 
+		remove_character_flag = darkages_h_claim 
+
+		remove_character_flag = darkages_i_claim 
+		remove_character_flag = darkages_j_claim 		
+		remove_character_flag = darkages_k_claim 
+		remove_character_flag = darkages_l_claim
+
+		remove_character_flag = darkages_save_roll
+
+		add_character_flag = {
+			flag = darkages_life_attempt_claim
+			days = 1825
+		}		
+		
+	}
+}

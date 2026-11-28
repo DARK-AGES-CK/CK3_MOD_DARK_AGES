@@ -1,0 +1,27 @@
+darkages_interaction_relation_fail = {
+	global = TEXT_DESC_darkages_interaction_relation_fail
+}
+
+darkages_decision_cd_noharsh_nopurge = {
+	first = TEXT_DESC_darkages_decision_cd_noharsh_nopurge
+}
+
+darkages_decision_cd_nogold_1 = {
+	first = TEXT_DESC_darkages_decision_cd_nogold_1
+}
+
+darkages_decision_commander_traits_cost = {
+	first = TEXT_DESC_darkages_decision_commander_traits_cost
+}
+
+darkages_decision_forgeheir_1 = {
+	first = TEXT_DESC_darkages_decision_forgeheir_1
+}
+
+darkages_decision_forgeheir_2 = {
+	first = TEXT_DESC_darkages_decision_forgeheir_2
+}
+
+darkages_decision_higher_education_1 = {
+	first = TEXT_DESC_darkages_decision_higher_education_1
+}

@@ -1,0 +1,624 @@
+﻿namespace = darkages_distance_effects
+
+
+################################################
+#
+# 
+# NON TRIBAL, NON CLAN GOVERNMENT
+#
+################################################
+
+
+darkages_distance_effects.01 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.01.t
+	desc = darkages_add_shrewd_dull.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		#SOME ADDED IN ON_ACTION darkages_vassal_range
+		
+		#I would suggest adding this to the on_action itself
+		any_vassal = {
+			exists = this
+		}
+		
+		#I will also say this doesn't even need to be an event, on_actions have effect blocs! Just throw it in there instead!
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+		if = {
+			limit = {
+				OR = {
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_tribal
+				}
+			}
+			
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_relation_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						has_trait = loyal
+						has_trait = content
+						has_trait = just
+					}
+				}
+				
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_1
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_2
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_3
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_4
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_5
+				}
+				
+				#Distance calc is expensive i think, so it's better to save the value since we're reusing it
+				save_scope_value_as = {
+					name = distance_value
+					value = "capital_province.squared_distance(root.capital_province)"
+				}
+				
+				if = {
+					limit = { scope:distance_value >= 1350000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_5
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 1050000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_4
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 750000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_3
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 450000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_2
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 150000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_1
+					}
+				}
+			}	
+		}
+		else_if = {
+			limit = {
+				government_has_flag = government_is_administrative
+			}
+			
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_relation_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						has_trait = loyal
+						has_trait = content
+						has_trait = just
+					}
+				}
+				
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_1
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_2
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_3
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_4
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_5
+				}
+				
+				#Distance calc is expensive i think, so it's better to save the value since we're reusing it
+				save_scope_value_as = {
+					name = distance_value
+					value = "capital_province.squared_distance(root.capital_province)"
+				}
+				
+				if = {
+					limit = { scope:distance_value >= 1250000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_5
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 950000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_4
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 750000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_3
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 550000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_2
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 350000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_1
+					}
+				}
+				
+			}
+		}		
+		
+
+		else_if = {
+			limit = {
+				OR = {
+					government_has_flag = government_is_herder
+					government_has_flag = government_is_theocracy
+				}
+			}
+			
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_relation_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						has_trait = loyal
+						has_trait = content
+						has_trait = just
+					}
+				}
+				
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_1
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_2
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_3
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_4
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_5
+				}
+				
+				#Distance calc is expensive i think, so it's better to save the value since we're reusing it
+				save_scope_value_as = {
+					name = distance_value
+					value = "capital_province.squared_distance(root.capital_province)"
+				}
+				
+				if = {
+					limit = { scope:distance_value >= 350000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_5
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 250000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_4
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 175000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_3
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 125000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_2
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 75000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_1
+					}
+				}
+			}
+		}	
+
+		else_if = {
+			limit = {
+				#Wtf how?
+				government_has_flag = government_is_landless_adventurer
+			}
+			
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_relation_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						has_trait = loyal
+						has_trait = content
+						has_trait = just
+					}
+				}
+				
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_1
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_2
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_3
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_4
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_5
+				}
+				
+				#Distance calc is expensive i think, so it's better to save the value since we're reusing it
+				save_scope_value_as = {
+					name = distance_value
+					value = "capital_province.squared_distance(root.capital_province)"
+				}
+				
+				if = {
+					limit = { scope:distance_value >= 175000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_5
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 125000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_4
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 80000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_3
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 50000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_2
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 35000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_1
+					}
+				}
+			}
+		}
+
+		else_if = {
+			limit = {
+				government_has_flag = government_is_republic
+			}
+			
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_relation_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						has_trait = loyal
+						has_trait = content
+						has_trait = just
+					}
+				}
+				
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_1
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_2
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_3
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_4
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_5
+				}
+				
+				#Distance calc is expensive i think, so it's better to save the value since we're reusing it
+				save_scope_value_as = {
+					name = distance_value
+					value = "capital_province.squared_distance(root.capital_province)"
+				}
+				
+				if = {
+					limit = { scope:distance_value >= 400000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_5
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 300000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_4
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 225000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_3
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 150000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_2
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 100000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_1
+					}
+				}
+			}
+		}
+		
+		else_if = {
+			limit = {
+				government_has_flag = government_is_clan
+			}
+
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_relation_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						has_trait = loyal
+						has_trait = content
+						has_trait = just
+					}
+				}
+				
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_1
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_2
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_3
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_4
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_5
+				}
+				
+				#Distance calc is expensive i think, so it's better to save the value since we're reusing it
+				save_scope_value_as = {
+					name = distance_value
+					value = "capital_province.squared_distance(root.capital_province)"
+				}
+				
+				if = {
+					limit = { scope:distance_value >= 675000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_5
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 525000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_4
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 375000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_3
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 225000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_2
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 75000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_1
+					}
+				}
+			}
+		}
+		
+		else = {	#FEUDAL
+			every_vassal = {
+				limit = {
+					NOR = {
+						has_relation_friend = root
+						has_relation_lover = root
+						has_relation_soulmate = root
+						has_trait = loyal
+						has_trait = content
+						has_trait = just
+					}
+				}
+				
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_1
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_2
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_3
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_4
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_range_5
+				}
+				
+				#Distance calc is expensive i think, so it's better to save the value since we're reusing it
+				save_scope_value_as = {
+					name = distance_value
+					value = "capital_province.squared_distance(root.capital_province)"
+				}
+				
+				if = {
+					limit = { scope:distance_value >= 450000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_5
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 350000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_4
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 250000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_3
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 150000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_2
+					}
+				}
+				else_if = {
+					limit = { scope:distance_value >= 50000 }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_range_1
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,1855 @@
+﻿namespace = darkages_spouse
+
+#####################################################################
+#
+#	SPOUSE ASKS FOR THE REMOVAL OF A COURTIER
+#
+#####################################################################
+
+
+darkages_spouse.01 = {
+	type = character_event
+	title = darkages_spouse.01.t
+	desc = darkages_spouse.01.desc
+	
+	theme = seduction
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_spouse
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_spouse
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_spouse_01 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_spouse_01
+			days = 7300
+		}
+		
+		cp:councillor_spouse = {
+			save_scope_as = spouse
+		}
+		
+		random_courtier_or_guest = {
+			limit = {
+				is_imprisoned = no
+				is_incapable = no
+				is_adult = yes
+			}
+			save_scope_as = courtier
+		}
+		
+		hidden_effect = {
+			scope:spouse = {
+				add_opinion = {
+					modifier = darkages_opinion_hate
+					target = scope:courtier
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_spouse.01.opta
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				factor = 0
+				stress > 69
+			}
+		}		
+		add_prestige = { -100 -150 }
+		add_tyranny = 10
+		
+		remove_courtier_or_guest = scope:courtier
+		
+		stress_impact = {
+			loyal = 25
+			compassionate = 15
+			forgiving = 15
+			generous = 15
+			just = 20
+		}
+			
+		scope:spouse = {
+			add_opinion = {
+				modifier = darkages_opinion_grateful
+				target = root
+			}		
+		}
+		
+		cp:councillor_chancellor = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}					
+		
+		}
+		
+		cp:councillor_court_chaplain = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}				
+		
+		}
+		
+		cp:councillor_steward = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}
+
+		
+		}
+
+		cp:councillor_marshal = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}
+
+		}
+
+		cp:councillor_spymaster = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}
+		
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_spouse.01.optb
+		ai_chance = {
+			base = 10
+		}
+		add_prestige = { 40 60 }
+		
+		scope:spouse = {
+			add_opinion = {
+				modifier = darkages_opinion_enraged
+				target = root
+			}		
+		}
+
+		scope:courtier = {
+			add_opinion = {
+				modifier = darkages_opinion_grateful
+				target = root
+			}		
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_spouse_angry
+			years = 5
+		}
+	
+	}
+
+	option = {
+		name = darkages_spouse.01.optc
+		ai_chance = {
+			base = 80
+		}
+		custom_tooltip = darkages_spouse.01.tt1
+		
+		hidden_effect = {
+		
+			random_list = {
+				60 = {	#FAILURE
+					modifier = {
+						add = 20
+						scope:spouse = {
+							diplomacy >= 12
+						}
+					}
+					modifier = {
+						add = 20
+						scope:spouse = {
+							diplomacy >= 15
+						}
+					}					
+					modifier = {
+						add = 20
+						scope:spouse = {
+							diplomacy >= 18
+						}
+					}
+					modifier = {
+						add = 20
+						scope:spouse = {
+							diplomacy >= 21
+						}
+					}					
+					modifier = {
+						add = 20
+						scope:spouse = {
+							intrigue >= 12
+						}
+					}
+					modifier = {
+						add = 20
+						scope:spouse = {
+							intrigue >= 15
+						}
+					}					
+					modifier = {
+						add = 20
+						scope:spouse = {
+							intrigue >= 18
+						}
+					}
+					modifier = {
+						add = 20
+						scope:spouse = {
+							intrigue >= 21
+						}
+					}
+					modifier = {
+						add = 50
+						scope:spouse = {
+							has_trait = schemer
+						}
+					}
+					modifier = {
+						add = 50
+						scope:spouse = {
+							has_trait = diplomat
+						}
+					}
+					modifier = {
+						add = 10
+						diplomacy < 8
+					}
+					modifier = {
+						add = 10
+						diplomacy < 6
+					}					
+					modifier = {
+						add = 10
+						diplomacy < 4
+					}
+					modifier = {
+						add = 10
+						diplomacy < 2
+					}
+					modifier = {
+						add = 10
+						intrigue < 8
+					}
+					modifier = {
+						add = 10
+						intrigue < 6
+					}					
+					modifier = {
+						add = 10
+						intrigue < 4
+					}
+					modifier = {
+						add = 10
+						intrigue < 2
+					}					
+					
+
+					trigger_event = {
+						id = darkages_spouse.02
+						days = { 5 20 }
+					}
+					
+				}
+				
+				40 = {	#SUCCESS
+					modifier = {
+						add = 160
+						is_ai = yes
+					}				
+					modifier = {
+						add = 20
+						diplomacy >= 12
+					}
+					modifier = {
+						add = 20
+						diplomacy >= 15
+					}					
+					modifier = {
+						add = 20
+						diplomacy >= 18
+					}
+					modifier = {
+						add = 20
+						diplomacy >= 21
+					}
+					modifier = {
+						add = 20
+						intrigue >= 12
+					}
+					modifier = {
+						add = 20
+						intrigue >= 15
+					}					
+					modifier = {
+						add = 20
+						intrigue >= 18
+					}
+					modifier = {
+						add = 20
+						intrigue >= 21
+					}
+					modifier = {
+						add = 50
+						has_trait = schemer
+					}					
+					modifier = {
+						add = 50
+						has_trait = diplomat
+					}
+					modifier = {
+						add = 10
+						scope:spouse = {
+							diplomacy < 8
+						}
+					}
+					modifier = {
+						add = 10
+						scope:spouse = {
+							diplomacy < 6
+						}
+					}					
+					modifier = {
+						add = 10
+						scope:spouse = {
+							diplomacy < 4
+						}
+					}
+					modifier = {
+						add = 10
+						scope:spouse = {
+							diplomacy < 2
+						}
+					}					
+					modifier = {
+						add = 10
+						scope:spouse = {
+							intrigue < 8
+						}
+					}
+					modifier = {
+						add = 10
+						scope:spouse = {
+							intrigue < 6
+						}
+					}					
+					modifier = {
+						add = 10
+						scope:spouse = {
+							intrigue < 4
+						}
+					}
+					modifier = {
+						add = 10
+						scope:spouse = {
+							intrigue < 2
+						}
+					}					
+					
+					
+					trigger_event = {
+						id = darkages_spouse.03
+						days = { 5 20 }
+					}					
+					
+				}
+			
+			
+			}
+		
+		}
+		
+		
+	}	
+	
+}
+
+########################################################
+#
+#	FAILURE
+#
+########################################################
+
+darkages_spouse.02 = {
+	type = character_event
+	title = darkages_spouse.02.t
+	desc = darkages_spouse.02.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	right_portrait = {
+		character = scope:spouse
+		animation = anger
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spouse.02.opta
+	
+		add_prestige = { -100 -150 }
+		add_tyranny = 10
+		add_stress = 20
+		
+		remove_courtier_or_guest = scope:courtier
+		
+		stress_impact = {
+			loyal = 25
+			compassionate = 15
+			forgiving = 15
+			generous = 15
+			just = 20
+		}
+			
+		cp:councillor_chancellor = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}					
+		
+		}
+		
+		cp:councillor_court_chaplain = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}				
+		
+		}
+		
+		cp:councillor_steward = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}
+
+		
+		}
+
+		cp:councillor_marshal = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}
+
+		}
+
+		cp:councillor_spymaster = {
+		
+			add_opinion = {
+				modifier = darkages_opinion_wary
+				target = root
+			}
+		
+		}	
+	
+	}
+	
+}
+
+########################################################
+#
+#	SUCCESS
+#
+########################################################
+
+darkages_spouse.03 = {
+	type = character_event
+	title = darkages_spouse.03.t
+	desc = darkages_spouse.03.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:spouse
+		animation = happiness
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_spouse.03.opta
+	
+		add_prestige = { 125 175 }
+		
+		scope:courtier = {
+			add_opinion = {
+				modifier = darkages_opinion_grateful
+				target = root
+			}		
+		}
+	
+	}
+	
+}
+
+
+#####################################################################
+#
+#	SPOUSE ASKS FOR THE DISINHERITANCE OF THE PRIMARY HEIR
+#
+#####################################################################
+
+darkages_spouse.04 = {
+	type = character_event
+	title = darkages_spouse.04.t
+	desc = darkages_spouse.04.desc
+	
+	theme = seduction
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_spouse
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_spouse
+		exists = primary_heir
+
+		cp:councillor_spouse = {
+			NOR = {
+				has_trait = forgiving
+				has_trait = just
+				has_trait = compassionate
+				has_trait = loyal
+			}
+		}
+
+		primary_heir = {
+			OR = {
+				father = {
+					this = root
+				}
+				mother = {
+					this = root
+				}				
+			}
+		}
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_spouse_02 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_spouse_02
+			days = 7300
+		}
+
+		cp:councillor_spouse = {
+			save_scope_as = spouse
+		}
+	
+		primary_heir = {
+			save_scope_as = heir
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spouse.04.opta
+		ai_chance = {
+			base = 10
+		}
+		custom_tooltip = darkages_spouse.04.tt2
+		
+		add_prestige = { -260 -340 }
+		dynasty = { add_dynasty_prestige = -150 }
+		
+		stress_impact = {
+			loyal = 35
+			compassionate = 25
+			forgiving = 25
+			generous = 25
+			just = 30
+		}
+	
+		primary_heir = {
+			disinherit_effect = { DISINHERITOR = root }
+		}
+	
+	}
+	
+	option = {
+		name = darkages_spouse.04.optb
+		ai_chance = {
+			base = 90
+			
+			modifier = {
+				factor = 0
+				any_heir = { count > 1 }
+			}
+		}		
+		custom_tooltip = darkages_spouse.04.tt1
+		
+		if = {
+			limit = {
+				opinion = {
+					target = scope:heir
+					value < 0
+				}				
+			}
+
+			stress_impact = {
+				disloyal = 25
+				arbitrary = 30
+				sadistic = 20
+				callous = 25
+				deceitful = 10
+			}			
+			
+			
+		}
+
+		scope:spouse = {
+			add_opinion = {
+				modifier = darkages_opinion_enraged
+				target = root
+			}		
+		}
+
+		add_character_modifier = {
+			modifier = darkages_spouse_angry
+			years = 5
+		}
+
+	}
+	
+}
+
+#####################################################################
+#
+#	SPOUSE ASKS FOR THE RENOVATION OF THE PALACES
+#
+#####################################################################
+
+
+darkages_spouse.05 = {
+	type = character_event
+	title = darkages_spouse.05.t
+	desc = darkages_spouse.05.desc
+	
+	theme = seduction
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_spouse
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_spouse
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_spouse_03 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_spouse_03
+			days = 7300
+		}
+
+		cp:councillor_spouse = {
+			save_scope_as = spouse
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spouse.05.opta
+		ai_chance = {
+			base = 75
+			
+			modifier = {
+				add = -50
+				gold > 125
+				gold < 175
+			}
+			modifier = {
+				factor = 0
+				gold < 100
+			}
+			modifier = {
+				factor = 0
+				is_at_war = yes
+				gold < 400
+			}			
+			modifier = {
+				add = 40
+				has_trait = generous
+			}
+			modifier = {
+				add = 30
+				has_trait = arrogant
+			}			
+			modifier = {
+				add = 20
+				has_trait = gregarious
+			}			
+			
+		}
+		custom_tooltip = darkages_spouse.05.tt1
+		
+		if = {
+			limit = {
+				is_ai = no 
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 45 55 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 65 75 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 85 100 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 110 130 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 125 150 }
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 160 200 }
+			}
+			
+		}
+		else = {
+			remove_short_term_gold = { 50 75 }
+		}
+		
+		add_prestige = { 60 90 }
+		change_current_court_grandeur = minor_court_grandeur_gain
+		
+		scope:spouse = {
+			add_prestige = { 220 280 }
+			
+			add_opinion = {
+				modifier = darkages_opinion_happy
+				target = root
+			}			
+		}
+		
+		stress_impact = {
+			greedy = 30
+			humble = 25
+			shy = 15
+		}
+		
+		hidden_effect = {
+			
+			every_vassal = {
+				limit = {
+					is_adult = yes
+				}
+				
+				add_opinion = {
+					modifier = darkages_opinion_impressed
+					target = root
+				}				
+			}
+			
+			every_courtier_or_guest = {
+				limit = {
+					is_adult = yes
+				}
+				
+				add_opinion = {
+					modifier = darkages_opinion_impressed
+					target = root
+				}				
+			}			
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_spouse.05.optb
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 125
+				has_trait = greedy
+			}
+			modifier = {
+				add = 75
+				has_trait = humble
+			}			
+			modifier = {
+				add = 50
+				has_trait = shy
+			}	
+			
+		}		
+		custom_tooltip = darkages_spouse.05.tt2
+
+		add_prestige = { -175 -225 }
+
+		stress_impact = {
+			generous = 30
+			arrogant = 25
+			gregarious = 15
+		}
+		
+		scope:spouse = {
+			add_opinion = {
+				modifier = darkages_opinion_enraged
+				target = root
+			}		
+		}
+		
+		hidden_effect = {
+			
+			every_vassal = {
+				limit = {
+					is_adult = yes
+					NOT = { has_trait = humble }
+				}
+				
+				add_opinion = {
+					modifier = darkages_opinion_unimpressed
+					target = root
+				}				
+			}
+			
+			every_courtier_or_guest = {
+				limit = {
+					is_adult = yes
+					NOT = { has_trait = humble }
+				}
+				
+				add_opinion = {
+					modifier = darkages_opinion_unimpressed
+					target = root
+				}				
+			}			
+			
+		}		
+
+	}
+	
+	after = {
+		
+	}	
+	
+}
+
+
+#####################################################################
+#
+#	SPOUSE ASKS TO LEAD AN EFFORT TO IMPROVE THE LIVING CONDITIONS INSIDE THE DOMAIN
+#
+#####################################################################
+
+
+darkages_spouse.06 = {
+	type = character_event
+	title = darkages_spouse.06.t
+	desc = darkages_spouse.06.desc
+	
+	theme = seduction
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_spouse
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_spouse
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_spouse_04 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_spouse_04
+			days = 7300
+		}
+
+		cp:councillor_spouse = {
+			save_scope_as = spouse
+		}
+
+	}
+	
+	option = {
+		name = darkages_spouse.06.opta
+		ai_chance = {
+			base = 75
+			
+			modifier = {
+				add = -50
+				gold > 175
+				gold < 225
+			}
+			modifier = {
+				factor = 0
+				gold < 150
+			}
+			modifier = {
+				factor = 0
+				is_at_war = yes
+				gold < 450
+			}			
+			modifier = {
+				add = 30
+				has_trait = generous
+			}
+			modifier = {
+				add = 20
+				has_trait = forgiving
+			}			
+			modifier = {
+				add = 40
+				has_trait = compassionate
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				is_ai = no 
+			}
+			
+			if = {
+				limit = {
+					gold < 100
+				}
+				remove_short_term_gold = { 20 45 }
+			}
+			
+			if = {
+				limit = {
+					gold >= 100
+					gold < 150
+				}
+				remove_short_term_gold = { 30 65 }
+			}
+			if = {
+				limit = {
+					gold >= 150
+					gold < 200
+				}
+				remove_short_term_gold = { 50 90 }
+			}						
+			if = {
+				limit = {
+					gold >= 200
+				}
+				remove_short_term_gold = { 75 150 }
+			}						
+			
+		}
+		else = {
+			remove_short_term_gold = { 60 100 }
+		}
+		
+		add_piety = { 55 125 }
+		
+		scope:spouse = {
+			add_prestige = 125
+			add_piety = 125
+			
+			add_opinion = {
+				modifier = darkages_opinion_grateful
+				target = root
+			}			
+		}
+		
+		stress_impact = {
+			greedy = 35
+			arrogant = 25
+			callous = 30
+		}
+		
+		every_held_county = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_reforms
+				years = 10
+			}
+			
+			change_county_control = 5
+		}
+	
+	}
+	
+	option = {
+		name = darkages_spouse.06.optb
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 125
+				has_trait = greedy
+			}
+			modifier = {
+				add = 75
+				has_trait = callous
+			}			
+			modifier = {
+				add = 50
+				has_trait = arrogant
+			}	
+			
+		}		
+
+		add_piety = { -50 -75 }
+
+		stress_impact = {
+			generous = 25
+			forgiving = 20
+			compassionate = 30
+		}
+		
+		scope:spouse = {
+			add_opinion = {
+				modifier = darkages_opinion_enraged
+				target = root
+			}		
+		}
+		
+
+	}
+	
+	after = {
+		
+	}	
+	
+}
+
+
+#####################################################################
+#
+#	SPOUSE ASKS TO BE EMBASSADOR IN FOREIGN COURTS WITH THE OBJECTIVE OF FURTHERING DYNASTY'S PRESTIGE
+#
+#####################################################################
+
+
+darkages_spouse.07 = {
+	type = character_event
+	title = darkages_spouse.07.t
+	desc = darkages_spouse.07.desc
+	
+	theme = seduction
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	right_portrait = {
+		character = cp:councillor_spouse
+		animation = scheme
+	}
+	
+	trigger = {
+		
+		exists = cp:councillor_spouse
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_spouse_05 }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_spouse_05
+			days = 7300
+		}
+
+		cp:councillor_spouse = {
+			save_scope_as = spouse
+		}
+
+		random_list = {
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income < 2
+				}
+				add_character_flag = darkages_spouse_opt1
+			}
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}			
+				add_character_flag = darkages_spouse_opt2
+			}	
+
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}			
+				add_character_flag = darkages_spouse_opt3
+			}
+		
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}			
+				add_character_flag = darkages_spouse_opt4
+			}			
+			
+			1 = {
+				modifier = {
+					add = 10
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}			
+				add_character_flag = darkages_spouse_opt5
+			}
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}			
+				add_character_flag = darkages_spouse_opt6
+			}			
+
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_spouse_opt7
+			}			
+			
+			1 = {
+				modifier = {
+					add = 5
+					monthly_character_income >= 10
+				}						
+				add_character_flag = darkages_spouse_opt8
+			}			
+		
+		}
+	
+	}
+	
+	option = {
+		name = darkages_spouse.07.opta
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				add = -25
+				gold > 160
+				gold < 215
+			}
+			modifier = {
+				factor = 0
+				gold < 120
+			}
+			modifier = {
+				factor = 0
+				is_at_war = yes
+				gold < 380
+			}			
+			modifier = {
+				add = 30
+				has_trait = generous
+			}
+			modifier = {
+				add = 20
+				has_trait = gregarious
+			}			
+			modifier = {
+				add = 40
+				has_trait = arrogant
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				is_ai = no 
+			}
+			
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt1
+				}
+				
+				remove_short_term_gold = { 75 79 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt2
+				}
+				
+				remove_short_term_gold = { 86 90 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt3
+				}
+				
+				remove_short_term_gold = { 97 101 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt4
+				}
+				
+				remove_short_term_gold = { 108 112 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt5
+				}
+				
+				remove_short_term_gold = { 118 124 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt6
+				}
+				
+				remove_short_term_gold = { 130 134 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt7
+				}
+				
+				remove_short_term_gold = { 140 146 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt8
+				}
+				
+				remove_short_term_gold = { 151 157 }
+			}	
+
+		}
+		else = {
+			remove_short_term_gold = { 65 85 }
+		}
+		
+		
+		scope:spouse = {
+			add_prestige = 125
+			
+			add_diplomacy_skill = 3
+			
+			add_opinion = {
+				modifier = darkages_opinion_happy
+				target = root
+			}			
+		}
+		
+		stress_impact = {
+			greedy = 35
+			humble = 30
+			shy = 25
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_spouse_embassy
+			years = 10
+		}
+	
+	}
+	
+	
+	option = {
+		name = darkages_spouse.07.optc
+		ai_chance = {
+			base = 40
+			
+			modifier = {
+				add = -40
+				gold > 100
+				gold < 150
+			}
+			modifier = {
+				factor = 0
+				gold < 100
+			}
+			modifier = {
+				factor = 0
+				is_at_war = yes
+				gold < 350
+			}			
+			modifier = {
+				add = 30
+				has_trait = generous
+			}
+			modifier = {
+				add = 20
+				has_trait = gregarious
+			}			
+			modifier = {
+				add = 40
+				has_trait = arrogant
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				is_ai = no 
+			}
+			
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt1
+				}
+				
+				remove_short_term_gold = { 46 50 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt2
+				}
+				
+				remove_short_term_gold = { 55 59 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt3
+				}
+				
+				remove_short_term_gold = { 64 68 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt4
+				}
+				
+				remove_short_term_gold = { 73 77 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt5
+				}
+				
+				remove_short_term_gold = { 82 86 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt6
+				}
+				
+				remove_short_term_gold = { 91 95 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt7
+				}
+				
+				remove_short_term_gold = { 100 104 }
+			}
+			if = {
+				limit = {
+					has_character_flag = darkages_spouse_opt8
+				}
+				
+				remove_short_term_gold = { 109 113 }
+			}	
+
+		}
+		else = {
+			remove_short_term_gold = { 35 55 }
+		}
+		
+		
+		scope:spouse = {
+			add_prestige = 75
+			
+			add_diplomacy_skill = 1
+			
+		}
+		
+		stress_impact = {
+			greedy = 35
+			humble = 30
+			shy = 25
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_spouse_embassy
+			years = 5
+		}
+	
+	}
+
+	
+	
+	option = {
+		name = darkages_spouse.07.optb
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 125
+				has_trait = greedy
+			}
+			modifier = {
+				add = 75
+				has_trait = humble
+			}			
+			modifier = {
+				add = 50
+				has_trait = shy
+			}	
+			
+		}		
+
+		add_prestige = { -75 -125 }
+
+		stress_impact = {
+			generous = 30
+			arrogant = 35
+			gregarious = 25
+		}
+		
+		scope:spouse = {
+			add_opinion = {
+				modifier = darkages_opinion_enraged
+				target = root
+			}		
+		}
+		
+
+	}
+	
+	after = {
+		remove_character_flag = darkages_spouse_opt1
+		remove_character_flag = darkages_spouse_opt2
+		remove_character_flag = darkages_spouse_opt3
+		remove_character_flag = darkages_spouse_opt4
+		remove_character_flag = darkages_spouse_opt5
+		remove_character_flag = darkages_spouse_opt6
+		remove_character_flag = darkages_spouse_opt7
+		remove_character_flag = darkages_spouse_opt8		
+	}	
+	
+}
+
+
+
+#########################
+#	SPOUSE INTRODUCES COMPETENT CHARACTER
+#########################
+
+darkages_spouse.08 = {
+	type = character_event
+	title = darkages_spouse.08.t
+	desc = darkages_spouse.08.desc
+	
+	theme = love
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:spouse
+		animation = happiness
+	}
+
+	lower_left_portrait = scope:candidate
+	
+	trigger = {
+		
+		is_ai = no
+		
+		exists = cp:councillor_spouse
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_spouse_06 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 4
+			cp:councillor_spouse = {
+				has_relation_friend = root
+			}
+		}
+		
+		modifier = {
+			add = 9
+			cp:councillor_spouse = {
+				has_relation_lover = root
+			}
+		}		
+		
+		modifier = {
+			add = 19
+			cp:councillor_spouse = {
+				has_relation_soulmate = root
+			}
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_spouse_06
+			days = 7300
+		}
+		
+		cp:councillor_spouse = {
+			save_scope_as = spouse
+		}
+		
+		create_character = {
+			age = { 16 26 }
+			random_traits = yes
+
+			gender = female
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+
+				random_list = {
+					1 = {
+						add_trait = diplomat
+					}
+					1 = {
+						add_trait = schemer
+					}
+					1 = {
+						add_trait = administrator
+					}
+					1 = {
+						add_trait = lifestyle_scholar
+					}					
+				}
+				
+				add_diplomacy_skill = 5
+				add_stewardship_skill = 5
+				add_intrigue_skill = 5
+				add_learning_skill = 5
+				
+				random = {
+					chance = 50
+					
+					random_list = {
+						1 = {
+							add_trait = beauty_good_1
+						}
+						1 = {
+							add_trait = beauty_good_2
+						}						
+						1 = {
+							add_trait = beauty_good_3
+						}
+					}
+				}
+				
+				random = {
+					chance = 50
+					
+					random_list = {
+						1 = {
+							add_trait = intellect_good_1
+						}
+						1 = {
+							add_trait = intellect_good_2
+						}						
+						1 = {
+							add_trait = intellect_good_3
+						}
+					}
+				}
+
+				random = {
+					chance = 50
+					
+					random_list = {
+						1 = {
+							add_trait = physique_good_1
+						}
+						1 = {
+							add_trait = physique_good_2
+						}						
+						1 = {
+							add_trait = physique_good_3
+						}
+					}
+				}
+				
+				random = {
+					chance = 50
+					
+					random_list = {
+						1 = {
+							add_trait = pure_blooded
+						}
+						1 = {
+							add_trait = fecund
+						}						
+						1 = {
+							add_trait = strong
+						}
+						1 = {
+							add_trait = shrewd
+						}						
+					}
+				}				
+			
+				save_scope_as = candidate
+				
+			}
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_spouse.08.opta
+		
+		add_prestige = { -135 -271 }
+		
+		
+		scope:spouse = {
+			add_hook = {
+				target = root
+				type = favor_hook
+			}		
+		}
+
+		add_courtier = scope:candidate
+		
+		hidden_effect = {
+		
+			scope:spouse = {
+				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
+			}		
+			
+		}
+	
+	
+	}
+	
+	option = {
+		name = darkages_spouse.08.optb
+		
+		scope:spouse = {
+			add_opinion = {
+				modifier = darkages_opinion_irritated
+				target = root
+			}
+		}		
+	
+		hidden_effect = {
+		
+			scope:candidate = {
+				death = { death_reason = death_vanished }
+			}
+		
+		}
+	}	
+	
+	after = {
+	
+	}
+	
+}
+
+
+

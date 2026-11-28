@@ -1,0 +1,988 @@
+﻿namespace = darkages_bankrupt
+
+darkages_bankrupt.01 = {
+	type = character_event
+	title = darkages_bankrupt.01.t
+	desc = darkages_bankrupt.01.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	
+	trigger = {
+	
+		NOT = { has_character_flag = darkages_bankruptcy1 }
+		gold < -49
+		#PART OF THE TRIGGER IS IN ON_ACTION darkages_onaction_bankrupt
+		#maybe base it on income months in debt instead?.. 
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_bankruptcy1
+			days = 1825
+		}
+		
+		add_character_flag = {
+			flag = darkages_bankruptcy_control
+			days = 730
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_bankrupt.01.opta
+		custom_tooltip = darkages_bankrupt.01.tt1
+		
+		add_prestige = {-300 -600 }
+		
+		dynasty ?= {
+			add_dynasty_prestige = {
+				value = dynasty_prestige_level
+				divide = 2			#See note below
+				ceiling = yes		#See note below
+				if = {				#Those 2 are here because of this awkward jump in the original script. They are safe to remove if need be
+					limit = { dynasty_prestige_level >= 8 }
+					add = 1
+				}
+				else_if = {
+					limit = { dynasty_prestige_level >= 5 }
+					add = 0.5
+				}
+				max = 6
+				multiply = -50		#NOTE: Remove divide, ceiling and half this value if we want more granular values, this was kept as close to the original as possible
+			}
+		}
+	}
+}
+
+
+darkages_bankrupt.02 = {
+	type = character_event
+	title = darkages_bankrupt.02.t
+	desc = darkages_bankrupt.02.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	
+	trigger = {
+	
+		NOT = { has_character_flag = darkages_bankruptcy2 }
+		gold < -49
+		#PART OF THE TRIGGER IS IN ON_ACTION darkages_onaction_bankrupt
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_bankruptcy2
+			days = 1825
+		}
+
+		add_character_flag = {
+			flag = darkages_bankruptcy_control
+			days = 730
+		}
+		
+		random_list = {
+			1 = {
+				#add_character_flag = darkages_1
+				#In theory you can get rid of random list all together and just do value = { -24 -7 } for scope value's value
+				save_scope_value_as = {
+					name = control_malus_value
+					value = -7
+				}
+			}
+			1 = {
+				#add_character_flag = darkages_2	
+				save_scope_value_as = {
+					name = control_malus_value
+					value = -11
+				}
+			}
+			1 = {
+				#add_character_flag = darkages_3
+				save_scope_value_as = {
+					name = control_malus_value
+					value = -17
+				}
+			}
+			1 = {
+				#add_character_flag = darkages_4	
+				save_scope_value_as = {
+					name = control_malus_value
+					value = -20
+				}
+			}
+			1 = {
+				#add_character_flag = darkages_5
+				save_scope_value_as = {
+					name = control_malus_value
+					value = -24
+				}
+			}			
+		}
+		
+		random_held_county = {
+			save_scope_as = darkages_county
+		}
+		
+	}
+	
+	option = {
+		name = darkages_bankrupt.02.opta
+		
+		add_prestige = {-25 -100 }
+		
+		every_held_county = {
+			custom = custom.every_held_county		#for WAY cleaner loc
+			change_county_control = scope:control_malus_value
+		}
+		
+		scope:darkages_county = {
+			change_development_level = -2
+		}
+	
+	}
+	
+	option = {
+		name = darkages_bankrupt.02.optb
+		trigger = {
+			prestige >= 250
+		}
+		add_internal_flag = special
+		custom_tooltip = darkages_bankrupt.02.tt1
+
+		#i would change this to just script math instead of this abomination, but it will probably have different values then so i didnt do it.
+		if = {
+			limit = {
+				prestige >= 250
+				prestige < 400
+			}
+			add_prestige = {-150 -250 }
+		}
+		else_if = {
+			limit = {
+				prestige >= 400
+				prestige < 650
+			}
+			add_prestige = {-225 -325 }
+		}		
+		else_if = {
+			limit = {
+				prestige >= 650
+				prestige < 900
+			}
+			add_prestige = {-250 -400 }
+		}		
+		else_if = {
+			limit = {
+				prestige >= 900
+				prestige < 1250
+			}
+			add_prestige = {-300 -550 }
+		}		
+		else_if = {
+			limit = {
+				prestige >= 1250
+			}
+			add_prestige = {-400 -700 }
+		}
+
+		every_held_county = {
+			custom = custom.every_held_county
+			change_county_control = {
+				value = scope:control_malus_value
+				divide = 2
+				floor = yes
+			}
+		}
+		
+		scope:darkages_county = {
+			change_development_level = -1
+		}		
+	}	
+}
+
+
+
+darkages_bankrupt.03 = {
+	type = character_event
+	title = darkages_bankrupt.03.t
+	desc = darkages_bankrupt.03.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	
+	trigger = {
+	
+		NOT = { has_character_flag = darkages_bankruptcy3 }
+		gold < -49
+		#PART OF THE TRIGGER IS IN ON_ACTION darkages_onaction_bankrupt
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_bankruptcy3
+			days = 1825
+		}
+
+		add_character_flag = {
+			flag = darkages_bankruptcy_control
+			days = 730
+		}
+		
+		#just use scaled modifier and feed it this scope value instead of BS i did here
+		save_scope_value_as = {
+			name = modifier_mult_value
+			value = {
+				integer_range = {
+					min = 1
+					max = 5
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_bankrupt.03.opta
+		
+		add_prestige = {-25 -100 }
+		
+		switch = {
+			trigger = scope:modifier_mult_value
+			1 = { every_held_county = { custom = custom.every_held_county add_county_modifier = { modifier = darkages_opinion_county_bankrupt1 years = 5 } } }
+			2 = { every_held_county = { custom = custom.every_held_county add_county_modifier = { modifier = darkages_opinion_county_bankrupt2 years = 5 } } }
+			3 = { every_held_county = { custom = custom.every_held_county add_county_modifier = { modifier = darkages_opinion_county_bankrupt3 years = 5 } } }
+			4 = { every_held_county = { custom = custom.every_held_county add_county_modifier = { modifier = darkages_opinion_county_bankrupt4 years = 5 } } }
+			5 = { every_held_county = { custom = custom.every_held_county add_county_modifier = { modifier = darkages_opinion_county_bankrupt5 years = 5 } } }
+			fallback = { every_held_county = { custom = custom.every_held_county add_county_modifier = { modifier = darkages_opinion_county_bankrupt1 years = 5 } } }
+		}
+	
+	}
+	
+	option = {
+		name = darkages_bankrupt.03.optb
+
+			
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 66 100 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 75 110 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 140 225 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 200 300 }
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 250 500 }
+		}				
+
+		if = {
+			limit = {
+				scope:modifier_mult_value > 1
+			}
+			
+			every_held_county = {
+				custom = custom.every_held_county 
+				add_county_modifier = {
+					modifier = darkages_opinion_county_bankrupt1
+					years = 5			
+				}
+			}	
+		}
+		
+	}	
+
+	
+	
+}
+
+
+darkages_bankrupt.04 = {
+	type = character_event
+	title = darkages_bankrupt.04.t
+	desc = darkages_bankrupt.04.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	
+	right_portrait = {
+		character = scope:religious
+		animation = anger
+	}	
+
+	
+	trigger = {
+	
+		NOT = { has_character_flag = darkages_bankruptcy4 }
+		gold < -49
+		exists =  cp:councillor_court_chaplain
+		#PART OF THE TRIGGER IS IN ON_ACTION darkages_onaction_bankrupt
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_court_chaplain = {
+			save_scope_as = religious
+		}		
+	
+		add_character_flag = {
+			flag = darkages_bankruptcy4
+			days = 1825
+		}
+		
+		add_character_flag = {
+			flag = darkages_bankruptcy_control
+			days = 730
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_bankrupt.04.opta
+		
+		add_piety = {-200 -500 }
+		
+		scope:religious = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_spendthrift
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_bankrupt.04.optb
+		trigger = {
+			intrigue >= 12
+		}
+		skill = intrigue 
+		custom_tooltip = darkages_bankrupt.04.tt1
+		
+		hidden_effect = {
+			random_list = {
+				500 = {	#SUCCESS
+					modifier = {
+						add = -250
+						intrigue < 15
+					}
+					modifier = {
+						add = 350
+						intrigue >= 18
+					}
+					modifier = {
+						add = 350
+						intrigue >= 21
+					}
+					modifier = {
+						add = 350
+						has_trait = deceitful
+					}
+					modifier = {
+						add = 350
+						has_trait = schemer
+					}
+
+			
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:religious
+						custom_tooltip = darkages_bankrupt.04.toast1
+					}
+
+					add_piety = -60
+					
+				}
+				500 = {	#FAILURE
+					modifier = {
+						add = 500
+						has_trait = honest
+					}
+					modifier = {
+						add = 350
+						has_trait = just
+					}
+					
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:religious
+						custom_tooltip = darkages_bankrupt.04.toast2
+					}
+
+					add_piety = -500
+					add_piety_level = -1
+
+					scope:religious = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_spendthrift
+						}
+					}
+					
+				}
+				
+			}
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_bankrupt.04.optc
+		trigger = {
+			diplomacy >= 12
+		}
+		skill = diplomacy
+		custom_tooltip = darkages_bankrupt.04.tt2
+		
+		hidden_effect = {
+		
+			random_list = {
+				500 = {	#SUCCESS
+					modifier = {
+						add = -250
+						diplomacy < 15
+					}
+					modifier = {
+						add = 350
+						diplomacy >= 18
+					}
+					modifier = {
+						add = 350
+						diplomacy >= 21
+					}
+					modifier = {
+						add = 350
+						has_trait = gregarious
+					}
+					modifier = {
+						add = 350
+						has_trait = diplomat
+					}
+
+					
+					hidden_effect ={
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = darkages_success.toast
+							left_icon = root
+							right_icon = scope:religious
+							custom_tooltip = darkages_bankrupt.04.toast1
+						}
+					}
+
+					add_piety = -60
+					
+				}
+				500 = {	#FAILURE
+					modifier = {
+						add = 500
+						has_trait = shy
+					}
+					modifier = {
+						add = 350
+						has_trait = arbitrary
+					}
+
+					hidden_effect ={
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = darkages_failure.toast
+							left_icon = root
+							right_icon = scope:religious
+							custom_tooltip = darkages_bankrupt.04.toast2
+						}
+					}
+					
+					add_piety = -500
+					add_piety_level = -1
+
+					scope:religious = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_spendthrift
+						}
+					}
+					
+				}
+				
+			}
+
+		}
+		
+	}	
+	
+	
+	option = {
+		name = darkages_bankrupt.04.optd
+		trigger = {
+			learning >= 12
+		}
+		skill = learning
+		custom_tooltip = darkages_bankrupt.04.tt3
+		
+		hidden_effect = {
+		
+			random_list = {
+				500 = {	#SUCCESS
+					modifier = {
+						add = -250
+						learning < 15
+					}
+					modifier = {
+						add = 350
+						learning >= 18
+					}
+					modifier = {
+						add = 350
+						learning >= 21
+					}
+					modifier = {
+						add = 350
+						has_trait = zealous
+					}
+					modifier = {
+						add = 350
+						has_trait = theologian
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:religious
+						custom_tooltip = darkages_bankrupt.04.toast1
+					}
+
+					add_piety = -60
+					
+				}
+				500 = {	#FAILURE
+					modifier = {
+						add = 500
+						has_trait = cynical
+					}
+					modifier = {
+						add = 350
+						has_trait = arrogant
+					}
+
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:religious
+						custom_tooltip = darkages_bankrupt.04.toast2
+					}
+					
+
+					add_piety = -500
+					add_piety_level = -1
+
+					scope:religious = {
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_spendthrift
+						}
+					}
+					
+				}
+			}
+			
+		}
+				
+	}		
+	
+}
+
+
+
+darkages_bankrupt.05 = {
+	type = character_event
+	title = darkages_bankrupt.05.t
+	desc = darkages_bankrupt.05.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+
+	
+	trigger = {
+	
+		NOT = { has_character_flag = darkages_bankruptcy5 }
+		gold < -49
+		#PART OF THE TRIGGER IS IN ON_ACTION darkages_onaction_bankrupt
+		#I think it's better to check for those.
+		OR = {
+			has_realm_law_flag = uses_tribal_authority
+			has_realm_law_flag = uses_crown_authority
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_bankruptcy5
+			days = 1825
+		}
+		
+		add_character_flag = {
+			flag = darkages_bankruptcy_control
+			days = 730
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_bankrupt.05.opta
+		trigger = {
+			stewardship < 12
+			martial < 12
+		}
+		
+		if = {
+			limit = {
+				has_realm_law_flag = uses_tribal_authority
+			}
+			decrease_tribal_authority_effect = yes
+		}
+		else_if = {		#now an else_if because why wasnt it?
+			limit = {
+				has_realm_law_flag = uses_crown_authority
+			}
+			decrease_crown_authority_effect = yes
+		}		
+		
+		every_vassal = {
+			custom = custom.every_vassal #For prettier loc
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_despondent
+				years = 5
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_bankrupt.05.optz #To change the description of above option
+		trigger = {
+			OR = {
+				stewardship >= 12
+				martial >= 12
+			}
+		}
+		
+		if = {
+			limit = {
+				has_realm_law_flag = uses_tribal_authority
+			}
+			decrease_tribal_authority_effect = yes
+		}
+		else_if = {
+			limit = {
+				has_realm_law_flag = uses_crown_authority
+			}
+			decrease_crown_authority_effect = yes
+		}		
+		
+		every_vassal = {
+			custom = custom.every_vassal #For prettier loc
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_despondent
+				years = 5
+			}
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_bankrupt.05.optb
+		trigger = {
+			martial >= 12
+		}
+		skill = martial
+		custom_tooltip = darkages_bankrupt.05.tt1
+		
+		hidden_effect = {
+			random_list = {
+				500 = {	#SUCCESS
+					modifier = {
+						add = -250
+						martial < 15
+					}
+					modifier = {
+						add = 350
+						martial >= 18
+					}
+					modifier = {
+						add = 350
+						martial >= 21
+					}
+					modifier = {
+						add = 350
+						has_trait = brave
+					}
+					modifier = {
+						add = 350
+						has_trait = strategist
+					}
+
+			
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_bankrupt.05.toast1
+					}
+
+					every_vassal = {
+						custom = custom.every_vassal #For prettier loc
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_spendthrift
+							years = 5
+						}
+					}					
+					
+				}
+				500 = {	#FAILURE
+					modifier = {
+						add = 500
+						has_trait = craven
+					}
+					modifier = {
+						add = 350
+						has_trait = humble
+					}
+					
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_bankrupt.05.toast2
+					}
+
+					if = {
+						limit = {
+							has_realm_law_flag = uses_tribal_authority
+						}
+						add_realm_law = tribal_authority_0
+					}
+					else_if = {
+						limit = {
+							has_realm_law_flag = uses_crown_authority
+						}
+						add_realm_law = crown_authority_0
+					}
+
+					every_vassal = {
+						custom = custom.every_vassal #For prettier loc
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_despondent
+							years = 10
+						}
+					}
+				}
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_bankrupt.05.optc
+		trigger = {
+			stewardship >= 12
+		}
+		skill = stewardship
+		custom_tooltip = darkages_bankrupt.05.tt2
+		
+		hidden_effect = {
+		
+			random_list = {
+				500 = {	#SUCCESS
+					modifier = {
+						add = -250
+						diplomacy < 15
+					}
+					modifier = {
+						add = 350
+						diplomacy >= 18
+					}
+					modifier = {
+						add = 350
+						diplomacy >= 21
+					}
+					modifier = {
+						add = 350
+						has_trait = greedy
+					}
+					modifier = {
+						add = 350
+						has_trait = administrator
+					}
+
+					
+					hidden_effect ={
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = darkages_success.toast
+							left_icon = root
+							custom_tooltip = darkages_bankrupt.05.toast1
+						}
+					}
+					
+					every_vassal = {
+						custom = custom.every_vassal #For prettier loc
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_spendthrift
+							years = 5
+						}
+					}			
+
+					
+				}
+				500 = {	#FAILURE
+					modifier = {
+						add = 500
+						has_trait = generous
+					}
+					modifier = {
+						add = 350
+						has_trait = impatient
+					}
+
+					hidden_effect ={
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = darkages_failure.toast
+							left_icon = root
+							custom_tooltip = darkages_bankrupt.05.toast2
+						}
+					}
+					
+					if = {
+						limit = {
+							has_realm_law_flag = uses_tribal_authority
+						}
+						add_realm_law = tribal_authority_0
+					}
+					else_if = {
+						limit = {
+							has_realm_law_flag = uses_crown_authority
+						}
+						add_realm_law = crown_authority_0
+					}
+
+					every_vassal = {
+						custom = custom.every_vassal #For prettier loc
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_despondent
+							years = 10
+						}
+					}
+				}
+			}
+		}
+	}
+}		

@@ -1,0 +1,218 @@
+﻿namespace = darkages_alliances
+
+
+
+#############################
+# 			CALLED FROM CHARACTER INTERACTIONS - WIN!!!!
+#############################
+
+darkages_alliances.02 = {
+	type = character_event
+	title = darkages_alliances.02.t
+	desc = darkages_alliances.02.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:recipient
+		animation = happiness
+	}
+	
+	trigger = {
+	
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_alliances.02.opta
+
+		create_alliance = {
+			target = scope:darkages_ally
+			allied_through_owner = root
+			allied_through_target = scope:darkages_ally
+		}
+
+		add_opinion = {
+			target = scope:darkages_ally
+			modifier = event_negotiated_alliance_opinion
+		}
+		
+		scope:darkages_ally = {
+			add_opinion = {
+				target = root
+				modifier = event_negotiated_alliance_opinion
+			}
+		}		
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 15 30 }
+			}
+			else_if = {		#else_ifs because that's just a better practice imo. I would rewrite this whole thing but it has very weird scaling so idk, thus MARKED_FOR_DEATH
+				limit = {
+					#monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 25 50 }
+			}
+			else_if = {
+				limit = {
+					#monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 50 75 }
+			}
+			else_if = {
+				limit = {
+					#monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 75 100 }
+			}
+			else_if = {
+				limit = {
+					#monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 100 125 }
+			}
+			else_if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 125 175 }
+			}				
+			
+			
+		}
+
+		
+	}
+	
+	
+}
+
+
+#############################
+# 			CALLED FROM CHARACTER INTERACTIONS - LOSE...
+#############################
+
+darkages_alliances.03 = {
+	type = character_event
+	title = darkages_alliances.03.t
+	desc = darkages_alliances.03.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	right_portrait = {
+		character = scope:recipient
+		animation = disapproval
+	}
+	
+	trigger = {
+	
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_alliances.03.opta
+
+		if = {
+			limit = {
+				is_ai = no
+			}
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+				remove_short_term_gold = { 15 30 }
+			}
+			else_if = {
+				limit = {
+					#monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+				remove_short_term_gold = { 25 50 }
+			}
+			else_if = {
+				limit = {
+					#monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+				remove_short_term_gold = { 50 75 }
+			}
+			else_if = {
+				limit = {
+					#monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+				remove_short_term_gold = { 75 100 }
+			}
+			else_if = {
+				limit = {
+					#monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+				remove_short_term_gold = { 100 125 }
+			}
+			else_if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+				remove_short_term_gold = { 125 175 }
+			}				
+			
+			
+		}
+		
+		add_prestige = { -35 -70 }
+
+		
+	}
+	
+	
+}

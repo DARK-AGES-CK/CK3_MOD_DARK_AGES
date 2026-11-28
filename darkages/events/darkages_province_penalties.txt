@@ -1,0 +1,2895 @@
+﻿namespace = darkages_county_penalty_control
+
+
+##########################################################################################
+##########################################################################################
+##########################################################################################
+##########################################################################################
+#
+#
+#		FOR CONTROL
+#
+#
+##########################################################################################
+##########################################################################################
+##########################################################################################
+##########################################################################################
+
+darkages_county_penalty_control.01 = {
+	type = character_event
+	title = darkages_county_penalty_control.01.t
+	desc = darkages_county_penalty_control.01.desc
+	
+	theme = unfriendly
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+	
+		NOT = { has_global_variable = darkages_startup_gp }	
+	
+		NOT = {
+			has_character_flag = darkages_province_penalty
+		}
+		monthly_character_income > 3
+	}
+	
+	weight_multiplier = {
+		base = 5
+		
+		modifier = {
+			add = -3
+			is_ai = yes
+		}		
+		
+		modifier = {
+			add = 3
+			stewardship < 8
+			is_ai = no
+		}
+
+		modifier = {
+			add = 5
+			stewardship < 6
+			is_ai = no
+		}		
+		
+		modifier = {
+			add = 5
+			stewardship < 4
+			is_ai = no
+		}		
+		
+		modifier = {
+			add = 5
+			stewardship < 2
+			is_ai = no
+		}		
+		
+		modifier = {
+			add = -1
+			stewardship >= 12
+			is_ai = no
+		}
+		
+		modifier = {
+			add = -1
+			stewardship >= 15
+			is_ai = no
+		}
+		
+		modifier = {
+			add = -1
+			stewardship >= 18
+			is_ai = no
+		}
+
+		modifier = {
+			add = -1
+			stewardship >= 21
+			is_ai = no
+		}				
+		
+	}	
+
+	widget = {
+
+	}
+
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_province_penalty
+			days = 1460
+		}
+	
+		random_list = {
+			3 = { add_character_flag = darkages_a_county_control }
+			2 = { add_character_flag = darkages_b_county_control }
+			2 = { add_character_flag = darkages_c_county_control }
+			1 = { add_character_flag = darkages_d_county_control }
+		}
+		
+		random_list = {
+			1 = { add_character_flag = darkages_diplomacy }
+			1 = { add_character_flag = darkages_martial }
+			1 = { add_character_flag = darkages_stewardship }
+			1 = { add_character_flag = darkages_intrigue }
+			1 = { add_character_flag = darkages_learning }
+			1 = { }
+		}		
+	
+		random_held_title = {
+			limit = {
+				tier = tier_county
+			}
+			save_scope_as = target_title
+		}
+
+	}
+
+	 
+	option = {
+		name = darkages_county_penalty_control.01.opta
+		trigger = {
+			has_character_flag = darkages_a_county_control
+		}
+		ai_chance = {
+			base = 90
+		}
+		scope:target_title = {
+			change_county_control = -20
+		}
+
+	}
+	
+	option = {
+		name = darkages_county_penalty_control.01.opta
+		trigger = {
+			has_character_flag = darkages_b_county_control
+		}
+		ai_chance = {
+			base = 90
+		}
+		scope:target_title = {
+			change_county_control = -35
+		}
+
+	}
+
+	option = {
+		name = darkages_county_penalty_control.01.opta
+		trigger = {
+			has_character_flag = darkages_c_county_control
+		}
+		ai_chance = {
+			base = 90
+		}
+		scope:target_title = {
+			change_county_control = -50
+		}
+
+	}	
+	
+	option = {
+		name = darkages_county_penalty_control.01.opta
+		trigger = {
+			has_character_flag = darkages_d_county_control
+		}
+		ai_chance = {
+			base = 90
+		}
+		scope:target_title = {
+			change_county_control = -75
+		}
+
+	}
+
+	option = {
+		name = darkages_county_penalty_control.01.optb
+		trigger = {
+			is_adult = yes
+			is_imprisoned = no		
+			has_character_flag = darkages_diplomacy
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 60
+				diplomacy > 11
+			}
+			modifier = {
+				add = 60
+				diplomacy > 17
+			}	
+
+			modifier = {
+				add = 60
+				has_trait = just
+			}
+
+			modifier = {
+				add = 60
+				has_trait = generous
+			}
+			
+			modifier = {
+				add = 30
+				has_trait = diligent
+			}
+
+			modifier = {
+				add = 30
+				has_trait = calm
+			}			
+			
+			modifier = {
+				add = 90
+				has_trait = compassionate
+			}
+
+			modifier = {
+				add = 30
+				has_trait = honest
+			}			
+			
+		}		
+		custom_tooltip = darkages_county_penalty_control.01.tt
+		
+		random_list = {
+			225 = {
+				modifier = {
+					diplomacy >= 12
+					add = 125
+				}
+				modifier = {
+					diplomacy >= 15
+					add = 50
+				}
+				modifier = {
+					diplomacy >= 18
+					add = 50
+				}
+				modifier = {
+					diplomacy >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}
+				
+				scope:target_title = {
+					change_county_control = -10
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}				
+				
+			}
+			
+			300 = {
+				modifier = {
+					diplomacy < 2 
+					add = 200
+				}
+				modifier = {
+					diplomacy < 4
+					add = 150
+				}
+				modifier = {
+					diplomacy < 6
+					add = 100
+				}			
+				modifier = {
+					diplomacy < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -20
+					}
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -35
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control }
+
+					scope:target_title = {					
+						change_county_control = -50
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -75
+					}
+				}
+
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_county_penalty_control.01.optc
+		trigger = {
+			is_adult = yes
+			is_imprisoned = no		
+			has_character_flag = darkages_martial
+		}
+		ai_chance = {
+			base = 10
+
+			modifier = {
+				add = 60
+				martial >= 12
+			}
+			modifier = {
+				add = 60
+				martial >= 18
+			}
+
+			modifier = {
+				add = 60
+				has_trait = just
+			}
+
+			modifier = {
+				add = 60
+				has_trait = generous
+			}
+			
+			modifier = {
+				add = 30
+				has_trait = diligent
+			}
+
+			modifier = {
+				add = 30
+				has_trait = calm
+			}			
+			
+			modifier = {
+				add = 90
+				has_trait = compassionate
+			}
+
+			modifier = {
+				add = 30
+				has_trait = honest
+			}			
+			
+		}				
+		custom_tooltip = darkages_county_penalty_control.01.tt
+		
+		random_list = {
+			225 = {
+				modifier = {
+					martial >= 12
+					add = 125
+				}
+				modifier = {
+					martial >= 15
+					add = 50
+				}
+				modifier = {
+					martial >= 18
+					add = 50
+				}
+				modifier = {
+					martial >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}				
+
+				scope:target_title = {
+					change_county_control = -10
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}				
+				
+			}
+			
+			300 = {
+				modifier = {
+					martial < 2 
+					add = 200
+				}
+				modifier = {
+					martial < 4
+					add = 150
+				}
+				modifier = {
+					martial < 6
+					add = 100
+				}			
+				modifier = {
+					martial < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -20
+					}
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -35
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control }
+
+					scope:target_title = {					
+						change_county_control = -50
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -75
+					}
+				}
+
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}
+
+	option = {
+		name = darkages_county_penalty_control.01.optd
+		trigger = {
+			is_adult = yes
+			is_imprisoned = no		
+			has_character_flag = darkages_stewardship
+		}
+		ai_chance = {
+			base = 10
+
+			modifier = {
+				add = 60
+				stewardship >= 12
+			}
+			modifier = {
+				add = 60
+				stewardship >= 18
+			}
+
+			modifier = {
+				add = 60
+				has_trait = just
+			}
+
+			modifier = {
+				add = 60
+				has_trait = generous
+			}
+			
+			modifier = {
+				add = 30
+				has_trait = diligent
+			}
+
+			modifier = {
+				add = 30
+				has_trait = calm
+			}			
+			
+			modifier = {
+				add = 90
+				has_trait = compassionate
+			}
+
+			modifier = {
+				add = 30
+				has_trait = honest
+			}			
+			
+		}		
+		custom_tooltip = darkages_county_penalty_control.01.tt
+		
+		random_list = {
+			225 = {
+				modifier = {
+					stewardship >= 12
+					add = 125
+				}
+				modifier = {
+					stewardship >= 15
+					add = 50
+				}
+				modifier = {
+					stewardship >= 18
+					add = 50
+				}
+				modifier = {
+					stewardship >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}				
+
+				scope:target_title = {
+					change_county_control = -10
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}				
+				
+			}
+			
+			300 = {
+				modifier = {
+					stewardship < 2 
+					add = 200
+				}
+				modifier = {
+					stewardship < 4
+					add = 150
+				}
+				modifier = {
+					stewardship < 6
+					add = 100
+				}			
+				modifier = {
+					stewardship < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -20
+					}
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -35
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control }
+
+					scope:target_title = {					
+						change_county_control = -50
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -75
+					}
+				}
+
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_county_penalty_control.01.opte
+		trigger = {
+			is_adult = yes
+			is_imprisoned = no		
+			has_character_flag = darkages_intrigue
+		}
+		ai_chance = {
+			base = 10
+
+			modifier = {
+				add = 60
+				intrigue >= 12
+			}
+			modifier = {
+				add = 60
+				intrigue >= 18
+			}
+
+			modifier = {
+				add = 60
+				has_trait = just
+			}
+
+			modifier = {
+				add = 60
+				has_trait = generous
+			}
+			
+			modifier = {
+				add = 30
+				has_trait = diligent
+			}
+
+			modifier = {
+				add = 30
+				has_trait = calm
+			}			
+			
+			modifier = {
+				add = 90
+				has_trait = compassionate
+			}
+
+			modifier = {
+				add = 30
+				has_trait = honest
+			}			
+			
+		}
+		custom_tooltip = darkages_county_penalty_control.01.tt
+
+		random_list = {
+			225 = {
+				modifier = {
+					intrigue >= 12
+					add = 125
+				}
+				modifier = {
+					intrigue >= 15
+					add = 50
+				}
+				modifier = {
+					intrigue >= 18
+					add = 50
+				}
+				modifier = {
+					intrigue >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}
+
+				scope:target_title = {
+					change_county_control = -10
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}				
+				
+			}
+			
+			300 = {
+				modifier = {
+					intrigue < 2 
+					add = 200
+				}
+				modifier = {
+					intrigue < 4
+					add = 150
+				}
+				modifier = {
+					intrigue < 6
+					add = 100
+				}			
+				modifier = {
+					intrigue < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -20
+					}
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -35
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control }
+
+					scope:target_title = {					
+						change_county_control = -50
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -75
+					}
+				}
+
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_county_penalty_control.01.optf
+		trigger = {
+			is_adult = yes
+			is_imprisoned = no		
+			has_character_flag = darkages_learning
+		}
+		ai_chance = {
+			base = 10
+
+			modifier = {
+				add = 60
+				learning >= 12
+			}
+			modifier = {
+				add = 60
+				learning >= 18
+			}	
+
+			modifier = {
+				add = 60
+				has_trait = just
+			}
+
+			modifier = {
+				add = 60
+				has_trait = generous
+			}
+			
+			modifier = {
+				add = 30
+				has_trait = diligent
+			}
+
+			modifier = {
+				add = 30
+				has_trait = calm
+			}			
+			
+			modifier = {
+				add = 90
+				has_trait = compassionate
+			}
+
+			modifier = {
+				add = 30
+				has_trait = honest
+			}			
+			
+		}		
+		custom_tooltip = darkages_county_penalty_control.01.tt
+		
+		random_list = {
+			225 = {
+				modifier = {
+					learning >= 12
+					add = 125
+				}
+				modifier = {
+					learning >= 15
+					add = 50
+				}
+				modifier = {
+					learning >= 18
+					add = 50
+				}
+				modifier = {
+					learning >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}				
+
+				scope:target_title = {
+					change_county_control = -10
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}				
+				
+			}
+			
+			300 = {
+				modifier = {
+					learning < 2 
+					add = 200
+				}
+				modifier = {
+					learning < 4
+					add = 150
+				}
+				modifier = {
+					learning < 6
+					add = 100
+				}			
+				modifier = {
+					learning < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -20
+					}
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -35
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control }
+
+					scope:target_title = {					
+						change_county_control = -50
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control }
+					
+					scope:target_title = {					
+						change_county_control = -75
+					}
+				}
+
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}
+	
+	option = {
+		name = darkages_county_penalty_control.01.optg
+		trigger = {
+			is_adult = yes
+			is_imprisoned = no		
+			OR = {
+				dread >= 15
+				has_trait = callous
+				has_trait = sadistic
+				has_trait = wrathful
+				has_trait = paranoid
+				has_trait = vengeful
+			}
+		}
+
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = -10
+				intrigue < 8
+			}
+			modifier = {
+				add = -5
+				intrigue < 6
+			}			
+			modifier = {
+				add = -5
+				intrigue < 4
+			}			
+			modifier = {
+				add = -5
+				intrigue < 2
+			}			
+			
+			modifier = {
+				add = 30
+				intrigue > 11
+			}
+			modifier = {
+				add = 40
+				intrigue > 14
+			}
+			modifier = {
+				add = 50
+				intrigue > 17
+			}			
+			modifier = {
+				add = 50
+				intrigue > 20
+			}
+			modifier = {
+				add = 40
+				has_perk = hard_rule_perk
+			}
+			modifier = {
+				add = 40
+				has_perk = malice_implicit_perk
+			}	
+			modifier = {
+				add = 40
+				has_perk = dreadful_perk
+			}
+			modifier = {
+				add = 30
+				has_trait = overseer
+			}	
+			modifier = {
+				add = 30
+				has_trait = torturer
+			}			
+		}		
+
+		custom_tooltip = darkages_county_penalty_control.01.tt2
+		
+		random_list = {
+			500 = {
+				modifier = {
+					intrigue >= 12
+					add = 50
+				}
+				modifier = {
+					intrigue >= 15
+					add = 50
+				}
+				modifier = {
+					intrigue >= 18
+					add = 100
+				}
+				modifier = {
+					intrigue >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = overseer
+					add = 50
+				}	
+
+				modifier = {
+					has_trait = torturer
+					add = 50
+				}
+
+				modifier = {
+					intrigue < 2 
+					add = -100
+				}
+				modifier = {
+					intrigue < 4
+					add = -100
+				}
+				modifier = {
+					intrigue < 6
+					add = -50
+				}			
+				modifier = {
+					intrigue < 8
+					add = -50
+				}				
+
+				modifier = {
+					add = 100
+					has_perk = hard_rule_perk
+				}
+				modifier = {
+					add = 100
+					has_perk = malice_implicit_perk
+				}	
+				modifier = {
+					add = 100
+					has_perk = dreadful_perk
+				}
+
+				add_dread = 20
+
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.7.tt
+				}								
+				
+			}
+			
+			500 = {
+				modifier = {
+					intrigue >= 12
+					add = -50
+				}
+				modifier = {
+					intrigue >= 15
+					add = -50
+				}
+				modifier = {
+					intrigue >= 18
+					add = -100
+				}
+				modifier = {
+					intrigue >= 21
+					add = -100
+				}
+				
+				modifier = {
+					has_trait = overseer
+					add = -50
+				}	
+
+				modifier = {
+					has_trait = torturer
+					add = -50
+				}
+
+				modifier = {
+					intrigue < 2 
+					add = 100
+				}
+				modifier = {
+					intrigue < 4
+					add = 100
+				}
+				modifier = {
+					intrigue < 6
+					add = 50
+				}			
+				modifier = {
+					intrigue < 8
+					add = 50
+				}				
+				
+				add_dread = -10
+				add_prestige = -125
+
+				
+				scope:target_title = {
+					add_county_modifier = {
+						modifier = darkages_opinion_county_penalty4
+						years = 10
+					}
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.8.tt
+				}				
+				
+			}
+		
+		}
+
+	}	
+
+	after = {
+		remove_character_flag = darkages_d_county_control
+		remove_character_flag = darkages_c_county_control
+		remove_character_flag = darkages_b_county_control
+		remove_character_flag = darkages_a_county_control
+		
+		remove_character_flag = darkages_learning
+		remove_character_flag = darkages_intrigue
+		remove_character_flag = darkages_stewardship
+		remove_character_flag = darkages_martial
+		remove_character_flag = darkages_diplomacy
+	}
+	
+}
+
+
+
+
+
+
+
+
+
+##########################################################################################
+##########################################################################################
+##########################################################################################
+##########################################################################################
+#
+#
+#		AND NOW FOR POPULAR OPINION
+#
+#
+##########################################################################################
+##########################################################################################
+##########################################################################################
+##########################################################################################
+
+
+
+
+
+
+
+
+
+darkages_county_penalty_control.02 = {
+	type = character_event
+	title = darkages_county_penalty_control.02.t
+	desc = darkages_county_penalty_control.02.desc
+	
+	theme = unfriendly
+	
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	
+	trigger = {
+
+		NOT = { has_global_variable = darkages_startup_gp }
+
+		any_held_title = {
+
+			tier = tier_county
+			NOR = {
+				has_county_modifier = darkages_opinion_county_penalty1
+				has_county_modifier = darkages_opinion_county_penalty2
+				has_county_modifier = darkages_opinion_county_penalty3
+				has_county_modifier = darkages_opinion_county_penalty4
+			}
+			
+		}
+		
+		NOT = {
+			has_character_flag = darkages_province_penalty
+		}
+		monthly_character_income > 3
+
+	}
+	
+	weight_multiplier = {
+		base = 5
+		
+		modifier = {
+			add = -3
+			is_ai = yes
+		}		
+		
+		modifier = {
+			add = 3
+			diplomacy < 8
+			is_ai = no
+		}
+
+		modifier = {
+			add = 5
+			diplomacy < 6
+			is_ai = no
+		}		
+		
+		modifier = {
+			add = 5
+			diplomacy < 4
+			is_ai = no
+		}		
+		
+		modifier = {
+			add = 5
+			diplomacy < 2
+			is_ai = no
+		}		
+		
+		modifier = {
+			add = -1
+			stewardship >= 12
+			is_ai = no
+		}
+		
+		modifier = {
+			add = -1
+			stewardship >= 15
+			is_ai = no
+		}
+		
+		modifier = {
+			add = -1
+			stewardship >= 18
+			is_ai = no
+		}
+
+		modifier = {
+			add = -1
+			stewardship >= 21
+			is_ai = no
+		}		
+		
+	}	
+
+	widget = {
+
+	}
+
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_province_penalty
+			days = 1460
+		}	
+	
+		random_list = {
+			3 = { add_character_flag = darkages_a_county_control_2 }
+			2 = { add_character_flag = darkages_b_county_control_2 }
+			2 = { add_character_flag = darkages_c_county_control_2 }
+			1 = { add_character_flag = darkages_d_county_control_2 }
+		}
+		
+		random_list = {
+			1 = { add_character_flag = darkages_diplomacy }
+			1 = { add_character_flag = darkages_martial }
+			1 = { add_character_flag = darkages_stewardship }
+			1 = { add_character_flag = darkages_intrigue }
+			1 = { add_character_flag = darkages_learning }
+			1 = { }
+		}		
+	
+		random_held_title = {
+			limit = {
+				tier = tier_county
+				NOR = {
+					has_county_modifier = darkages_opinion_county_penalty1
+					has_county_modifier = darkages_opinion_county_penalty2
+					has_county_modifier = darkages_opinion_county_penalty3
+					has_county_modifier = darkages_opinion_county_penalty4
+				}
+			}
+			save_scope_as = target_title
+		}
+
+	}
+
+	 
+	option = {
+		name = darkages_county_penalty_control.01.opta
+		trigger = {
+			has_character_flag = darkages_a_county_control_2
+		}
+		ai_chance = {
+			base = 90
+		}		
+
+		scope:target_title = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_penalty1
+				years = 6
+			}
+		}
+		
+	}
+	
+	option = {
+		name = darkages_county_penalty_control.01.opta
+		trigger = {
+			has_character_flag = darkages_b_county_control_2
+		}
+		ai_chance = {
+			base = 90
+		}
+		scope:target_title = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_penalty2
+				years = 6
+			}
+		}
+		
+	}
+
+	option = {
+		name = darkages_county_penalty_control.01.opta
+		trigger = {
+			has_character_flag = darkages_c_county_control_2
+		}
+		ai_chance = {
+			base = 90
+		}
+		scope:target_title = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_penalty3
+				years = 6
+			}
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_county_penalty_control.01.opta
+		trigger = {
+			has_character_flag = darkages_d_county_control_2
+		}
+		ai_chance = {
+			base = 90
+		}
+		scope:target_title = {
+			add_county_modifier = {
+				modifier = darkages_opinion_county_penalty4
+				years = 6
+			}
+		}
+		
+	}
+
+	option = {
+		name = darkages_county_penalty_control.01.optb
+		trigger = {
+			has_character_flag = darkages_diplomacy
+			is_adult = yes
+			is_imprisoned = no
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 60
+				diplomacy > 11
+			}
+			modifier = {
+				add = 60
+				diplomacy > 17
+			}			
+		}		
+		custom_tooltip = darkages_county_penalty_control.01.tt
+		
+		random_list = {
+			225 = {
+				modifier = {
+					diplomacy >= 12
+					add = 125
+				}
+				modifier = {
+					diplomacy >= 15
+					add = 50
+				}
+				modifier = {
+					diplomacy >= 18
+					add = 50
+				}
+				modifier = {
+					diplomacy >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}
+				
+				scope:target_title = {
+					add_county_modifier = {
+						modifier = darkages_opinion_county_penalty1
+						years = 3
+					}
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}				
+				
+			}
+			
+			300 = {
+				modifier = {
+					diplomacy < 2 
+					add = 200
+				}
+				modifier = {
+					diplomacy < 4
+					add = 150
+				}
+				modifier = {
+					diplomacy < 6
+					add = 100
+				}			
+				modifier = {
+					diplomacy < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty1
+							years = 6
+						}
+					}
+
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty2
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control_2 }
+
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty3
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty4
+							years = 6
+						}
+					}
+				}
+
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_county_penalty_control.01.optc
+		trigger = {
+			has_character_flag = darkages_martial
+			is_adult = yes
+			is_imprisoned = no			
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 60
+				martial > 11
+			}
+			modifier = {
+				add = 60
+				martial > 17
+			}			
+		}		
+		
+		custom_tooltip = darkages_county_penalty_control.01.tt
+		
+		random_list = {
+			225 = {
+				modifier = {
+					martial >= 12
+					add = 125
+				}
+				modifier = {
+					martial >= 15
+					add = 50
+				}
+				modifier = {
+					martial >= 18
+					add = 50
+				}
+				modifier = {
+					martial >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}				
+
+				scope:target_title = {
+					add_county_modifier = {
+						modifier = darkages_opinion_county_penalty1
+						years = 3
+					}
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}								
+				
+			}
+			
+			300 = {
+				modifier = {
+					martial < 2 
+					add = 200
+				}
+				modifier = {
+					martial < 4
+					add = 150
+				}
+				modifier = {
+					martial < 6
+					add = 100
+				}			
+				modifier = {
+					martial < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty1
+							years = 6
+						}
+					}
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty2
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control_2 }
+
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty3
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty4
+							years = 6
+						}
+					}
+				}
+
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}
+
+	option = {
+		name = darkages_county_penalty_control.01.optd
+		trigger = {
+			has_character_flag = darkages_stewardship
+			is_adult = yes
+			is_imprisoned = no			
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 60
+				stewardship > 11
+			}
+			modifier = {
+				add = 60
+				stewardship > 17
+			}			
+		}
+		custom_tooltip = darkages_county_penalty_control.01.tt
+		
+		random_list = {
+			225 = {
+				modifier = {
+					stewardship >= 12
+					add = 125
+				}
+				modifier = {
+					stewardship >= 15
+					add = 50
+				}
+				modifier = {
+					stewardship >= 18
+					add = 50
+				}
+				modifier = {
+					stewardship >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}				
+
+				scope:target_title = {
+					add_county_modifier = {
+						modifier = darkages_opinion_county_penalty1
+						years = 3
+					}
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}								
+				
+			}
+			
+			300 = {
+				modifier = {
+					stewardship < 2 
+					add = 200
+				}
+				modifier = {
+					stewardship < 4
+					add = 150
+				}
+				modifier = {
+					stewardship < 6
+					add = 100
+				}			
+				modifier = {
+					stewardship < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty1
+							years = 6
+						}
+					}
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty2
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control_2 }
+
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty3
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty4
+							years = 6
+						}
+					}
+				}
+
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_county_penalty_control.01.opte
+		trigger = {
+			has_character_flag = darkages_intrigue
+			is_adult = yes
+			is_imprisoned = no			
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 60
+				intrigue > 11
+			}
+			modifier = {
+				add = 60
+				intrigue > 17
+			}			
+		}
+		custom_tooltip = darkages_county_penalty_control.01.tt
+
+		random_list = {
+			225 = {
+				modifier = {
+					intrigue >= 12
+					add = 125
+				}
+				modifier = {
+					intrigue >= 15
+					add = 50
+				}
+				modifier = {
+					intrigue >= 18
+					add = 50
+				}
+				modifier = {
+					intrigue >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}
+
+				scope:target_title = {
+					add_county_modifier = {
+						modifier = darkages_opinion_county_penalty1
+						years = 3
+					}
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}								
+				
+			}
+			
+			300 = {
+				modifier = {
+					intrigue < 2 
+					add = 200
+				}
+				modifier = {
+					intrigue < 4
+					add = 150
+				}
+				modifier = {
+					intrigue < 6
+					add = 100
+				}			
+				modifier = {
+					intrigue < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty1
+							years = 6
+						}
+					}
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty2
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control_2 }
+
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty3
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty4
+							years = 6
+						}
+					}
+				}
+
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_county_penalty_control.01.optf
+		trigger = {
+			has_character_flag = darkages_learning
+			is_adult = yes
+			is_imprisoned = no			
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 60
+				learning > 11
+			}
+			modifier = {
+				add = 60
+				learning > 17
+			}			
+		}		
+		custom_tooltip = darkages_county_penalty_control.01.tt
+		
+		random_list = {
+			225 = {
+				modifier = {
+					learning >= 12
+					add = 125
+				}
+				modifier = {
+					learning >= 15
+					add = 50
+				}
+				modifier = {
+					learning >= 18
+					add = 50
+				}
+				modifier = {
+					learning >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = just
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = generous
+					add = 100
+				}	
+
+				modifier = {
+					has_trait = diligent
+					add = 75
+				}
+
+				modifier = {
+					has_trait = calm
+					add = 75
+				}
+
+				modifier = {
+					has_trait = honest
+					add = 75
+				}
+
+				modifier = {
+					has_trait = compassionate
+					add = 150
+				}				
+
+				scope:target_title = {
+					add_county_modifier = {
+						modifier = darkages_opinion_county_penalty1
+						years = 3
+					}
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.1.tt
+				}								
+				
+			}
+			
+			300 = {
+				modifier = {
+					learning < 2 
+					add = 200
+				}
+				modifier = {
+					learning < 4
+					add = 150
+				}
+				modifier = {
+					learning < 6
+					add = 100
+				}			
+				modifier = {
+					learning < 8
+					add = 75
+				}
+				
+				modifier = {
+					has_trait = wrathful
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = callous
+					add = 75
+				}	
+
+				modifier = {
+					has_trait = sadistic
+					add = 75
+				}
+
+				modifier = {
+					has_trait = paranoid
+					add = 75
+				}
+
+				modifier = {
+					has_trait = arbitrary
+					add = 75
+				}
+
+				modifier = {
+					has_trait = vengeful
+					add = 75
+				}				
+
+				if = {
+					limit = { has_character_flag = darkages_a_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty1
+							years = 6
+						}
+					}
+				}
+				
+				if = {
+					limit = { has_character_flag = darkages_b_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty2
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_c_county_control_2 }
+
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty3
+							years = 6
+						}
+					}
+				}
+
+				if = {
+					limit = { has_character_flag = darkages_d_county_control_2 }
+					
+					scope:target_title = {
+						add_county_modifier = {
+							modifier = darkages_opinion_county_penalty4
+							years = 6
+						}
+					}
+				}
+				
+				add_prestige = -125
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.2.tt
+				}				
+				
+			}
+		
+		}
+
+	}
+	
+	option = {
+		name = darkages_county_penalty_control.01.optg
+		trigger = {
+			is_adult = yes
+			is_imprisoned = no		
+			OR = {
+				dread >= 15
+				has_trait = callous
+				has_trait = sadistic
+				has_trait = wrathful
+				has_trait = paranoid
+				has_trait = vengeful
+			}
+		}
+
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = -10
+				intrigue < 8
+			}
+			modifier = {
+				add = -5
+				intrigue < 6
+			}			
+			modifier = {
+				add = -5
+				intrigue < 4
+			}			
+			modifier = {
+				add = -5
+				intrigue < 2
+			}			
+			modifier = {
+				add = 30
+				intrigue > 11
+			}
+			modifier = {
+				add = 40
+				intrigue > 14
+			}
+			modifier = {
+				add = 50
+				intrigue > 17
+			}			
+			modifier = {
+				add = 50
+				intrigue > 20
+			}
+			modifier = {
+				add = 40
+				has_perk = hard_rule_perk
+			}
+			modifier = {
+				add = 40
+				has_perk = malice_implicit_perk
+			}	
+			modifier = {
+				add = 40
+				has_perk = dreadful_perk
+			}
+			modifier = {
+				add = 30
+				has_trait = overseer
+			}	
+			modifier = {
+				add = 30
+				has_trait = torturer
+			}			
+		}		
+
+		custom_tooltip = darkages_county_penalty_control.01.tt2
+		
+		random_list = {
+			500 = {
+				modifier = {
+					intrigue >= 12
+					add = 50
+				}
+				modifier = {
+					intrigue >= 15
+					add = 50
+				}
+				modifier = {
+					intrigue >= 18
+					add = 100
+				}
+				modifier = {
+					intrigue >= 21
+					add = 100
+				}
+				
+				modifier = {
+					has_trait = overseer
+					add = 50
+				}	
+
+				modifier = {
+					has_trait = torturer
+					add = 50
+				}
+
+				modifier = {
+					intrigue < 2 
+					add = -100
+				}
+				modifier = {
+					intrigue < 4
+					add = -100
+				}
+				modifier = {
+					intrigue < 6
+					add = -50
+				}			
+				modifier = {
+					intrigue < 8
+					add = -50
+				}				
+
+				modifier = {
+					add = 100
+					has_perk = hard_rule_perk
+				}
+				modifier = {
+					add = 100
+					has_perk = malice_implicit_perk
+				}	
+				modifier = {
+					add = 100
+					has_perk = dreadful_perk
+				}
+
+				add_dread = 20
+
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = darkages_toast.1.t
+					left_icon = root
+					custom_tooltip = darkages_toast.7.tt
+				}								
+				
+			}
+			
+			500 = {
+				modifier = {
+					intrigue >= 12
+					add = -50
+				}
+				modifier = {
+					intrigue >= 15
+					add = -50
+				}
+				modifier = {
+					intrigue >= 18
+					add = -100
+				}
+				modifier = {
+					intrigue >= 21
+					add = -100
+				}
+				
+				modifier = {
+					has_trait = overseer
+					add = -50
+				}	
+
+				modifier = {
+					has_trait = torturer
+					add = -50
+				}
+
+				modifier = {
+					intrigue < 2 
+					add = 100
+				}
+				modifier = {
+					intrigue < 4
+					add = 100
+				}
+				modifier = {
+					intrigue < 6
+					add = 50
+				}			
+				modifier = {
+					intrigue < 8
+					add = 50
+				}				
+				
+				add_dread = medium_dread_loss
+				add_prestige = -125
+
+				
+				scope:target_title = {
+					add_county_modifier = {
+						modifier = darkages_opinion_county_penalty4
+						years = 10
+					}
+				}
+				
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = darkages_toast.2.t
+					left_icon = root
+					custom_tooltip = darkages_toast.8.tt
+				}				
+				
+			}
+		
+		}
+
+	}	
+
+	after = {
+		remove_character_flag = darkages_d_county_control_2
+		remove_character_flag = darkages_c_county_control_2
+		remove_character_flag = darkages_b_county_control_2
+		remove_character_flag = darkages_a_county_control_2
+		
+		remove_character_flag = darkages_learning
+		remove_character_flag = darkages_intrigue
+		remove_character_flag = darkages_stewardship
+		remove_character_flag = darkages_martial
+		remove_character_flag = darkages_diplomacy
+	}
+	
+}
+
+
+
+
+
+
+
+
+

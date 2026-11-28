@@ -1,0 +1,50 @@
+﻿# character just about to die in root scope
+# if a killer is known, it's set as scope:killer
+#Triggered by code
+
+on_death = {
+
+	events = {
+		darkages_harsh_rule.05	#Clears the Harsh Rule modifiers for the next generation
+		darkages_loans.05 #If aplicable, makes the primary heir inherit the debt
+		darkages_focus.02	#If applicable, makes the counties of the dead character lose the focus modifier
+		darkages_dynasties.02	#As the marked character dies, another character of the same dynasty gets a new marker
+	}
+	
+	on_actions = { darkages_on_death }
+	
+	
+}
+
+darkages_on_death = {
+
+	effect = {
+
+		##############################
+		#
+		#	DARKAGES - Initialize disinherited counter & Fairness in Estates of Realm
+		#
+		##############################
+			
+		every_heir = {
+		
+			set_variable = {
+				name = darkages_disinherited_counter
+				value = 0
+			}			
+		
+			add_character_flag = {
+				flag = darkages_recent_estates
+				years = {
+					value = 16
+					subtract = age
+					min = 0
+					add = 6
+				}
+			}
+		
+			
+		}
+	}
+
+}

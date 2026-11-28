@@ -1,0 +1,528 @@
+﻿namespace = darkages_add_shrewd_dull
+
+darkages_add_shrewd_dull.01 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.01.t
+	desc = darkages_add_shrewd_dull.01.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		is_adult = no
+		age >= 6
+		
+		NOR = { 
+			has_trait = intellect_good 
+			has_trait = dull
+			has_trait = shrewd
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			OR = {
+				is_ai = no
+				
+				any_parent = {
+					is_ai = no
+				}
+			}
+		}
+		
+		modifier = {
+			add = 4
+			any_parent = {
+				has_trait = shrewd
+			}
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_non_genetic_char
+	}
+	
+	option = {
+		name = darkages_add_shrewd_dull.01.opta
+	
+		add_trait = shrewd
+		
+		hidden_effect = {
+			#this kind of doesnt need to be a hidden effect but whatever
+			father ?= {
+				trigger_event = darkages_add_shrewd_dull.05
+			}
+			mother ?= {
+				trigger_event = darkages_add_shrewd_dull.05
+			}			
+		}
+	
+	}
+	
+}
+
+
+darkages_add_shrewd_dull.02 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.02.t
+	desc = darkages_add_shrewd_dull.02.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+	
+		is_adult = no
+		age >= 6
+		
+		NOR = { 
+			has_trait = intellect_good
+			has_trait = dull
+			has_trait = shrewd
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			OR = {
+				is_ai = no
+				
+				any_parent = {
+					is_ai = no
+				}
+			}
+		}
+		
+		modifier = {
+			add = 4
+			any_parent = {
+				has_trait = dull
+			}
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_non_genetic_char		
+	}
+	
+	option = {
+		name = darkages_add_shrewd_dull.02.opta
+	
+		add_trait = dull
+		
+		hidden_effect = {
+			father ?= {
+				trigger_event = darkages_add_shrewd_dull.06
+			}
+			mother ?= {
+				trigger_event = darkages_add_shrewd_dull.06
+			}			
+		}		
+	
+	}
+	
+}
+
+
+darkages_add_shrewd_dull.03 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.03.t
+	desc = darkages_add_shrewd_dull.03.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		is_adult = no
+		age >= 6
+		
+		NOR = { 
+			has_trait = strong
+			has_trait = weak
+			has_trait = physique_bad
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			OR = {
+				is_ai = no
+				
+				any_parent = {
+					is_ai = no
+				}
+			}
+		}
+		
+		modifier = {
+			add = 4
+			any_parent = {
+				has_trait = strong
+			}
+		}		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_non_genetic_char
+	}
+	
+	option = {
+		name = darkages_add_shrewd_dull.03.opta
+	
+		add_trait = strong
+
+		hidden_effect = {
+			father ?= {
+				trigger_event = darkages_add_shrewd_dull.07
+			}
+			mother ?= {
+				trigger_event = darkages_add_shrewd_dull.07
+			}			
+		}
+	
+	}
+	
+}
+
+darkages_add_shrewd_dull.04 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.04.t
+	desc = darkages_add_shrewd_dull.04.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+
+	
+	trigger = {
+	
+		is_adult = no
+		age >= 6
+		
+		NOR = { 
+			has_trait = strong
+			has_trait = weak
+			has_trait = physique_good
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 1
+			OR = {
+				is_ai = no
+				
+				any_parent = {
+					is_ai = no
+				}
+			}
+		}
+		
+		modifier = {
+			add = 4
+			any_parent = {
+				has_trait = weak
+			}
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_non_genetic_char
+	}
+	
+	option = {
+		name = darkages_add_shrewd_dull.04.opta
+	
+		add_trait = weak
+		
+		hidden_effect = {
+			father ?= {
+				trigger_event = darkages_add_shrewd_dull.08
+			}
+			mother ?= {
+				trigger_event = darkages_add_shrewd_dull.08
+			}			
+		}		
+	
+	}
+	
+}
+
+
+#################################
+#
+#	AVISO AOS PAIS - SHREWD
+#
+#################################
+
+darkages_add_shrewd_dull.05 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.05.t
+	desc = darkages_add_shrewd_dull.05.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:darkages_non_genetic_char
+		animation = happiness
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_add_shrewd_dull.05.opta
+	
+		add_stress = -10
+	
+	}
+	
+}
+
+
+#################################
+#
+#	AVISO AOS PAIS - DULL
+#
+#################################
+
+darkages_add_shrewd_dull.06 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.06.t
+	desc = darkages_add_shrewd_dull.06.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+	
+	right_portrait = {
+		character = scope:darkages_non_genetic_char
+		animation = disgust
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_add_shrewd_dull.06.opta
+	
+		if = {
+			limit = {
+				NOR = {
+					has_trait = callous
+					has_trait = sadistic
+				}
+			}
+			
+			add_stress = 10
+		
+		}
+	
+	}
+	
+}
+
+
+
+#################################
+#
+#	AVISO AOS PAIS - STRONG
+#
+#################################
+
+darkages_add_shrewd_dull.07 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.07.t
+	desc = darkages_add_shrewd_dull.07.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:darkages_non_genetic_char
+		animation = happiness
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_add_shrewd_dull.07.opta
+	
+		add_stress = -10
+	
+	}
+	
+}
+
+
+#################################
+#
+#	AVISO AOS PAIS - WEAK
+#
+#################################
+
+darkages_add_shrewd_dull.08 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.08.t
+	desc = darkages_add_shrewd_dull.08.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+	
+	right_portrait = {
+		character = scope:darkages_non_genetic_char
+		animation = disgust
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_add_shrewd_dull.08.opta
+	
+		if = {
+			limit = {
+				NOR = {
+					has_trait = callous
+					has_trait = sadistic
+				}
+			}
+			
+			add_stress = 10
+		
+		}
+	
+	}
+	
+}

@@ -1,0 +1,4 @@
+﻿darkages_questionable_bloodline = {
+	icon = social_negative
+	general_opinion = -20
+}

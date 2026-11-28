@@ -1,0 +1,151 @@
+﻿namespace = darkages_experienced_politician
+
+darkages_experienced_politician.01 = {
+	type = character_event
+	title = darkages_experienced_politician.01.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:politician_gain ?= flag:no 
+				}
+				desc = darkages_experienced_politician.01.desc1
+			}		
+			triggered_desc = {
+				trigger = {
+					NOT = { scope:politician_gain ?= flag:no }
+				}
+				desc = darkages_experienced_politician.01.desc2
+			}
+			
+		}
+	}
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		#TRIGGER IN ON ACTION darkages_add_experienced_politician_trait
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random = {
+			chance = 90
+			
+			modifier = {
+				factor = 0.1
+				has_trait = shrewd
+			}
+			
+			save_scope_value_as = {
+				name = politician_gain
+				value = flag:no
+			}
+			add_character_flag = darkages_no_politician
+			
+		}
+		
+		root = {
+			save_scope_as = character
+		}
+		
+	}
+	
+	option = {
+		name = darkages_experienced_politician.01.opta
+		trigger = {
+			scope:politician_gain ?= flag:no
+		}
+		custom_tooltip = darkages_experienced_politician.01.tt1
+
+		if = {
+			limit = {
+				is_ai = no
+			}
+		
+			stress_impact = {
+				ambitious = 30
+				diligent = 20
+				schemer = 25
+				gregarious = 10
+				administrator = 25
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_experienced_politician.01.optb
+		trigger = {
+			NOT = { scope:politician_gain ?= flag:no }
+		}		
+		custom_tooltip = darkages_experienced_politician.01.tt2
+		
+		add_trait = darkages_experienced_politician
+		
+		hidden_effect = {
+			liege = {
+				trigger_event = {
+					id = darkages_experienced_politician.02
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+
+darkages_experienced_politician.02 = {
+	type = character_event
+	title = darkages_experienced_politician.02.t
+	desc = darkages_experienced_politician.02.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	right_portrait = {
+		character = scope:character
+		animation = happiness
+	}
+	
+	trigger = {
+	
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_experienced_politician.02.opta
+		custom_tooltip = darkages_experienced_politician.02.tt
+	}
+}

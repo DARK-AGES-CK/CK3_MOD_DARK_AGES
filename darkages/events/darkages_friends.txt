@@ -1,0 +1,2038 @@
+﻿namespace = darkages_friends
+
+
+#########################
+#	FRIEND INTRODUCES COMPETENT CHARACTER
+#########################
+
+darkages_friends.01 = {
+	type = character_event
+	title = darkages_friends.01.t
+	desc = darkages_friends.01.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:friend_darkages
+		animation = happiness
+	}
+
+	lower_left_portrait = scope:candidate_darkages
+	
+	trigger = {
+		
+		is_ai = no
+
+		num_of_relation_friend >= 1
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_friends_01 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_friends_01
+			days = 3650
+		}
+	
+		random_relation = {
+			type = friend
+			
+			add_character_flag = darkages_marker
+			save_scope_as = friend_darkages
+			
+		}
+	
+		create_character = {
+			age = { 20 50 }
+			random_traits = yes
+
+			gender = male
+			dynasty = none
+			faith = root.faith
+			culture = root.culture
+			location = root.location
+
+			after_creation = {
+
+				random_list = {
+					1 = {
+						add_trait = diplomat
+					}
+					1 = {
+						add_trait = schemer
+					}
+					1 = {
+						add_trait = administrator
+					}
+					1 = {
+						add_trait = lifestyle_scholar
+					}
+					1 = {
+						add_trait = strategist
+					}					
+				}
+				
+				add_diplomacy_skill = 5
+				add_stewardship_skill = 5
+				add_intrigue_skill = 5
+				add_learning_skill = 5
+				
+				random = {
+					chance = 50
+					
+					random_list = {
+						3 = {
+							add_trait = lifestyle_blademaster
+							add_trait_xp = {
+								trait = lifestyle_blademaster
+								value = 27
+							}							
+						}
+						2 = {
+							add_trait = lifestyle_blademaster
+							add_trait_xp = {
+								trait = lifestyle_blademaster
+								value = 52
+							}
+						}						
+						1 = {
+							add_trait = lifestyle_blademaster
+							add_trait_xp = {
+								trait = lifestyle_blademaster
+								value = 100
+							}
+						}
+					}
+				}
+				
+				random = {
+					chance = 50
+					
+					random_list = {
+						3 = {
+							add_trait = intellect_good_1
+						}
+						2 = {
+							add_trait = intellect_good_2
+						}						
+						1 = {
+							add_trait = intellect_good_3
+						}
+					}
+				}
+
+				random = {
+					chance = 50
+					
+					random_list = {
+						3 = {
+							add_trait = physique_good_1
+						}
+						2 = {
+							add_trait = physique_good_2
+						}						
+						1 = {
+							add_trait = physique_good_3
+						}
+					}
+				}
+				
+				random = {
+					chance = 50
+					
+					random_list = {
+						1 = {
+							add_trait = pure_blooded
+						}
+						1 = {
+							add_trait = fecund
+						}						
+						1 = {
+							add_trait = strong
+						}
+						1 = {
+							add_trait = shrewd
+						}						
+					}
+				}				
+			
+				save_scope_as = candidate_darkages
+				
+			}
+
+		}
+		
+	}
+	
+	option = {
+		name = darkages_friends.01.opta
+
+		stress_impact = {
+			arbitrary = 10
+			deceitful = 20
+			schemer = 25
+			disloyal = 15
+			arrogant = 20
+		}
+
+		
+		add_prestige = { -50 -100 }
+		remove_short_term_gold = { 15 35 }
+		
+		
+		scope:friend_darkages = {
+			add_hook = {
+				target = root
+				type = favor_hook
+			}		
+		}
+
+		add_courtier = scope:candidate_darkages
+		
+		hidden_effect = {
+		
+			scope:friend_darkages = {
+				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate_darkages }
+			}
+			
+			scope:candidate_darkages = {
+				add_opinion = {
+					modifier = darkages_opinion_grateful
+					target = root
+				}				
+			}
+			
+		}
+	
+	
+	}
+	
+	option = {
+		name = darkages_friends.01.optb
+		custom_tooltip = darkages_friends.01.tt1
+		
+		add_prestige = { 50 100 }	
+
+		every_vassal = {
+			limit = { 
+				NOT = { has_character_flag = darkages_marker }
+				has_vassal_stance = courtly 
+			}
+
+			add_opinion = {
+				modifier = darkages_opinion_impressed
+				target = root
+			}
+		}	
+		
+		scope:friend_darkages = {
+
+			add_opinion = {
+				modifier = darkages_opinion_unimpressed
+				target = root
+			}
+		}		
+
+		hidden_effect = {
+		
+			scope:candidate_darkages = {
+				death = { death_reason = death_vanished }
+			}
+		
+		}
+	}	
+	
+	after = {
+		scope:friend_darkages = {
+			remove_character_flag = darkages_marker
+		}	
+	}
+	
+}
+
+
+
+
+#########################
+#	FRIEND HELPS CHARACTER IMPROVE A SKILL
+#########################
+
+darkages_friends.02 = {
+	type = character_event
+	title = darkages_friends.02.t
+	desc = darkages_friends.02.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:friend_darkages
+		animation = happiness
+	}
+
+	trigger = {
+		
+		num_of_relation_friend >= 1
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_friends_02 }
+		
+		OR = {
+			NOT = { has_character_flag = darkages_friend_02_dip }
+			NOT = { has_character_flag = darkages_friend_02_mar }
+			NOT = { has_character_flag = darkages_friend_02_ste }
+			NOT = { has_character_flag = darkages_friend_02_int }
+			NOT = { has_character_flag = darkages_friend_02_lea }
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_friends_02
+			days = 3650
+		}
+	
+		random_relation = {
+			type = friend
+			
+			save_scope_as = friend_darkages
+			
+		}
+	
+		random_list = {
+			1 = {
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_friend_02_dip
+				}
+				
+				add_character_flag = darkages_a
+				
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_friend_02_mar
+				}
+				
+				add_character_flag = darkages_b
+				
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_friend_02_ste
+				}
+				
+				add_character_flag = darkages_c
+				
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_friend_02_int
+				}
+				
+				add_character_flag = darkages_d
+				
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					has_character_flag = darkages_friend_02_lea
+				}
+				
+				add_character_flag = darkages_e
+				
+			}
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_friends.02.opta
+		trigger = {
+			has_character_flag = darkages_a
+		}
+		custom_tooltip = darkages_friends.02.tt1
+
+		add_character_flag = darkages_friend_02_dip
+		
+		remove_short_term_gold = { 15 30 }
+		
+		random_list = {
+			50 = {
+				desc = darkages_rl_failure
+				show_chance = no
+				
+				modifier = {
+					add = 25
+					learning < 8
+				}
+				modifier = {
+					add = 25
+					learning < 6
+				}
+				modifier = {
+					add = 35
+					learning < 4
+				}			
+				modifier = {
+					add = 50
+					learning < 2
+				}
+				modifier = {
+					add = 15
+					has_trait = dull
+				}
+				modifier = {
+					add = 20
+					has_trait = lazy
+				}				
+				modifier = {
+					add = 25
+					has_trait = intellect_bad_1
+				}
+				modifier = {
+					add = 50
+					has_trait = intellect_bad_2
+				}	
+				modifier = {
+					add = 100
+					has_trait = intellect_bad_3
+				}
+				
+				add_prestige = { -50 -100 }
+			}
+			40 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					has_trait = shrewd
+				}			
+				modifier = {
+					add = 25
+					has_trait = intellect_good_1
+				}
+				modifier = {
+					add = 33
+					has_trait = intellect_good_2
+				}
+				modifier = {
+					add = 10
+					has_trait = diligent
+				}				
+				modifier = {
+					add = 25
+					learning >= 12
+				}				
+				modifier = {
+					add = 25
+					learning >= 15
+				}
+							
+				add_diplomacy_skill = 1
+			}
+			10 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					learning >= 18
+				}				
+				modifier = {
+					add = 20
+					learning >= 21
+				}
+				modifier = {
+					add = 20
+					has_trait = intellect_good_3
+				}
+				modifier = {
+					add = 5
+					has_trait = diligent
+				}
+				
+				add_diplomacy_skill = 2
+			}
+			
+		}
+	
+	}
+	
+	option = {
+		name = darkages_friends.02.opta
+		trigger = {
+			has_character_flag = darkages_b
+		}
+		custom_tooltip = darkages_friends.02.tt1
+
+		add_character_flag = darkages_friend_02_mar
+				
+		remove_short_term_gold = { 15 30 }
+		
+		random_list = {
+			50 = {
+				desc = darkages_rl_failure
+				show_chance = no
+				
+				modifier = {
+					add = 25
+					learning < 8
+				}
+				modifier = {
+					add = 25
+					learning < 6
+				}
+				modifier = {
+					add = 35
+					learning < 4
+				}			
+				modifier = {
+					add = 50
+					learning < 2
+				}
+				modifier = {
+					add = 15
+					has_trait = dull
+				}
+				modifier = {
+					add = 20
+					has_trait = lazy
+				}							
+				modifier = {
+					add = 25
+					has_trait = intellect_bad_1
+				}
+				modifier = {
+					add = 50
+					has_trait = intellect_bad_2
+				}	
+				modifier = {
+					add = 100
+					has_trait = intellect_bad_3
+				}			
+			
+				add_prestige = { -50 -100 }
+			}
+			40 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					has_trait = shrewd
+				}			
+				modifier = {
+					add = 25
+					has_trait = intellect_good_1
+				}
+				modifier = {
+					add = 33
+					has_trait = intellect_good_2
+				}
+				modifier = {
+					add = 10
+					has_trait = diligent
+				}				
+				modifier = {
+					add = 25
+					learning >= 12
+				}				
+				modifier = {
+					add = 25
+					learning >= 15
+				}
+							
+				add_martial_skill = 1
+			}
+			10 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					learning >= 18
+				}				
+				modifier = {
+					add = 20
+					learning >= 21
+				}
+				modifier = {
+					add = 20
+					has_trait = intellect_good_3
+				}
+				modifier = {
+					add = 5
+					has_trait = diligent
+				}
+				
+				add_martial_skill = 2
+			}
+			
+		}
+	
+	}
+
+	option = {
+		name = darkages_friends.02.opta
+		trigger = {
+			has_character_flag = darkages_c
+		}
+		custom_tooltip = darkages_friends.02.tt1
+
+		add_character_flag = darkages_friend_02_ste
+				
+		remove_short_term_gold = { 15 30 }
+		
+		random_list = {
+			50 = {
+				desc = darkages_rl_failure
+				show_chance = no
+			
+				modifier = {
+					add = 25
+					learning < 8
+				}
+				modifier = {
+					add = 25
+					learning < 6
+				}
+				modifier = {
+					add = 35
+					learning < 4
+				}			
+				modifier = {
+					add = 50
+					learning < 2
+				}
+				modifier = {
+					add = 15
+					has_trait = dull
+				}
+				modifier = {
+					add = 20
+					has_trait = lazy
+				}							
+				modifier = {
+					add = 25
+					has_trait = intellect_bad_1
+				}
+				modifier = {
+					add = 50
+					has_trait = intellect_bad_2
+				}	
+				modifier = {
+					add = 100
+					has_trait = intellect_bad_3
+				}
+				
+				add_prestige = { -50 -100 }
+			}
+			40 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					has_trait = shrewd
+				}			
+				modifier = {
+					add = 25
+					has_trait = intellect_good_1
+				}
+				modifier = {
+					add = 33
+					has_trait = intellect_good_2
+				}
+				modifier = {
+					add = 10
+					has_trait = diligent
+				}				
+				modifier = {
+					add = 25
+					learning >= 12
+				}				
+				modifier = {
+					add = 25
+					learning >= 15
+				}
+							
+				add_stewardship_skill = 1
+			}
+			10 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					learning >= 18
+				}				
+				modifier = {
+					add = 20
+					learning >= 21
+				}
+				modifier = {
+					add = 20
+					has_trait = intellect_good_3
+				}
+				modifier = {
+					add = 5
+					has_trait = diligent
+				}
+				
+				add_stewardship_skill = 2
+			}
+			
+		}
+	
+	}	
+	
+	option = {
+		name = darkages_friends.02.opta
+		trigger = {
+			has_character_flag = darkages_d
+		}
+		custom_tooltip = darkages_friends.02.tt1
+
+		add_character_flag = darkages_friend_02_int
+				
+		remove_short_term_gold = { 15 30 }
+		
+		random_list = {
+			50 = {
+				desc = darkages_rl_failure
+				show_chance = no
+				
+				modifier = {
+					add = 25
+					learning < 8
+				}
+				modifier = {
+					add = 25
+					learning < 6
+				}
+				modifier = {
+					add = 35
+					learning < 4
+				}			
+				modifier = {
+					add = 50
+					learning < 2
+				}
+				modifier = {
+					add = 15
+					has_trait = dull
+				}
+				modifier = {
+					add = 20
+					has_trait = lazy
+				}							
+				modifier = {
+					add = 25
+					has_trait = intellect_bad_1
+				}
+				modifier = {
+					add = 50
+					has_trait = intellect_bad_2
+				}	
+				modifier = {
+					add = 100
+					has_trait = intellect_bad_3
+				}
+				
+				add_prestige = { -50 -100 }
+			}
+			40 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					has_trait = shrewd
+				}			
+				modifier = {
+					add = 25
+					has_trait = intellect_good_1
+				}
+				modifier = {
+					add = 33
+					has_trait = intellect_good_2
+				}
+				modifier = {
+					add = 10
+					has_trait = diligent
+				}				
+				modifier = {
+					add = 25
+					learning >= 12
+				}				
+				modifier = {
+					add = 25
+					learning >= 15
+				}
+							
+				add_intrigue_skill = 1
+			}
+			10 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					learning >= 18
+				}				
+				modifier = {
+					add = 20
+					learning >= 21
+				}
+				modifier = {
+					add = 20
+					has_trait = intellect_good_3
+				}
+				modifier = {
+					add = 5
+					has_trait = diligent
+				}
+				
+				add_intrigue_skill = 2
+			}
+			
+		}
+	
+	}
+
+	option = {
+		name = darkages_friends.02.opta
+		trigger = {
+			has_character_flag = darkages_e
+		}
+		custom_tooltip = darkages_friends.02.tt1
+
+		add_character_flag = darkages_friend_02_lea
+				
+		remove_short_term_gold = { 15 30 }
+		
+		random_list = {
+			50 = {
+				desc = darkages_rl_failure
+				show_chance = no
+				
+				modifier = {
+					add = 25
+					learning < 8
+				}
+				modifier = {
+					add = 25
+					learning < 6
+				}
+				modifier = {
+					add = 35
+					learning < 4
+				}			
+				modifier = {
+					add = 50
+					learning < 2
+				}
+				modifier = {
+					add = 15
+					has_trait = dull
+				}
+				modifier = {
+					add = 20
+					has_trait = lazy
+				}							
+				modifier = {
+					add = 25
+					has_trait = intellect_bad_1
+				}
+				modifier = {
+					add = 50
+					has_trait = intellect_bad_2
+				}	
+				modifier = {
+					add = 100
+					has_trait = intellect_bad_3
+				}				
+				add_prestige = { -50 -100 }
+			}
+			40 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					has_trait = shrewd
+				}			
+				modifier = {
+					add = 25
+					has_trait = intellect_good_1
+				}
+				modifier = {
+					add = 33
+					has_trait = intellect_good_2
+				}
+				modifier = {
+					add = 10
+					has_trait = diligent
+				}			
+				modifier = {
+					add = 25
+					learning >= 12
+				}				
+				modifier = {
+					add = 25
+					learning >= 15
+				}
+				
+				
+				add_learning_skill = 1
+			}
+			10 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 15
+					learning >= 18
+				}				
+				modifier = {
+					add = 20
+					learning >= 21
+				}
+				modifier = {
+					add = 20
+					has_trait = intellect_good_3
+				}
+				modifier = {
+					add = 5
+					has_trait = diligent
+				}
+				
+				add_learning_skill = 2
+			}
+			
+		}
+	
+	}	
+	
+	option = {
+		name = darkages_friends.02.optb
+
+		
+		stress_impact = {
+			base = -10
+			lazy = -15
+			calm = -10
+			patient = -10
+		}
+	
+	}	
+	
+	after = {
+	
+		remove_character_flag = darkages_a
+		remove_character_flag = darkages_b
+		remove_character_flag = darkages_c
+		remove_character_flag = darkages_d
+		remove_character_flag = darkages_e
+	
+	}
+	
+}
+
+
+#########################
+#	FRIEND BEGS CHARACTER TO PAY HIS DEBTS
+#########################
+
+darkages_friends.03 = {
+	type = character_event
+	title = darkages_friends.03.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					NOR = { 
+						intrigue >= 12
+						has_trait = deceitful
+						has_trait = disloyal
+						has_trait = schemer
+					}
+				}
+				desc = darkages_friends.03.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					OR = { 
+						intrigue >= 12
+						has_trait = deceitful
+						has_trait = disloyal
+						has_trait = schemer
+					}
+				}
+				desc = darkages_friends.03.desc2
+			}
+		}
+	}	
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:friend_darkages
+		animation = worry
+	}
+
+	lower_left_portrait = scope:candidate_darkages
+	
+	trigger = {
+		
+		num_of_relation_friend >= 1
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_friends_03 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_friends_03
+			days = 3650
+		}
+	
+		random_relation = {
+			type = friend
+			
+			save_scope_as = friend_darkages
+			
+		}
+		
+		random_list = {
+			1 = {
+				add_character_flag = darkages_v1
+			}
+			1 = {
+				add_character_flag = darkages_v2
+			}
+			1 = {
+				add_character_flag = darkages_v3
+			}
+			1 = {
+				add_character_flag = darkages_v4
+			}			
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}
+	
+	}
+	
+	option = {
+		name = darkages_friends.03.opta
+
+		add_piety = { 50 150 }
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 20 35 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 35 55 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 55 90 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 90 125 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 125 170 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 170 230 }
+		}		
+
+		add_hook = {
+			target = scope:friend_darkages
+			type = favor_hook
+		}
+
+		scope:friend_darkages = {
+			add_opinion = {
+				modifier = darkages_opinion_grateful
+				target = root
+			}				
+		}
+		
+		stress_impact = {
+			greedy = 25
+			disloyal = 10
+			arrogant = 15
+			sadistic = 15
+			callous = 10
+		}		
+		
+	
+	}
+	
+	option = {
+		name = darkages_friends.03.optb
+
+		add_piety = { -25 -75 }
+		
+		stress_impact = {
+			greedy = -15
+			disloyal = -10
+			arrogant = -10
+			sadistic = -10
+			callous = -10
+		}
+
+		scope:friend_darkages = {
+
+			add_opinion = {
+				modifier = darkages_opinion_disappointed
+				target = root
+			}
+		}
+
+	}	
+	
+	option = {
+		name = darkages_friends.03.optc
+		trigger = {
+		
+			OR = {
+				intrigue >= 12
+				has_trait = deceitful
+				has_trait = disloyal
+				has_trait = schemer
+			}
+			
+		}
+		custom_tooltip = darkages_friends.03.tt1
+		
+
+		random_list = {
+
+			39 = {
+				modifier = {
+					add = 2
+					has_character_flag = darkages_v1
+				}			
+				modifier = {
+					add = 5
+					has_character_flag = darkages_v2
+				}	
+				modifier = {
+					add = 13
+					has_character_flag = darkages_v3
+				}			
+				modifier = {
+					add = 15
+					has_character_flag = darkages_v4
+				}			
+				modifier = {
+					add = 8
+					intrigue >= 15
+				}
+				modifier = {
+					add = 9
+					intrigue >= 18
+				}			
+				modifier = {
+					add = 10
+					intrigue >= 21
+				}
+				modifier = {
+					add = 3
+					scope:spymaster = { intrigue >= 12 }
+				}			
+				modifier = {
+					add = 3
+					scope:spymaster = { intrigue >= 15 }
+				}
+				modifier = {
+					add = 4
+					scope:spymaster = { intrigue >= 18 }
+				}			
+				modifier = {
+					add = 5
+					scope:spymaster = { intrigue >= 21 }
+				}			
+
+				hidden_effect = {				
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:friend_darkages
+						custom_tooltip = darkages_friends.03.toast1
+					}
+				}
+				custom_tooltip = darkages_friends.03.tt2
+				
+				add_piety = { 175 250 }
+				add_intrigue_lifestyle_xp = 1000
+				add_intrigue_lifestyle_perk_points = 1
+				
+			}
+			61 = {
+				modifier = {
+					add = -2
+					has_character_flag = darkages_v1
+				}			
+				modifier = {
+					add = -5
+					has_character_flag = darkages_v2
+				}	
+				modifier = {
+					add = -13
+					has_character_flag = darkages_v3
+				}			
+				modifier = {
+					add = -15
+					has_character_flag = darkages_v4
+				}			
+				modifier = {
+					add = -8
+					intrigue >= 15
+				}
+				modifier = {
+					add = -9
+					intrigue >= 18
+				}			
+				modifier = {
+					add = -10
+					intrigue >= 21
+				}
+				modifier = {
+					add = -3
+					scope:spymaster = { intrigue >= 12 }
+				}			
+				modifier = {
+					add = -3
+					scope:spymaster = { intrigue >= 15 }
+				}
+				modifier = {
+					add = -4
+					scope:spymaster = { intrigue >= 18 }
+				}			
+				modifier = {
+					add = -5
+					scope:spymaster = { intrigue >= 21 }
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:friend_darkages
+						custom_tooltip = darkages_friends.03.toast2
+					}
+				}
+				
+				custom_tooltip = darkages_friends.03.tt3
+				add_piety = { -50 -100 }
+				
+				
+			}
+		}
+		
+		stress_impact = {
+			forgiving = 20
+			honest = 25
+			compassionate = 30
+			just = 20
+			loyal = 25
+		}
+
+		scope:friend_darkages = {
+
+			add_opinion = {
+				modifier = darkages_opinion_incensed
+				target = root
+			}
+		}
+
+		remove_relation_friend = scope:friend_darkages
+
+	}	
+	
+	after = {
+		remove_character_flag = darkages_v1
+		remove_character_flag = darkages_v2
+		remove_character_flag = darkages_v3
+		remove_character_flag = darkages_v4
+	}
+	
+}
+
+
+
+#########################
+#	FRIEND ADVANCES CHARACTER RENOWN
+#########################
+
+darkages_friends.04 = {
+	type = character_event
+	title = darkages_friends.04.t
+	desc = darkages_friends.04.desc
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	
+	right_portrait = {
+		character = scope:friend_darkages
+		animation = happiness
+	}
+
+	
+	trigger = {
+		
+		num_of_relation_friend >= 1
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_friends_04 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_friends_04
+			days = 3650
+		}
+	
+		random_relation = {
+			type = friend
+			
+			save_scope_as = friend_darkages
+			
+		}
+	
+	
+	}
+	
+	option = {
+		name = darkages_friends.04.opta	#Accept the offer
+		custom_tooltip = darkages_friends.04.tt1
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				factor = 1.5
+				has_trait = gregarious
+			}
+			modifier = {
+				factor = 2
+				has_trait = arrogant
+			}			
+			modifier = {
+				factor = 1.5
+				has_lifestyle = diplomacy_lifestyle
+			}
+			modifier = {
+				factor = 2
+				has_education_diplomacy_trigger = yes
+			}			
+			
+		}
+
+
+		stress_impact = {
+			humble = 15
+			just = 20
+			honest = 20
+		}
+
+		
+		random_list = {
+		
+			34 = {
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 50
+					scope:friend_darkages = { diplomacy >= 12 }
+				}
+				modifier = {
+					add = 50
+					scope:friend_darkages = { diplomacy >= 15 }
+				}
+				modifier = {
+					add = 50
+					scope:friend_darkages = { diplomacy >= 18 }
+				}
+				modifier = {
+					add = 50
+					scope:friend_darkages = { diplomacy >= 21 }
+				}				
+				modifier = {
+					add = 100
+					scope:friend_darkages = { has_trait = gregarious }
+				}
+				modifier = {
+					add = 250
+					scope:friend_darkages = { has_trait = diplomat }
+				}			
+				modifier = {
+					add = 100
+					scope:friend_darkages = { has_trait = arrogant }
+				}
+				modifier = {
+					add = 100
+					scope:friend_darkages = { has_trait = ambitious }
+				}
+				modifier = {
+					add = 100
+					scope:friend_darkages = { has_trait = diligent }
+				}
+				modifier = {
+					add = 100
+					scope:friend_darkages = { has_trait = shrewd }
+				}				
+
+				if = {
+					limit = {
+						dynasty = { dynasty_prestige_level < 1 } #Dynasty prestige levels goes from 0 to 10
+					}
+					
+					dynasty = { add_dynasty_prestige = 50 }
+				}
+
+				if = {
+					limit = {
+						dynasty = { dynasty_prestige_level >= 1 } #Dynasty prestige levels goes from 0 to 10
+						dynasty = { dynasty_prestige_level < 3 } #Dynasty prestige levels goes from 0 to 10
+					}
+					
+					dynasty = { add_dynasty_prestige = 75 }
+				}
+
+				if = {
+					limit = {
+						dynasty = { dynasty_prestige_level >= 3 } #Dynasty prestige levels goes from 0 to 10
+						dynasty = { dynasty_prestige_level < 5 } #Dynasty prestige levels goes from 0 to 10
+					}
+					
+					dynasty = { add_dynasty_prestige = 100 }
+				}
+
+				if = {
+					limit = {
+						dynasty = { dynasty_prestige_level >= 5 } #Dynasty prestige levels goes from 0 to 10
+						dynasty = { dynasty_prestige_level < 8 } #Dynasty prestige levels goes from 0 to 10
+					}
+					
+					dynasty = { add_dynasty_prestige = 125 }
+				}
+
+				if = {
+					limit = {
+						dynasty = { dynasty_prestige_level >= 8 } #Dynasty prestige levels goes from 0 to 10
+					}
+					
+					dynasty = { add_dynasty_prestige = 150 }
+				}		
+			
+				hidden_effect = {				
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:friend_darkages
+						custom_tooltip = darkages_friends.04.toast1
+					}
+				}		
+			}
+			
+			66 = {
+				desc = darkages_rl_failure
+				show_chance = no
+				scope:friend_darkages = { add_prestige = { -35 -100 } }
+			
+				hidden_effect = {				
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:friend_darkages
+						custom_tooltip = darkages_friends.04.toast2
+					}
+				}			
+			
+			}
+		
+		}
+	
+	}
+	
+	option = {
+		name = darkages_friends.04.optb #Take advantage of the present situation
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				factor = 3
+				has_trait = greedy
+			}
+			modifier = {
+				factor = 1.5
+				has_lifestyle = stewardship_lifestyle
+			}
+			modifier = {
+				factor = 2
+				has_education_stewardship_trigger = yes
+			}			
+			
+		}		
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			add_gold = { 10 20 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			add_gold = { 20 30 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			add_gold = { 30 50 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			add_gold = { 60 90 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			add_gold = { 100 130 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			add_gold = { 130 150 }
+		}		
+
+	}
+
+	option = {
+		name = darkages_friends.04.optc #Refuse the friend's plan
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				factor = 0.5
+				has_trait = compassionate
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = forgiving
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = trusting
+			}			
+			
+		}
+		
+		add_piety = { 25 100 }
+
+		scope:friend_darkages = {
+
+			add_opinion = {
+				modifier = darkages_opinion_unimpressed
+				target = root
+			}
+		}
+		
+	}
+	
+	after = {
+
+	
+	}
+	
+}
+
+
+
+#########################
+#	FRIEND HELPS PLAYER WITH VASSAL OPINION (Called from darkages_friends.06 to properly set up the vassals)
+#########################
+
+darkages_friends.05 = {
+	type = character_event
+	title = darkages_friends.05.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					NOR = { 
+						intrigue >= 12
+						has_trait = deceitful
+						has_trait = disloyal
+						has_trait = schemer
+					}
+				}
+				desc = darkages_friends.05.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					OR = { 
+						intrigue >= 12
+						has_trait = deceitful
+						has_trait = disloyal
+						has_trait = schemer
+					}
+				}
+				desc = darkages_friends.05.desc2
+			}
+		}
+	}
+	
+	theme = realm
+	
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:friend_darkages
+		animation = happiness
+	}
+
+	trigger = {
+		
+		#triggers are included in darkages_friends.06 (the hidden event that calls this one)
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_friends_05
+			days = 3650
+		}
+	
+		random_relation = {
+			type = friend
+			
+			save_scope_as = friend_darkages
+			
+		}
+		
+		random_vassal = {
+			limit = {
+				has_character_flag = darkages_vassal_1
+			}
+
+			random_secret = {
+				save_scope_as = darkages_secret
+			}
+
+			save_scope_as = darkages_vassal_1
+			
+		}
+
+		random_vassal = {
+			limit = {
+				has_character_flag = darkages_vassal_2
+			}
+			
+			random_secret = {
+				save_scope_as = darkages_secret
+			}			
+			
+			save_scope_as = darkages_vassal_2
+		}
+		
+		random_vassal = {
+			limit = {
+				has_character_flag = darkages_vassal_3
+			}
+			
+			random_secret = {
+				save_scope_as = darkages_secret
+			}			
+			
+			save_scope_as = darkages_vassal_3
+		}		
+
+	
+	}
+	
+	option = {
+		name = darkages_friends.05.opta
+
+		every_vassal = {
+		
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}
+		
+		}
+		
+	}
+	
+	option = {
+		name = darkages_friends.05.optb
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			add_gold = { 10 40 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			add_gold = { 15 60 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			add_gold = { 25 90 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			add_gold = { 40 120 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			add_gold = { 60 150 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			add_gold = { 90 200 }
+		}
+
+		stress_impact = {
+			generous = 15
+			honest = 10
+			content = 10
+		}		
+
+	}	
+	
+	option = {
+		name = darkages_friends.05.optc
+		trigger = {
+		
+			OR = {
+				intrigue >= 12
+				has_trait = deceitful
+				has_trait = disloyal
+				has_trait = schemer
+			}
+			
+		}
+		custom_tooltip = darkages_friends.05.tt1
+		
+		add_dread = 25
+		
+		
+		add_hook = {
+			target = scope:darkages_vassal_1
+			type = strong_blackmail_hook
+			secret = scope:darkages_secret
+		}
+		
+		if = {
+			limit = {
+				any_vassal = {
+					has_character_flag = darkages_vassal_2
+				}
+			}
+			
+			add_hook = {
+				target = scope:darkages_vassal_2
+				type = strong_blackmail_hook
+				secret = scope:darkages_secret
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				any_vassal = {
+					has_character_flag = darkages_vassal_3
+				}
+			}
+			
+			add_hook = {
+				target = scope:darkages_vassal_3
+				type = strong_blackmail_hook
+				secret = scope:darkages_secret
+			}			
+			
+		}		
+		
+		stress_impact = {
+			forgiving = 20
+			honest = 25
+			compassionate = 30
+			just = 20
+			loyal = 25
+		}
+		
+		scope:friend_darkages = {
+
+			add_opinion = {
+				modifier = darkages_opinion_incensed
+				target = root
+			}
+		}
+
+		remove_relation_friend = scope:friend_darkages		
+
+
+	}	
+	
+	after = {
+	
+		every_vassal = {
+			remove_character_flag = darkages_vassal_1
+			remove_character_flag = darkages_vassal_2
+			remove_character_flag = darkages_vassal_3
+		}
+
+	}
+	
+}
+
+#This event is the one called in on_actions, even if it is not the event player receives (it's darkages_friends.05)
+#It is done to be able to proper select the vassals for the third (intrigue) option
+
+darkages_friends.06 = { 
+	type = character_event
+	hidden = yes
+	
+	trigger = {
+		num_of_relation_friend >= 1
+		
+		any_vassal = {
+			is_powerful_vassal = yes
+			root = {
+				can_add_hook = {
+					target = prev
+					type = strong_blackmail_hook
+				}				
+			}			
+			
+			count >= 1
+		}
+		
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_friends_05 }	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				is_adult = yes
+				
+				root = {
+					can_add_hook = {
+						target = prev
+						type = strong_blackmail_hook
+					}				
+				}
+				
+			}
+			add_character_flag = darkages_vassal_1
+		}
+
+		random_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				is_adult = yes
+				NOT = {
+					has_character_flag = darkages_vassal_1
+				}
+				
+				root = {
+					can_add_hook = {
+						target = prev
+						type = strong_blackmail_hook
+					}				
+				}				
+				
+			}
+			add_character_flag = darkages_vassal_2
+		}		
+
+		random_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+				is_adult = yes
+				NOR = {
+					has_character_flag = darkages_vassal_1
+					has_character_flag = darkages_vassal_2
+				}
+				
+				root = {
+					can_add_hook = {
+						target = prev
+						type = strong_blackmail_hook
+					}				
+				}				
+				
+			}
+			add_character_flag = darkages_vassal_3
+		}
+		
+		trigger_event = darkages_friends.05
+		
+	}
+	
+}
+

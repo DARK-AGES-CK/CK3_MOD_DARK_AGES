@@ -1,0 +1,2479 @@
+﻿namespace = darkages_low_learning
+
+###########################################
+#
+#	Character commits a very significant mistake in terms of offending a foreign ruler about his intelectual capabilities, potencially turning him into a rival
+#
+###########################################
+
+
+darkages_low_learning.01 = {
+	type = character_event
+	title = darkages_low_learning.01.t
+	desc = darkages_low_learning.01.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	
+	right_portrait = {
+		character = scope:darkages_ruler_738
+		animation = disapproval
+	}	
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	
+		learning < 8
+		NOT = { has_character_flag = darkages_low_learning_01 }
+		
+		any_ruler = {
+			in_diplomatic_range = root
+			NOT = { has_relation_rival = root }
+			is_independent_ruler = yes
+			is_ai = yes
+			is_adult = yes
+		}		
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 0.25
+			is_ai = yes
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_low_learning_01
+			days = 5000
+		}	
+
+		random_ruler = {
+			limit = {
+				in_diplomatic_range = root
+				NOT = { has_relation_rival = root }
+				is_independent_ruler = yes
+				is_ai = yes
+				is_adult = yes
+			}
+			
+			save_scope_as = darkages_ruler_738
+			
+		}
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = darkages_learning_080
+		}
+		
+		add_piety = { -50 -125 }
+		
+	}
+	
+	option = {
+		name = darkages_low_learning.01.opta #Accept reality as it is
+		ai_chance = {
+			base = 66
+			
+			modifier = {
+				factor = 0.25
+				has_trait = humble
+			}
+			modifier = {
+				factor = 0.75
+				has_trait = gregarious
+			}			
+			
+		}
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+		
+			stress_impact = {
+				gregarious = 15
+				humble = 10
+				temperate = 10
+				diligent = 10
+				trusting = 10
+				forgiving = 10
+			}
+		}
+		
+		scope:darkages_ruler_738 = {
+			set_relation_rival = {
+				target = root
+				reason = darkages_rival_offended_learning
+			}
+		}
+
+
+	}	
+	
+	option = {
+		name = darkages_low_learning.01.optb #Try to make amends
+		ai_chance = {
+			base = 24
+			
+			modifier = {
+				factor = 2
+				has_trait = humble
+			}
+			modifier = {
+				factor = 2
+				has_trait = compassionate
+			}			
+			modifier = {
+				factor = 10
+				has_trait = gregarious
+			}
+			modifier = {
+				factor = 10
+				has_trait = stubborn
+			}
+			modifier = {
+				factor = 10
+				has_trait = temperate
+			}			
+			modifier = {
+				factor = 10
+				has_trait = calm
+			}			
+			modifier = {
+				factor = 10
+				has_trait = patient
+			}			
+			
+		}		
+		custom_tooltip = darkages_low_learning.01.tt1
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 35
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 60
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 90
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 115
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 175
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 250
+			}
+
+		}
+
+		random_list = {
+			40 = {	#SUCCESS!
+			
+				show_chance = no
+				desc = darkages_rl_success
+				
+				custom_tooltip = darkages_success.toast
+				
+				modifier = {
+					add = 25
+					has_trait = gregarious
+				}
+				modifier = {
+					add = 20
+					has_trait = humble
+				}
+				modifier = {
+					add = 20
+					has_trait = eccentric
+				}
+				modifier = {
+					add = 20
+					has_trait = temperate
+				}
+				modifier = {
+					add = 20
+					has_trait = calm
+				}			
+				modifier = {
+					add = 20
+					has_trait = patient
+				}		
+
+				hidden_effect = {
+				
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_ruler_738
+						custom_tooltip = darkages_lowlea_toast.01.tt1
+					}
+				}
+				
+				add_piety = { 25 50 }
+					
+			}
+			50 = {	#FAILURE...
+			
+				custom_tooltip = darkages_failure.toast
+			
+				show_chance = no
+				desc = darkages_rl_failure
+
+				modifier = {
+					add = 25
+					has_trait = callous
+				}
+				modifier = {
+					add = 20
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 15
+					has_trait = deceitful
+				}
+				modifier = {
+					add = 15
+					has_trait = arbitrary
+				}
+				modifier = {
+					add = 20
+					has_trait = fickle
+				}
+				modifier = {
+					add = 20
+					has_trait = impatient
+				}					
+
+				hidden_effect = {
+				
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_ruler_738
+						custom_tooltip = darkages_lowlea_toast.01.tt2
+					}
+
+				}
+
+				scope:darkages_ruler_738 = {
+					set_relation_rival = {
+						target = root
+						reason = darkages_rival_offended_learning
+					}
+				}
+				
+				add_piety = { -50 -125 }
+					
+			}
+			10 = {	#A NEW FRIEND!
+			
+				show_chance = no
+				desc = darkages_rl_extra_success
+				
+				custom_tooltip = darkages_success.toast
+			
+				modifier = {
+					add = 15
+					has_trait = gregarious
+				}
+				modifier = {
+					add = 10
+					has_trait = humble
+				}
+				modifier = {
+					add = 8
+					has_trait = stubborn
+				}
+				modifier = {
+					add = 10
+					has_trait = temperate
+				}
+				modifier = {
+					add = 8
+					has_trait = calm
+				}			
+				modifier = {
+					add = 8
+					has_trait = patient
+				}
+
+				hidden_effect = {
+				
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_ruler_738
+						custom_tooltip = darkages_lowlea_toast.01.tt3
+					}
+					
+				}	
+				
+				scope:darkages_ruler_738 = {
+					set_relation_friend = {
+						target = root
+						reason = darkages_friend_make_amends
+					}
+				}
+
+				add_piety = { 50 125 }
+					
+			}
+		}
+	}
+	
+
+	
+	option = {
+		name = darkages_low_learning.01.optc #Ask the Court Chaplain to solve the row
+		trigger = {
+			exists = cp:councillor_court_chaplain
+		}
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				factor = 5
+				has_trait = lazy
+			}
+		}		
+		custom_tooltip = darkages_low_learning.01.tt2
+	
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 35
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 60
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 90
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 115
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 175
+			}
+
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+
+			pay_short_term_gold = {
+				target = scope:darkages_ruler_738
+				gold = 250
+			}
+
+		}		
+	
+		random_list = {
+			50 = { #SUCCESS!
+				show_chance = no
+				desc = darkages_rl_success
+				
+				custom_tooltip = darkages_success.toast
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = scope:darkages_learning_080
+						right_icon = scope:darkages_ruler_738
+						custom_tooltip = darkages_lowlea_toast.01.tt4
+					}
+				}
+			
+			}
+			50 = {	#FAILURE...
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				custom_tooltip = darkages_failure.toast			
+				
+				modifier = {
+					add = 15
+					scope:darkages_learning_080 = { has_trait = callous }
+				}
+				modifier = {
+					add = 10
+					scope:darkages_learning_080 = { has_trait = wrathful }
+				}
+				modifier = {
+					add = 5
+					scope:darkages_learning_080 = { has_trait = honest }
+				}
+				modifier = {
+					add = 10
+					scope:darkages_learning_080 = { has_trait = arbitrary }
+				}
+				modifier = {
+					add = 10
+					scope:darkages_learning_080 = { has_trait = fickle }
+				}
+				modifier = {
+					add = 10
+					scope:darkages_learning_080 = { has_trait = impatient }
+				}
+					
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = scope:darkages_learning_080
+						right_icon = scope:darkages_ruler_738
+						custom_tooltip = darkages_lowint_toast.01.tt5
+					}
+				}
+				
+				scope:darkages_ruler_738 = {
+					set_relation_rival = {
+						target = root
+						reason = darkages_rival_offended_learning
+					}
+				}
+					
+				add_piety = { -50 -125 }
+				
+			}
+		}
+
+	}
+	
+}
+
+
+###########################################################
+#
+#	CHARACTER COMMITED A LEARNING BLUNDER WITH HIS VASSALS
+#
+###########################################################
+
+darkages_low_learning.02 = {
+	type = character_event
+	title = darkages_low_learning.02.t
+	desc = darkages_low_learning.02.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	
+		learning < 8
+		NOT = { has_character_flag = darkages_low_learning_02 }
+		
+		any_vassal = {
+			count >= 1
+			
+			NOR = {
+				has_relation_friend = root
+				has_relation_best_friend = root
+				has_trait = loyal
+				is_ai = yes
+				is_adult = no
+			}
+		}		
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 0.25
+			is_ai = yes
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_low_learning_02
+			days = 5000
+		}	
+
+		cp:councillor_court_chaplain = {
+			save_scope_as = darkages_learning_365
+		}
+		
+		random_vassal = {
+			limit = {
+				is_ai = yes
+				NOR = {
+					has_relation_friend = root
+					has_relation_best_friend = root
+					has_trait = loyal
+					is_adult = no
+				}
+			}
+			
+			
+			save_scope_as = darkages_vassal_murder_529
+			
+		}		
+		
+	}
+	
+	option = {
+		name = darkages_low_learning.02.opta	#Avoid the matter entirely
+		ai_chance = {
+			base = 45
+			
+			modifier = {
+				add = 30
+				has_trait = lazy
+			}
+			modifier = {
+				add = 20
+				has_trait = content
+			}
+			modifier = {
+				add = 20
+				has_trait = shy
+			}			
+		}
+		
+		custom_tooltip = darkages_low_learning.02.tt3
+		
+		if = {
+			limit = { is_ai = no }
+			
+			stress_impact = {
+				gregarious = 20
+				ambitious = 10
+				diligent = 15
+				wrathful = 10
+			}
+		}
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					NOT = { has_trait = loyal }
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_disgusted
+					opinion = -20				
+				}
+				
+			}
+		}
+		
+		add_piety = { -50 -125 }
+
+	}	
+	
+	option = {
+		name = darkages_low_learning.02.optb	#Send the Spymaster
+		trigger = {
+			exists = cp:councillor_court_chaplain
+		}
+		ai_chance = {
+			base = 45
+			
+			modifier = {
+				add = 30
+				has_trait = diligent
+			}
+			modifier = {
+				add = 20
+				has_trait = ambitious
+			}
+			
+		}
+		
+		custom_tooltip = darkages_low_learning.02.tt1
+		
+		if = {
+			limit = { is_ai = no }
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+
+				remove_short_term_gold = { 15 30 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+
+				remove_short_term_gold = { 30 45 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				remove_short_term_gold = { 50 70 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+
+				remove_short_term_gold = { 70 90 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+
+				remove_short_term_gold = { 105 175 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+
+				remove_short_term_gold = { 150 250 }
+
+			}
+		}
+	
+	
+		random_list = {
+			35 = { #SUCCESS!
+			
+				show_chance = no
+				desc = darkages_rl_success
+				
+				custom_tooltip = darkages_success.toast				
+			
+				modifier = {
+					add = 10
+					scope:darkages_learning_365 = { has_trait = diligent }
+				}
+				modifier = {
+					add = 10
+					scope:darkages_learning_365 = { has_trait = patient }
+				}					
+				modifier = {
+					add = 10
+					scope:darkages_learning_365 = { has_trait = stubborn }
+				}					
+				modifier = {
+					add = 10
+					scope:darkages_learning_365 = { has_trait = calm }
+				}					
+				modifier = {
+					add = 40
+					scope:darkages_learning_365 = { has_trait = lifestyle_scholar }
+				}
+				modifier = {
+					add = 15
+					scope:darkages_learning_365 = { learning >= 18 }
+				}	
+				modifier = {
+					add = 15
+					scope:darkages_learning_365 = { learning >= 21 }
+				}
+				modifier = {
+					factor = 0.1
+					scope:darkages_learning_365 = { is_vassal_of = root }
+				}					
+				
+				hidden_effect = {
+				
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_learning_365
+						custom_tooltip = darkages_lowlea_toast.02.tt1
+					}
+					
+				}
+
+				add_piety = { 25 50 }
+				
+			}
+			65 = {	#FAILURE...
+
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				custom_tooltip = darkages_failure.toast
+					
+				modifier = {
+					add = 10
+					scope:darkages_learning_365 = { has_trait = callous }
+				}
+				modifier = {
+					add = 15
+					scope:darkages_learning_365 = { has_trait = wrathful }
+				}
+				modifier = {
+					add = 10
+					scope:darkages_learning_365 = { has_trait = fickle }
+				}
+				modifier = {
+					add = 15
+					scope:darkages_learning_365 = { has_trait = impatient }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_learning_365 = { learning < 15 }
+				}				
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_learning_365
+						custom_tooltip = darkages_lowlea_toast.02.tt2
+					}
+
+					every_vassal = {
+						limit = {
+							NOT = { has_trait = loyal }
+						}
+						
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disgusted
+							opinion = -20				
+						}
+							
+					}
+				}
+				
+				add_piety = { -50 -125 }
+					
+			}
+			
+		}
+				
+		
+	}
+	
+	option = {
+		name = darkages_low_learning.02.optc	#Intimidate everyone
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				add = 30
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 20
+				has_trait = callous
+			}			
+			
+		}
+		custom_tooltip = darkages_low_learning.02.tt2
+		
+		add_dread = { 10 20 }
+		
+		stress_impact = {
+			just = 25
+			compassionate = 25
+			honest = 15
+			loyal = 20	
+			generous = 15
+		}
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					has_trait = brave
+				}
+						
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_contempt
+				}
+		
+			}
+			
+			random = {
+				chance = 25
+
+				modifier = {
+					add = 10
+					has_trait = callous
+				}
+				modifier = {
+					add = 10
+					has_trait = wrathful
+				}				
+				modifier = {
+					add = 10
+					has_trait = sadistic
+				}				
+				modifier = {
+					add = 10
+					has_trait = arbitrary
+				}				
+				modifier = {
+					add = 10
+					has_trait = deceitful
+				}
+				modifier = {
+					add = -7
+					has_trait = compassionate
+				}				
+				modifier = {
+					add = -7
+					has_trait = just
+				}
+				modifier = {
+					add = -7
+					has_trait = honest
+				}				
+				modifier = {
+					add = -7
+					has_trait = generous
+				}
+				modifier = {
+					factor = 0.15
+					is_ai = yes
+				}				
+				
+				trigger_event = { 
+					id = darkages_low_learning.03 
+					days = { 20 40 } 
+				}
+				
+			}
+			
+		}
+		
+	}
+	
+}
+
+
+
+##########################################
+#
+#	MURDER ATTEMPT 
+#
+##########################################
+
+darkages_low_learning.03 = {
+	type = character_event
+	title = darkages_low_learning.03.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}
+				}
+				desc = darkages_low_learning.03.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+				}
+				desc = darkages_low_learning.03.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+				}
+				desc = darkages_low_learning.03.desc3
+			}
+		}
+	}
+
+	
+	theme = murder_scheme	
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_list = {
+			1 = {
+				add_character_flag = darkages_ld_murder_1
+			}
+			1 = {
+				add_character_flag = darkages_ld_murder_2
+			}
+			1 = {
+				add_character_flag = darkages_ld_murder_3
+			}
+			1 = {
+				add_character_flag = darkages_ld_murder_4
+			}
+			1 = {
+				add_character_flag = darkages_ld_murder_5
+			}			
+		}
+		
+	
+	}
+	
+	option = {
+		name = darkages_low_learning.03.opta
+		custom_tooltip = darkages_low_learning.03.tt1
+		
+		random_list = {
+			32 = {	#SUCCESS
+				modifier = {
+					add = 5
+					intrigue >= 12
+				}
+				modifier = {
+					add = 5
+					intrigue >= 15
+				}
+				modifier = {
+					add = 5
+					intrigue >= 18
+				}
+				modifier = {
+					add = 5
+					intrigue >= 21
+				}
+				modifier = {
+					add = 9
+					prowess >= 15
+				}				
+				modifier = {
+					add = 7
+					prowess >= 20
+				}
+				modifier = {
+					add = 14
+					has_character_flag = darkages_ld_murder_4
+				}
+				modifier = {
+					add = 33
+					has_character_flag = darkages_ld_murder_5
+				}				
+			}
+			39 = {	#SUCCESS
+				modifier = {
+					add = 20
+					has_character_flag = darkages_ld_murder_1
+				}				
+				add_trait = wounded_2
+			}
+			29 = {
+				modifier = {
+					add = 5
+					intrigue < 8
+				}
+				modifier = {
+					add = 7
+					intrigue < 6
+				}			
+				modifier = {
+					add = 1
+					intrigue < 4
+				}			
+				modifier = {
+					add = 8
+					intrigue < 2
+				}			
+				modifier = {
+					add = 10
+					prowess < 6
+				}				
+				modifier = {
+					add = 10
+					has_character_flag = darkages_ld_murder_2
+				}
+				modifier = {
+					add = 20
+					has_character_flag = darkages_ld_murder_3
+				}
+				modifier = {
+					factor = 0.75
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2			
+					}				
+				}
+				modifier = {
+					factor = 0.6
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 2
+					}	
+				}
+				
+				custom_tooltip = darkages_death_warning
+				
+
+				hidden_effect = {
+
+					death = { 
+						death_reason = death_murder
+						killer = scope:darkages_vassal_murder_529
+					}				
+					
+					scope:darkages_vassal_murder_529 = {
+						add_secret = {
+							type = secret_murder
+							target = root
+						}
+					}				
+					
+				}
+				
+			}
+		}
+
+	}	
+	
+	after = {
+		remove_character_flag = darkages_ld_murder_1
+		remove_character_flag = darkages_ld_murder_2
+		remove_character_flag = darkages_ld_murder_3
+		remove_character_flag = darkages_ld_murder_4
+		remove_character_flag = darkages_ld_murder_5
+	}
+	
+}
+
+
+
+#########################################################
+#
+#	PLAYER LOSES OTHER STATS IN ORDER TO FOCUS ON THE STRUGGLING Learning
+#
+#########################################################
+
+darkages_low_learning.04 = {
+	type = character_event
+	title = darkages_low_learning.04.t
+	desc = darkages_low_learning.04.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	
+		learning < 8
+		NOR = { 
+			has_character_flag = darkages_low_learning_03 
+			has_character_modifier = darkages_low_dip
+			has_character_modifier = darkages_low_mar
+			has_character_modifier = darkages_low_ste
+			has_character_modifier = darkages_low_int
+			has_character_modifier = darkages_low_lea
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 0.25
+			is_ai = yes
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_low_learning_03
+			days = 5000
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_low_learning.04.opta #Focus on the struggling stewardship
+		
+		add_character_modifier = {
+			modifier = darkages_low_lea
+			years = 10
+		}
+
+	}	
+	
+	option = {
+		name = darkages_low_learning.04.optb	#Attempt to manage everything
+		
+		if = {
+			limit = { is_ai = no }
+			
+			add_stress = 50
+
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_stressed
+			years = 5
+		}
+
+	}	
+	
+	option = {
+		name = darkages_low_learning.04.optc #Delegate more
+		custom_tooltip = darkages_low_intrigue.04.tt1
+		
+		add_piety = { -125 -250 }
+		add_piety_experience = -125
+		
+		stress_impact = {
+			base = 15
+			
+			diligent = 20
+			ambitious = 20
+			impatient = 15
+			administrator = 25
+			shy = 15
+		}
+
+		if = {
+		
+			limit = { is_ai = no }
+
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+
+				remove_short_term_gold = { 10 20 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+
+				remove_short_term_gold = { 25 40 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				remove_short_term_gold = { 40 55 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+
+				remove_short_term_gold = { 60 80 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+
+				remove_short_term_gold = { 90 120 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+
+				remove_short_term_gold = { 140 175 }
+
+			}
+		}
+		
+		hidden_effect = {
+			every_vassal = {
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_despirited
+				}
+			}
+		}
+	
+	}
+	
+}
+
+############################################
+#
+#	A TOUR ABOUT THE PLAYER'S DOMAIN ADRESSING THE CULTURAL AND RELIGIOUS ASPECTS OF THE REALM WENT POORLY
+#
+############################################
+
+
+darkages_low_learning.05 = {
+	type = character_event
+	title = darkages_low_learning.05.t
+	desc = darkages_low_learning.05.desc
+	
+	theme = learning
+
+	override_background = { reference = terrain }
+	
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	
+	right_portrait = {
+		character = scope:darkages_courtchaplain_484
+		animation = disapproval
+	}	
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+	
+		learning < 8
+		NOT = { has_character_flag = darkages_low_learning_04 }
+		
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 0.25
+			is_ai = yes
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+		add_character_flag = {
+			flag = darkages_low_learning_04
+			days = 5000
+		}	
+
+		cp:councillor_court_chaplain = {
+			save_scope_as = darkages_courtchaplain_484
+		}
+		
+		random_list = {
+			1 = { add_character_flag = darkages_prv_a }
+			1 = { add_character_flag = darkages_prv_b }
+			1 = { add_character_flag = darkages_prv_c }
+			1 = { add_character_flag = darkages_prv_d }
+			1 = { add_character_flag = darkages_prv_e }
+			
+		}
+		
+	}
+	
+	option = {
+		name = darkages_low_learning.05.opta #Accept your fate
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 33
+				has_trait = lazy
+			}
+			modifier = {
+				add = 33
+				has_trait = content
+			}			
+			modifier = {
+				add = 20
+				has_trait = humble
+			}
+			modifier = {
+				add = 0.5
+				has_trait = diligent
+			}			
+			modifier = {
+				add = 0.5
+				has_trait = ambitious
+			}						
+		}
+		custom_tooltip = darkages_low_learning.05.tt1
+		
+		if = {
+			limit = {
+				NOR = {
+					has_trait = lazy
+					has_trait = content
+					has_trait = humble
+					is_ai = yes
+				}
+			}
+				
+			stress_impact = {
+				base = 15
+				ambitious = 20
+				diligent = 20
+				gregarious = 15
+			}
+				
+			
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_prv_a }
+			
+			every_held_county = {
+				add_county_modifier = {
+					modifier = darkages_province_aimless
+					years = 5
+				}
+			}
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_prv_b }
+			
+			every_held_county = {
+				add_county_modifier = {
+					modifier = darkages_province_aimless
+					years = 7
+				}
+			}
+		}		
+		
+		if = {
+			limit = { has_character_flag = darkages_prv_c }
+			
+			every_held_county = {
+				add_county_modifier = {
+					modifier = darkages_province_aimless
+					years = 9
+				}
+			}
+		}
+
+		if = {
+			limit = { has_character_flag = darkages_prv_d }
+			
+			every_held_county = {
+				add_county_modifier = {
+					modifier = darkages_province_aimless
+					years = 10
+				}
+			}
+		}
+		
+		if = {
+			limit = { has_character_flag = darkages_prv_e }
+			
+			every_held_county = {
+				add_county_modifier = {
+					modifier = darkages_province_aimless
+					years = 13
+				}
+			}
+			
+		}
+
+		
+	}
+	
+	option = {
+		name = darkages_low_learning.05.optb #Implement a flurry of new edicts trying to mend the issue
+		ai_chance = {
+			base = 20
+			
+			modifier = {
+				add = 40
+				has_trait = diligent
+			}
+			modifier = {
+				add = 25
+				has_trait = ambitious
+			}			
+			modifier = {
+				add = 40
+				has_trait = administrator
+			}
+						
+		}		
+		custom_tooltip = darkages_low_learning.05.tt2
+
+
+		random_list = {
+			35 = {	#Success
+				show_chance = no
+				desc = darkages_rl_success
+			
+				modifier = {
+					add = 15
+					intrigue >= 12
+				}
+				modifier = {
+					add = 20
+					intrigue >= 15
+				}			
+				modifier = {
+					add = 25
+					intrigue >= 18
+				}
+				modifier = {
+					add = 30
+					intrigue >= 21
+				}			
+				modifier = {
+					add = 35
+					has_trait = diligent
+				}
+				modifier = {
+					add = 20
+					has_trait = eccentric
+				}					
+				modifier = {
+					add = 30
+					has_trait = schemer
+				}			
+				modifier = {
+					add = 20
+					has_trait = shrewd
+				}
+				
+				custom_tooltip = darkages_success.toast
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_lowlea_toast.05.tt1
+					}
+				}
+					
+			}
+				
+			65 = {	#Failure
+			
+				show_chance = no
+				desc = darkages_rl_failure
+			
+				modifier = {
+					add = 15
+					intrigue < 8
+				}
+				modifier = {
+					add = 20
+					intrigue < 6
+				}			
+				modifier = {
+					add = 25
+					intrigue < 4
+				}			
+				modifier = {
+					add = 30
+					intrigue < 2
+				}			
+				modifier = {
+					add = 35
+					has_trait = lazy
+				}	
+				modifier = {
+					add = 30
+					has_trait = content
+				}
+				modifier = {
+					add = 20
+					has_trait = stubborn
+				}						
+				modifier = {
+					add = 20
+					has_trait = dull
+				}
+				
+				custom_tooltip = darkages_failure.toast
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_lowlea_toast.05.tt2
+					}
+				}
+				
+				every_held_county = {
+					add_county_modifier = {
+						modifier = darkages_province_aimless
+						years = 13
+					}
+				}
+				add_piety = { -50 -125 }
+					
+			}
+			
+		}
+			
+	}
+
+
+	option = {
+		name = darkages_low_learning.05.optc #Ask Court Chaplain to fix the problem
+		trigger = {
+			exists = cp:councillor_court_chaplain
+		}
+		ai_chance = {
+			base = 47
+		}		
+		custom_tooltip = darkages_low_learning.05.tt3
+		
+		
+		if = {
+			limit = { is_ai = no }
+			
+			if = {
+				limit = {
+					monthly_character_income < 2
+				}
+
+				remove_short_term_gold = { 5 30 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 2
+					monthly_character_income < 3
+				}
+
+				remove_short_term_gold = { 10 45 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 3
+					monthly_character_income < 5
+				}
+
+				remove_short_term_gold = { 20 70 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 5
+					monthly_character_income < 8
+				}
+
+				remove_short_term_gold = { 40 100 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 8
+					monthly_character_income < 10
+				}
+
+				remove_short_term_gold = { 60 175 }
+
+			}
+			if = {
+				limit = {
+					monthly_character_income >= 10
+				}
+
+				remove_short_term_gold = { 85 250 }
+
+			}
+			
+		}		
+		
+		random_list = {
+			30 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+			
+				modifier = {
+					add = 15
+					scope:darkages_courtchaplain_484 = { learning >= 15 }
+				}
+				modifier = {
+					add = 20
+					scope:darkages_courtchaplain_484 = { learning >= 18 }
+				}			
+				modifier = {
+					add = 25
+					scope:darkages_courtchaplain_484 = { learning >= 21 }
+				}
+				modifier = {
+					add = 30
+					scope:darkages_courtchaplain_484 = { has_trait = deceitful }
+				}
+				modifier = {
+					add = 30
+					scope:darkages_courtchaplain_484 = { has_trait = diligent }
+				}
+				modifier = {
+					add = 35
+					scope:darkages_courtchaplain_484 = { has_trait = lifestyle_scholar }
+				}	
+				modifier = {
+					add = 20
+					scope:darkages_courtchaplain_484 = { has_trait = shrewd }
+				}
+				modifier = {
+					add = 30
+					scope:darkages_courtchaplain_484 = { has_trait = darkages_experienced_politician }
+				}	
+
+				custom_tooltip = darkages_success.toast
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_courtchaplain_484
+						custom_tooltip = darkages_lowlea_toast.05.tt3
+					}
+				}
+				
+				add_piety = { 25 75 }				
+					
+			}
+				
+			70 = {	#Failure
+			
+				show_chance = no
+				desc = darkages_rl_failure
+			
+				modifier = {
+					add = 15
+					scope:darkages_courtchaplain_484 = { learning < 15 }
+				}
+				modifier = {
+					add = 30
+					scope:darkages_courtchaplain_484 = { learning < 12 }
+				}			
+				modifier = {
+					add = 60
+					scope:darkages_courtchaplain_484 = { learning < 8 }
+				}			
+				modifier = {
+					add = 35
+					scope:darkages_courtchaplain_484 = { has_trait = lazy }
+				}	
+				modifier = {
+					add = 30
+					scope:darkages_courtchaplain_484 = { has_trait = honest }
+				}
+				modifier = {
+					add = 20
+					scope:darkages_courtchaplain_484 = { has_trait = generous }
+				}						
+				modifier = {
+					add = 25
+					scope:darkages_courtchaplain_484 = { has_trait = dull }
+				}
+				
+				custom_tooltip = darkages_failure.toast
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_courtchaplain_484
+						custom_tooltip = darkages_lowlea_toast.05.tt4
+					}
+				}
+				
+				every_held_county = {
+					add_county_modifier = {
+						modifier = darkages_province_aimless
+						years = 13
+					}
+				}
+				
+				add_piety = { -50 -125 }
+					
+			}
+			
+		}		
+		
+		
+	}
+
+
+
+	after = {
+		remove_character_flag = darkages_prv_e
+		remove_character_flag = darkages_prv_d
+		remove_character_flag = darkages_prv_c
+		remove_character_flag = darkages_prv_b
+		remove_character_flag = darkages_prv_a
+	}
+	
+}
+
+########################################################
+#
+#	MAJOR QUARREL WITH CHAPLAIN CAUSES HIM TO QUIT
+#
+########################################################
+
+darkages_low_learning.06 = {
+	type = character_event
+	title = darkages_low_learning.06.t
+	desc = darkages_low_learning.06.desc
+	
+	theme = learning
+	
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	
+	right_portrait = {
+		character = scope:darkages_cc_585
+		animation = anger
+	}	
+	
+	trigger = {
+	
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+
+		learning < 8
+		NOT = { has_character_flag = darkages_low_learning_05 }
+
+		
+		exists = cp:councillor_court_chaplain
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+
+		modifier = {
+			factor = 0.25
+			is_ai = yes
+		}
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_low_learning_05
+			days = 5000
+		}	
+		
+		cp:councillor_court_chaplain = {
+			save_scope_as = darkages_cc_585
+		}
+		
+		cp:councillor_spouse = {
+			save_scope_as = darkages_spouse_709
+		}
+		
+	}
+	
+	option = {
+		name = darkages_low_learning.06.opta #Good Riddance!
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = 30
+				has_trait = callous
+			}
+			modifier = {
+				add = 45
+				has_trait = arrogant
+			}			
+			modifier = {
+				add = 30
+				has_trait = vengeful
+			}
+						
+		}		
+		custom_tooltip =  darkages_low_learning.06.tt1
+		
+		add_piety = { -25 -50 }
+		fire_councillor = scope:darkages_cc_585
+		
+		if = {
+			limit = { 
+				scope:darkages_cc_585 = { has_relation_friend = root }
+			}
+			
+			remove_relation_friend = scope:darkages_cc_585
+		}
+		
+		if = {
+			limit = { 
+				scope:darkages_cc_585 = { has_relation_best_friend = root }
+			}
+			
+			remove_relation_best_friend = scope:darkages_cc_585
+		}		
+		
+		if = {
+			limit = {
+				is_ai = no 
+			}
+			
+			stress_impact = {
+				forgiving = 25
+				humble = 20
+				compassionate = 15
+				diligent = 10
+			}
+			
+		}
+		
+		scope:darkages_cc_585 = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_livid
+			}
+		}
+		
+		every_councillor = {
+			limit = {
+				NOT = { has_council_position = councillor_court_chaplain }
+				opinion = {
+					target = scope:darkages_cc_585
+					value >= 0
+				}
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_despondent
+			}				
+		}
+		
+		every_councillor = {
+			limit = {
+				NOT = { has_council_position = councillor_court_chaplain }
+				opinion = {
+					target = scope:darkages_cc_585
+					value < 0
+				}
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_approval
+			}				
+		}		
+
+	}	
+	
+	option = {
+		name = darkages_low_learning.06.optb #Ask Spouse to intercede
+		trigger = {
+			exists = cp:councillor_spouse
+		}
+		ai_chance = {
+			base = 45
+			
+			modifier = {
+				factor = 0.5
+				scope:darkages_spouse_709 = { diplomacy < 8 }
+			}
+			modifier = {
+				factor = 0.5
+				scope:darkages_spouse_709 = { diplomacy < 6 }
+			}
+			modifier = {
+				factor = 0.5
+				scope:darkages_spouse_709 = { diplomacy < 4 }
+			}
+			modifier = {
+				factor = 0.5
+				scope:darkages_spouse_709 = { diplomacy < 2 }
+			}
+			modifier = {
+				add = 15
+				scope:darkages_spouse_709 = { has_trait = gregarious }
+			}
+			modifier = {
+				add = 15
+				scope:darkages_spouse_709 = { has_trait = diligent }
+			}
+			modifier = {
+				add = 15
+				scope:darkages_spouse_709 = { has_trait = lustful }
+			}
+			modifier = {
+				add = 15
+				scope:darkages_spouse_709 = { has_trait = shrewd }
+			}
+			modifier = {
+				add = 15
+				scope:darkages_spouse_709 = { has_trait = seducer }
+			}			
+		}		
+		custom_tooltip = darkages_low_learning.06.tt2
+		
+		add_piety = { -25 -75 }
+
+		random_list = {
+			35 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					add = 15
+					scope:darkages_spouse_709 = { diplomacy >= 12 }
+				}
+				modifier = {
+					add = 20
+					scope:darkages_spouse_709 = { diplomacy >= 15 }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_spouse_709 = { diplomacy >= 18 }
+				}
+				modifier = {
+					add = 30
+					scope:darkages_spouse_709 = { diplomacy >= 21 }
+				}
+				modifier = {
+					add = 10
+					OR = {
+						scope:darkages_spouse_709 = { has_trait = beauty_good_1 }
+						scope:darkages_spouse_709 = { has_trait = beauty_good_2 }
+						scope:darkages_spouse_709 = { has_trait = beauty_good_3 }
+					}
+				}
+				modifier = {
+					add = 30
+					scope:darkages_spouse_709 = { has_trait = gregarious }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_spouse_709 = { has_trait = diligent }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_spouse_709 = { has_trait = lustful }
+				}				
+				modifier = {
+					add = 30
+					scope:darkages_spouse_709 = { has_trait = shrewd }
+				}
+				modifier = {
+					add = 40
+					scope:darkages_spouse_709 = { has_trait = diplomat }
+				}
+				modifier = {
+					add = 40
+					scope:darkages_spouse_709 = { has_trait = seducer }
+				}
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = scope:darkages_spouse_709
+						right_icon = scope:darkages_cc_585
+						custom_tooltip = darkages_lowlea_toast.06.tt1
+					}
+				}
+				
+				
+				scope:darkages_cc_585 = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_relieved
+					}				
+				}
+			
+			}
+			65 = {
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					add = 25
+					scope:darkages_spouse_709 = { diplomacy < 8 }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_spouse_709 = { diplomacy < 6 }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_spouse_709 = { diplomacy < 4 }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_spouse_709 = { diplomacy < 2 }
+				}
+				
+				modifier = {
+					add = 50
+					scope:darkages_marshal_504 = { has_trait = vengeful }
+				}
+				modifier = {
+					add = 30
+					scope:darkages_marshal_504 = { has_trait = callous }
+				}
+				modifier = {
+					add = 50
+					scope:darkages_marshal_504 = { has_trait = arrogant }
+				}	
+				modifier = {
+					factor = 0.33
+					scope:darkages_marshal_504 = { has_trait = forgiving }
+				}
+				modifier = {
+					factor = 0.33
+					scope:darkages_marshal_504 = { has_trait = humble }
+				}
+				modifier = {
+					factor = 0.33
+					scope:darkages_marshal_504 = { has_trait = compassionate }
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = scope:darkages_spouse_709
+						right_icon = scope:darkages_cc_585
+						custom_tooltip = darkages_lowlea_toast.06.tt2
+					}
+				}
+
+				add_piety = { -50 -100 }
+				fire_councillor = scope:darkages_cc_585
+				
+				if = {
+					limit = { 
+						scope:darkages_cc_585 = { has_relation_friend = root }
+					}
+					
+					remove_relation_friend = scope:darkages_cc_585
+				}
+				
+				if = {
+					limit = { 
+						scope:darkages_cc_585 = { has_relation_best_friend = root }
+					}
+					
+					remove_relation_best_friend = scope:darkages_cc_585
+				}				
+				
+				scope:darkages_cc_585 = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}
+				
+				every_councillor = {
+					limit = {
+						NOT = { has_council_position = councillor_court_chaplain }
+						opinion = {
+							target = scope:darkages_cc_585
+							value >= 0
+						}
+					}
+					
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_despondent
+					}				
+				}
+				
+				every_councillor = {
+					limit = {
+						NOT = { has_council_position = councillor_court_chaplain }
+						opinion = {
+							target = scope:darkages_cc_585
+							value < 0
+						}
+					}
+					
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_approval
+					}				
+				}				
+				
+			}
+		}
+
+	}	
+	
+	option = {
+		name = darkages_low_learning.06.optc #Beg for his pardon
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 40
+				has_trait = humble
+			}
+			modifier = {
+				add = 45
+				has_trait = content
+			}			
+			modifier = {
+				add = 30
+				has_trait = forgiving
+			}
+						
+		}		
+		custom_tooltip =  darkages_low_learning.06.tt3
+		
+		add_piety = { -75 -150 }
+		add_piety_experience = -50
+		
+		random_list = {
+			50 = {	#SUCCESS
+				show_chance = no
+				desc = darkages_rl_success
+				
+				modifier = {
+					add = 30
+					has_trait = humble
+				}
+				modifier = {
+					add = 20
+					has_trait = honest
+				}
+				modifier = {
+					add = 20
+					has_trait = just
+				}
+				modifier = {
+					add = 25
+					has_trait = compassionate
+				}
+				modifier = {
+					add = 25
+					scope:darkages_cc_585 = { has_trait = compassionate }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_cc_585 = { has_trait = humble }
+				}				
+				modifier = {
+					add = 25
+					scope:darkages_cc_585 = { has_trait = forgiving }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_cc_585 = { has_trait = loyal }
+				}				
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						right_icon = scope:darkages_cc_585
+						custom_tooltip = darkages_lowlea_toast.06.tt3
+					}
+				}
+				
+				
+				scope:darkages_cc_585 = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_relieved
+					}				
+				}
+				
+			}
+			50 = { #FAILURE
+				show_chance = no
+				desc = darkages_rl_failure
+				
+				modifier = {
+					add = 25
+					scope:darkages_cc_585 = { has_trait = vengeful }
+				}
+				modifier = {
+					add = 25
+					scope:darkages_cc_585 = { has_trait = callous }
+				}
+				modifier = {
+					add = 30
+					has_trait = vengeful
+				}
+				modifier = {
+					add = 30
+					has_trait = callous
+				}				
+				modifier = {
+					add = 30
+					has_trait = arrogant
+				}
+				modifier = {
+					add = 30
+					scope:darkages_cc_585 = { has_trait = disloyal }
+				}				
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						right_icon = scope:darkages_cc_585
+						custom_tooltip = darkages_lowlea_toast.06.tt4
+					}
+				}
+
+				add_piety = { -50 -100 }
+				fire_councillor = scope:darkages_cc_585
+
+				if = {
+					limit = { 
+						scope:darkages_cc_585 = { has_relation_friend = root }
+					}
+					
+					remove_relation_friend = scope:darkages_cc_585
+				}
+				
+				if = {
+					limit = { 
+						scope:darkages_cc_585 = { has_relation_best_friend = root }
+					}
+					
+					remove_relation_best_friend = scope:darkages_cc_585
+				}				
+
+				
+				scope:darkages_cc_585 = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+					}
+				}
+				
+				every_councillor = {
+					limit = {
+						NOT = { has_council_position = councillor_court_chaplain }
+						opinion = {
+							target = scope:darkages_cc_585
+							value >= 0
+						}
+					}
+					
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_despondent
+					}				
+				}
+				
+				every_councillor = {
+					limit = {
+						NOT = { has_council_position = councillor_court_chaplain }
+						opinion = {
+							target = scope:darkages_cc_585
+							value < 0
+						}
+					}
+					
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_approval
+					}				
+				}
+			
+			}
+
+		}
+
+
+	}
+	
+	
+}

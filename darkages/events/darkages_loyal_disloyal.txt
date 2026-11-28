@@ -1,0 +1,355 @@
+﻿namespace = darkages_loyal_disloyal
+
+darkages_loyal_disloyal.01 = {
+	type = character_event
+	title = darkages_loyal_disloyal.01.t
+	desc = darkages_loyal_disloyal.01.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		is_adult = no
+		age >= 6
+		
+		NOR = {
+			has_trait = loyal
+			has_trait = disloyal
+		}
+
+		NOT = { has_character_flag = darkages_loyal_disloyal_refuse }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 3
+			has_trait = just
+		}
+		
+		modifier = {
+			add = 3
+			has_trait = honest
+		}	
+
+		modifier = {
+			add = 3
+			
+			any_parent = {
+				has_trait = loyal
+			}
+		}		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_non_genetic_char
+	}
+	
+	option = {
+		name = darkages_loyal_disloyal.01.opta
+		ai_chance = {
+			base = 100
+		}
+		add_trait = loyal
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_loyal_disloyal.03
+			}
+			mother = {
+				trigger_event = darkages_loyal_disloyal.03
+			}			
+		}		
+	
+	}
+	
+	option = {
+		name = darkages_loyal_disloyal.01.optb
+		trigger = {
+			NOR = {
+				has_trait = just
+				has_trait = honest
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+		add_stress = 150
+		
+		add_character_flag = darkages_loyal_disloyal_refuse
+	
+	}	
+	
+}
+
+darkages_loyal_disloyal.02 = {
+	type = character_event
+	title = darkages_loyal_disloyal.02.t
+	desc = darkages_loyal_disloyal.02.desc
+	
+	theme = stewardship
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+	
+		is_adult = no
+		age >= 6
+		
+		NOR = {
+			has_trait = loyal
+			has_trait = disloyal
+		}
+
+		NOT = { has_character_flag = darkages_loyal_disloyal_refuse }
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = 3
+			has_trait = arbitrary
+		}
+		
+		modifier = {
+			add = 3
+			has_trait = deceitful
+		}
+
+		modifier = {
+			add = 3
+			
+			any_parent = {
+				has_trait = disloyal
+			}
+		}		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		save_scope_as = darkages_non_genetic_char
+	}
+	
+	option = {
+		name = darkages_loyal_disloyal.02.opta
+		ai_chance = {
+			base = 100
+		}
+		add_trait = disloyal
+		
+		hidden_effect = {
+			father = {
+				trigger_event = darkages_loyal_disloyal.04
+			}
+			mother = {
+				trigger_event = darkages_loyal_disloyal.04
+			}			
+		}				
+	
+	}
+	
+	option = {
+		name = darkages_loyal_disloyal.01.optb
+		trigger = {
+			NOR = {
+				has_trait = arbitrary
+				has_trait = deceitful
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+		add_stress = 150
+		
+		add_character_flag = darkages_loyal_disloyal_refuse
+	
+	}	
+	
+}
+
+
+#################################
+#
+#	AVISO AOS PAIS - LOYAL
+#
+#################################
+
+darkages_loyal_disloyal.03 = {
+	type = character_event
+	title = darkages_loyal_disloyal.03.t
+	desc = darkages_loyal_disloyal.03.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	
+	right_portrait = {
+		character = scope:darkages_non_genetic_char
+		animation = personality_honorable
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_loyal_disloyal.03.opta1
+		trigger = {
+			NOR = { 
+				has_trait = disloyal
+				has_trait = callous
+				has_trait = sadistic
+			}
+		}
+		
+		if = {
+			limit = {
+				has_trait = disloyal
+			}
+			
+			add_stress = 20
+		
+		}
+	
+	}
+	
+	option = {
+		name = darkages_loyal_disloyal.03.opta2
+		trigger = {
+			OR = { 
+				has_trait = disloyal
+				has_trait = callous
+				has_trait = sadistic
+			}
+		}
+		
+		if = {
+			limit = {
+				has_trait = disloyal
+			}
+			
+			add_stress = 20
+		
+		}
+	
+	}	
+	
+}
+
+
+#################################
+#
+#	AVISO AOS PAIS - DISLOYAL
+#
+#################################
+
+darkages_loyal_disloyal.04 = {
+	type = character_event
+	title = darkages_loyal_disloyal.04.t
+	desc = darkages_loyal_disloyal.04.desc
+	
+	theme = martial
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	
+	right_portrait = {
+		character = scope:darkages_non_genetic_char
+		animation = personality_callous
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_loyal_disloyal.03.opta1
+		trigger = {
+			OR = { 
+				has_trait = disloyal
+				has_trait = callous
+				has_trait = sadistic
+			}
+		}
+		
+	
+	}
+	
+	option = {
+		name = darkages_loyal_disloyal.04.optb
+		trigger = {
+			NOR = { 
+				has_trait = disloyal
+				has_trait = callous
+				has_trait = sadistic
+			}
+		}
+		
+		stress_impact = {
+			compassionate = 10
+			honest = 15
+			just = 10
+			loyal = 25
+		}
+	
+	}	
+	
+}

@@ -1,0 +1,3181 @@
+﻿namespace = darkages_tyranny
+
+################################################
+#
+#	COUNCIL PROPOSES THE ENACTMENT OF A SPECIAL TAX ON SOME VASSALS
+#
+################################################
+
+
+darkages_tyranny.01 = {
+	type = character_event
+	title = darkages_tyranny.01.t
+	
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_tyranny_x
+				}
+				desc = darkages_tyranny.01.desc1
+			}		
+			triggered_desc = {
+				trigger = { 				
+					NOT = { has_character_flag = darkages_tyranny_x }
+				}
+				desc = darkages_tyranny.01.desc2
+			}
+			
+		}
+		
+	}	
+	
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_tyranny_01 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		if = {
+			limit = {
+				any_councillor = {
+					is_vassal_of = root
+				}
+			}
+		
+			add_character_flag = darkages_tyranny_x
+		
+		}
+	
+		add_character_flag = {
+			flag = darkages_tyranny_01
+			days = 3650
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_tyranny.01.opta	#Collect the special tax
+		ai_chance = {
+			base = 40
+			
+			modifier = {
+				add = 60
+				has_trait = greedy
+			}
+			modifier = {
+				add = 20
+				has_trait = arrogant
+			}			
+			modifier = {
+				add = 30
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 20
+				has_trait = callous
+			}
+			modifier = {
+				add = 30
+				has_trait = ambitious
+			}			
+		}
+		custom_tooltip = darkages_tyranny.01.tt1
+		
+		add_tyranny = { 10 25 }
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			add_gold = { 10 30 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			add_gold = { 20 45 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			add_gold = { 35 65 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			add_gold = { 60 90 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			add_gold = { 80 120 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			add_gold = { 100 150 }
+		}
+		
+		
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { -25 -50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { -40 -100 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { -75 -150 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { -125 -225 }
+					
+		}		
+		
+		hidden_effect = {
+		
+			every_vassal = {
+				limit = { is_councillor = no }
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_irritated
+				}			
+			}
+		
+		}
+
+	}	
+	
+	option = {
+		name = darkages_tyranny.01.optb	#Refuse the idea
+		ai_chance = {
+			base = 60
+			
+			modifier = {
+				add = 60
+				has_trait = content
+			}
+			modifier = {
+				add = 20
+				has_trait = humble
+			}			
+			modifier = {
+				add = 30
+				has_trait = just
+			}
+			modifier = {
+				add = 20
+				has_trait = compassionate
+			}			
+		}		
+		custom_tooltip = darkages_tyranny.01.tt2
+		
+		add_prestige = { -25 -75 }
+
+		every_councillor = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_disappointed
+			}		
+		}
+		
+		if = {
+			limit = { is_ai = no }
+			stress_impact = {
+				greedy = 25
+				arbitrary = 15
+				arrogant = 15
+				callous = 10
+				ambitious = 20
+				shrewd = 10
+			}
+		}
+
+	}
+
+	option = {
+		name = darkages_tyranny.01.optc #Use your superior Diplomacy
+		trigger = {
+			diplomacy >= 12
+		}
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 25
+				diplomacy >= 15
+			}
+			modifier = {
+				add = 25
+				diplomacy >= 18
+			}			
+			modifier = {
+				add = 35
+				diplomacy >= 21
+			}			
+			modifier = {
+				add = 25
+				has_trait = diplomat
+			}			
+			modifier = {
+				add = 25
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 25
+				has_trait = darkages_experienced_politician
+			}	
+			modifier = {
+				add = 25
+				has_trait = eccentric
+			}	
+			modifier = {
+				factor = 0.5
+				diplomacy < 15
+			}
+			modifier = {
+				factor = 0.75
+				has_trait = wrathful
+			}
+			modifier = {
+				factor = 0.75
+				has_trait = vengeful
+			}
+			modifier = {
+				factor = 0.75
+				has_trait = callous
+			}
+			modifier = {
+				factor = 0.75
+				has_trait = arbitrary
+			}			
+		}		
+		custom_tooltip = darkages_tyranny.01.tt3
+		
+		random_list = {
+			
+			50 = {
+				
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 25
+					has_perk = true_ruler_perk
+				}
+				modifier = {
+					add = 25
+					diplomacy >= 15
+				}
+				modifier = {
+					add = 25
+					diplomacy >= 18
+				}
+				modifier = {
+					add = 25
+					diplomacy >= 21
+				}
+				modifier = {
+					add = 15
+					has_trait = gregarious
+				}
+				modifier = {
+					add = 15
+					has_trait = eccentric
+				}
+				modifier = {
+					add = 25
+					has_trait = darkages_experienced_politician
+				}
+				modifier = {
+					add = 30
+					has_trait = diplomat
+				}
+				
+				if = {
+					limit = {
+						monthly_character_income < 2
+					}
+					add_gold = { 10 30 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 2
+						monthly_character_income < 3
+					}
+					add_gold = { 20 45 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 3
+						monthly_character_income < 5
+					}
+					add_gold = { 35 65 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 5
+						monthly_character_income < 8
+					}
+					add_gold = { 60 90 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 8
+						monthly_character_income < 10
+					}
+					add_gold = { 80 120 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 10
+					}
+					add_gold = { 100 150 }
+				}				
+				
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.01.tt1
+					}
+				}
+				
+			}
+			
+			50 = {
+			
+				desc = darkages_rl_failure
+				show_chance = no
+							
+				modifier = {
+					add = 25
+					diplomacy < 15
+				}
+				modifier = {
+					add = 10
+					NOT = { has_lifestyle = diplomacy_lifestyle }
+				}				
+				modifier = {
+					add = 10
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 10
+					has_trait = vengeful
+				}
+				modifier = {
+					add = 30
+					has_trait = callous
+				}
+				modifier = {
+					add = 15
+					has_trait = arbitrary
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.01.tt2
+					}				
+				}
+
+				add_prestige = { -75 -175 }
+				add_tyranny = { 5 10 }
+		
+			}			
+			
+		
+		}
+		
+
+	}	
+	
+	option = {
+		name = darkages_tyranny.01.optd	#Use your superior Martial
+		trigger = {
+			martial >= 12
+		}
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 25
+				martial >= 15
+			}
+			modifier = {
+				add = 25
+				martial >= 18
+			}			
+			modifier = {
+				add = 35
+				martial >= 21
+			}			
+			modifier = {
+				add = 25
+				has_trait = overseer
+			}			
+			modifier = {
+				add = 25
+				has_trait = brave
+			}
+			modifier = {
+				add = 25
+				has_trait = arrogant
+			}	
+			modifier = {
+				add = 25
+				has_trait = sadistic
+			}
+			modifier = {
+				factor = 0.5
+				martial < 15
+			}
+			modifier = {
+				factor = 0.75
+				has_trait = fickle
+			}
+			modifier = {
+				factor = 0.75
+				has_trait = craven
+			}
+			modifier = {
+				factor = 0.75
+				has_trait = compassionate
+			}
+			modifier = {
+				factor = 0.75
+				has_trait = just
+			}			
+
+		}		
+		custom_tooltip = darkages_tyranny.01.tt4
+		
+		random_list = {
+			
+			50 = {
+				
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 25
+					has_perk = hard_rule_perk
+				}
+				modifier = {
+					add = 25
+					martial >= 15
+				}
+				modifier = {
+					add = 25
+					martial >= 18
+				}
+				modifier = {
+					add = 25
+					martial >= 21
+				}
+				modifier = {
+					add = 25
+					has_trait = brave
+				}
+				modifier = {
+					add = 15
+					has_trait = arrogant
+				}
+				modifier = {
+					add = 15
+					has_trait = sadistic
+				}
+				modifier = {
+					add = 30
+					has_trait = overseer
+				}
+
+				if = {
+					limit = {
+						monthly_character_income < 2
+					}
+					add_gold = { 10 30 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 2
+						monthly_character_income < 3
+					}
+					add_gold = { 20 45 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 3
+						monthly_character_income < 5
+					}
+					add_gold = { 35 65 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 5
+						monthly_character_income < 8
+					}
+					add_gold = { 60 90 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 8
+						monthly_character_income < 10
+					}
+					add_gold = { 80 120 }
+				}
+				if = {
+					limit = {
+						monthly_character_income >= 10
+					}
+					add_gold = { 100 150 }
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.01.tt3
+					}
+				}
+		
+				
+			}
+			
+			50 = {
+			
+				desc = darkages_rl_failure
+				show_chance = no
+							
+				modifier = {
+					add = 25
+					martial < 15
+				}
+				modifier = {
+					add = 10
+					NOT = { has_lifestyle = martial_lifestyle }
+				}				
+				modifier = {
+					add = 10
+					has_trait = fickle
+				}
+				modifier = {
+					add = 10
+					has_trait = craven
+				}
+				modifier = {
+					add = 30
+					has_trait = compassionate
+				}
+				modifier = {
+					add = 15
+					has_trait = just
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.01.tt4
+					}				
+				}
+
+				add_prestige = { -75 -175 }
+				add_tyranny = { 5 10 }
+		
+			}			
+			
+		
+		}
+		
+
+	}	
+	
+	after = {
+		remove_character_flag = darkages_tyranny_x
+	}
+	
+}
+
+
+
+##################################################
+#################################################
+################################################
+#
+#	RULER ENFORCED AGAINST REASON A CERTAIN DECISION UPON HIS VASSALS
+#
+################################################
+#################################################
+##################################################
+
+
+darkages_tyranny.02 = {
+	type = character_event
+	title = darkages_tyranny.02.t	#The Wretched Ordinances
+	desc = darkages_tyranny.02.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:da_tyranny02_councillor
+		animation = scheme
+	}	
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_tyranny_02 }
+		
+		any_councillor = {
+			count > 0
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		add_character_flag = {
+			flag = darkages_tyranny_02
+			days = 3650
+		}
+
+		random_councillor = {
+			save_scope_as = da_tyranny02_councillor
+		}
+		
+	}
+	
+	option = {
+		name = darkages_tyranny.02.opta	#Stand by your words
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 40
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 20
+				has_trait = callous
+			}	
+			modifier = {
+				add = 25
+				has_trait = arbitrary
+			}			
+			modifier = {
+				add = 10
+				has_trait = diligent
+			}	
+			modifier = {
+				add = 15
+				has_trait = ambitious
+			}			
+		}
+		custom_tooltip = darkages_tyranny.02.tt1
+		
+		add_tyranny = { 20 30 }
+		add_prestige = { 50 150 }
+		
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { 25 50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { 50 75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { 75 100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { 100 125 }
+					
+		}		
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					highest_held_title_tier >= tier_county
+					is_ai = yes
+				}
+				every_held_county = {
+					add_county_modifier = {
+						modifier = darkages_county_ordinances
+						years = 5
+					}
+				}
+			}
+		}
+		
+		if = {
+			limit = { is_ai = no }
+			stress_impact = {
+				arrogant = -20
+				callous = -10
+				arbitrary = -15
+				diligent = -10
+				ambitious = -10
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_tyranny.02.optb	#Repent from previous behaviour
+		ai_chance = {
+			base = 40
+			
+			modifier = {
+				factor = 3
+				has_trait = humble
+			}
+			modifier = {
+				add = 25
+				has_trait = compassionate
+			}	
+			modifier = {
+				add = 15
+				has_trait = just
+			}			
+			modifier = {
+				add = 10
+				has_trait = honest
+			}	
+			modifier = {
+				add = 10
+				has_trait = content
+			}
+			
+		}		
+		custom_tooltip = darkages_tyranny.02.tt2
+		
+		add_prestige = { -25 -100 }
+		dynasty = { add_dynasty_prestige = -25 }
+
+		if = {
+			limit = { is_ai = no }
+			stress_impact = {
+				arrogant = 20
+				callous = 10
+				arbitrary = 10
+				diligent = 15
+				ambitious = 10
+			}
+		}		
+
+	}
+	
+	option = {
+		name = darkages_tyranny.02.optc	#Accept the help of the councillor
+		ai_chance = {
+			base = 35
+			
+			modifier = {
+				add = 10
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_chancellor
+				}
+				scope:da_tyranny02_councillor = {
+					diplomacy >= 15
+				}
+			}
+			modifier = {
+				add = 20
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_chancellor
+				}
+				scope:da_tyranny02_councillor = {
+					diplomacy >= 18
+				}
+			}			
+			modifier = {
+				add = 30
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_chancellor
+				}
+				scope:da_tyranny02_councillor = {
+					diplomacy >= 21
+				}
+			}
+
+			modifier = {
+				add = 10
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_marshal
+				}
+				scope:da_tyranny02_councillor = {
+					martial >= 15
+				}
+			}
+			modifier = {
+				add = 20
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_marshal
+				}
+				scope:da_tyranny02_councillor = {
+					martial >= 18
+				}
+			}			
+			modifier = {
+				add = 30
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_marshal
+				}
+				scope:da_tyranny02_councillor = {
+					martial >= 21
+				}
+			}				
+
+			modifier = {
+				add = 10
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_steward
+				}
+				scope:da_tyranny02_councillor = {
+					stewardship >= 15
+				}
+			}
+			modifier = {
+				add = 20
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_steward
+				}
+				scope:da_tyranny02_councillor = {
+					stewardship >= 18
+				}
+			}			
+			modifier = {
+				add = 30
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_steward
+				}
+				scope:da_tyranny02_councillor = {
+					stewardship >= 21
+				}
+			}	
+
+			modifier = {
+				add = 10
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_spymaster
+				}
+				scope:da_tyranny02_councillor = {
+					intrigue >= 15
+				}
+			}
+			modifier = {
+				add = 20
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_spymaster
+				}
+				scope:da_tyranny02_councillor = {
+					intrigue >= 18
+				}
+			}			
+			modifier = {
+				add = 30
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_spymaster
+				}
+				scope:da_tyranny02_councillor = {
+					intrigue >= 21
+				}
+			}	
+
+			modifier = {
+				add = 10
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_court_chaplain
+				}
+				scope:da_tyranny02_councillor = {
+					learning >= 15
+				}
+			}
+			modifier = {
+				add = 20
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_court_chaplain
+				}
+				scope:da_tyranny02_councillor = {
+					learning >= 18
+				}
+			}			
+			modifier = {
+				add = 30
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_court_chaplain
+				}
+				scope:da_tyranny02_councillor = {
+					learning >= 21
+				}
+			}	
+
+			modifier = {
+				add = 10
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_spouse
+				}
+				scope:da_tyranny02_councillor = {
+					diplomacy >= 15
+				}
+			}
+			modifier = {
+				add = 20
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_spouse
+				}
+				scope:da_tyranny02_councillor = {
+					diplomacy >= 18
+				}
+			}			
+			modifier = {
+				add = 30
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_spouse
+				}
+				scope:da_tyranny02_councillor = {
+					diplomacy >= 21
+				}
+			}			
+			
+		}		
+		custom_tooltip = darkages_tyranny.02.tt3
+		
+		if = {
+			limit = {
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_chancellor
+				}
+			}
+			
+			random_list = {
+				
+				50 = {
+					
+					desc = darkages_rl_success
+					show_chance = no
+					
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { diplomacy >= 15 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { diplomacy >= 18 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { diplomacy >= 21 }
+					}
+					modifier = {
+						add = 15
+						has_trait = gregarious
+					}
+					modifier = {
+						add = 50
+						has_trait = humble
+					}
+					modifier = {
+						add = 25
+						has_trait = shrewd
+					}					
+					modifier = {
+						add = 30
+						has_trait = diplomat
+					}
+					
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = darkages_success.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt1
+						}
+					}
+					
+					add_tyranny = { 5 15 }
+					
+					hidden_effect = {
+						every_vassal = {
+							limit = {
+								highest_held_title_tier >= tier_county
+								is_ai = yes
+							}
+							every_held_county = {
+								add_county_modifier = {
+									modifier = darkages_county_ordinances
+									years = 5
+								}
+							}
+						}
+					}
+					
+				}
+				
+				50 = {
+				
+					desc = darkages_rl_failure
+					show_chance = no
+								
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { diplomacy < 15 }
+					}
+				
+					modifier = {
+						add = 15
+						has_trait = fickle
+					}
+					modifier = {
+						add = 25
+						has_trait = arrogant
+					}
+					modifier = {
+						add = 15
+						has_trait = impatient
+					}
+					modifier = {
+						add = 20
+						has_trait = dull
+					}
+
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = darkages_failure.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt2
+						}				
+					}
+
+					add_prestige = { -75 -175 }
+					add_tyranny = { 20 30 }
+			
+				}			
+				
+			
+			}
+			
+		}
+		
+		if = {
+			limit = {
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_marshal
+				}
+			}
+			
+			random_list = {
+				
+				50 = {
+					
+					desc = darkages_rl_success
+					show_chance = no
+					
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { martial >= 15 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { martial >= 18 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { martial >= 21 }
+					}
+					modifier = {
+						add = 15
+						has_trait = gregarious
+					}
+					modifier = {
+						add = 50
+						has_trait = humble
+					}
+					modifier = {
+						add = 25
+						has_trait = shrewd
+					}					
+					modifier = {
+						add = 30
+						has_trait = diplomat
+					}
+					
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = darkages_success.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt1
+						}
+					}
+					
+					add_tyranny = { 5 15 }
+					
+					hidden_effect = {
+						every_vassal = {
+							limit = {
+								highest_held_title_tier >= tier_county
+								is_ai = yes
+							}
+							every_held_county = {
+								add_county_modifier = {
+									modifier = darkages_county_ordinances
+									years = 5
+								}
+							}
+						}
+					}
+					
+				}
+				
+				50 = {
+				
+					desc = darkages_rl_failure
+					show_chance = no
+								
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { martial < 15 }
+					}
+				
+					modifier = {
+						add = 15
+						has_trait = fickle
+					}
+					modifier = {
+						add = 25
+						has_trait = arrogant
+					}
+					modifier = {
+						add = 15
+						has_trait = impatient
+					}
+					modifier = {
+						add = 20
+						has_trait = dull
+					}
+
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = darkages_failure.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt2
+						}				
+					}
+
+					add_prestige = { -75 -175 }
+					add_tyranny = { 20 30 }
+			
+				}			
+				
+			
+			}
+			
+		}
+
+		if = {
+			limit = {
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_steward
+				}
+			}
+			
+			random_list = {
+				
+				50 = {
+					
+					desc = darkages_rl_success
+					show_chance = no
+					
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { stewardship >= 15 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { stewardship >= 18 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { stewardship >= 21 }
+					}
+					modifier = {
+						add = 15
+						has_trait = gregarious
+					}
+					modifier = {
+						add = 50
+						has_trait = humble
+					}
+					modifier = {
+						add = 25
+						has_trait = shrewd
+					}					
+					modifier = {
+						add = 30
+						has_trait = diplomat
+					}
+					
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = darkages_success.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt1
+						}
+					}
+					
+					add_tyranny = { 5 15 }
+					
+					hidden_effect = {
+						every_vassal = {
+							limit = {
+								highest_held_title_tier >= tier_county
+								is_ai = yes
+							}
+							every_held_county = {
+								add_county_modifier = {
+									modifier = darkages_county_ordinances
+									years = 5
+								}
+							}
+						}
+					}
+					
+				}
+				
+				50 = {
+				
+					desc = darkages_rl_failure
+					show_chance = no
+								
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { stewardship < 15 }
+					}
+				
+					modifier = {
+						add = 15
+						has_trait = fickle
+					}
+					modifier = {
+						add = 25
+						has_trait = arrogant
+					}
+					modifier = {
+						add = 15
+						has_trait = impatient
+					}
+					modifier = {
+						add = 20
+						has_trait = dull
+					}
+
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = darkages_failure.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt2
+						}				
+					}
+
+					add_prestige = { -75 -175 }
+					add_tyranny = { 20 30 }
+			
+				}			
+				
+			
+			}
+			
+		}
+
+		if = {
+			limit = {
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_spymaster
+				}
+			}
+			
+			random_list = {
+				
+				50 = {
+					
+					desc = darkages_rl_success
+					show_chance = no
+					
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { intrigue >= 15 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { intrigue >= 18 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { intrigue >= 21 }
+					}
+					modifier = {
+						add = 15
+						has_trait = gregarious
+					}
+					modifier = {
+						add = 50
+						has_trait = humble
+					}
+					modifier = {
+						add = 25
+						has_trait = shrewd
+					}					
+					modifier = {
+						add = 30
+						has_trait = diplomat
+					}
+					
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = darkages_success.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt1
+						}
+					}
+					
+					add_tyranny = { 5 15 }
+					
+					hidden_effect = {
+						every_vassal = {
+							limit = {
+								highest_held_title_tier >= tier_county
+								is_ai = yes
+							}
+							every_held_county = {
+								add_county_modifier = {
+									modifier = darkages_county_ordinances
+									years = 5
+								}
+							}
+						}
+					}
+					
+				}
+				
+				50 = {
+				
+					desc = darkages_rl_failure
+					show_chance = no
+								
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { intrigue < 15 }
+					}
+				
+					modifier = {
+						add = 15
+						has_trait = fickle
+					}
+					modifier = {
+						add = 25
+						has_trait = arrogant
+					}
+					modifier = {
+						add = 15
+						has_trait = impatient
+					}
+					modifier = {
+						add = 20
+						has_trait = dull
+					}
+
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = darkages_failure.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt2
+						}				
+					}
+
+					add_prestige = { -75 -175 }
+					add_tyranny = { 20 30 }
+			
+				}			
+				
+			
+			}
+			
+		}
+
+
+		if = {
+			limit = {
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_court_chaplain
+				}
+			}
+			
+			random_list = {
+				
+				50 = {
+					
+					desc = darkages_rl_success
+					show_chance = no
+					
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { learning >= 15 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { learning >= 18 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { learning >= 21 }
+					}
+					modifier = {
+						add = 15
+						has_trait = gregarious
+					}
+					modifier = {
+						add = 50
+						has_trait = humble
+					}
+					modifier = {
+						add = 25
+						has_trait = shrewd
+					}					
+					modifier = {
+						add = 30
+						has_trait = diplomat
+					}
+					
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = darkages_success.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt1
+						}
+					}
+					
+					add_tyranny = { 5 15 }
+					
+					hidden_effect = {
+						every_vassal = {
+							limit = {
+								highest_held_title_tier >= tier_county
+								is_ai = yes
+							}
+							every_held_county = {
+								add_county_modifier = {
+									modifier = darkages_county_ordinances
+									years = 5
+								}
+							}
+						}
+					}
+					
+				}
+				
+				50 = {
+				
+					desc = darkages_rl_failure
+					show_chance = no
+								
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { learning < 15 }
+					}
+				
+					modifier = {
+						add = 15
+						has_trait = fickle
+					}
+					modifier = {
+						add = 25
+						has_trait = arrogant
+					}
+					modifier = {
+						add = 15
+						has_trait = impatient
+					}
+					modifier = {
+						add = 20
+						has_trait = dull
+					}
+
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = darkages_failure.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt2
+						}				
+					}
+
+					add_prestige = { -75 -175 }
+					add_tyranny = { 20 30 }
+			
+				}			
+				
+			
+			}
+			
+		}	
+
+		if = {
+			limit = {
+				scope:da_tyranny02_councillor = {
+					has_council_position = councillor_spouse
+				}
+			}
+			
+			random_list = {
+				
+				60 = {
+					
+					desc = darkages_rl_success
+					show_chance = no
+					
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { diplomacy >= 15 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { diplomacy >= 18 }
+					}
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { diplomacy >= 21 }
+					}
+					modifier = {
+						add = 15
+						has_trait = gregarious
+					}
+					modifier = {
+						add = 50
+						has_trait = humble
+					}
+					modifier = {
+						add = 25
+						has_trait = shrewd
+					}					
+					modifier = {
+						add = 30
+						has_trait = diplomat
+					}
+					
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = darkages_success.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt1
+						}
+					}
+					
+					add_tyranny = { 5 15 }
+					
+					hidden_effect = {
+						every_vassal = {
+							limit = {
+								highest_held_title_tier >= tier_county
+								is_ai = yes
+							}
+							every_held_county = {
+								add_county_modifier = {
+									modifier = darkages_county_ordinances
+									years = 5
+								}
+							}
+						}
+					}
+					
+				}
+				
+				40 = {
+				
+					desc = darkages_rl_failure
+					show_chance = no
+								
+					modifier = {
+						add = 25
+						scope:da_tyranny02_councillor = { diplomacy < 15 }
+					}
+				
+					modifier = {
+						add = 15
+						has_trait = fickle
+					}
+					modifier = {
+						add = 25
+						has_trait = arrogant
+					}
+					modifier = {
+						add = 15
+						has_trait = impatient
+					}
+					modifier = {
+						add = 20
+						has_trait = dull
+					}
+
+					hidden_effect = {
+						send_interface_toast = {
+							type = event_toast_effect_bad
+							title = darkages_failure.toast
+							left_icon = root
+							custom_tooltip = darkages_tyranny_toast.02.tt2
+						}				
+					}
+
+					add_prestige = { -75 -175 }
+					add_tyranny = { 20 30 }
+			
+				}			
+				
+			
+			}
+			
+		}		
+
+
+	}	
+	
+	option = {
+		name = darkages_tyranny.02.optd	#Use a philosophical approach to excuse yourself
+		ai_chance = {
+			base = 30
+			
+			modifier = {
+				add = 10
+				has_perk = scholarly_circles_perk
+			}
+			modifier = {
+				add = 20
+				learning >= 12
+			}			
+			modifier = {
+				add = 20
+				learning >= 15
+			}
+			modifier = {
+				add = 20
+				learning >= 18
+			}			
+			modifier = {
+				add = 20
+				learning >= 21
+			}
+			modifier = {
+				add = 20
+				has_trait = humble
+			}
+			modifier = {
+				add = 20
+				has_trait = patient
+			}
+			modifier = {
+				add = 20
+				has_trait = calm
+			}			
+			modifier = {
+				factor = 3
+				has_trait = lifestyle_scholar
+			}			
+		}
+		custom_tooltip = darkages_tyranny.02.tt4
+		
+		random_list = {
+			
+			50 = {
+				
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 25
+					has_perk = scholarly_circles_perk
+				}
+				modifier = {
+					add = 15
+					learning >= 12
+				}				
+				modifier = {
+					add = 25
+					learning >= 15
+				}
+				modifier = {
+					add = 25
+					learning >= 18
+				}
+				modifier = {
+					add = 25
+					learning >= 21
+				}
+				modifier = {
+					add = 25
+					has_trait = humble
+				}
+				modifier = {
+					add = 15
+					has_trait = patient
+				}
+				modifier = {
+					add = 15
+					has_trait = calm
+				}
+				modifier = {
+					add = 30
+					has_trait = lifestyle_scholar
+				}
+
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.02.tt4
+					}
+				}
+				
+				add_tyranny = { 5 15 }
+					
+				hidden_effect = {
+					every_vassal = {
+						limit = {
+							highest_held_title_tier >= tier_county
+							is_ai = yes
+						}
+						every_held_county = {
+							add_county_modifier = {
+								modifier = darkages_county_ordinances
+								years = 5
+							}
+						}
+					}
+				}				
+			
+			}
+			
+			50 = {
+			
+				desc = darkages_rl_failure
+				show_chance = no
+							
+				modifier = {
+					add = 25
+					learning < 8
+				}
+				modifier = {
+					add = 25
+					learning < 6
+				}				
+				modifier = {
+					add = 25
+					learning < 4
+				}				
+				modifier = {
+					add = 25
+					learning < 2
+				}				
+				modifier = {
+					add = 10
+					NOT = { has_lifestyle = learning_lifestyle }
+				}				
+				modifier = {
+					add = 25
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 20
+					has_trait = impatient
+				}
+				modifier = {
+					add = 30
+					has_trait = sadistic
+				}
+				modifier = {
+					add = 25
+					has_trait = callous
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.02.tt5
+					}				
+				}
+
+				add_prestige = { -75 -175 }
+				add_tyranny = { 20 30 }
+		
+			}			
+			
+		
+		}		
+
+		
+
+	}
+
+	
+	
+}
+
+#################################
+#
+#	COUNCIL AND VASSALS ALIGN TO PRESENT A PROPOSAL THAT CARRIES COSTS TO THE PLAYER IN TERMS OF TAXES
+#
+#################################
+
+darkages_tyranny.03 = {
+	type = character_event
+	title = darkages_tyranny.03.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					stewardship >= 12
+				}
+				desc = darkages_tyranny.03.desc2
+			}		
+			triggered_desc = {
+				trigger = { 				
+					stewardship < 12
+				}
+				desc = darkages_tyranny.03.desc1
+			}
+			
+		}
+		
+	}
+	
+	theme = stewardship
+
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	right_portrait = {
+		character = scope:darkages_tyranny3_vassal
+		animation = scheme
+	}	
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_tyranny_03 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_vassal = {
+			limit = {
+				is_powerful_vassal = yes
+			}
+			
+			save_scope_as = darkages_tyranny3_vassal
+			
+		}
+	
+		add_character_flag = {
+			flag = darkages_tyranny_03
+			days = 3650
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_tyranny.03.opta	#ACCEPT THE PROPOSAL
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 40
+				has_trait = humble
+			}
+			modifier = {
+				add = 80
+				has_trait = generous
+			}			
+			modifier = {
+				add = 40
+				has_trait = compassionate
+			}			
+			modifier = {
+				add = 40
+				has_trait = content
+			}
+			modifier = {
+				add = 40
+				has_trait = honest
+			}			
+		}
+		custom_tooltip = darkages_tyranny.03.tt1
+		
+		hidden_effect = {
+			every_vassal = {
+				add_gold = { 5 35 }
+			}
+		}
+		
+		add_character_modifier = {
+			modifier = darkages_poor_bargain
+			years = 10
+		}
+
+	}	
+	
+	option = {
+		name = darkages_tyranny.03.optb	#REFUSE THE PROPOSAL
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 40
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 80
+				has_trait = greedy
+			}			
+			modifier = {
+				add = 40
+				has_trait = callous
+			}			
+			modifier = {
+				add = 40
+				has_trait = wrathful
+			}
+			modifier = {
+				add = 40
+				has_trait = deceitful
+			}			
+		}		
+		custom_tooltip = darkages_tyranny.03.tt2
+		
+		add_tyranny = { 10 20 }
+		
+		every_councillor = {
+			limit = {
+				is_landed_or_landless_administrative = no
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_disappointed
+			}
+			
+		}
+		
+	}	
+	
+	option = {
+		name = darkages_tyranny.03.optc	#COME UP WITH A MANAGEMENT PLAN OF YOUR OWN
+		ai_chance = {
+			base = 33
+			
+			modifier = {
+				add = 30
+				has_trait = greedy
+			}
+			modifier = {
+				add = 60
+				has_trait = administrator
+			}			
+			modifier = {
+				add = 30
+				has_trait = eccentric
+			}
+			modifier = {
+				add = 50
+				has_trait = deceitful
+			}			
+			modifier = {
+				factor = 0.33
+				has_trait = honest
+			}						
+			modifier = {
+				add = 30
+				has_trait = fickle
+			}
+			modifier = {
+				add = 20
+				stewardship >= 12
+			}			
+			modifier = {
+				add = 30
+				stewardship >= 15
+			}
+			modifier = {
+				add = 40
+				stewardship >= 18
+			}			
+			modifier = {
+				add = 50
+				stewardship >= 21
+			}
+			modifier = {
+				add = 25
+				has_perk = centralization_perk
+			}			
+		}		
+		custom_tooltip = darkages_tyranny.03.tt3
+		
+		
+		random_list = {
+			
+			50 = {
+				
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 30
+					has_perk = centralization_perk
+				}
+				modifier = {
+					add = 15
+					stewardship >= 12
+				}				
+				modifier = {
+					add = 30
+					stewardship >= 15
+				}
+				modifier = {
+					add = 30
+					stewardship >= 18
+				}
+				modifier = {
+					add = 30
+					stewardship >= 21
+				}
+				modifier = {
+					add = 30
+					has_trait = greedy
+				}
+				modifier = {
+					add = 30
+					has_trait = eccentric
+				}
+				modifier = {
+					add = 30
+					has_trait = fickle
+				}
+				modifier = {
+					add = 40
+					has_trait = administrator
+				}
+
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.03.tt1
+					}
+				}
+				
+				add_character_modifier = {
+					modifier = darkages_political_maneuvering
+					years = 5
+				}
+
+				hidden_effect = {
+					every_vassal = {
+						add_gold = { 2 10 }
+					}
+				}				
+			
+			}
+			
+			50 = {
+			
+				desc = darkages_rl_failure
+				show_chance = no
+							
+				modifier = {
+					add = 20
+					stewardship < 8
+				}
+				modifier = {
+					add = 25
+					stewardship < 6
+				}
+				modifier = {
+					add = 30
+					stewardship < 4
+				}
+				modifier = {
+					add = 35
+					stewardship < 2
+				}				
+				modifier = {
+					add = 15
+					NOT = { has_lifestyle = stewardship_lifestyle }
+				}				
+				modifier = {
+					add = 25
+					has_trait = generous
+				}
+				modifier = {
+					add = 25
+					has_trait = stubborn
+				}
+				modifier = {
+					add = 25
+					has_trait = temperate
+				}
+				modifier = {
+					add = 25
+					has_trait = honest
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.03.tt2
+					}				
+				}
+
+				add_piety = { -75 -175 }
+				add_tyranny = { 10 20 }
+				
+				add_character_modifier = {
+					modifier = darkages_poor_bargain
+					years = 7
+				}
+
+				hidden_effect = {
+					every_vassal = {
+						add_gold = { 5 15 }
+					}
+				}				
+				
+				every_councillor = {
+					limit = {
+						is_landed_or_landless_administrative = no
+					}
+					
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_unimpressed
+					}
+					
+				}				
+		
+			}			
+			
+		
+		}
+		
+
+	}	
+	
+}
+
+####################################################
+#
+#	DEAL WITH A POLICY BACKED BY VASSALS THAT WILL REDUCE AVAILABLE LEVIES
+#
+####################################################
+
+
+darkages_tyranny.04 = {
+	type = character_event
+	title = darkages_tyranny.04.t
+	desc = darkages_tyranny.04.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	
+	right_portrait = {
+		character = scope:darkages_tyr_04
+		animation = scheme
+	}	
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_tyranny_04 }
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		cp:councillor_marshal = {
+			save_scope_as = darkages_tyr_04
+		}
+	
+		add_character_flag = {
+			flag = darkages_tyranny_04
+			days = 3650
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_tyranny.04.opta #REFUSE THE LAW
+		ai_chance = {
+			base = 50
+			
+			modifier = {
+				add = 50
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 40
+				has_trait = arbitrary
+			}			
+			modifier = {
+				add = 30
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 30
+				has_trait = arrogant
+			}			
+			modifier = {
+				add = 40
+				has_trait = disloyal
+			}			
+		}
+		
+		custom_tooltip = darkages_tyranny.04.tt1
+
+		stress_impact = {
+			callous = -15
+			vengeful = -10
+			deceitful = -5
+		}
+		
+		add_tyranny = { 10 30 }
+		
+		every_councillor = {
+			limit = {
+				is_landed_or_landless_administrative = no
+			}
+			
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_disappointed
+			}
+			
+		}
+		
+	}
+
+	option = {
+		name = darkages_tyranny.04.optb	#ACCEPT THE LAW
+		ai_chance = {
+			base = 40
+			
+			modifier = {
+				add = 50
+				has_trait = honest
+			}
+			modifier = {
+				add = 40
+				has_trait = just
+			}			
+			modifier = {
+				add = 30
+				has_trait = content
+			}
+			modifier = {
+				add = 30
+				has_trait = humble
+			}
+			modifier = {
+				add = 40
+				has_trait = loyal
+			}			
+		}
+		custom_tooltip = darkages_tyranny.04.tt2
+
+		stress_impact = {
+			arrogant = 10
+			arbitrary = 5
+			greedy = 15
+		}
+
+		add_character_modifier = {
+			modifier = darkages_levies_curtailed
+			years = 10
+		}
+		
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			remove_short_term_gold = { 10 20 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 2
+				monthly_character_income < 3
+			}
+			remove_short_term_gold = { 20 35 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 3
+				monthly_character_income < 5
+			}
+			remove_short_term_gold = { 35 60 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 5
+				monthly_character_income < 8
+			}
+			remove_short_term_gold = { 60 100 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 8
+				monthly_character_income < 10
+			}
+			remove_short_term_gold = { 100 150 }
+		}
+		if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			remove_short_term_gold = { 150 225 }
+		}
+
+		hidden_effect = {
+		
+			every_vassal = {
+				limit = { 
+					highest_held_title_tier >= tier_county 
+				}
+				
+				random_held_county = {
+					change_development_progress = medium_development_progress_gain
+				}
+				
+			}
+			
+			every_vassal = {
+				add_gold = { 5 25 }
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_approval
+				}
+				
+			}
+		
+		}
+
+	}		
+	
+	option = {
+		name = darkages_tyranny.04.optc #USE DREAD TO INSTILL FEAR IN EVERYONE WHILE REFUSING
+		ai_chance = {
+			base = 10
+			
+			modifier = {
+				factor = 0
+				dread < 10
+			}
+			modifier = {
+				add = 10
+				dread >= 15
+			}
+			modifier = {
+				add = 15
+				dread >= 25
+			}	
+			modifier = {
+				add = 40
+				dread >= 40
+			}
+			modifier = {
+				add = 30
+				dread >= 60
+			}	
+			modifier = {
+				add = 20
+				dread >= 80
+			}
+			modifier = {
+				add = 20
+				dread >= 99
+			}			
+			modifier = {
+				add = 30
+				has_trait = vengeful
+			}
+			modifier = {
+				add = 30
+				has_trait = callous
+			}
+			modifier = {
+				add = 30
+				has_trait = sadistic
+			}
+			modifier = {
+				factor = 0.33
+				has_trait = compassionate
+			}
+			modifier = {
+				factor = 0.5
+				has_trait = forgiving
+			}			
+			modifier = {
+				factor = 0.5
+				has_trait = just
+			}			
+		}
+		custom_tooltip = darkages_tyranny.04.tt3
+		
+		stress_impact = {
+			compassionate = 15
+			forgiving = 5
+			just = 10
+		}
+		
+		random_list = {
+			
+			25 = {
+				
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 25
+					has_perk = malice_implicit_perk
+				}
+				modifier = {
+					add = 25
+					dread >= 15
+				}
+				modifier = {
+					add = 25
+					dread >= 25
+				}
+				modifier = {
+					add = 40
+					dread >= 40
+				}
+				modifier = {
+					add = 30
+					dread >= 60
+				}
+				modifier = {
+					add = 30
+					dread >= 80
+				}
+				modifier = {
+					add = 30
+					dread >= 99
+				}				
+				modifier = {
+					add = 40
+					has_trait = sadistic
+				}
+				modifier = {
+					add = 35
+					has_trait = callous
+				}
+				modifier = {
+					add = 25
+					has_trait = wrathful
+				}
+				modifier = {
+					add = 35
+					has_trait = vengeful
+				}				
+				modifier = {
+					add = 40
+					has_trait = torturer
+				}
+
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.04.tt1
+					}
+				}
+				
+				add_tyranny = { 1 5 }
+					
+			}
+			
+			75 = {
+			
+				desc = darkages_rl_failure
+				show_chance = no
+							
+				modifier = {
+					add = 25
+					dread < 10
+				}
+				modifier = {
+					add = 25
+					dread < 5
+				}				
+				modifier = {
+					add = 35
+					has_trait = forgiving
+				}
+				modifier = {
+					add = 40
+					has_trait = compassionate
+				}
+				modifier = {
+					add = 30
+					has_trait = just
+				}
+				modifier = {
+					add = 30
+					has_trait = temperate
+				}				
+				modifier = {
+					add = 35
+					has_trait = generous
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.04.tt2
+					}				
+				}
+
+				add_prestige = { -125 -250 }
+				add_tyranny = { 10 30 }
+		
+			}			
+			
+		
+		}			
+		
+	}		
+}
+
+##################################################
+#
+#	A VASSAL OF THE PLAYER STAGES A PLAY AND THE LIEGE (PLAYER) IS NOT INVITED TO TAKE THE PLACE OF HONOUR IN THE AUDIENCE
+#
+##################################################
+
+darkages_tyranny.05 = {
+	type = character_event
+	title = darkages_tyranny.05.t
+	desc = darkages_tyranny.05.desc
+	
+	theme = realm
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	
+	right_portrait = {
+		character = scope:darkages_vassal_tyr_5
+		animation = scheme
+	}	
+	
+	trigger = {
+
+		is_imprisoned = no
+		is_incapable = no
+		is_adult = yes
+		NOT = { has_character_flag = darkages_tyranny_05 }
+		
+		any_vassal = {
+			is_imprisoned = no
+			is_incapable = no
+			is_adult = yes		
+		}
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		random_vassal = {
+			limit = {
+				is_imprisoned = no
+				is_incapable = no
+				is_adult = yes				
+			}
+			
+			save_scope_as = darkages_vassal_tyr_5
+			
+		}
+		
+		scope:darkages_vassal_tyr_5 = {
+			add_character_flag = darkages_tyr5_marker
+		}		
+	
+		add_character_flag = {
+			flag = darkages_tyranny_05
+			days = 3650
+		}	
+		
+	}
+	
+	option = {
+		name = darkages_tyranny.05.opta #ACCEPT THE PLACE RESERVED FOR YOU
+		ai_chance = {
+			base = 15
+			
+			modifier = {
+				add = 45
+				has_trait = humble
+			}
+			modifier = {
+				add = 25
+				has_trait = generous
+			}			
+			modifier = {
+				add = 30
+				has_trait = shy
+			}			
+		}
+		custom_tooltip = darkages_tyranny.05.tt1
+		
+		add_prestige = { -100 -150 }
+		dynasty = { add_dynasty_prestige = -25 }
+
+		if = {
+			limit = {
+				primary_title.tier = tier_county
+			}
+					
+			add_legitimacy = { -25 -50 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_duchy
+			}
+					
+
+			add_legitimacy = { -50 -75 }
+				
+		}
+
+		if = {
+			limit = {
+				primary_title.tier = tier_kingdom
+			}
+					
+			add_legitimacy = { -75 -100 }
+					
+		}
+
+		if = {
+			limit = {
+				primary_title.tier >= tier_empire
+			}
+					
+
+			add_legitimacy = { -100 -125 }
+					
+		}		
+
+		if = {
+			limit = {
+				is_ai = no
+			}		
+			stress_impact = {
+				arrogant = 25
+				ambitious = 20
+				gregarious = 15
+			}
+		}
+		
+		hidden_effect = {
+			every_vassal = {
+				limit = {
+					OR = {
+						NOT = { has_trait = humble }
+						NOT = { has_character_flag = darkages_tyr5_marker }
+					}
+				}
+				
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_embaraced			
+				}
+				
+			}
+			
+		}
+
+	}	
+	
+	option = {
+		name = darkages_tyranny.05.optb #FORCE YOURSELF THROUGH THE PLACE OF HONOUR
+		ai_chance = {
+			base = 25
+			
+			modifier = {
+				add = 45
+				has_trait = arrogant
+			}
+			modifier = {
+				add = 25
+				has_trait = gregarious
+			}			
+			modifier = {
+				add = 30
+				has_trait = ambitious
+			}			
+		}
+		custom_tooltip = darkages_tyranny.05.tt2
+		
+		if = {
+			limit = {
+				is_ai = no
+			}
+			stress_impact = {
+				humble = 25
+				content = 20
+				shy = 15
+			}		
+		}
+		
+		scope:darkages_vassal_tyr_5 = {
+			add_opinion = {
+				target = root
+				modifier = darkages_opinion_livid
+			}				
+		}		
+		
+		add_tyranny = { 10 20 }
+		add_prestige = { 25 50 }
+	
+	
+	}
+	
+	option = {
+		name = darkages_tyranny.05.optc	#Creatively manipulate the situation to your favour
+		ai_chance = {
+			base = 15
+			
+			modifier = {
+				add = 50
+				has_trait = eccentric
+			}
+			modifier = {
+				add = 35
+				has_trait = deceitful
+			}			
+			modifier = {
+				add = 30
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 20
+				has_trait = arrogant
+			}			
+			modifier = {
+				factor = 2
+				has_trait = schemer
+			}						
+			modifier = {
+				add = 20
+				has_trait = fickle
+			}
+			modifier = {
+				add = 10
+				intrigue >= 12
+			}
+			modifier = {
+				add = 20
+				intrigue >= 15
+			}			
+			modifier = {
+				add = 30
+				intrigue >= 18
+			}
+			modifier = {
+				add = 40
+				intrigue >= 21
+			}			
+			modifier = {
+				add = 15
+				has_lifestyle = intrigue_lifestyle
+			}			
+		}		
+		custom_tooltip = darkages_tyranny.05.tt3
+		
+		
+		random_list = {
+			
+			50 = {
+				
+				desc = darkages_rl_success
+				show_chance = no
+				
+				modifier = {
+					add = 30
+					has_lifestyle = intrigue_lifestyle
+				}
+				modifier = {
+					add = 15
+					intrigue >= 12
+				}				
+				modifier = {
+					add = 30
+					intrigue >= 15
+				}
+				modifier = {
+					add = 30
+					intrigue >= 18
+				}
+				modifier = {
+					add = 30
+					intrigue >= 21
+				}
+				modifier = {
+					add = 35
+					has_trait = deceitful
+				}
+				modifier = {
+					add = 50
+					has_trait = eccentric
+				}
+				modifier = {
+					add = 20
+					has_trait = fickle
+				}
+				modifier = {
+					add = 40
+					has_trait = schemer
+				}
+
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = darkages_success.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.05.tt1
+					}
+				}
+				
+				add_prestige = { 75 125 }
+				add_tyranny = { 1 5 }
+				
+				if = {
+					limit = {
+						primary_title.tier = tier_county
+					}
+							
+					add_legitimacy = { 25 50 }
+							
+				}
+
+				if = {
+					limit = {
+						primary_title.tier = tier_duchy
+					}
+							
+
+					add_legitimacy = { 50 75 }
+						
+				}
+
+				if = {
+					limit = {
+						primary_title.tier = tier_kingdom
+					}
+							
+					add_legitimacy = { 75 100 }
+							
+				}
+
+				if = {
+					limit = {
+						primary_title.tier >= tier_empire
+					}
+							
+
+					add_legitimacy = { 100 125 }
+							
+				}				
+			
+			}
+			
+			50 = {
+			
+				desc = darkages_rl_failure
+				show_chance = no
+							
+				modifier = {
+					add = 20
+					intrigue < 8
+				}
+				modifier = {
+					add = 25
+					intrigue < 6
+				}
+				modifier = {
+					add = 30
+					intrigue < 4
+				}
+				modifier = {
+					add = 40
+					intrigue < 2
+				}				
+				modifier = {
+					add = 25
+					has_trait = honest
+				}
+				modifier = {
+					add = 25
+					has_trait = stubborn
+				}
+				modifier = {
+					add = 25
+					has_trait = just
+				}
+				modifier = {
+					add = 25
+					has_trait = humble
+				}
+
+				hidden_effect = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = darkages_failure.toast
+						left_icon = root
+						custom_tooltip = darkages_tyranny_toast.05.tt2
+					}				
+				}
+
+				add_prestige = { -100 -200 }
+				add_tyranny = { 10 20 }
+
+				if = {
+					limit = {
+						primary_title.tier = tier_county
+					}
+							
+					add_legitimacy = { -25 -50 }
+							
+				}
+
+				if = {
+					limit = {
+						primary_title.tier = tier_duchy
+					}
+							
+
+					add_legitimacy = { -50 -75 }
+						
+				}
+
+				if = {
+					limit = {
+						primary_title.tier = tier_kingdom
+					}
+							
+					add_legitimacy = { -75 -100 }
+							
+				}
+
+				if = {
+					limit = {
+						primary_title.tier >= tier_empire
+					}
+							
+
+					add_legitimacy = { -100 -125 }
+							
+				}
+				
+				hidden_effect = {
+					every_vassal = {
+						limit = {
+							NOT = { has_character_flag = darkages_tyr5_marker }
+						}
+						add_opinion = {
+							target = root
+							modifier = darkages_opinion_disgusted
+						}
+					}
+				}				
+				
+				scope:darkages_vassal_tyr_5 = {
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_livid
+						opinion = -60
+						years = 10
+					}				
+				}		
+		
+			}			
+			
+		
+		}
+		
+
+	}	
+	
+	after = {
+		scope:darkages_vassal_tyr_5 = {
+			remove_character_flag = darkages_tyr5_marker
+		}
+	}	
+	
+	
+}

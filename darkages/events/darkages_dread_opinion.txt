@@ -1,0 +1,189 @@
+﻿namespace = darkages_dread_opinion
+
+#I honestly dont know why you didnt do this via giving every character a modifier. 
+#This has so many holes, like what if someone stops being your courtier while having dread opinion?
+#They just never lose it! Never! And that's really bad if they're your vassal....
+scripted_effect darkages_dread_opinion_guts_effect = {
+	every_courtier_or_guest = {
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_1
+		}
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_2
+		}
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_3
+		}
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_4
+		}
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_5
+		}
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_6
+		}
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_7
+		}
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_8
+		}
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_9
+		}
+		remove_opinion = {
+			target = root
+			modifier = darkages_opinion_dread_10
+		}
+		#This could've used darkages_opinion_dread_$VALUE$ instead but euhhhhh, this is less confusing
+		add_opinion = {
+			modifier = $OPINION_NAME$
+			target = root
+		}
+	}
+}
+
+darkages_dread_opinion.01 = {
+	type = character_event
+	title = darkages_dread_opinion.01.t
+	desc = darkages_dread_opinion.01.desc
+	hidden = yes
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		always = no		#Moved this whole thing to on_action.
+		has_game_rule = darkages_complex_dread_active
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		if = {
+			limit = { 
+				dread < 10 
+			}
+			every_courtier_or_guest = {
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_1
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_2
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_3
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_4
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_5
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_6
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_7
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_8
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_9
+				}
+				remove_opinion = {
+					target = root
+					modifier = darkages_opinion_dread_10
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				dread < 20
+			}
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_1 }
+		}
+		else_if = {
+			limit = {
+				dread < 30
+			}
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_2 }
+		}
+		else_if = {
+			limit = {
+				dread < 40
+			}
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_3 }
+		}
+		else_if = {
+			limit = {
+				dread < 50
+			}
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_4 }
+		}
+		else_if = {
+			limit = {
+				dread < 60
+			}
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_5 }
+		}
+		else_if = {
+			limit = {
+				dread < 70
+			}
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_6 }
+		}
+		else_if = {
+			limit = {
+				dread < 80
+			}
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_7 }
+		}
+		else_if = {
+			limit = {
+				dread < 90
+			}
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_8 }
+		}
+		else_if = {
+			limit = {
+				dread < 100
+			}
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_9 }
+		}
+		else = {
+			darkages_dread_opinion_guts_effect = { OPINION_NAME = darkages_opinion_dread_10 }
+		}
+	}
+}

@@ -1,0 +1,374 @@
+﻿namespace = darkages_culture_change_brings_death
+
+scripted_effect roll_death_chance_to_self_and_bodyguard_effect = {		
+	random = {
+		chance = 13
+		
+		modifier = {
+			add = {
+				value = 7
+				subtract = $SKILL$
+				divide = 2
+				floor = yes
+				add = 2
+				max = 5
+				multiply = 2
+			}
+			$SKILL$ < 8
+		}
+		modifier = {
+			add = 8
+			prowess < 6
+		}
+
+		modifier = {
+			add = -1
+			$SKILL$ >= 12
+			$SKILL$ < 15
+		}
+
+		modifier = {
+			add = -2
+			$SKILL$ >= 15
+			$SKILL$ < 18
+		}
+
+		modifier = {
+			add = -3
+			$SKILL$ >= 18
+			$SKILL$ < 21
+		}
+		
+		modifier = {
+			add = -5
+			$SKILL$ >= 21
+		}
+
+		modifier = {
+			add = -2
+			prowess >= 10
+			prowess < 15						
+		}
+
+		modifier = {
+			add = -4
+			prowess >= 15
+			prowess < 20						
+		}
+
+		modifier = {
+			add = -6
+			prowess >= 20
+		}
+		
+		modifier = {
+			factor = { value = scope:death_roll_chance_multiplier }
+			exists = scope:death_roll_chance_multiplier
+		}
+
+		modifier = {
+			factor = 0.75
+			any_court_position_holder = {
+				type = bodyguard_court_position
+				count >= 1			
+			}	
+			any_court_position_holder = {
+				type = bodyguard_court_position
+				count < 2			
+			}				
+		}
+		modifier = {
+			factor = 0.6
+			any_court_position_holder = {
+				type = bodyguard_court_position
+				count >= 2
+			}	
+		}
+				
+		death = { 
+			death_reason = death_murder
+		}
+	}
+		
+	if = {
+		limit = {
+			any_court_position_holder = {
+				type = bodyguard_court_position
+				count > 0
+			}				
+		}
+		random = {
+			chance = 25
+			modifier = {	#This doesn't quite line up, but it turns previous 25 35 45 65 into 25 37 50 62 which is close enough.
+				factor = { value = scope:death_roll_chance_multiplier }
+				exists = scope:death_roll_chance_multiplier
+			}
+			random_court_position_holder = {
+				type = bodyguard_court_position
+				
+				death = { 
+					death_reason = death_murder
+				}					
+				
+			}
+		}
+	}
+}
+					
+darkages_culture_change_brings_death.01 = {
+	type = character_event
+	title = darkages_culture_change_brings_death.01.t
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 1 
+					}	
+					NOT = { has_character_flag = darkages_save_roll }
+				}
+				desc = darkages_culture_change_brings_death.01.desc
+			}		
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count >= 1			
+					}	
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count < 2
+					}
+					NOT = { has_character_flag = darkages_save_roll }
+				}
+				desc = darkages_culture_change_brings_death.01.desc2
+			}
+			triggered_desc = {
+				trigger = { 				
+					any_court_position_holder = {
+						type = bodyguard_court_position
+						count > 1 
+					}
+					NOT = { has_character_flag = darkages_save_roll }
+				}
+				desc = darkages_culture_change_brings_death.01.desc3
+			}
+			triggered_desc = {
+				trigger = { 				
+					has_character_flag = darkages_save_roll
+				}
+				desc = darkages_culture_change_brings_death.01.desc4
+			}			
+		}
+	}
+	
+	theme = murder_scheme
+	override_background = { reference = market_scope }
+	
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	
+	trigger = {
+		is_ai = no
+		is_adult = yes
+		is_imprisoned = no
+		NOT = { has_character_flag = darkages_life_attempt_culture }
+		any_councillor = {
+			is_performing_council_task = task_promote_culture
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 2
+			has_game_rule = slower_culture_conversion_speed
+		}
+		
+		modifier = {
+			factor = 4
+			has_game_rule = default_culture_conversion_speed
+		}
+		
+		modifier = {
+			factor = 6.5
+			has_game_rule = faster_culture_conversion_speed
+		}
+
+		modifier = {
+			factor = 11.5
+			has_game_rule = significantly_faster_culture_conversion_speed
+		}		
+		
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+		
+	}
+
+	widget = {
+		gui = "event_window_widget_scheme"
+		container = "custom_widgets_container"
+	}
+	immediate = {
+		#Those multipliers are a VERY rough estimate of how the chances were before
+		#There's no way they will be the same in all situations,but i think it's close enough.
+		random_list = {
+			2 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1
+				}
+			}
+			3 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 1.5
+				}
+			}
+			2 = { 
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 2
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_roll_chance_multiplier
+					value = 2.5
+				}
+			}
+		}
+		
+		cp:councillor_spymaster = {
+			save_scope_as = spymaster
+		}		
+		
+		random = {
+			
+			chance = 33
+			
+			modifier = {
+				add = {
+					value = 7
+					subtract = intrigue
+					divide = 2
+					floor = yes
+					add = 1
+					max = 4
+					multiply = -5
+				}
+				intrigue < 8
+			}
+			modifier = {
+				add = {
+					value = -12
+					add = scope:relevant_skill_value
+					divide = 3
+					floor = yes
+					add = 1
+					max = 4
+					multiply = 5
+				}
+				scope:relevant_skill_value >= 12
+			}
+			modifier = {
+				add = -10
+				cp:councillor_spymaster = {
+					intrigue < 15
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 18
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					intrigue >= 21
+				}
+			}
+			modifier = {
+				add = 10
+				cp:councillor_spymaster = {
+					has_trait = schemer
+				}
+			}
+
+			save_scope_value_as = {
+				name = darkages_save_roll
+				value = flag:yes
+			}
+				
+		}						
+		
+		if = {
+			limit = { 
+				NOT = { exists = scope:darkages_save_roll }
+			}
+			
+			add_character_flag = {
+				flag = darkages_life_attempt_culture
+				days = 3650
+			}
+		}		
+	
+	}
+	
+	option = {
+		name = darkages_dread_brings_death.01.optz	#Uses this token for every save roll
+		trigger = {
+			exists = scope:darkages_save_roll
+		}
+		custom_tooltip = darkages_save_roll.tt
+		
+		stress_impact = {
+			wrathful = 20
+			impatient = 10
+			craven = 25
+			paranoid = 25
+			vengeful = 15
+		}
+	}		
+	
+	option = {
+		name = darkages_culture_change_brings_death.01.opta
+		trigger = {
+			NOT = { exists = scope:darkages_save_roll }
+		}
+		custom_tooltip = darkages_culture_change_brings_death.01.tt
+
+		roll_death_chance_to_self_and_bodyguard_effect = { SKILL = intrigue }
+		
+	}
+	
+	option = {
+		name = darkages_culture_change_brings_death.01.optb
+		trigger = {
+			NOT = { exists = scope:darkages_save_roll }
+		}
+		custom_tooltip = darkages_culture_change_brings_death.02.tt
+
+		roll_death_chance_to_self_and_bodyguard_effect = { SKILL = diplomacy }
+
+	}
+
+	option = {
+		name = darkages_culture_change_brings_death.01.optc
+		trigger = {
+			NOT = { exists = scope:darkages_save_roll }
+		}
+		custom_tooltip = darkages_culture_change_brings_death.03.tt
+
+		roll_death_chance_to_self_and_bodyguard_effect = { SKILL = martial }
+
+	}
+}

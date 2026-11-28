@@ -1,0 +1,72 @@
+﻿
+
+
+darkages_exists_camp_officer_trigger = {
+
+	any_courtier = {
+		OR = {
+			has_court_position = second_camp_officer
+			has_court_position = huntperson_camp_officer
+			has_court_position = armorer_camp_officer
+			has_court_position = camp_priest_camp_officer
+			has_court_position = stooge_camp_officer
+			has_court_position = master_bard_camp_officer
+			has_court_position = chief_forager_camp_officer
+			has_court_position = quartermaster_camp_officer
+			has_court_position = head_groom_camp_officer
+			has_court_position = witness_camp_officer
+			has_court_position = head_porter_camp_officer
+			has_court_position = camp_cook_camp_officer
+			has_court_position = master_of_spoils_camp_officer
+			has_court_position = master_of_arms_camp_officer
+			has_court_position = light_cavalry_captain_camp_officer
+			has_court_position = camelry_captain_camp_officer
+			has_court_position = elephantry_captain_camp_officer
+			has_court_position = heavy_cavalry_captain_camp_officer
+			has_court_position = horse_archer_captain_camp_officer
+			has_court_position = archer_captain_camp_officer
+			has_court_position = heavy_infantry_captain_camp_officer
+			has_court_position = light_infantry_captain_camp_officer
+			has_court_position = pike_captain_camp_officer
+			has_court_position = master_thief_camp_officer
+			has_court_position = kennelperson_camp_officer
+			has_court_position = chief_engineer_camp_officer
+			has_court_position = person_haggler_camp_officer
+			has_court_position = laureate_camp_officer
+			has_court_position = court_physician_court_position
+			has_court_position = travel_leader_court_position
+			has_court_position = bodyguard_court_position
+			has_court_position = cultural_emissary_court_position			
+		}
+	}
+
+}
+
+darkages_available_courtier_trigger = {
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+
+}
+
+darkages_available_ruler_trigger = {
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		is_landed = yes
+		in_diplomatic_range = root
+}
+
+darkages_available_mercenary_trigger = {
+		is_adult = yes
+		is_imprisoned = no
+		is_incapable = no
+		is_landed = no
+		in_diplomatic_range = root
+		is_mercenary_company = yes
+}
+
+darkages_is_loaded = {
+	always = yes
+}
+	

@@ -1,0 +1,658 @@
+﻿darkages_easy_mode = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_easy_mode_inactive
+
+	darkages_easy_mode_active = { 
+		apply_modifier = player:darkages_easy_mode
+	}
+	
+	darkages_easy_mode_inactive = {
+		apply_modifier = ai:darkages_basic_ai_income
+	}
+	
+	darkages_easy_mode_apocaliptic = {
+		apply_modifier = player:darkages_apocaliptic_mode_player
+		apply_modifier = ai:darkages_apocaliptic_mode_ai
+	}
+	
+}
+
+darkages_murder_warnings_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_murder_warnings_yes
+
+	darkages_murder_warnings_yes = {
+	
+	}
+	
+	darkages_murder_warnings_no = {
+	
+	}
+	
+}
+
+darkages_murders_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_murders_yes
+
+	darkages_murders_yes = { #Murders enabled
+	
+	}
+	
+	darkages_murders_halved = { #Murders halved
+	
+	}	
+	
+	darkages_murders_no = { #Murders Disabled
+	
+	}
+	
+}
+
+darkages_traits_limit_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_traits_limit_yes
+
+	darkages_traits_limit_yes = { #THREE TRAITS
+	
+	}
+	
+	darkages_traits_limit_no = { #UNLIMITED TRAITS
+	
+	}
+	
+}
+
+darkages_lowborn_marriages_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_lowborn_marriages_yes
+
+	darkages_lowborn_marriages_yes = { #Prestige and Renown hit are enabled
+	
+	}
+	
+	darkages_lowborn_marriages_no = { #Prestige and Renown hit are disabled
+	
+	}
+	
+}
+
+darkages_warfare_stress_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_warfare_stress_yes
+
+	darkages_warfare_stress_yes = { #Stress loss if declaring an offensive war
+	
+	}
+	
+	darkages_warfare_stress_no = { #Stress untouched if declaring an offensive war
+	
+	}
+	
+}
+
+darkages_wr_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_wr_yes
+
+	darkages_wr_yes = { 
+	
+	}
+	
+	darkages_wr_no = { 
+	
+	}
+	
+}
+
+darkages_illnesses_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_illnesses_yes
+
+	darkages_illnesses_yes = { #Illness system active
+	
+	}
+	
+	darkages_illnesses_no = { #Illness system inactive
+	
+	}
+	
+}
+
+darkages_dangerous_stress_thresholds_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_dangerous_stress_thresholds_yes
+
+	darkages_dangerous_stress_thresholds_yes = { #5% chance of having a stroke
+	
+	}
+	
+	darkages_dangerous_stress_thresholds_no = { #vanilla system
+	
+	}
+	
+}
+
+darkages_high_stress_risk_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_high_stress_risk_yes
+
+	darkages_high_stress_risk_yes = { #Possibility of suffering damaging event if stress >= 100
+	
+	}
+	
+	darkages_high_stress_risk_no = { #vanilla system
+	
+	}
+	
+}
+
+darkages_pregnancy_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_pregnancy_highrisk
+
+	darkages_pregnancy_highrisk = { #High risk pregnancies are enabled
+	
+	}
+	
+	darkages_pregnancy_lowrisk = { #Much lower risks for pregnancies
+	
+	}
+	
+}
+
+darkages_pregnancy_PC_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_pregnancy_PC_lowrisk
+
+	darkages_pregnancy_PC_highrisk = { #High risk pregnancies for female PC are enabled
+	
+	}
+	
+	darkages_pregnancy_PC_lowrisk = { #Much lower risks for female PC pregnancies
+	
+	}
+	
+}
+
+darkages_vassal_limit_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_vassal_limit_default
+
+	darkages_vassal_limit_default = { 
+		apply_modifier = ai:darkages_gr_vassals_10	#To ensure an healthy behaviour from poor AI	
+	}
+	
+	darkages_vassal_limit_plus5 = { 
+		apply_modifier = ai:darkages_gr_vassals_10	#To ensure an healthy behaviour from poor AI
+		apply_modifier = player:darkages_gr_vassals_5
+	}
+	
+	darkages_vassal_limit_plus10 = { 
+		apply_modifier = ai:darkages_gr_vassals_10	
+		apply_modifier = player:darkages_gr_vassals_10
+	}
+
+	darkages_vassal_limit_plus20 = { 
+		apply_modifier = ai:darkages_gr_vassals_20
+		apply_modifier = player:darkages_gr_vassals_20
+	}	
+	
+}
+
+darkages_disinheriting_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_disinheriting_default
+
+	darkages_disinheriting_default = { 
+	
+	}
+	
+	darkages_disinheriting_reduced = { 
+
+	}
+	
+}
+
+darkages_lifestyle_xp_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_lifestyle_xp_default
+
+	darkages_lifestyle_xp_default = { 
+	
+	}
+	
+	darkages_lifestyle_xp_50 = { 
+	
+		apply_modifier = ai:darkages_gr_lifestyle_50
+		apply_modifier = player:darkages_gr_lifestyle_50
+
+	}
+	
+	darkages_lifestyle_xp_100 = { 
+	
+		apply_modifier = ai:darkages_gr_lifestyle_100
+		apply_modifier = player:darkages_gr_lifestyle_100
+
+	}	
+	
+	darkages_lifestyle_xp_150 = { 
+	
+		apply_modifier = ai:darkages_gr_lifestyle_150
+		apply_modifier = player:darkages_gr_lifestyle_150
+
+	}
+
+	darkages_lifestyle_xp_200 = { 
+	
+		apply_modifier = ai:darkages_gr_lifestyle_200
+		apply_modifier = player:darkages_gr_lifestyle_200
+
+	}	
+	
+	darkages_lifestyle_xp_250 = { 
+	
+		apply_modifier = ai:darkages_gr_lifestyle_250
+		apply_modifier = player:darkages_gr_lifestyle_250
+
+	}	
+	
+}
+
+darkages_children_mortality_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_children_mortality_default
+
+	darkages_children_mortality_default = { 
+	
+	}
+	
+	darkages_children_mortality_reduced = { 
+
+	}
+	
+}
+
+darkages_infertility_rule = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_infertility_rule_default
+
+	darkages_infertility_rule_default = { 
+	
+	}
+	
+	darkages_infertility_rule_no = { 
+
+	}
+	
+}
+
+darkages_grace_period = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_grace_period_rule_10
+
+	darkages_grace_period_rule_5 = { 
+	
+	}
+	
+	darkages_grace_period_rule_10 = { 
+	
+	}
+
+	darkages_grace_period_rule_15 = { 
+	
+	}
+
+	darkages_grace_period_rule_20 = { 
+	
+	}
+
+	darkages_grace_period_rule_25 = { 
+	
+	}
+	
+	darkages_grace_period_rule_forever = { 
+	
+	}	
+
+	darkages_grace_period_rule_0 = { 
+	
+	}	
+
+	
+}
+
+darkages_education = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_education_rule_yes
+
+	darkages_education_rule_yes = { 
+	
+	}
+	
+	darkages_education_rule_no = { 
+	
+	}
+	
+}
+
+darkages_genetics = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_rule_genetics_yes
+
+	darkages_rule_genetics_yes = { 
+	
+	}
+	
+	darkages_rule_genetics_no = { 
+	
+	}
+	
+}
+
+darkages_vassal_distance = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_vassal_distance_on
+
+	darkages_vassal_distance_on = { 
+	
+	}
+	
+	darkages_vassal_distance_off = { 
+	
+	}
+	
+}
+
+darkages_provisions_upkeep = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_rule_landless_provisions_low
+	
+	darkages_rule_landless_provisions_none = { 
+	
+	}	
+
+	darkages_rule_landless_provisions_vlow = { 
+	
+	}
+	
+	darkages_rule_landless_provisions_low = { 
+	
+	}
+	
+	darkages_rule_landless_provisions_average = { 
+	
+	}
+
+	darkages_rule_landless_provisions_high = { 
+	
+	}
+
+	darkages_rule_landless_provisions_vhigh = { 
+	
+	}	
+	
+}
+
+
+darkages_talented_courtiers = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_talented_courtiers_yes
+
+	darkages_talented_courtiers_yes = { 
+	
+	}
+	
+	darkages_talented_courtiers_no = { 
+	
+	}
+	
+}
+
+darkages_starting_followers = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_starting_followers_yes
+
+	darkages_starting_followers_yes = { 
+	
+	}
+	
+	darkages_starting_followers_no = { 
+	
+	}
+	
+}
+
+darkages_complex_dread = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_complex_dread_active
+
+	darkages_complex_dread_active = { 
+	
+	}
+	
+	darkages_complex_dread_inactive = { 
+	
+	}
+	
+}
+
+
+darkages_levy_size = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_levy_size_nobonus
+
+	darkages_levy_size_nobonus = { 
+	
+	}
+	
+	darkages_levy_size_33 = { 
+		apply_modifier = ai:darkages_base_modifier_33
+		apply_modifier = player:darkages_base_modifier_33
+	}
+	
+	darkages_levy_size_50 = { 
+		apply_modifier = ai:darkages_base_modifier_50
+		apply_modifier = player:darkages_base_modifier_50
+	}
+
+	darkages_levy_size_100 = { 
+		apply_modifier = ai:darkages_base_modifier_100
+		apply_modifier = player:darkages_base_modifier_100
+	}	
+	
+}
+
+darkages_influence = {
+	
+	categories = {
+		Dark_Ages
+	}
+	
+	default = darkages_influence_normal
+
+	darkages_influence_normal = { 
+	
+	}
+	
+	darkages_influence_small = { 
+
+	}
+	
+	darkages_influence_medium = { 
+
+	}	
+	
+	darkages_influence_large = { 
+
+	}	
+	
+}
+
+darkages_vassal_taxes_rule = {
+	categories = { Dark_Ages }
+	
+	default = darkages_vassal_taxes_rule_everyone
+	
+	darkages_vassal_taxes_rule_player = { }
+	darkages_vassal_taxes_rule_everyone = { }
+	darkages_vassal_taxes_rule_disabled = { }
+}
+
+darkages_favoured_dynasties_rule = {
+	categories = { Dark_Ages }
+	
+	default = darkages_dynasty_disabled
+	
+	darkages_dynasty_disabled = { }
+	darkages_dynasty_simple_enabled = { }
+	darkages_dynasty_plus_enabled = { }
+}
+
+darkages_herd_control_rule = {
+	categories = { Dark_Ages }
+	
+	default = darkages_herd_control_enabled
+	
+	darkages_herd_control_disabled = { }
+	darkages_herd_control_enabled = { }
+}
+
+darkages_court_positions_cost_rule = {
+	categories = { Dark_Ages }
+	
+	default = darkages_cpc_decreased
+	
+	darkages_cpc_normal = { }
+	darkages_cpc_decreased = { }
+	darkages_cpc_sdecreased = { }
+	darkages_cpc_increased = { }
+	darkages_cpc_sincreased = { }
+
+}
+
+darkages_AI_Byz_nerf_rule = {
+	categories = { Dark_Ages }
+	
+	default = darkages_AI_Byz_nerf_enabled
+	
+	darkages_AI_Byz_nerf_enabled = { }
+	darkages_AI_Byz_nerf_disabled = { }
+}
+
+#This rule is copied from vanilla rules to overwrite it
+
+advantage_damage_effect = {
+	categories = { Dark_Ages }
+	
+	default = advantage_damage_effect_7
+	
+	advantage_damage_effect_2 = { flag = advantage_damage_effect_2 }
+	advantage_damage_effect_5 = { flag = advantage_damage_effect_4 }
+	advantage_damage_effect_7 = { flag = advantage_damage_effect_8 }
+
+}

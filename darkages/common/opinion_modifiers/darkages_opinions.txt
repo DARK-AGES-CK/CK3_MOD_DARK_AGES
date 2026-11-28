@@ -1,0 +1,371 @@
+﻿darkages_opinion_contempt = {
+	opinion = -50
+	
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_approval = {
+	opinion = 20
+
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_disapproval = {
+	opinion = -20
+
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_disappointed = {
+	opinion = -10
+
+	years = 5
+	decaying = yes
+}
+
+darkages_opinion_shamed = {
+	opinion = -15
+
+	years = 5
+	decaying = yes
+}
+
+darkages_opinion_embaraced = {
+	opinion = -10
+
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_proud = {
+	opinion = 10
+
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_impressed = {
+	opinion = 15
+	
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_unimpressed = {
+	opinion = -15
+	
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_enraged = {
+	opinion = -50
+	
+	years = 10
+}
+
+darkages_opinion_incensed = {
+	opinion = -30
+	
+	years = 30
+}
+
+darkages_opinion_crestfallen = {
+	opinion = -15
+	
+	years = 15
+	decaying = yes	
+}
+
+darkages_opinion_dread_1 = {
+	opinion = -5
+}
+
+darkages_opinion_dread_2 = {
+	opinion = -10
+}
+
+darkages_opinion_dread_3 = {
+	opinion = -15
+}
+
+darkages_opinion_dread_4 = {
+	opinion = -20
+}
+
+darkages_opinion_dread_5 = {
+	opinion = -25
+}
+
+darkages_opinion_dread_6 = {
+	opinion = -30
+}
+
+darkages_opinion_dread_7 = {
+	opinion = -35
+}
+
+darkages_opinion_dread_8 = {
+	opinion = -40
+}
+
+darkages_opinion_dread_9 = {
+	opinion = -45
+}
+
+darkages_opinion_dread_10 = {
+	opinion = -50
+}
+
+darkages_opinion_unhappy = {
+	opinion = -10
+	
+	years = 5
+	
+}
+
+darkages_opinion_happy = {
+	opinion = 10
+	
+	years = 5
+	
+}
+
+darkages_opinion_terrified = {
+	opinion = -50
+	
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_worried = {
+	opinion = -10
+
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_grateful = {
+	opinion = 20
+	years = 10
+}
+
+darkages_opinion_spendthrift = {
+	opinion = -15
+	years = 10
+}
+
+darkages_opinion_avaricious = {
+	opinion = -15
+	years = 10
+}
+
+darkages_opinion_wary = {
+	opinion = -10
+	years = 10
+}
+
+darkages_opinion_hate = {
+	opinion = -75
+	
+	years = 25
+	
+}
+
+darkages_opinion_disgusted = {
+	opinion = -15
+	
+	years = 15
+	decaying = yes
+}
+
+darkages_intrusive_internal_security = {
+	opinion = -15
+	years = 10
+}
+
+darkages_opinion_framed = {
+	opinion = -75
+	
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_irritated = {
+	opinion = -15
+	
+	years = 5
+}
+
+darkages_opinion_envy = {
+	opinion = -20
+	
+	years = 10
+	decaying = yes
+}
+
+darkages_opinion_war_exhaustion = {
+	opinion = -40
+}
+
+darkages_opinion_despirited = {
+	opinion = -20
+	
+	years = 5
+	decaying = yes
+}
+
+darkages_opinion_range_1 = {
+	opinion = -10
+
+	years = 2
+}
+
+darkages_opinion_range_2 = {
+	opinion = -25
+
+	years = 2
+}
+
+darkages_opinion_range_3 = {
+	opinion = -40
+
+	years = 2
+}
+
+darkages_opinion_range_4 = {
+	opinion = -60
+
+	years = 2
+}
+
+darkages_opinion_range_5 = {
+	opinion = -75
+
+	years = 2
+}
+
+darkages_opinion_envious = {
+	opinion = -25
+	years = 5
+}
+
+darkages_opinion_livid = {
+	opinion = -40
+	years = 5
+	
+	decaying = yes
+}
+
+darkages_opinion_disrespectful = {
+	opinion = -15
+	years = 5
+	
+	decaying = yes
+}
+
+darkages_opinion_despondent = {
+	opinion = -30
+	years = 10
+	
+	decaying = yes
+}
+
+darkages_opinion_relieved = {
+	opinion = 10
+	years = 5
+	
+	decaying = yes
+}
+
+darkages_opinion_utterly_loyal = {
+	opinion = 50
+}
+
+darkages_opinion_despicable_criminal = {
+	opinion = -100
+	imprisonment_reason = yes
+	execute_reason = yes
+	revoke_title_reason = yes
+}
+
+darkages_opinion_outraged = {
+	opinion = -40
+	years = 20
+}
+
+darkages_opinion_long_time_companion = {
+	opinion = 25
+}
+
+darkages_opinion_impious = {
+	opinion = -20
+	years = 10
+	
+	decaying = yes
+}
+
+darkages_opinion_cynical = {
+	opinion = -20
+	years = 25
+}
+
+darkages_opinion_delighted = {
+	opinion = 25
+	years = 5
+	
+	decaying = yes
+}
+
+darkages_opinion_relieved = {
+	opinion = 15
+	years = 5
+	
+	decaying = yes
+}
+
+darkages_opinion_dissent = {
+	opinion = -25
+	years = 5
+}
+
+darkages_opinion_weakling = {
+	opinion = -15
+	years = 15
+}
+
+darkages_desire_to_please = {
+	opinion = 25
+	years = 5
+}
+
+darkages_opinion_jinxed = {
+	opinion = -25
+}
+
+darkages_opinion_unlucky_cove = {
+	opinion = -30
+}
+
+darkages_opinion_wise = {
+	opinion = 10
+	years = 5
+}
+
+darkages_opinion_naive = {
+	opinion = -10
+	years = 5
+}
+
+darkages_opinion_despair = {
+	opinion = -25
+	years = 5
+}
+
+darkages_opinion_uneasy = {
+	opinion = -10
+	years = 3
+}

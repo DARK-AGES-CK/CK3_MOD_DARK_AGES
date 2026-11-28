@@ -1,0 +1,176 @@
+﻿namespace = darkages_depression_brings_death
+
+##############################################
+#
+#Depressive characters risk suicide
+#
+##############################################
+
+
+darkages_depression_brings_death.01 = {
+	type = character_event
+	title = darkages_depression_brings_death.01.t
+	desc = darkages_depression_brings_death.01.desc
+	
+	theme = death	#skull death realm rival_relation unfriendly war
+	left_portrait = {
+		character = root
+		animation = pain
+	}
+	
+	trigger = {
+		is_ai = no
+		is_adult = yes
+		OR = {
+			has_trait = depressed_1
+			has_trait = depressed_genetic
+		}
+		NOT = { has_character_flag = darkages_depression_suicide }
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			factor = 0.5
+			has_trait = lifestyle_reveler
+		}
+
+		modifier = {
+			factor = 0.5
+			has_trait = gregarious
+		}	
+
+		#This could've been simplified somewhat but the numbers are too tough here so whatever.
+		modifier = {
+			factor = 1.25
+			stress > 25
+		}	
+
+		modifier = {
+			factor = 1.5
+			stress > 50
+		}
+
+		modifier = {
+			factor = 1.5
+			stress > 75
+		}
+
+		modifier = {
+			factor = 1.5
+			stress > 125
+		}	
+
+		modifier = {
+			factor = 2
+			stress > 199
+		}
+		
+		modifier = {
+			factor = 3
+			stress > 299
+		}		
+		
+		modifier = {
+			factor = 0.5
+			has_game_rule = darkages_murders_halved
+		}		
+		
+	}
+
+	widget = {
+
+	}
+	immediate = {
+		#Sure i could've done math and figured out how those 4 relate to each other but euhhhhhhhhhhhh too much effort.
+		#At least it's 1 option now
+		random_list = {
+			1 = {
+				save_scope_value_as = {
+					name = death_chance
+					value = 50
+				}
+				save_scope_value_as = {
+					name = infirm_chance
+					value = 30
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = death_chance
+					value = 40
+				}
+				save_scope_value_as = {
+					name = infirm_chance
+					value = 35
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = death_chance
+					value = 35
+				}
+				save_scope_value_as = {
+					name = infirm_chance
+					value = 40
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = death_chance
+					value = 70
+				}
+				save_scope_value_as = {
+					name = infirm_chance
+					value = 20
+				}
+			}
+		}
+		save_scope_value_as = {
+			name = nothing_chance
+			value = {
+				value = 100
+				subtract = scope:death_chance
+				subtract = scope:infirm_chance
+			}
+		}
+		
+		add_character_flag = {
+			flag = darkages_depression_suicide
+			years = 5
+		}
+	}
+
+	# 
+	option = {
+		name = darkages_depression_brings_death.01.opta
+		custom_tooltip = darkages_depression_brings_death.01.tt
+		
+		random_list = {
+			
+			0 = {
+				modifier = {
+					add = { value = scope:death_chance }
+					exists = scope:death_chance
+				}
+				death = { death_reason = death_suicide }
+			}
+			
+			0 = {
+				modifier = {
+					add = { value = scope:infirm_chance }
+					exists = scope:infirm_chance
+				}
+				add_trait = infirm
+			}
+			
+			0 = {
+				modifier = {
+					add = { value = scope:nothing_chance }
+					exists = scope:nothing_chance
+				}
+			}			
+		}
+	}
+}

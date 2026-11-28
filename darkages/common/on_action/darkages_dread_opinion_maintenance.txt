@@ -1,0 +1,174 @@
+﻿# Called every Jan 1st
+# Root does not exist
+yearly_global_pulse = {
+	on_actions = { 
+		darkages_dread_global_pulse 
+	}
+}
+
+darkages_dread_global_pulse = {
+	effect = {
+		every_player = {
+			limit = { exists = this }	#Idk how it behaves with observers so i'll do this just in case
+			every_living_character = {
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_1
+				}
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_2
+				}
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_3
+				}
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_4
+				}
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_5
+				}
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_6
+				}
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_7
+				}
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_8
+				}
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_9
+				}
+				remove_opinion = {
+					target = prev
+					modifier = darkages_opinion_dread_10
+				}
+			}
+			
+			if = {
+				limit = { 
+					dread < 10 
+				}
+				#Do nothing.
+			}
+			else_if = {
+				limit = {
+					dread < 20
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_1
+						target = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					dread < 30
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_2
+						target = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					dread < 40
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_3
+						target = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					dread < 50
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_4
+						target = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					dread < 60
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_5
+						target = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					dread < 70
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_6
+						target = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					dread < 80
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_7
+						target = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					dread < 90
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_8
+						target = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					dread < 100
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_9
+						target = prev
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					dread >= 100
+				}
+				every_courtier_or_guest = {
+					add_opinion = {
+						modifier = darkages_opinion_dread_10
+						target = prev
+					}
+				}
+			}
+		}
+	}
+}

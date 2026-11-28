@@ -1,0 +1,344 @@
+
+a_sand_storm_is_coming = {
+    music = "file:/music/a_sand_storm_is_coming.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+a_stroll_in_the_forest = {
+    music = "file:/music/a_stroll_in_the_forest.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+a_traveller_s_tale = {
+    music = "file:/music/a_traveller_s_tale.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+an_ode_to_nature = {
+    music = "file:/music/an_ode_to_nature.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+at_the_bazaar = {
+    music = "file:/music/at_the_bazaar.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+battle_preparations = {
+    music = "file:/music/battle_preparations.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+dragonboats = {
+    music = "file:/music/dragonboats.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+dry_grass = {
+    music = "file:/music/dry_grass.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+fetch_your_armour = {
+    music = "file:/music/fetch_your_armour.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+feudal_life_short = {
+    music = "file:/music/feudal_life_short.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+feudal_life = {
+    music = "file:/music/feudal_life.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+for_honor = {
+    music = "file:/music/for_honor.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+foreign_knowledge = {
+    music = "file:/music/foreign_knowledge.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+funus_regium = {
+    music = "file:/music/funus_regium.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+growing_up_in_the_year_1200 = {
+    music = "file:/music/growing_up_in_the_year_1200.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+heads_will_roll = {
+    music = "file:/music/heads_will_roll.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+jihad = {
+    music = "file:/music/jihad.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+knight_s_charge = {
+    music = "file:/music/knight_s_charge.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+new_crusade = {
+    music = "file:/music/new_crusade.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+nomads = {
+    music = "file:/music/nomads.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+pagan_rituals = {
+    music = "file:/music/pagan_rituals.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+ready_to_deploy = {
+    music = "file:/music/ready_to_deploy.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+romance_under_oak = {
+    music = "file:/music/romance_under_oak.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+romance_under_palm_trees = {
+    music = "file:/music/romance_under_palm_trees.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+royal_banquet = {
+    music = "file:/music/royal_banquet.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+#DARKAGES AQUI
+royal_stampede = {
+    music = "file:/music/royal_stampede.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+runestones = {
+    music = "file:/music/runestones.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+sand_dust = {
+    music = "file:/music/sand_dust.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+sounds_the_attack = {
+    music = "file:/music/sounds_the_attack.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+tea_dates_and_luxuries = {
+    music = "file:/music/tea_dates_and_luxuries.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+the_armed_man_reprise = {
+    music = "file:/music/the_armed_man_reprise.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+the_armed_man = {
+    music = "file:/music/the_armed_man.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+the_bird_that_sings_at_dawn = {
+    music = "file:/music/the_bird_that_sings_at_dawn.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+the_great_tide = {
+    music = "file:/music/the_great_tide.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+the_king_s_memories = {
+    music = "file:/music/the_king_s_memories.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+the_king_s_theme = {
+    music = "file:/music/the_king_s_theme.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+the_medina_at_night = {
+    music = "file:/music/the_medina_at_night.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+the_silk_road = {
+    music = "file:/music/the_silk_road.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+the_song_for_the_soldier = {
+    music = "file:/music/the_song_for_the_soldier.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+thirst_for_revenge = {
+    music = "file:/music/thirst_for_revenge.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+to_swing_a_sword = {
+    music = "file:/music/to_swing_a_sword.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+wandering_hills = {
+    music = "file:/music/wandering_hills.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}
+
+wind_in_the_dunes = {
+    music = "file:/music/wind_in_the_dunes.mp3"
+    weight = 30
+    mood = yes
+    can_be_interrupted = yes
+	
+}

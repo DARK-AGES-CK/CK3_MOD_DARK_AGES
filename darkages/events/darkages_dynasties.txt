@@ -1,0 +1,100 @@
+﻿namespace = darkages_dynasties
+
+
+#################################################
+#
+#	YEARLY EVENT TO ADD MODIFIERS TO SELECTED DYNASTIES (CALLED FROM ON_ACTION random_yearly_everyone_pulse )
+#
+#################################################
+
+darkages_dynasties.01 = {
+	type = character_event
+	title = darkages_startup.04.t
+	desc = darkages_startup.04.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+		has_character_flag = darkages_special_dynasty_marker
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		dynasty = {
+			every_dynasty_member = {
+				limit = {
+					NOR = {
+						has_character_modifier = darkages_m_d_1
+						has_character_modifier = darkages_m_d_2
+					}
+				}
+				
+				if = {
+					limit = { has_game_rule = darkages_dynasty_simple_enabled }
+					
+					add_character_modifier = darkages_m_d_1
+				}
+				
+				if = {
+					limit = { has_game_rule = darkages_dynasty_plus_enabled }
+					
+					add_character_modifier = darkages_m_d_2
+				}			
+				
+			}
+		}
+	}
+	
+	
+}
+
+#################################################
+#
+#	EVENT TO PASS THE MARKER FLAG UPON DEATH OF PREVIOUS MARKED
+#
+#################################################
+
+darkages_dynasties.02 = {
+	type = character_event
+	title = darkages_startup.04.t
+	desc = darkages_startup.04.desc
+	hidden = yes
+	
+	theme = realm
+	override_background = { reference = terrain }
+	
+	trigger = {
+		has_character_flag = darkages_special_dynasty_marker
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+		dynasty = {
+			random_dynasty_member = {
+				add_character_flag = darkages_special_dynasty_marker
+			}
+		}
+	}
+	
+	
+}
+
+

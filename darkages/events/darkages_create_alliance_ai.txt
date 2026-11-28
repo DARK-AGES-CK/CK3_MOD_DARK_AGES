@@ -1,0 +1,122 @@
+﻿namespace = darkages_create_alliance
+
+darkages_create_alliance.01 = {
+	type = character_event
+	title = darkages_add_shrewd_dull.01.t
+	desc = darkages_add_shrewd_dull.01.desc
+	hidden = yes		#Added since it has no options 
+	
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	
+	trigger = {
+		#Hot damn this is.... something. Replaced any_living_character with any_ruler
+		#Although i would argue this should be neighbouring ruler/same liege ruler..
+		any_ruler = {
+	
+			capital_province = {
+				squared_distance = { target = root.capital_province value < 400000 } # 1500000 is roughly the distance between Rome and Lisbon
+			}
+			
+			is_landed = yes
+			#highest_held_title_tier = root.highest_held_title_tier
+			NOT = { has_relation_rival = root }
+
+			any_ally = {
+				count < 1
+			}
+				
+			is_at_war = no
+			is_ai = yes
+				
+		}
+
+	}
+
+	weight_multiplier = {
+		base = 1
+		
+		modifier = {
+			add = {
+				value = -12
+				add = diplomacy
+				divide = 3
+				floor = yes
+				add = 1
+				max = 4
+			}
+			diplomacy >= 12
+		}
+		modifier = {
+			factor = 0.75
+			diplomacy < 8
+			diplomacy >= 6
+		}
+		modifier = {
+			factor = 0.66
+			diplomacy < 6
+			diplomacy >= 4
+		}
+		modifier = {
+			factor = 0.5
+			diplomacy < 4
+			diplomacy >= 2
+		}		
+		modifier = {
+			factor = 0.33
+			diplomacy < 2
+		}
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_ruler = {
+			limit = {
+			
+				capital_province = {
+					squared_distance = { target = root.capital_province value < 400000 } # 1500000 is roughly the distance between Rome and Lisbon
+				}
+				
+				is_landed = yes
+				NOT = { has_relation_rival = root }
+				#highest_held_title_tier = root.highest_held_title_tier
+				
+				any_ally = {
+					count < 1
+				}				
+				
+				is_at_war = no
+				is_ai = yes
+			
+			}
+			
+			save_scope_as = darkages_target_ally
+			
+		}				
+
+		create_alliance = {
+			target = scope:darkages_target_ally
+			allied_through_owner = root
+			allied_through_target = scope:darkages_target_ally
+		}
+		
+		add_opinion = {
+			target = scope:darkages_target_ally
+			modifier = event_negotiated_alliance_opinion
+		}
+		
+		scope:darkages_target_ally = {
+			add_opinion = {
+				target = root
+				modifier = event_negotiated_alliance_opinion
+			}
+		}
+	}
+}

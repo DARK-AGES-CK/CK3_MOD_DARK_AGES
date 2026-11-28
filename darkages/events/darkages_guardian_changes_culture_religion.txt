@@ -1,0 +1,245 @@
+﻿namespace = darkages_guardian_changes_culture_religion
+
+darkages_guardian_changes_culture_religion.01 = {
+
+	type = character_event
+	title = darkages_guardian_changes_culture_religion.01.t
+	desc = darkages_guardian_changes_culture_religion.01.desc
+	
+	theme = education
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	right_portrait = {
+		character = scope:darkages_guardian
+		animation = happiness
+	}
+	
+	trigger = {
+
+		#PART OF THE TRIGGER IS IN ON_ACTION
+	
+		OR = {
+			is_ai = no
+			father = {
+				is_ai = no
+			}
+			mother = {
+				is_ai = no
+			}
+		}
+
+		any_relation = {
+			type = guardian
+			exists = this
+			NOT = { culture = root.culture }
+		}		
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_relation = {
+			type = guardian
+			save_scope_as = darkages_guardian
+		}
+		
+		root = {
+			save_scope_as = darkages_ward
+		}
+	}
+	
+	option = {
+		name = darkages_guardian_changes_culture_religion.01.opta
+	
+		set_culture_same_as = scope:darkages_guardian
+		
+		root.father = {
+			trigger_event = darkages_guardian_changes_culture_religion.02
+		}
+		
+		root.mother = {
+			trigger_event = darkages_guardian_changes_culture_religion.02
+		}		
+	
+	}
+	
+}
+
+
+darkages_guardian_changes_culture_religion.02 = {
+	type = character_event
+	title = darkages_guardian_changes_culture_religion.02.t
+	desc = darkages_guardian_changes_culture_religion.02.desc
+	
+	theme = education
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	
+	right_portrait = {
+		character = scope:darkages_ward
+		animation = schadenfreude
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_guardian_changes_culture_religion.02.opta
+	
+		add_prestige = { -40 -60 }
+	
+	}
+	
+}
+
+
+darkages_guardian_changes_culture_religion.03 = {
+
+	type = character_event
+	title = darkages_guardian_changes_culture_religion.03.t
+	desc = darkages_guardian_changes_culture_religion.03.desc
+	
+	theme = education
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	right_portrait = {
+		character = scope:darkages_guardian
+		animation = happiness
+	}
+	
+	trigger = {
+
+		#PART OF THE TRIGGER IS IN ON_ACTION
+	
+		OR = {
+			is_ai = no
+			root.father = {
+				is_ai = no
+			}
+			root.mother = {
+				is_ai = no
+			}
+		}
+		
+		any_relation = {
+			type = guardian
+			exists = this
+			NOT = { religion = root.religion }
+		}		
+
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_relation = {
+			type = guardian
+			save_scope_as = darkages_guardian
+		}
+		
+		root = {
+			save_scope_as = darkages_ward
+		}
+	}
+	
+	option = {
+		name = darkages_guardian_changes_culture_religion.03.opta
+	
+		set_character_faith = scope:darkages_guardian.faith
+		
+		root.father = {
+			trigger_event = darkages_guardian_changes_culture_religion.04
+		}
+		
+		root.mother = {
+			trigger_event = darkages_guardian_changes_culture_religion.04
+		}		
+	
+	}
+	
+}
+
+darkages_guardian_changes_culture_religion.4 = {
+	type = character_event
+	title = darkages_guardian_changes_culture_religion.04.t
+	desc = darkages_guardian_changes_culture_religion.04.desc
+	
+	theme = education
+	
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	
+	right_portrait = {
+		character = scope:darkages_ward
+		animation = schadenfreude
+	}	
+
+	
+	trigger = {
+	
+	}
+
+	weight_multiplier = {
+		base = 1
+
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = darkages_guardian_changes_culture_religion.04.opta
+	
+		add_piety = { -40 -60 }
+	
+	}
+	
+}

@@ -1,0 +1,1417 @@
+﻿namespace = darkages_dread_positive_character_interaction
+
+darkages_dread_positive_character_interaction.01 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.01.t
+	desc = darkages_dread_positive_character_interaction.01.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = anger
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = fear
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.01.opta
+		trigger = {
+			scope:recipient = {
+				gold > 125
+			}
+		}
+		custom_tooltip = darkages_dread_positive_character_interaction.01.tt1
+
+		hidden_effect = {
+			#I hate duplication here but since it's not very uniform i cant do much about it
+			random_list = {
+				50 = {
+					modifier = {
+						add = 50
+						scope:recipient = {
+							dread_modified_ai_boldness = {
+								dreaded_character = scope:actor
+									value <= -50
+							}
+						}
+					}
+					modifier = {
+						scope:recipient = {
+							has_trait = craven
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = sadistic
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = callous
+						}
+						add = 50
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = vengeful
+						}
+						add = 75
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = wrathful
+						}
+						add = 25
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:actor.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:actor = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:actor = {
+							dread >= 100
+						}
+						add = 20
+					}
+					
+					trigger_event = { #SUCCESS
+						id = darkages_dread_positive_character_interaction.02 
+						days = 7
+					}
+				}
+				50 = {
+					modifier = {
+						scope:recipient = {
+							has_trait = brave
+						}
+						add = 100
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = generous
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = compassionate
+						}
+						add = 100
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = forgiving
+						}
+						add = 75
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:recipient.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:recipient = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:recipient = {
+							dread >= 100
+						}
+						add = 95
+					}
+
+					trigger_event = { #FAILURE
+						id = darkages_dread_positive_character_interaction.03
+						days = 7
+					}	
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.01.optb
+		trigger = {
+			scope:recipient = {
+				prestige > 250
+			}
+		}
+		custom_tooltip = darkages_dread_positive_character_interaction.01.tt2	
+
+		hidden_effect = {
+			random_list = {
+				50 = {
+					modifier = {
+						add = 50
+						scope:recipient = {
+							dread_modified_ai_boldness = {
+								dreaded_character = scope:actor
+									value <= -50
+							}
+						}
+					}
+					modifier = {
+						scope:recipient = {
+							has_trait = craven
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = sadistic
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = callous
+						}
+						add = 50
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = vengeful
+						}
+						add = 75
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = wrathful
+						}
+						add = 25
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:actor.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:actor = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:actor = {
+							dread >= 100
+						}
+						add = 20
+					}
+					#SUCCESS
+					trigger_event = { #SUCCESS
+						id = darkages_dread_positive_character_interaction.04
+						days = 7
+					}					
+				}
+				50 = {
+					modifier = {
+						scope:recipient = {
+							has_trait = brave
+						}
+						add = 100
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = generous
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = compassionate
+						}
+						add = 100
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = forgiving
+						}
+						add = 75
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:recipient.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:recipient = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:recipient = {
+							dread >= 100
+						}
+						add = 95
+					}
+					
+					trigger_event = { #FAILURE
+						id = darkages_dread_positive_character_interaction.05
+						days = 7
+					}
+				}			
+			}
+		}
+	}	
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.01.optc
+		trigger = {
+			scope:recipient = {
+				piety > 250
+			}
+		}
+				custom_tooltip = darkages_dread_positive_character_interaction.01.tt3
+
+		hidden_effect = {
+		
+			random_list = {
+				50 = {
+					modifier = {
+						add = 50
+						scope:recipient = {
+							dread_modified_ai_boldness = {
+								dreaded_character = scope:actor
+									value <= -50
+							}
+						}
+					}
+					modifier = {
+						scope:recipient = {
+							has_trait = craven
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = sadistic
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = callous
+						}
+						add = 50
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = vengeful
+						}
+						add = 75
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = wrathful
+						}
+						add = 25
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:actor.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:actor = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:actor = {
+							dread >= 100
+						}
+						add = 20
+					}
+					
+					trigger_event = { #SUCCESS
+						id = darkages_dread_positive_character_interaction.06
+						days = 7
+					}					
+				}
+				50 = {
+					modifier = {
+						scope:recipient = {
+							has_trait = brave
+						}
+						add = 100
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = generous
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = compassionate
+						}
+						add = 100
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = forgiving
+						}
+						add = 75
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:recipient.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:actor = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:actor = {
+							dread >= 100
+						}
+						add = 95
+					}
+					trigger_event = { #FAILURE
+						id = darkages_dread_positive_character_interaction.07
+						days = 7
+					}
+				}			
+			}
+		}		
+	}
+
+	option = {
+		name = darkages_dread_positive_character_interaction.01.optd
+		custom_tooltip = darkages_dread_positive_character_interaction.01.tt4
+	
+		hidden_effect = {
+		
+			random_list = {
+				50 = {
+					modifier = {
+						add = 50
+						scope:recipient = {
+							dread_modified_ai_boldness = {
+								dreaded_character = scope:actor
+									value <= -50
+							}
+						}
+					}
+					modifier = {
+						scope:recipient = {
+							has_trait = craven
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = sadistic
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = callous
+						}
+						add = 50
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = vengeful
+						}
+						add = 75
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = wrathful
+						}
+						add = 25
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:actor.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:actor = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:actor = {
+							dread >= 100
+						}
+						add = 20
+					}
+					random_list = {   #SUCCESS
+						50 = {
+							modifier = {
+								add = {
+									value = -1000
+									add = scope:recipient.prestige
+									multiply = 0.004
+									floor = yes
+									add = 1
+									max = 5
+									multiply = 5
+								}
+								scope:recipient = {
+									prestige > 1000
+								}
+							}
+							modifier = {
+								add = {
+									value = -12
+									add = scope:recipient.diplomacy
+									divide = 3
+									floor = yes
+									add = 1
+									max = 4
+									multiply = 50
+								}
+								scope:recipient = {
+									diplomacy >= 12
+								}
+							}
+							#TRUE SUCCESS
+							trigger_event = { #SUCCESS
+								id = darkages_dread_positive_character_interaction.08
+								days = 7
+							}							
+						}
+						
+						50 = {
+							modifier = {
+								add = {
+									value = 500
+									subtract = scope:recipient.prestige
+									multiply = 0.01
+									floor = yes
+									add = 1
+									max = 5
+									multiply = 50
+								}
+								scope:actor = {
+									prestige < 500
+								}
+							}
+							modifier = {
+								add = {
+									value = 7
+									subtract = scope:recipient.diplomacy
+									divide = 2
+									floor = yes
+									add = 1
+									max = 4
+									multiply = 50
+								}
+								scope:recipient = {
+									diplomacy < 8
+								}
+							}
+							#FAILED ATTEMPT
+							trigger_event = { 
+								id = darkages_dread_positive_character_interaction.09
+								days = 7
+							}						
+						}
+					}
+				}
+				50 = {
+					#Those 4 were missing from here for some reason?...
+					modifier = {
+						scope:recipient = {
+							has_trait = brave
+						}
+						add = 100
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = generous
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = compassionate
+						}
+						add = 100
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = forgiving
+						}
+						add = 75
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:recipient.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:recipient = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:recipient = {
+							dread >= 100
+						}
+						add = 90
+					}
+					trigger_event = { #FAILURE
+						id = darkages_dread_positive_character_interaction.10
+						days = 7
+					}
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.01.opte
+		trigger = {
+			scope:recipient = {
+				is_vassal_of = scope:actor
+				NOT = { has_character_flag = joining_faction_block }
+			}
+		}
+		custom_tooltip = darkages_dread_positive_character_interaction.01.tt5
+
+		hidden_effect = {
+			random_list = {
+				40 = {
+					modifier = {
+						add = 50
+						scope:recipient = {
+							dread_modified_ai_boldness = {
+								dreaded_character = scope:actor
+									value <= -50
+							}
+						}
+					}
+					modifier = {
+						scope:recipient = {
+							has_trait = craven
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = sadistic
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = callous
+						}
+						add = 50
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = vengeful
+						}
+						add = 75
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = wrathful
+						}
+						add = 25
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:actor.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:actor = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:actor = {
+							dread >= 100
+						}
+						add = 20
+					}
+					modifier = {
+						add = {
+							value = -12
+							add = scope:actor.intrigue
+							divide = 3
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 33
+						}
+						scope:actor = {
+							intrigue >= 12
+						}
+					}
+					
+					trigger_event = { #SUCCESS
+						id = darkages_dread_positive_character_interaction.11
+						days = 7
+					}	
+				}
+				60 = {
+					modifier = {
+						scope:recipient = {
+							has_trait = brave
+						}
+						add = 100
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = generous
+						}
+						add = 50
+					}
+					modifier = {
+						scope:actor = {
+							has_trait = compassionate
+						}
+						add = 100
+					}				
+					modifier = {
+						scope:actor = {
+							has_trait = forgiving
+						}
+						add = 75
+					}
+					modifier = {
+						add = {
+							value = -30
+							add = scope:recipient.dread
+							multiply = 0.1
+							floor = yes
+							max = 7
+							multiply = 5
+						}
+						scope:recipient = {
+							dread > 39
+						}
+					}
+					modifier = {
+						scope:recipient = {
+							dread >= 100
+						}
+						add = 95
+					}
+					modifier = {
+						add = {
+							value = 7
+							subtract = scope:actor.intrigue
+							divide = 2
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 33
+						}
+						scope:actor = {
+							intrigue < 8
+						}
+					}
+					modifier = {
+						add = {
+							value = -12
+							add = scope:recipient.diplomacy
+							divide = 3
+							floor = yes
+							add = 1
+							max = 4
+							multiply = 33
+						}
+						scope:recipient = {
+							diplomacy >= 12
+						}
+					}
+
+					trigger_event = { #FAILURE
+						id = darkages_dread_positive_character_interaction.12
+						days = 7
+					}
+					
+				}			
+			}
+		}		
+	}
+	
+	after = {
+		scope:actor = {
+			add_dread = 5
+		}
+	}
+	
+}
+
+darkages_dread_positive_character_interaction.02 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.02.t
+	desc = darkages_dread_positive_character_interaction.02.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = fear
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			4 = {
+				add_character_flag = darkages_1
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 12
+				}
+			}
+			3 = {
+				add_character_flag = darkages_2
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 18
+				}
+			}
+			2 = {
+				add_character_flag = darkages_3
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 28
+				}
+			}
+			1 = {
+				add_character_flag = darkages_4
+				save_scope_value_as = {
+					name = gold_to_pay
+					value = 35
+				}
+			}			
+		}
+
+		if = {
+			limit = {
+				monthly_character_income < 2
+			}
+			#nothing
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 3
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = {
+					value = scope:gold_to_pay		#Yes, you can do that.
+					multiply = 1.5
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 5
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = {
+					value = scope:gold_to_pay
+					multiply = 2
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 8
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = {
+					value = scope:gold_to_pay
+					multiply = 2.5
+				}
+			}
+
+		}
+		else_if = {
+			limit = {
+				monthly_character_income < 10
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = {
+					value = scope:gold_to_pay
+					multiply = 3.5
+				}
+			}
+
+		}
+		else_if = {
+			limit = {
+				monthly_character_income >= 10
+			}
+			save_scope_value_as = {
+				name = gold_to_pay
+				value = {
+					value = scope:gold_to_pay
+					multiply = 5
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.02.opta
+		
+		scope:recipient = {
+			pay_short_term_gold = {
+				target = scope:actor
+				gold = scope:gold_to_pay
+			}
+		}
+	}
+}
+
+darkages_dread_positive_character_interaction.03 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.03.t
+	desc = darkages_dread_positive_character_interaction.03.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = worry
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.03.opta
+		
+		scope:actor = {
+			add_prestige = { -110 -140 }
+		}
+	}
+}
+
+darkages_dread_positive_character_interaction.04 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.04.t
+	desc = darkages_dread_positive_character_interaction.04.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = fear
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.04.opta
+		
+		scope:actor = {
+			add_prestige = { 80 200 }
+			change_influence = { 50 100 }
+		}
+	}
+}
+
+darkages_dread_positive_character_interaction.05 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.05.t
+	desc = darkages_dread_positive_character_interaction.05.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = worry
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.05.opta
+		
+		scope:actor = {
+			add_prestige = { -105 -145 }
+		}
+	}
+}
+
+darkages_dread_positive_character_interaction.06 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.06.t
+	desc = darkages_dread_positive_character_interaction.06.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = fear
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		#Do we really need such small deviations? 
+		random_list = {
+			4 = {
+				save_scope_value_as = {
+					name = piety_to_get
+					value = { 40 46 }
+				}
+			}
+			3 = {
+				save_scope_value_as = {
+					name = piety_to_get
+					value = { 91 96 }
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = piety_to_get
+					value = { 124 130 }
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = piety_to_get
+					value = { -178 -172 }	#what.
+				}
+			}			
+		}
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.06.opta
+		
+		scope:actor = {
+			add_piety = scope:piety_to_get
+		}	
+	}
+}
+
+darkages_dread_positive_character_interaction.07 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.07.t
+	desc = darkages_dread_positive_character_interaction.07.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = worry
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+	
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.07.opta
+		
+		scope:actor = {
+			add_prestige = { -105 -145 }
+		}
+	}
+}
+
+darkages_dread_positive_character_interaction.08 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.08.t
+	desc = darkages_dread_positive_character_interaction.08.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = fear
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+		random_list = {
+			4 = {
+				save_scope_value_as = {
+					name = renown_to_get
+					value = 58
+				}
+			}
+			3 = {
+				save_scope_value_as = {
+					name = renown_to_get
+					value = 77
+				}
+			}
+			2 = {
+				save_scope_value_as = {
+					name = renown_to_get
+					value = 135
+				}
+			}
+			1 = {
+				save_scope_value_as = {
+					name = renown_to_get
+					value = 213
+				}
+			}			
+		}
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.08.opta
+
+		scope:actor = {
+			dynasty = { add_dynasty_prestige = scope:renown_to_get }
+		}	
+	}
+}
+
+darkages_dread_positive_character_interaction.09 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.09.t
+	desc = darkages_dread_positive_character_interaction.09.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = fear
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.09.opta
+		
+		scope:actor = {
+			dynasty = { add_dynasty_prestige = -75 }
+		}
+	}
+}
+
+darkages_dread_positive_character_interaction.10 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.10.t
+	desc = darkages_dread_positive_character_interaction.10.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = worry
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.10.opta
+		
+		scope:actor = {
+			add_prestige = { -105 -145 }
+		}
+	}
+}
+
+darkages_dread_positive_character_interaction.11 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.11.t
+	desc = darkages_dread_positive_character_interaction.11.desc
+	
+	theme = diplomacy
+	
+	left_portrait = {
+		character = scope:actor
+		animation = happiness
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = fear
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.11.opta
+		
+		
+		hidden_effect = {
+			scope:recipient = {
+				add_character_flag = {
+					flag = joining_faction_block
+					years = 6
+				}
+			}
+		}
+	}
+}
+
+darkages_dread_positive_character_interaction.12 = {
+	type = character_event
+	title = darkages_dread_positive_character_interaction.12.t
+	desc = darkages_dread_positive_character_interaction.12.desc
+	
+	theme = diplomacy
+	left_portrait = {
+		character = scope:actor
+		animation = schadenfreude
+	}
+
+	right_portrait = {
+		character = scope:recipient
+		animation = anger
+	}
+	
+	trigger = {
+
+	}
+
+	weight_multiplier = {
+		base = 1
+	}
+
+	widget = {
+
+	}
+	
+	immediate = {
+
+
+	}
+	
+	option = {
+		name = darkages_dread_positive_character_interaction.12.opta
+		
+		scope:actor = {
+			add_prestige = { -100 -200 }
+			dynasty = { add_dynasty_prestige = -100 }
+		}
+	}
+}

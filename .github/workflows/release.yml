@@ -72,19 +72,19 @@ jobs:
           VER: ${{ steps.versao.outputs.versao }}
         run: |
           {
-            echo "## O que mudou"
+            echo "## What's Changed"
             echo
             if [ -n "$FAIXA" ]; then
-              git log "$FAIXA" --no-merges --format='- %s' | grep -Ev '^- (docs|ci|test)(\(|:)' || echo "- Ajustes internos"
+              git log "$FAIXA" --no-merges --format='- %s' | grep -Ev '^- (docs|ci|test)(\(|:)' || echo "- Internal changes"
             else
-              echo "- Primeira release automática"
+              echo "- First automated release"
             fi
             echo
-            echo "## Como atualizar na Steam"
+            echo "## How to Update on Steam"
             echo
-            echo "1. Baixe **DarkAges-v$VER.zip** abaixo."
-            echo "2. Extraia em \`Documents/Paradox Interactive/Crusader Kings III/mod/\` (substitua os arquivos antigos)."
-            echo "3. Abra o Paradox Launcher → **All installed mods** → **Upload Mod** → escolha *Dark Ages*."
+            echo "1. Download **DarkAges-v$VER.zip** below."
+            echo "2. Extract it to \`Documents/Paradox Interactive/Crusader Kings III/mod/\` (replace the old files)."
+            echo "3. Open the Paradox Launcher → **All installed mods** → **Upload Mod** → select *Dark Ages*."
           } > notas.md
           cat notas.md
 

@@ -1551,17 +1551,16 @@ birth.1003 = {
 	lower_center_portrait =  scope:child
 	lower_right_portrait =  scope:child_2
 	trigger = {
-		OR = {
-			scope:father = scope:real_father
-			AND = {
-				scope:father != scope:real_father
-				scope:father = {
-					NOT = {
-						any_known_secret = {
-							secret_owner = scope:mother
-							secret_type = secret_disputed_heritage
-							secret_target = scope:child
-						}
+		trigger_if = {
+			limit = {
+				scope:real_father ?= { this != scope:father }
+			}
+			scope:father = {
+				NOT = {
+					any_known_secret = {
+						secret_owner = scope:mother
+						secret_type = secret_disputed_heritage
+						secret_target = scope:child
 					}
 				}
 			}
@@ -1607,7 +1606,7 @@ birth.1003 = {
 						type = court_physician_court_position
 						has_court_event_flag = no
 						is_ai = yes
-						this != scope:mother 
+						this != scope:mother
 					}
 				}
 				save_court_physician_as_effect = { SCOPE_NAME = second_adult }
@@ -2395,7 +2394,7 @@ birth.2001 = {
 		#Spouse of mother must know about baby
 		if = {
 			limit = {
-				scope:mother.primary_spouse ?= { 
+				scope:mother.primary_spouse ?= {
 					NOR = {
 						this = scope:legitimizer
 						this = scope:other_parent
@@ -2788,19 +2787,19 @@ birth.3001 = {
 	option = {
 		name = birth.3001.a
 		pam_childbirth_spiritual_fulfillment_penalty_effect = yes
-		
+
 		if = {
 			limit = { is_ai = no }
-			
+
 			stress_impact = {
 				base = 25
-					
+
 				compassionate = 10
 				callous = -10
 				temperate = -10
 			}
-		}		
-		
+		}
+
 	}
 }
 
@@ -3478,6 +3477,7 @@ birth.8011 = {
 					OR = {
 						capital_county = title:c_byzantion	#Must rule from the Bucoleon Palace.
 						capital_county = title:c_roma # ... or from Rome itself.
+						capital_county = title:c_roma_urbs
 					}
 				}
 			}
@@ -3486,6 +3486,7 @@ birth.8011 = {
 					OR = {
 						capital_county = title:c_byzantion	#Must rule from the Bucoleon Palace.
 						capital_county = title:c_roma # ... or from Rome itself.
+						capital_county = title:c_roma_urbs
 					}
 			}
 		}
@@ -3497,6 +3498,7 @@ birth.8011 = {
 					OR = {
 						location = title:c_byzantion.title_province
 						location = title:c_roma.title_province
+						location = title:c_roma_urbs.title_province
 						# Be a bit more lenient with co-emperors.
 						AND = {
 							is_diarch = yes

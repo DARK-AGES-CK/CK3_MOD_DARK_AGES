@@ -31,7 +31,7 @@ darkages_piracy.01 = {
 		NOT = {
 			any_held_county = {
 				any_county_province = {
-					 has_building_or_higher = common_tradeport_01		
+					 is_coastal = yes		
 				}					
 			}
 		}
@@ -1332,7 +1332,7 @@ darkages_piracy.10 = {
 			
 			any_held_county = {
 				any_county_province = {
-					 has_building_or_higher = common_tradeport_01		
+					 is_coastal = yes		
 				}					
 			}
 			
@@ -1360,7 +1360,7 @@ darkages_piracy.10 = {
 				
 				any_held_county = {
 					any_county_province = {
-						 has_building_or_higher = common_tradeport_01		
+						 is_coastal = yes		
 					}					
 				}
 			}
@@ -1732,7 +1732,7 @@ darkages_piracy.14 = {
 			
 			any_held_county = {
 				any_county_province = {
-					 has_building_or_higher = common_tradeport_01		
+					 is_coastal = yes		
 				}					
 			}
 			
@@ -1761,7 +1761,7 @@ darkages_piracy.14 = {
 				
 				any_held_county = {
 					any_county_province = {
-						 has_building_or_higher = common_tradeport_01		
+						 is_coastal = yes		
 					}					
 				}
 			}
@@ -2456,7 +2456,7 @@ darkages_piracy.19 = {
 			
 			any_held_county = {
 				any_county_province = {
-					 has_building_or_higher = common_tradeport_01		
+					 is_coastal = yes		
 				}					
 			}
 			
@@ -2489,7 +2489,7 @@ darkages_piracy.19 = {
 				
 				any_held_county = {
 					any_county_province = {
-						 has_building_or_higher = common_tradeport_01		
+						 is_coastal = yes		
 					}
 
 				}
@@ -3187,7 +3187,7 @@ darkages_piracy.23 = {
 				primary_title.tier = tier_county
 			}
 			
-			add_legitimacy = { 150 200 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 150 200 } }
 			
 		}
 
@@ -3196,7 +3196,7 @@ darkages_piracy.23 = {
 				primary_title.tier = tier_duchy
 			}
 			
-			add_legitimacy = { 175 250 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 175 250 } }
 			
 		}
 
@@ -3205,7 +3205,7 @@ darkages_piracy.23 = {
 				primary_title.tier = tier_kingdom
 			}
 			
-			add_legitimacy = { 240 320 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 240 320 } }
 			
 		}
 
@@ -3214,7 +3214,7 @@ darkages_piracy.23 = {
 				primary_title.tier >= tier_empire
 			}
 			
-			add_legitimacy = { 275 375 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 275 375 } }
 			
 		}		
 		
@@ -3261,7 +3261,7 @@ darkages_piracy.23 = {
 				primary_title.tier = tier_county
 			}
 			
-			add_legitimacy = { 150 200 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 150 200 } }
 			
 		}
 
@@ -3270,7 +3270,7 @@ darkages_piracy.23 = {
 				primary_title.tier = tier_duchy
 			}
 			
-			add_legitimacy = { 175 250 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 175 250 } }
 			
 		}
 
@@ -3279,7 +3279,7 @@ darkages_piracy.23 = {
 				primary_title.tier = tier_kingdom
 			}
 			
-			add_legitimacy = { 240 320 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 240 320 } }
 			
 		}
 
@@ -3288,7 +3288,7 @@ darkages_piracy.23 = {
 				primary_title.tier >= tier_empire
 			}
 			
-			add_legitimacy = { 275 375 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 275 375 } }
 			
 		}	
 
@@ -4332,7 +4332,7 @@ darkages_piracy.28 = {
 			
 			any_held_county = {
 				any_county_province = {
-					 has_building_or_higher = common_tradeport_01		
+					 is_coastal = yes		
 				}					
 			}
 			
@@ -4357,7 +4357,7 @@ darkages_piracy.28 = {
 				
 				any_held_county = {
 					any_county_province = {
-						 has_building_or_higher = common_tradeport_01		
+						 is_coastal = yes		
 					}					
 				}				
 			}
@@ -4690,7 +4690,7 @@ darkages_piracy.30 = {
 				years = 5
 			}	
 
-			change_county_control = -25
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -25 } # DA_121 2.1: DA loss -25 scaled by county control baseline (x0.5 at default 35)
 			
 		}		
 	

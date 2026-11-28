@@ -10,7 +10,7 @@
 			give_or_make_temporal_head_of_faith_title = { RITE = rite:zayidi TITLE = title:d_zayidi }
 			give_or_make_temporal_head_of_faith_title = { RITE = rite:ismaili TITLE = title:d_ismaili }
 			give_or_make_temporal_head_of_faith_title = { RITE = rite:imami TITLE = title:d_imami }
-			
+
 			# If not, follow the usual flow.
 			if = {
 				limit = { NOT = { exists = scope:hof_assigned } }
@@ -31,10 +31,10 @@
 }
 
 avenge_the_battle_of_nahrawan_scripted_effect = {
-		
+
 	give_nickname = nick_the_avenger
 	add_character_modifier = {
-		modifier = fp3_azariqa_ascendancy_modifier 
+		modifier = fp3_azariqa_ascendancy_modifier
 	}
 
 	add_prestige = massive_prestige_gain
@@ -51,14 +51,14 @@ avenge_the_battle_of_nahrawan_scripted_effect = {
 	if = {
 		limit = {
 			any_vassal_or_below = {
-				NOT = { 
+				NOT = {
 					rite = { rite_has_doctrine = muhammad_succession_muhakkima_doctrine }
 				}
 				is_ai = yes
-				capital_province ?= { 
+				capital_province ?= {
 					OR = {
 						geographical_region = world_middle_east
-						geographical_region = world_persian_empire 
+						geographical_region = world_persian_empire
 					}
 				}
 			}
@@ -66,14 +66,14 @@ avenge_the_battle_of_nahrawan_scripted_effect = {
 		every_vassal_or_below = {
 			custom = every_non_muhakkima_vassal_middle_east
 			limit = {
-				NOT = { 
+				NOT = {
 					rite = { rite_has_doctrine = muhammad_succession_muhakkima_doctrine }
 				}
 				is_ai = yes
-				capital_province ?= { 
+				capital_province ?= {
 					OR = {
 						geographical_region = world_middle_east
-						geographical_region = world_persian_empire 
+						geographical_region = world_persian_empire
 					}
 				}
 			}
@@ -88,33 +88,33 @@ avenge_the_battle_of_nahrawan_scripted_effect = {
 	if = {
 		limit = {
 			any_realm_province = {
-				NOT = { 
+				NOT = {
 					rite = { rite_has_doctrine = muhammad_succession_muhakkima_doctrine }
 				}
 				OR = {
 					geographical_region = world_middle_east
-					geographical_region = world_persian_empire 
+					geographical_region = world_persian_empire
 				}
 			}
 		}
 		every_realm_province = {
 			limit = {
-				NOT = { 
+				NOT = {
 					rite = { rite_has_doctrine = muhammad_succession_muhakkima_doctrine }
 				}
 				OR = {
 					geographical_region = world_middle_east
-					geographical_region = world_persian_empire 
+					geographical_region = world_persian_empire
 				}
 			}
 			county = {
 				add_to_list = every_realm_county
-			}	
+			}
 		}
 
 		every_in_list = {
 			list = every_realm_county
-			custom = every_non_muhakkima_faith_county_middle_east	
+			custom = every_non_muhakkima_faith_county_middle_east
 			random = {
 				chance = 25
 				custom_tooltip = every_non_avenger_faith_convert
@@ -148,9 +148,9 @@ avenge_the_battle_of_nahrawan_scripted_effect = {
 
 promote_persian_scripture_scripted_effect = {
 
-	if = { 
-		limit = { 
-			exists = faith.religious_head 
+	if = {
+		limit = {
+			exists = faith.religious_head
 			this != faith.religious_head
 		}
 		custom_tooltip = fp3_promoted_scriptures_caliph_angry.tt
@@ -159,7 +159,7 @@ promote_persian_scripture_scripted_effect = {
 	add_character_modifier = {
 		modifier = fp3_promoted_persian_scripture_modifier
 	}
-	
+
 	if = {
 		limit = { is_ai = no } #this is so that we don't get AI converting Persia too quickly
 		custom_tooltip = fp3_promoted_scriptures_conversion_bonus.tt
@@ -169,7 +169,7 @@ promote_persian_scripture_scripted_effect = {
 		limit = {
 			rite = { rite_has_doctrine = doctrine_pluralism_fundamentalist }
 			NOT = {
-				has_trait = cynical 
+				has_trait = cynical
 				has_trait = excommunicated
 			}
 		}
@@ -181,11 +181,11 @@ promote_persian_scripture_scripted_effect = {
 
 	if = {
 		limit = {
-			any_realm_province = { 
+			any_realm_province = {
 				culture = { has_cultural_pillar = heritage_iranian }
 				OR = {
 					geographical_region = world_steppe_tarim
-					geographical_region = world_persian_empire 
+					geographical_region = world_persian_empire
 				}
 			}
 		}
@@ -194,12 +194,12 @@ promote_persian_scripture_scripted_effect = {
 					culture = { has_cultural_pillar = heritage_iranian }
 				OR = {
 					geographical_region = world_steppe_tarim
-					geographical_region = world_persian_empire 
+					geographical_region = world_persian_empire
 				}
 			}
 			county = {
 				add_to_list = every_realm_county
-			}	
+			}
 		}
 
 		every_in_list = {
@@ -208,7 +208,7 @@ promote_persian_scripture_scripted_effect = {
 			random = {
 				chance = 33
 				add_county_modifier = {
-					modifier = fp3_persian_resurgence_county_modifier 
+					modifier = fp3_persian_resurgence_county_modifier
 					years = 50
 				}
 			}
@@ -254,7 +254,7 @@ promote_persian_scripture_scripted_effect = {
 				opinion = -30
 			}
 		}
-	}	
+	}
 }
 
 read_name_in_friday_prayer_guts_become_supporter_effect = {
@@ -317,7 +317,7 @@ read_name_in_friday_prayer_guts_apply_house_unity_changes_effect = {
 				}
 			}
 		}
-		add_clan_unity_interaction_effect = {
+		add_house_unity_interaction_effect = {
 			CHARACTER = root
 			TARGET = root.house.house_head
 			VALUE = major_unity_loss
@@ -342,7 +342,7 @@ read_name_in_friday_prayer_guts_apply_house_unity_changes_effect = {
 				}
 			}
 		}
-		add_clan_unity_interaction_effect = {
+		add_house_unity_interaction_effect = {
 			CHARACTER = root
 			TARGET = root.house.house_head
 			VALUE = medium_unity_gain
@@ -368,7 +368,7 @@ read_name_in_friday_prayer_guts_apply_house_unity_changes_effect = {
 				}
 			}
 		}
-		add_clan_unity_interaction_effect = {
+		add_house_unity_interaction_effect = {
 			CHARACTER = root
 			TARGET = root.house.house_head
 			VALUE = medium_unity_gain
@@ -393,7 +393,7 @@ read_name_in_friday_prayer_guts_apply_house_unity_changes_effect = {
 				}
 			}
 		}
-		add_clan_unity_interaction_effect = {
+		add_house_unity_interaction_effect = {
 			CHARACTER = root
 			TARGET = root.house.house_head
 			VALUE = major_unity_loss
@@ -582,7 +582,7 @@ fp3_story_cycle_seljuks_invasion_events_grant_seljuks_land_effect = {
 			title = east_europe.0030.t
 			left_icon = scope:lead_seljuk
 			right_icon = scope:fp3_seljuk_settle_target
-			
+
 			scope:lead_seljuk = {
 				change_liege = {
 					liege = scope:seljuk_victim

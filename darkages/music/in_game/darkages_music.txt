@@ -943,7 +943,6 @@ ck2music_revelation1 = {
 			capital_province = { geographical_region = world_europe }
 			OR = {
 				faith = faith:catholic
-				faith = faith:insular_celtic
 				faith = faith:cathar
 				faith = faith:lollard
 				faith = faith:waldensian
@@ -966,7 +965,6 @@ ck2music_revelation2 = {
 			capital_province = { geographical_region = world_europe }
 			OR = {
 				faith = faith:catholic
-				faith = faith:insular_celtic
 				faith = faith:cathar
 				faith = faith:lollard
 				faith = faith:waldensian
@@ -989,7 +987,6 @@ ck2music_revelation3 = {
 			capital_province = { geographical_region = world_europe }
 			OR = {
 				faith = faith:catholic
-				faith = faith:insular_celtic
 				faith = faith:cathar
 				faith = faith:lollard
 				faith = faith:waldensian
@@ -1012,7 +1009,6 @@ ck2music_revelation4 = {
 			capital_province = { geographical_region = world_europe }
 			OR = {
 				faith = faith:catholic
-				faith = faith:insular_celtic
 				faith = faith:cathar
 				faith = faith:lollard
 				faith = faith:waldensian
@@ -1035,7 +1031,6 @@ ck2music_revelation5 = {
 			capital_province = { geographical_region = world_europe }
 			OR = {
 				faith = faith:catholic
-				faith = faith:insular_celtic
 				faith = faith:cathar
 				faith = faith:lollard
 				faith = faith:waldensian
@@ -1486,7 +1481,6 @@ koh2_feudal_life = {
 
 koh2_for_honor = {
     music = "file:/music/for_honor.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1494,7 +1488,6 @@ koh2_for_honor = {
 
 koh2_foreign_knowledge = {
     music = "file:/music/foreign_knowledge.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1502,7 +1495,6 @@ koh2_foreign_knowledge = {
 
 koh2_funus_regium = {
     music = "file:/music/funus_regium.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1510,7 +1502,6 @@ koh2_funus_regium = {
 
 koh2_growing_up_in_the_year_1200 = {
     music = "file:/music/growing_up_in_the_year_1200.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1518,7 +1509,6 @@ koh2_growing_up_in_the_year_1200 = {
 
 koh2_heads_will_roll = {
     music = "file:/music/heads_will_roll.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1526,7 +1516,6 @@ koh2_heads_will_roll = {
 
 koh2_jihad = {
     music = "file:/music/jihad.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1534,7 +1523,6 @@ koh2_jihad = {
 
 koh2_knight_s_charge = {
     music = "file:/music/knight_s_charge.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1542,7 +1530,6 @@ koh2_knight_s_charge = {
 
 koh2_new_crusade = {
     music = "file:/music/new_crusade.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1550,7 +1537,6 @@ koh2_new_crusade = {
 
 koh2_nomads = {
     music = "file:/music/nomads.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1558,7 +1544,6 @@ koh2_nomads = {
 
 koh2_pagan_rituals = {
     music = "file:/music/pagan_rituals.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1566,7 +1551,6 @@ koh2_pagan_rituals = {
 
 koh2_ready_to_deploy = {
     music = "file:/music/ready_to_deploy.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1574,7 +1558,6 @@ koh2_ready_to_deploy = {
 
 koh2_romance_under_oak = {
     music = "file:/music/romance_under_oak.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1582,7 +1565,6 @@ koh2_romance_under_oak = {
 
 koh2_romance_under_palm_trees = {
     music = "file:/music/romance_under_palm_trees.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1590,7 +1572,6 @@ koh2_romance_under_palm_trees = {
 
 koh2_royal_banquet = {
     music = "file:/music/royal_banquet.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1598,7 +1579,6 @@ koh2_royal_banquet = {
 
 koh2_royal_stampede = {
     music = "file:/music/royal_stampede.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1606,7 +1586,6 @@ koh2_royal_stampede = {
 
 koh2_runestones = {
     music = "file:/music/runestones.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1614,7 +1593,6 @@ koh2_runestones = {
 
 koh2_sand_dust = {
     music = "file:/music/sand_dust.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1622,7 +1600,6 @@ koh2_sand_dust = {
 
 koh2_sounds_the_attack = {
     music = "file:/music/sounds_the_attack.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1630,7 +1607,6 @@ koh2_sounds_the_attack = {
 
 koh2_tea_dates_and_luxuries = {
     music = "file:/music/tea_dates_and_luxuries.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1638,7 +1614,6 @@ koh2_tea_dates_and_luxuries = {
 
 koh2_the_armed_man_reprise = {
     music = "file:/music/the_armed_man_reprise.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1646,7 +1621,6 @@ koh2_the_armed_man_reprise = {
 
 koh2_the_armed_man = {
     music = "file:/music/the_armed_man.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1654,7 +1628,6 @@ koh2_the_armed_man = {
 
 koh2_the_bird_that_sings_at_dawn = {
     music = "file:/music/the_bird_that_sings_at_dawn.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1662,7 +1635,6 @@ koh2_the_bird_that_sings_at_dawn = {
 
 koh2_the_great_tide = {
     music = "file:/music/the_great_tide.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1670,7 +1642,6 @@ koh2_the_great_tide = {
 
 koh2_the_king_s_memories = {
     music = "file:/music/the_king_s_memories.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1678,7 +1649,6 @@ koh2_the_king_s_memories = {
 
 koh2_the_king_s_theme = {
     music = "file:/music/the_king_s_theme.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1686,7 +1656,6 @@ koh2_the_king_s_theme = {
 
 koh2_the_medina_at_night = {
     music = "file:/music/the_medina_at_night.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1694,7 +1663,6 @@ koh2_the_medina_at_night = {
 
 koh2_the_silk_road = {
     music = "file:/music/the_silk_road.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1702,7 +1670,6 @@ koh2_the_silk_road = {
 
 koh2_the_song_for_the_soldier = {
     music = "file:/music/the_song_for_the_soldier.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1710,7 +1677,6 @@ koh2_the_song_for_the_soldier = {
 
 koh2_thirst_for_revenge = {
     music = "file:/music/thirst_for_revenge.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1718,7 +1684,6 @@ koh2_thirst_for_revenge = {
 
 koh2_to_swing_a_sword = {
     music = "file:/music/to_swing_a_sword.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1726,7 +1691,6 @@ koh2_to_swing_a_sword = {
 
 koh2_wandering_hills = {
     music = "file:/music/wandering_hills.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	
@@ -1734,7 +1698,6 @@ koh2_wandering_hills = {
 
 koh2_wind_in_the_dunes = {
     music = "file:/music/wind_in_the_dunes.mp3"
-    weight = 30
     mood = yes
     can_be_interrupted = yes
 	

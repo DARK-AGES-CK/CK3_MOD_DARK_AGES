@@ -1,13 +1,13 @@
 ﻿golden_obligation_value = {
 	if = {
 		limit = {
-			normal_ransom_cost_value < minor_gold_value 
+			normal_ransom_cost_value < minor_gold_value
 		}
 		value = minor_gold_value
 	}
 	else_if = {
-		limit = { 
-			normal_ransom_cost_value < medium_gold_value 
+		limit = {
+			normal_ransom_cost_value < medium_gold_value
 		}
 		value = normal_ransom_cost_value
 	}
@@ -92,7 +92,7 @@ ransom_herd_value = {
 		if = {
 			limit = {
 				scope:secondary_recipient ?= {
-					is_ruler = no 
+					is_ruler = no
 					liege ?= scope:actor
 				}
 			}
@@ -128,7 +128,7 @@ ransom_herd_value = {
 			limit = { scope:recipient != scope:secondary_recipient }
 			multiply = scope:secondary_recipient.ransom_multiplier
 		}
-	}	
+	}
 	# Some cultures are better at ransoming than others.
 	if = {
 		limit = {
@@ -248,6 +248,16 @@ normal_ransom_cost_value = {
 	multiply = haggler_ransom_cost_factor
 }
 
+half_normal_ransom_cost_value = {
+	value = normal_ransom_cost_value
+	divide = 2
+}
+
+quarter_normal_ransom_cost_value = {
+	value = normal_ransom_cost_value
+	divide = 4
+}
+
 current_situation_gold_ransom = {
 	if = {
 		limit = {
@@ -288,7 +298,7 @@ half_increased_ransom_cost_value = {
 increased_ransom_cost_value = {
 	value = {
 		add = normal_ransom_cost_value
-		multiply = 1.25	#Darkages
+		multiply = 1.25 #Darkages
 	}
 }
 
@@ -369,6 +379,7 @@ haggler_ransom_cost_factor = {
 	}
 }
 
+#Reverses the ransom_cost_value calculations to leave only the haggler value, which all ransom interaction windows show
 haggler_ransom_cost_modifier = {
 	value = ransom_cost_value
 	divide = haggler_ransom_cost_factor
@@ -424,7 +435,7 @@ grant_title_opinion_sum_duchies = {
 				tier = tier_duchy
 			}
 		}
-		
+
 		every_in_list = {
 			list = titles_to_grant
 			limit = {
@@ -443,7 +454,7 @@ grant_title_opinion_sum_kingdoms = {
 				tier = tier_kingdom
 			}
 		}
-		
+
 		every_in_list = {
 			list = titles_to_grant
 			limit = {
@@ -462,7 +473,7 @@ grant_title_opinion_sum_empires = {
 				tier >= tier_empire
 			}
 		}
-		
+
 		every_in_list = {
 			list = titles_to_grant
 			limit = {
@@ -965,9 +976,14 @@ designate_heir_admin_prestige_cost = 500
 designate_heir_admin_influence_cost = 150
 designate_heir_laamp_prestige_cost = 150
 
+half_current_influence_value = {
+	value = influence
+	multiply = 0.5
+}
+
 marry_close_family_tiers_acceptance_value = {
 	value = 0
-	
+
 	scope:secondary_actor = {
 		save_temporary_scope_as = tier_comparison_first
 		every_close_family_member = {
@@ -976,12 +992,12 @@ marry_close_family_tiers_acceptance_value = {
 				limit = {
 					highest_held_title_tier > scope:tier_comparison_first.highest_held_title_tier
 				}
-				
+
 				save_temporary_scope_as = tier_comparison_first
-			}				
+			}
 		}
 	}
-	
+
 	scope:secondary_recipient = {
 		save_temporary_scope_as = tier_comparison_second
 		every_close_family_member = {
@@ -990,12 +1006,12 @@ marry_close_family_tiers_acceptance_value = {
 				limit = {
 					highest_held_title_tier > scope:tier_comparison_second.highest_held_title_tier
 				}
-				
+
 				save_temporary_scope_as = tier_comparison_second
-			}				
+			}
 		}
 	}
-	
+
 	add = scope:tier_comparison_first.highest_held_title_tier
 	subtract = scope:tier_comparison_second.highest_held_title_tier
 	multiply = 5
@@ -1003,7 +1019,7 @@ marry_close_family_tiers_acceptance_value = {
 
 elope_close_family_tiers_acceptance_value = {
 	value = 0
-	
+
 	scope:actor = {
 		save_temporary_scope_as = tier_comparison_first
 		every_close_family_member = {
@@ -1012,12 +1028,12 @@ elope_close_family_tiers_acceptance_value = {
 				limit = {
 					highest_held_title_tier > scope:tier_comparison_first.highest_held_title_tier
 				}
-				
+
 				save_temporary_scope_as = tier_comparison_first
-			}				
+			}
 		}
 	}
-	
+
 	scope:recipient = {
 		save_temporary_scope_as = tier_comparison_second
 		every_close_family_member = {
@@ -1026,12 +1042,12 @@ elope_close_family_tiers_acceptance_value = {
 				limit = {
 					highest_held_title_tier > scope:tier_comparison_second.highest_held_title_tier
 				}
-				
+
 				save_temporary_scope_as = tier_comparison_second
-			}				
+			}
 		}
-	}	
-	
+	}
+
 	add = scope:tier_comparison_first.highest_held_title_tier
 	subtract = scope:tier_comparison_second.highest_held_title_tier
 	multiply = 25

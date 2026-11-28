@@ -325,21 +325,21 @@ darkages_estates_of_the_realm.01 = {
 			limit = {
 				highest_held_title_tier = tier_duchy
 			}
-			add_legitimacy = -25
+			if = { limit = { has_legitimacy = yes } add_legitimacy = -25 }
 			add_prestige = -75		#Prestige penalty here is rather low i feel like...
 		}
 		else_if = {
 			limit = {
 				highest_held_title_tier = tier_kingdom
 			}
-			add_legitimacy = -50
+			if = { limit = { has_legitimacy = yes } add_legitimacy = -50 }
 			add_prestige = -100
 		}
 		else_if = {
 			limit = {
 				highest_held_title_tier >= tier_empire
 			}
-			add_legitimacy = -100
+			if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 			add_prestige = -125
 		}		
 
@@ -490,19 +490,19 @@ darkages_estates_of_the_realm.02 = {
 			limit = {
 				highest_held_title_tier = tier_duchy
 			}
-			add_legitimacy = 50	
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 50 }	
 		}
 		else_if = {
 			limit = {
 				highest_held_title_tier = tier_kingdom
 			}			
-			add_legitimacy = 100		
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 100 }		
 		}
 		else_if = {
 			limit = {
 				highest_held_title_tier >= tier_empire
 			}
-			add_legitimacy = 150		
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 150 }		
 		}
 		#come to think about it, you're giving this modifier to all counties of your realm... 
 		#so you could've just used every_sub_realm_county = { } instead

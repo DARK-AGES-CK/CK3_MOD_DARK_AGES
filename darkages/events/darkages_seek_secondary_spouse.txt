@@ -1,4 +1,4 @@
-namespace = darkages_seek_secondary_spouse
+﻿namespace = darkages_seek_secondary_spouse
 
 darkages_seek_secondary_spouse.01 = {
 	type = character_event

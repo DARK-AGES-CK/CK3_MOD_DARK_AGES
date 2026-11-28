@@ -1,4 +1,4 @@
-namespace = darkages_adm_maa_fixes
+﻿namespace = darkages_adm_maa_fixes
 
 ###########################################################
 #

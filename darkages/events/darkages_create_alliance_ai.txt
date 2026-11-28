@@ -79,6 +79,7 @@ darkages_create_alliance.01 = {
 	immediate = {
 		random_ruler = {
 			limit = {
+				NOT = { this = root }
 			
 				capital_province = {
 					squared_distance = { target = root.capital_province value < 400000 } # 1500000 is roughly the distance between Rome and Lisbon
@@ -112,7 +113,7 @@ darkages_create_alliance.01 = {
 			modifier = event_negotiated_alliance_opinion
 		}
 		
-		scope:darkages_target_ally = {
+		scope:darkages_target_ally ?= {
 			add_opinion = {
 				target = root
 				modifier = event_negotiated_alliance_opinion

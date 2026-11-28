@@ -18,8 +18,8 @@ estate_main_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
-		domicile_monthly_influence_add = 0.15
+		domicile_monthly_gold_add = 0.15 #Darkages
+		domicile_monthly_influence_add = 0.15 #Darkages
 		domicile_external_slots_capacity_add = 2
 	}
 
@@ -87,7 +87,7 @@ estate_main_02 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = estate_main_01
-	
+
 	can_construct = {
 		culture ?= { has_innovation = innovation_city_planning }
 	}
@@ -95,22 +95,22 @@ estate_main_02 = {
 	cost = {
 		gold = estate_external_building_high_cost_tier_3_value
 	}
-	
+
 	parameters = {
 		reduce_success_of_raid_estate = yes
 		estate_increase_house_member_investment_cap_1 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.20
-		domicile_monthly_influence_add = 0.25
+		domicile_monthly_gold_add = 0.20 #Darkages
+		domicile_monthly_influence_add = 0.25 #Darkages
 		domicile_external_slots_capacity_add = 1
 	}
 
 	ai_value = {
-		value = 100
+		value = ai_building_domicile_main_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -122,7 +122,7 @@ estate_main_02 = {
 		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_manor_chinese_mask.png"
 		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_chinese_main_building"
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -171,7 +171,7 @@ estate_main_03 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = estate_main_02
-	
+
 	can_construct = {
 		culture ?= { has_innovation = innovation_manorialism }
 	}
@@ -179,23 +179,23 @@ estate_main_03 = {
 	cost = {
 		gold = estate_external_building_high_cost_tier_4_value
 	}
-	
+
 	parameters = {
 		reduce_success_of_raid_estate = yes
 		estate_increase_house_member_investment_cap_2 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.35
-		domicile_monthly_gold_mult = 0.01
-		domicile_monthly_influence_add = 0.3
+		domicile_monthly_gold_add = 0.35 #Darkages
+		domicile_monthly_gold_mult = 0.01 #Darkages
+		domicile_monthly_influence_add = 0.3 #Darkages
 		domicile_external_slots_capacity_add = 1
 	}
 
 	ai_value = {
-		value = 100
+		value = ai_building_domicile_main_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -207,7 +207,7 @@ estate_main_03 = {
 		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_mansion_chinese_mask.png"
 		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_chinese_main_building"
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -256,31 +256,31 @@ estate_main_04 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = estate_main_03
-	
+
 	can_construct = {
-		culture ?= { has_innovation = innovation_development_03 }
+		culture ?= { has_innovation = innovation_prosperity_03 }
 	}
 
 	cost = {
 		gold = estate_external_building_high_cost_tier_5_value
 	}
-	
+
 	parameters = {
 		reduce_success_of_raid_estate = yes
 		estate_increase_house_member_investment_cap_3 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.45
-		domicile_monthly_gold_mult = 0.02
+		domicile_monthly_gold_add = 0.45 #Darkages
+		domicile_monthly_gold_mult = 0.02 #Darkages
 		domicile_monthly_influence_add = 0.5
 		domicile_external_slots_capacity_add = 1
 	}
 
 	ai_value = {
-		value = 100
+		value = ai_building_domicile_main_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -292,7 +292,7 @@ estate_main_04 = {
 		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_estate_chinese_mask.png"
 		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_chinese_main_building"
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -341,7 +341,7 @@ estate_main_05 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = estate_main_04
-	
+
 	can_construct = {
 		culture ?= { has_innovation = innovation_cranes }
 	}
@@ -349,23 +349,23 @@ estate_main_05 = {
 	cost = {
 		gold = estate_external_building_high_cost_tier_6_value
 	}
-	
+
 	parameters = {
 		reduce_success_of_raid_estate = yes
 		estate_increase_house_member_investment_cap_4 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.6
-		domicile_monthly_gold_mult = 0.03
+		domicile_monthly_gold_add = 0.6 #Darkages
+		domicile_monthly_gold_mult = 0.03 #Darkages
 		domicile_monthly_influence_add = 0.5
 		domicile_external_slots_capacity_add = 1
 	}
 
 	ai_value = {
-		value = 100
+		value = ai_building_domicile_main_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -377,7 +377,7 @@ estate_main_05 = {
 		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_grand_estate_chinese_mask.png"
 		soundeffect = "event:/DLC/EP4/SFX/UI/domicile_buildings/tgp_ui_domicile_building_chinese_main_building"
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -411,7 +411,7 @@ estate_main_05 = {
 		intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_grand_estate_western_mask.png"
 		soundeffect = "event:/DLC/EP3/SFX/UI/domicile_buildings/ep3_ui_domicile_buildings_estate_main_building"
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_grand_estate.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_grand_estate_byzantine.dds"
@@ -448,12 +448,16 @@ living_quarters_01 = {
 	parameters = {
 		estate_unlock_ingratiate_family_interaction = yes
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_living_quarters.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -487,12 +491,16 @@ living_quarters_02 = {
 	parameters = {
 		estate_unlock_ingratiate_family_interaction = yes
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_living_quarters.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -529,12 +537,16 @@ living_quarters_03 = {
 	parameters = {
 		estate_unlock_ingratiate_family_interaction = yes
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_living_quarters.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -572,12 +584,16 @@ living_quarters_04 = {
 	parameters = {
 		estate_unlock_ingratiate_family_interaction = yes
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_living_quarters.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -606,12 +622,16 @@ trophy_room_01 = {
 	character_modifier = {
 		monthly_martial_lifestyle_xp_gain_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_trophy.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -639,12 +659,16 @@ trophy_room_02 = {
 		monthly_martial_lifestyle_xp_gain_mult = 0.05
 		prowess = 1
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_trophy.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -680,12 +704,16 @@ trophy_room_03 = {
 	parameters = {
 		trophy_room_victory_influence = yes
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_trophy.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -722,12 +750,16 @@ trophy_room_04 = {
 	parameters = {
 		trophy_room_victory_influence = yes
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_trophy.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -752,7 +784,7 @@ office_01 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_local_theme_cost_reduction = yes
 		estate_unlock_teach_governor_interaction = yes
@@ -761,12 +793,16 @@ office_01 = {
 	character_modifier = {
 		monthly_stewardship_lifestyle_xp_gain_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -789,22 +825,26 @@ office_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_local_theme_cost_reduction = yes
-		estate_governor_efficiency_bonus = yes
 		estate_unlock_teach_governor_interaction = yes
 	}
 
 	character_modifier = {
 		monthly_stewardship_lifestyle_xp_gain_mult = 0.05
+		governor_efficiency_add = estate_governor_efficiency_bonus_value
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -831,10 +871,9 @@ office_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_local_theme_cost_reduction = yes
-		estate_governor_efficiency_bonus = yes
 		estate_governor_efficiency_bonus_for_house_members = yes
 		estate_unlock_teach_governor_interaction = yes
 	}
@@ -842,12 +881,16 @@ office_03 = {
 	character_modifier = {
 		monthly_stewardship_lifestyle_xp_gain_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -874,10 +917,9 @@ office_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_local_theme_cost_reduction = yes
-		estate_governor_efficiency_bonus = yes
 		estate_governor_efficiency_bonus_for_house_members = yes
 		estate_governor_trait_xp_bonus_for_contracts = yes
 		estate_unlock_teach_governor_interaction = yes
@@ -886,12 +928,16 @@ office_04 = {
 	character_modifier = {
 		monthly_stewardship_lifestyle_xp_gain_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -921,12 +967,16 @@ servants_quarters_01 = {
 		monthly_intrigue_lifestyle_xp_gain_mult = 0.05
 		hostile_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_servant.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -949,7 +999,7 @@ servants_quarters_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_hire_agents_decision = yes
 	}
@@ -957,12 +1007,16 @@ servants_quarters_02 = {
 	character_modifier = {
 		monthly_intrigue_lifestyle_xp_gain_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_servant.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -989,7 +1043,7 @@ servants_quarters_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_hire_agents_decision = yes
 	}
@@ -998,12 +1052,16 @@ servants_quarters_03 = {
 		monthly_intrigue_lifestyle_xp_gain_mult = 0.05
 		owned_hostile_scheme_success_chance_add = 5
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_servant.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1030,7 +1088,7 @@ servants_quarters_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_hire_agents_decision = yes
 		estate_improve_political_scheme_countermeasure = yes
@@ -1041,12 +1099,16 @@ servants_quarters_04 = {
 		owned_hostile_scheme_success_chance_add = 5
 		max_hostile_schemes_add = 1
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_servant.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1079,12 +1141,16 @@ library_01 = {
 	character_modifier = {
 		monthly_learning_lifestyle_xp_gain_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_library.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1107,7 +1173,7 @@ library_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_physician_aptitude_2 = yes
 	}
@@ -1115,12 +1181,16 @@ library_02 = {
 	character_modifier = {
 		monthly_learning_lifestyle_xp_gain_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_library.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1149,7 +1219,7 @@ library_observatory_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_physician_aptitude_3 = yes
 	}
@@ -1158,12 +1228,16 @@ library_observatory_03 = {
 		monthly_learning_lifestyle_xp_gain_mult = 0.05
 		owned_legend_spread_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_observatory.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1190,7 +1264,7 @@ library_observatory_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_physician_aptitude_4 = yes
 	}
@@ -1199,12 +1273,16 @@ library_observatory_04 = {
 		monthly_learning_lifestyle_xp_gain_mult = 0.05
 		owned_legend_spread_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_observatory.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1233,7 +1311,7 @@ library_education_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_reduced_tutor_cost = yes
 		estate_increased_tutor_aptitude_2 = yes
@@ -1243,12 +1321,16 @@ library_education_03 = {
 	character_modifier = {
 		monthly_learning_lifestyle_xp_gain_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_tutor.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1275,7 +1357,7 @@ library_education_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_tier_5_education = yes
 		estate_reduced_tutor_cost = yes
@@ -1286,12 +1368,16 @@ library_education_04 = {
 	character_modifier = {
 		monthly_learning_lifestyle_xp_gain_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_tutor.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1330,12 +1416,16 @@ bath_01 = {
 	parameters = {
 		estate_increase_safe_treatment_success_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_bath.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1373,12 +1463,16 @@ bath_02 = {
 	parameters = {
 		estate_increase_safe_treatment_success_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_bath.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1420,12 +1514,16 @@ bath_03 = {
 	parameters = {
 		estate_increase_safe_treatment_success_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_bath.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1467,12 +1565,16 @@ bath_04 = {
 	parameters = {
 		estate_increase_safe_treatment_success_2 = yes
 	}
-	
+
 	ai_value = {
 		value = 3
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_bath.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1502,7 +1604,7 @@ guest_room_01 = {
 		domicile_monthly_influence_mult = 0.02
 		courtier_and_guest_opinion = 2
 	}
-	
+
 	ai_value = {
 		value = 8
 		if = {
@@ -1513,9 +1615,13 @@ guest_room_01 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_guest.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1546,7 +1652,7 @@ guest_room_02 = {
 	parameters = {
 		increased_success_personal_schemes_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 7
 		if = {
@@ -1557,9 +1663,13 @@ guest_room_02 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_guest.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1595,7 +1705,7 @@ guest_room_03 = {
 	parameters = {
 		increased_success_personal_schemes_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 6
 		if = {
@@ -1606,9 +1716,13 @@ guest_room_03 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_guest.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1643,7 +1757,7 @@ guest_room_04 = {
 	parameters = {
 		increased_success_personal_schemes_2 = yes
 	}
-	
+
 	ai_value = {
 		value = 5
 		if = {
@@ -1654,9 +1768,13 @@ guest_room_04 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_guest.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1692,7 +1810,7 @@ guest_room_05 = {
 	parameters = {
 		increased_success_personal_schemes_2 = yes
 	}
-	
+
 	ai_value = {
 		value = 4
 		if = {
@@ -1703,9 +1821,13 @@ guest_room_05 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_guest.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1740,7 +1862,7 @@ guest_room_06 = {
 	parameters = {
 		increased_success_personal_schemes_3 = yes
 	}
-	
+
 	ai_value = {
 		value = 3
 		if = {
@@ -1751,9 +1873,13 @@ guest_room_06 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_guest.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1777,11 +1903,11 @@ wine_cellar_01 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_feast_influence_option_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 8
 		if = {
@@ -1795,9 +1921,13 @@ wine_cellar_01 = {
 			}
 			add = 3
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_cellar.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1819,11 +1949,11 @@ wine_cellar_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_feast_influence_option_2 = yes
 	}
-	
+
 	ai_value = {
 		value = 6
 		if = {
@@ -1837,9 +1967,13 @@ wine_cellar_02 = {
 			}
 			add = 3
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_cellar.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1861,11 +1995,11 @@ wine_cellar_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_feast_influence_option_3 = yes
 	}
-	
+
 	ai_value = {
 		value = 4
 		if = {
@@ -1879,9 +2013,13 @@ wine_cellar_03 = {
 			}
 			add = 3
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_cellar.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1906,20 +2044,24 @@ courtyard_01 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_feast_opinion = yes
 	}
-	
+
 	character_modifier = {
 		political_scheme_phase_duration_add = -3
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_courtyard.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1942,21 +2084,25 @@ courtyard_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_feast_opinion = yes
 		estate_cheaper_feast_cost = yes
 	}
-	
+
 	character_modifier = {
 		political_scheme_phase_duration_add = -3
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_courtyard.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -1983,21 +2129,25 @@ courtyard_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_feast_opinion = yes
 		estate_cheaper_feast_cost = yes
 	}
-	
+
 	character_modifier = {
 		political_scheme_phase_duration_add = -3
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_courtyard.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2024,21 +2174,25 @@ courtyard_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_feast_opinion = yes
 		estate_cheaper_feast_cost = yes
 	}
-	
+
 	character_modifier = {
 		political_scheme_phase_duration_add = -3
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_courtyard.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2063,12 +2217,12 @@ prison_01 = {
 			}
 		}
 	}
-	
+
 	character_modifier = {
 		dread_gain_mult = 0.05
 		hostage_income_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 7
 		if = {
@@ -2083,9 +2237,13 @@ prison_01 = {
 			}
 			add = 5
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_prison.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2108,16 +2266,16 @@ prison_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_torture_grants_influence = yes
 	}
-	
+
 	character_modifier = {
 		dread_gain_mult = 0.05
 		hostage_income_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 6
 		if = {
@@ -2132,9 +2290,13 @@ prison_02 = {
 			}
 			add = 5
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_prison.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2161,17 +2323,17 @@ prison_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_torture_grants_influence = yes
 	}
-	
+
 	character_modifier = {
 		dread_gain_mult = 0.05
 		hostage_income_mult = 0.05
 		hostage_renown_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 5
 		if = {
@@ -2186,9 +2348,13 @@ prison_03 = {
 			}
 			add = 5
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_prison.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2215,17 +2381,17 @@ prison_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_torture_grants_influence = yes
 	}
-	
+
 	character_modifier = {
 		dread_gain_mult = 0.05
 		hostage_income_mult = 0.05
 		hostage_renown_mult = 0.05
 	}
-	
+
 	ai_value = {
 		value = 4
 		if = {
@@ -2240,9 +2406,13 @@ prison_04 = {
 			}
 			add = 5
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_prison.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2284,9 +2454,13 @@ reception_hall_01 = {
 
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_reception_hall.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2327,9 +2501,13 @@ reception_hall_02 = {
 
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_reception_hall.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2371,9 +2549,13 @@ reception_hall_03 = {
 
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_reception_hall.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2415,9 +2597,13 @@ reception_hall_04 = {
 
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_reception_hall.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2459,9 +2645,13 @@ reception_hall_05 = {
 
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_reception_hall.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2471,7 +2661,7 @@ reception_hall_05 = {
 
 ### Cabinet of Curiosities
 cabinet_of_curiosities_01 = {
-	construction_time = 1000 
+	construction_time = 1000
 	allowed_domicile_types = { estate }
 	slot_type = internal
 	previous_building = estate_main_01
@@ -2495,7 +2685,7 @@ cabinet_of_curiosities_01 = {
 		learning_per_influence_level = 0.5
 		domicile_monthly_influence_add = 0.05
 	}
-	
+
 	parameters = {
 		can_receive_artifacts = yes
 		estate_improved_inspirations_1 = yes
@@ -2504,9 +2694,13 @@ cabinet_of_curiosities_01 = {
 
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_cabinet_of_curiosities.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2515,7 +2709,7 @@ cabinet_of_curiosities_01 = {
 }
 
 cabinet_of_curiosities_02 = {
-	construction_time = 1000 
+	construction_time = 1000
 	allowed_domicile_types = { estate }
 	slot_type = internal
 	previous_building = cabinet_of_curiosities_01
@@ -2547,7 +2741,7 @@ cabinet_of_curiosities_02 = {
 		domicile_monthly_influence_add = 0.1
 		monthly_court_grandeur_change_add = 0.1
 	}
-	
+
 	parameters = {
 		can_receive_artifacts = yes
 		estate_improved_inspirations_2 = yes
@@ -2558,9 +2752,13 @@ cabinet_of_curiosities_02 = {
 
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_cabinet_of_curiosities.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2569,7 +2767,7 @@ cabinet_of_curiosities_02 = {
 }
 
 cabinet_of_curiosities_03 = {
-	construction_time = 1000 
+	construction_time = 1000
 	allowed_domicile_types = { estate }
 	slot_type = internal
 	previous_building = cabinet_of_curiosities_02
@@ -2603,7 +2801,7 @@ cabinet_of_curiosities_03 = {
 		monthly_court_grandeur_change_add = 0.15
 		general_opinion = 5
 	}
-	
+
 	parameters = {
 		can_receive_artifacts = yes
 		estate_improved_inspirations_2 = yes
@@ -2614,9 +2812,13 @@ cabinet_of_curiosities_03 = {
 
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_cabinet_of_curiosities.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2650,15 +2852,19 @@ grand_solar_01 = {
 	}
 
 	character_modifier = {
-		dynasty_opinion = 5
+		dynasty_opinion = 2
 		stress_gain_mult = -0.05
 	}
 
 	ai_value = {
 		value = 10
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_solar.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2675,7 +2881,7 @@ grand_solar_02 = {
 	can_construct = {
 		custom_tooltip = {
 			text = unlocked_via_event
-			house.house_head = { has_character_flag = ep3_construct_grand_solar }
+			house.house_head ?= { has_character_flag = ep3_construct_grand_solar }
 		}
 	}
 
@@ -2691,15 +2897,19 @@ grand_solar_02 = {
 	}
 
 	character_modifier = {
-		dynasty_opinion = 5
+		dynasty_opinion = 3
 		stress_gain_mult = -0.05
 	}
 
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_solar.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2716,7 +2926,7 @@ grand_solar_03 = {
 	can_construct = {
 		custom_tooltip = {
 			text = unlocked_via_event
-			house.house_head = { has_character_flag = ep3_construct_grand_solar }
+			house.house_head ?= { has_character_flag = ep3_construct_grand_solar }
 		}
 		domicile ?= { has_domicile_building_or_higher = estate_main_02 }
 	}
@@ -2734,15 +2944,19 @@ grand_solar_03 = {
 
 	character_modifier = {
 		monthly_dynasty_prestige = 0.1
-		dynasty_opinion = 5
+		dynasty_opinion = 2
 		stress_gain_mult = -0.1
 	}
 
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_solar.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2759,7 +2973,7 @@ grand_solar_04 = {
 	can_construct = {
 		custom_tooltip = {
 			text = unlocked_via_event
-			house.house_head = { has_character_flag = ep3_construct_grand_solar }
+			house.house_head ?= { has_character_flag = ep3_construct_grand_solar }
 		}
 		domicile ?= { has_domicile_building_or_higher = estate_main_03 }
 	}
@@ -2781,15 +2995,19 @@ grand_solar_04 = {
 
 	character_modifier = {
 		monthly_dynasty_prestige = 0.1
-		dynasty_opinion = 5
+		dynasty_opinion = 3
 		stress_gain_mult = -0.1
 	}
 
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_solar.dds"
 		texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
@@ -2829,12 +3047,16 @@ temple_small_01 = {
 	parameters = {
 		influence_gain_from_hof_support_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -2956,12 +3178,16 @@ temple_small_02 = {
 	parameters = {
 		influence_gain_from_hof_support_2 = yes
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -3087,12 +3313,16 @@ temple_small_03 = {
 	parameters = {
 		influence_gain_from_hof_support_3 = yes
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -3213,7 +3443,7 @@ temple_crypt_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_inherit_influence_small_bonus = yes
 		influence_gain_from_hof_support_3 = yes
@@ -3222,7 +3452,7 @@ temple_crypt_04 = {
 	character_modifier = {
 		monthly_dynasty_prestige_mult = 0.03
 	}
-	
+
 	ai_value = {
 		value = 6
 		if = {
@@ -3238,9 +3468,13 @@ temple_crypt_04 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -3359,7 +3593,7 @@ temple_crypt_05 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_inherit_influence_medium_bonus = yes
 		influence_gain_from_hof_support_3 = yes
@@ -3368,7 +3602,7 @@ temple_crypt_05 = {
 	character_modifier = {
 		monthly_dynasty_prestige_mult = 0.03
 	}
-	
+
 	ai_value = {
 		value = 5
 		if = {
@@ -3384,9 +3618,13 @@ temple_crypt_05 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -3505,7 +3743,7 @@ temple_crypt_06 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_inherit_influence_large_bonus = yes
 		influence_gain_from_hof_support_3 = yes
@@ -3515,7 +3753,7 @@ temple_crypt_06 = {
 	character_modifier = {
 		monthly_dynasty_prestige_mult = 0.03
 	}
-	
+
 	ai_value = {
 		value = 4
 		if = {
@@ -3531,9 +3769,13 @@ temple_crypt_06 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -3657,19 +3899,23 @@ temple_large_04 = {
 
 	character_modifier = {
 		domicile_monthly_piety_add = 0.2
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.15 #Darkages
 		clergy_opinion = 5
 	}
 	parameters = {
 		influence_gain_from_hof_support_4 = yes
 		reduce_state_faith_cost = yes
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -3791,19 +4037,23 @@ temple_large_05 = {
 
 	character_modifier = {
 		domicile_monthly_piety_add = 0.2
-		domicile_monthly_gold_add = 0.2
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
 		clergy_opinion = 5
 	}
 	parameters = {
 		influence_gain_from_hof_support_5 = yes
 		reduce_state_faith_cost = yes
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -3925,7 +4175,7 @@ temple_large_06 = {
 
 	character_modifier = {
 		domicile_monthly_piety_add = 0.3
-		domicile_monthly_gold_add = 0.25
+		domicile_monthly_gold_add = 0.2 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.25
 		clergy_opinion = 5
 	}
 
@@ -3934,12 +4184,16 @@ temple_large_06 = {
 		reduce_state_faith_cost = yes
 		more_successful_heresies = yes
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -4045,12 +4299,12 @@ temple_monastery_04 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = temple_small_03
-	
+
 	can_construct = {
 		faith = { faith_has_monasticism_trigger = yes }
 		domicile ?= { has_domicile_building_or_higher = estate_main_03 }
 	}
-	
+
 	cost = {
 		gold = {
 			value = estate_external_building_normal_cost_tier_4_value
@@ -4067,18 +4321,22 @@ temple_monastery_04 = {
 
 	character_modifier = {
 		domicile_monthly_piety_mult = 0.05
-		domicile_monthly_gold_add = 0.3
+		domicile_monthly_gold_add = 0.3 #Darkages
 	}
 
 	parameters = {
 		estate_unlocks_commission_icon = yes
 	}
-	
+
 	ai_value = {
 		value = 10
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -4182,12 +4440,12 @@ temple_monastery_05 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = temple_monastery_04
-	
+
 	can_construct = {
 		faith = { faith_has_monasticism_trigger = yes }
 		domicile ?= { has_domicile_building_or_higher = estate_main_04 }
 	}
-	
+
 	cost = {
 		gold = {
 			value = estate_external_building_normal_cost_tier_5_value
@@ -4204,18 +4462,22 @@ temple_monastery_05 = {
 
 	character_modifier = {
 		domicile_monthly_piety_mult = 0.05
-		domicile_monthly_gold_add = 0.4
+		domicile_monthly_gold_add = 0.35 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.4
 	}
 
 	parameters = {
 		estate_unlocks_commission_icon = yes
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -4319,12 +4581,12 @@ temple_monastery_06 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = temple_monastery_05
-	
+
 	can_construct = {
 		faith = { faith_has_monasticism_trigger = yes }
 		domicile ?= { has_domicile_building_or_higher = estate_main_05 }
 	}
-	
+
 	cost = {
 		gold = {
 			value = estate_external_building_normal_cost_tier_6_value
@@ -4341,18 +4603,22 @@ temple_monastery_06 = {
 
 	character_modifier = {
 		domicile_monthly_piety_mult = 0.05
-		domicile_monthly_gold_add = 0.5
+		domicile_monthly_gold_add = 0.4 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.5
 	}
 
 	parameters = {
 		estate_unlocks_commission_icon = yes
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -4481,12 +4747,16 @@ barracks_01 = {
 		house_head_can_ask_for_maa = yes
 		reduce_success_of_raid_estate = yes
 	}
-	
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -4569,12 +4839,16 @@ barracks_02 = {
 		house_head_can_ask_for_maa = yes
 		reduce_success_of_raid_estate = yes
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -4661,12 +4935,16 @@ barracks_03 = {
 		house_head_can_ask_for_maa = yes
 		reduce_success_of_raid_estate = yes
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -4753,12 +5031,16 @@ barracks_04 = {
 		house_head_can_ask_for_maa = yes
 		reduce_success_of_raid_estate = yes
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -4845,12 +5127,16 @@ barracks_05 = {
 		house_head_can_ask_for_maa = yes
 		reduce_success_of_raid_estate = yes
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -4937,12 +5223,16 @@ barracks_06 = {
 		house_head_can_ask_for_maa = yes
 		reduce_success_of_raid_estate = yes
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5011,7 +5301,7 @@ watchtower_01 = {
 	}
 
 	character_modifier = {
-		monthly_county_control_growth_factor = 0.02
+		character_capital_county_monthly_control_change_mult = 0.02 # DA_121 2.0: v1.21 x (DA/v1.20) = 0.03 x (0.02/0.03), was 0.03
 		defender_holding_advantage = 2
 		hostile_raid_time = 0.1
 	}
@@ -5020,12 +5310,16 @@ watchtower_01 = {
 		reduce_success_of_raid_estate = yes
 		raids_less_likely_to_make_prisoners_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5093,7 +5387,7 @@ watchtower_02 = {
 	}
 
 	character_modifier = {
-		monthly_county_control_growth_factor = 0.02
+		character_capital_county_monthly_control_change_mult = 0.02 # DA_121 2.0: v1.21 x (DA/v1.20) = 0.03 x (0.02/0.03), was 0.03
 		defender_holding_advantage = 2
 		archers_damage_mult = 0.01
 		archers_toughness_mult = 0.01
@@ -5104,12 +5398,16 @@ watchtower_02 = {
 		reduce_success_of_raid_estate = yes
 		raids_less_likely_to_make_prisoners_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5179,25 +5477,29 @@ watchtower_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		reduce_success_of_raid_estate = yes
 		raids_less_likely_to_make_prisoners_2 = yes
 	}
 
 	character_modifier = {
-		monthly_county_control_growth_factor = 0.02
+		character_capital_county_monthly_control_change_mult = 0.02 # DA_121 2.0: v1.21 x (DA/v1.20) = 0.03 x (0.02/0.03), was 0.03
 		defender_holding_advantage = 2
 		archers_damage_mult = 0.01
 		archers_toughness_mult = 0.01
 		hostile_raid_time = 0.1
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5267,7 +5569,7 @@ watchtower_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		reduce_success_of_raid_estate = yes
 		raids_less_likely_to_make_prisoners_2 = yes
@@ -5275,18 +5577,22 @@ watchtower_04 = {
 	}
 
 	character_modifier = {
-		monthly_county_control_growth_factor = 0.02
+		character_capital_county_monthly_control_change_mult = 0.02 # DA_121 2.0: v1.21 x (DA/v1.20) = 0.03 x (0.02/0.03), was 0.03
 		defender_holding_advantage = 2
 		archers_damage_mult = 0.01
 		archers_toughness_mult = 0.01
 		hostile_raid_time = 0.2
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5356,7 +5662,7 @@ watchtower_05 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		reduce_success_of_raid_estate = yes
 		raids_less_likely_to_make_prisoners_3 = yes
@@ -5364,18 +5670,22 @@ watchtower_05 = {
 	}
 
 	character_modifier = {
-		monthly_county_control_growth_factor = 0.02
+		character_capital_county_monthly_control_change_mult = 0.02 # DA_121 2.0: v1.21 x (DA/v1.20) = 0.03 x (0.02/0.03), was 0.03
 		defender_holding_advantage = 2
 		archers_damage_mult = 0.01
 		archers_toughness_mult = 0.01
 		hostile_raid_time = 0.2
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5445,7 +5755,7 @@ watchtower_06 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		reduce_success_of_raid_estate = yes
 		raids_less_likely_to_make_prisoners_3 = yes
@@ -5454,18 +5764,22 @@ watchtower_06 = {
 	}
 
 	character_modifier = {
-		monthly_county_control_growth_factor = 0.02
+		character_capital_county_monthly_control_change_mult = 0.02 # DA_121 2.0: v1.21 x (DA/v1.20) = 0.03 x (0.02/0.03), was 0.03
 		defender_holding_advantage = 2
 		archers_damage_mult = 0.02
 		archers_toughness_mult = 0.02
 		hostile_raid_time = 0.3
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5544,12 +5858,16 @@ guardhouse_01 = {
 		reduce_success_of_raid_estate = yes
 		raids_less_likely_to_make_prisoners_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5615,7 +5933,7 @@ guardhouse_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_bodyguard_aptitude_2 = yes
 		house_head_can_ask_for_knight = yes
@@ -5627,12 +5945,16 @@ guardhouse_02 = {
 		enemy_hostile_scheme_success_chance_add = -2
 		character_travel_safety = 2
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5702,7 +6024,7 @@ guardhouse_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_bolster_security_decision = yes
 		estate_increase_bodyguard_aptitude_3 = yes
@@ -5716,12 +6038,16 @@ guardhouse_03 = {
 		enemy_hostile_scheme_success_chance_add = -2
 		character_travel_safety = 2
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5791,7 +6117,7 @@ guardhouse_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_bolster_security_decision = yes
 		estate_increase_bodyguard_aptitude_4 = yes
@@ -5805,12 +6131,16 @@ guardhouse_04 = {
 		enemy_hostile_scheme_success_chance_add = -4
 		character_travel_safety = 2
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -5910,7 +6240,7 @@ garden_01 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 9
 		if = {
@@ -5930,9 +6260,13 @@ garden_01 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -6031,7 +6365,7 @@ garden_02 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 8
 		if = {
@@ -6051,9 +6385,13 @@ garden_02 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -6152,7 +6490,7 @@ garden_03 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 7
 		if = {
@@ -6172,9 +6510,13 @@ garden_03 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -6281,7 +6623,7 @@ garden_leisure_04 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 6
 		if = {
@@ -6301,9 +6643,13 @@ garden_leisure_04 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -6408,7 +6754,7 @@ garden_leisure_05 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 5
 		if = {
@@ -6428,9 +6774,13 @@ garden_leisure_05 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -6535,7 +6885,7 @@ garden_leisure_06 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 4
 		if = {
@@ -6555,9 +6905,13 @@ garden_leisure_06 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -6631,9 +6985,14 @@ garden_fruit_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
-		development_growth = 0.1
+		domicile_monthly_gold_add = 0.075 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
+		prosperity_growth = 0.1
 		negate_health_penalty_add = 0.05
+	}
+
+	province_modifier = {
+		trade_good_fruit_production_add = domicile_primary_production_add_3_levels
+		trade_good_fruit_production_mult = domicile_primary_production_mult_3_levels
 	}
 
 	parameters = {
@@ -6663,7 +7022,7 @@ garden_fruit_04 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 6
 		if = {
@@ -6683,9 +7042,13 @@ garden_fruit_04 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -6757,9 +7120,14 @@ garden_fruit_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
-		development_growth = 0.1
+		domicile_monthly_gold_add = 0.075 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
+		prosperity_growth = 0.1
 		negate_health_penalty_add = 0.1
+	}
+
+	province_modifier = {
+		trade_good_fruit_production_add = domicile_primary_production_add_3_levels
+		trade_good_fruit_production_mult = domicile_primary_production_mult_3_levels
 	}
 
 	parameters = {
@@ -6789,7 +7157,7 @@ garden_fruit_05 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 5
 		if = {
@@ -6809,9 +7177,13 @@ garden_fruit_05 = {
 			}
 			add = 10
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -6883,9 +7255,14 @@ garden_fruit_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
-		development_growth = 0.1
-		negate_health_penalty_add = 0.1
+		domicile_monthly_gold_add = 0.075 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
+		prosperity_growth = 0.1
+		negate_health_penalty_add = 0.1 #Darkages
+	}
+
+	province_modifier = {
+		trade_good_fruit_production_add = domicile_primary_production_add_3_levels
+		trade_good_fruit_production_mult = domicile_primary_production_mult_3_levels
 	}
 
 	parameters = {
@@ -6915,7 +7292,7 @@ garden_fruit_06 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 4
 		if = {
@@ -6935,8 +7312,13 @@ garden_fruit_06 = {
 			}
 			add = 10
 		}
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7007,7 +7389,7 @@ stable_01 = {
 	character_modifier = {
 		movement_speed = 0.01
 	}
-	
+
 	ai_value = {
 		value = 9
 		if = {
@@ -7018,9 +7400,13 @@ stable_01 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7086,7 +7472,7 @@ stable_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 	}
@@ -7094,7 +7480,7 @@ stable_02 = {
 	character_modifier = {
 		movement_speed = 0.01
 	}
-	
+
 	ai_value = {
 		value = 8
 		if = {
@@ -7105,9 +7491,13 @@ stable_02 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7173,7 +7563,7 @@ stable_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 	}
@@ -7181,7 +7571,7 @@ stable_03 = {
 	character_modifier = {
 		movement_speed = 0.01
 	}
-	
+
 	ai_value = {
 		value = 7
 		if = {
@@ -7192,9 +7582,13 @@ stable_03 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7266,7 +7660,7 @@ stable_grand_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 	}
@@ -7276,12 +7670,16 @@ stable_grand_04 = {
 		domicile_monthly_prestige_add = 0.1
 		movement_speed = 0.01
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7351,7 +7749,7 @@ stable_grand_05 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 		estate_increase_master_of_horse_aptitude = yes
@@ -7362,12 +7760,16 @@ stable_grand_05 = {
 		domicile_monthly_prestige_add = 0.1
 		movement_speed = 0.01
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7437,7 +7839,7 @@ stable_grand_06 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 		estate_increase_master_of_horse_aptitude = yes
@@ -7448,12 +7850,16 @@ stable_grand_06 = {
 		domicile_monthly_prestige_add = 0.15
 		movement_speed = 0.01
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7525,7 +7931,7 @@ stable_kennel_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 		estate_unlock_adopt_puppy_decision = yes
@@ -7536,7 +7942,7 @@ stable_kennel_04 = {
 		stress_gain_mult = -0.1
 		prowess = 1
 	}
-	
+
 	ai_value = {
 		value = 6
 		if = {
@@ -7547,9 +7953,13 @@ stable_kennel_04 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7619,7 +8029,7 @@ stable_kennel_05 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 		estate_unlock_adopt_puppy_decision = yes
@@ -7631,7 +8041,7 @@ stable_kennel_05 = {
 		stress_gain_mult = -0.1
 		prowess = 2
 	}
-	
+
 	ai_value = {
 		value = 5
 		if = {
@@ -7642,9 +8052,13 @@ stable_kennel_05 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7714,7 +8128,7 @@ stable_kennel_06 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 		estate_unlock_adopt_puppy_decision = yes
@@ -7727,7 +8141,7 @@ stable_kennel_06 = {
 		stress_gain_mult = -0.1
 		prowess = 3
 	}
-	
+
 	ai_value = {
 		value = 4
 		if = {
@@ -7738,9 +8152,13 @@ stable_kennel_06 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7813,7 +8231,7 @@ stable_chariot_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 		estate_charioteer_training_task = yes
@@ -7821,12 +8239,16 @@ stable_chariot_04 = {
 
 	character_modifier = {
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7896,7 +8318,7 @@ stable_chariot_05 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 		estate_charioteer_training_task = yes
@@ -7906,12 +8328,16 @@ stable_chariot_05 = {
 	character_modifier = {
 		same_culture_opinion = 2
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -7981,7 +8407,7 @@ stable_chariot_06 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_mount_travel_option = yes
 		estate_charioteer_training_task = yes
@@ -7991,12 +8417,16 @@ stable_chariot_06 = {
 	character_modifier = {
 		same_culture_opinion = 3
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8065,15 +8495,19 @@ workshop_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.1 #Darkages
 		domicile_build_speed = -0.05
 	}
-	
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8141,15 +8575,19 @@ workshop_02 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
 		domicile_build_speed = -0.05
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8223,19 +8661,28 @@ workshop_carpenter_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
 		domicile_build_speed = -0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_wood_production_add = domicile_primary_production_add_4_levels
+		trade_good_wood_production_mult = domicile_primary_production_mult_4_levels
+	}
+
 	parameters = {
 		estate_improved_inspirations_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8305,21 +8752,30 @@ workshop_carpenter_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_inspirations_1 = yes
 		estate_reduce_commission_artifact_cost = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
 	}
-	
+
+	province_modifier = {
+		trade_good_wood_production_add = domicile_primary_production_add_4_levels
+		trade_good_wood_production_mult = domicile_primary_production_mult_4_levels
+	}
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8389,22 +8845,31 @@ workshop_carpenter_05 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_inspirations_2 = yes
 		estate_reduce_commission_artifact_cost = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = estate_income_small
 		domicile_build_speed = -0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_wood_production_add = domicile_primary_production_add_4_levels
+		trade_good_wood_production_mult = domicile_primary_production_mult_4_levels
+	}
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8474,7 +8939,7 @@ workshop_carpenter_06 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_inspirations_2 = yes
 		estate_reduce_commission_artifact_cost = yes
@@ -8482,14 +8947,23 @@ workshop_carpenter_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = estate_income_small
 	}
-	
+
+	province_modifier = {
+		trade_good_wood_production_add = domicile_primary_production_add_4_levels
+		trade_good_wood_production_mult = domicile_primary_production_mult_4_levels
+	}
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8563,17 +9037,26 @@ workshop_mason_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
 		build_speed = -0.05
 		build_gold_cost = -0.05
 		domicile_build_speed = -0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_stone_production_add = domicile_primary_production_add_4_levels
+		trade_good_stone_production_mult = domicile_primary_production_mult_4_levels
+	}
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8645,17 +9128,26 @@ workshop_mason_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
 		build_speed = -0.05
 		build_gold_cost = -0.05
 		domicile_build_speed = -0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_stone_production_add = domicile_primary_production_add_4_levels
+		trade_good_stone_production_mult = domicile_primary_production_mult_4_levels
+	}
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8727,19 +9219,28 @@ workshop_mason_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
 		build_speed = -0.05
 		build_gold_cost = -0.05
 		holding_build_gold_cost = -0.05
 		holding_build_speed = -0.05
 		domicile_build_speed = -0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_stone_production_add = domicile_primary_production_add_4_levels
+		trade_good_stone_production_mult = domicile_primary_production_mult_4_levels
+	}
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8811,19 +9312,28 @@ workshop_mason_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = estate_income_small
 		build_speed = -0.05
 		build_gold_cost = -0.05
 		holding_build_gold_cost = -0.05
 		holding_build_speed = -0.05
 		domicile_build_speed = -0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_stone_production_add = domicile_primary_production_add_4_levels
+		trade_good_stone_production_mult = domicile_primary_production_mult_4_levels
+	}
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8897,19 +9407,28 @@ workshop_textile_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.075 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
 		domicile_monthly_prestige_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_textiles_production_add = domicile_primary_production_add_4_levels
+		trade_good_textiles_production_mult = domicile_primary_production_mult_4_levels
 	}
 
 	parameters = {
 		estate_improved_inspirations_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -8981,19 +9500,28 @@ workshop_textile_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.075 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
 		domicile_monthly_prestige_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_textiles_production_add = domicile_primary_production_add_4_levels
+		trade_good_textiles_production_mult = domicile_primary_production_mult_4_levels
 	}
 
 	parameters = {
 		estate_improved_inspirations_1 = yes
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9065,19 +9593,28 @@ workshop_textile_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.075 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
 		domicile_monthly_prestige_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_textiles_production_add = domicile_primary_production_add_4_levels
+		trade_good_textiles_production_mult = domicile_primary_production_mult_4_levels
 	}
 
 	parameters = {
 		estate_improved_inspirations_2 = yes
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9149,19 +9686,28 @@ workshop_textile_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
+		domicile_monthly_gold_add = estate_income_minor
 		domicile_monthly_prestige_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_textiles_production_add = domicile_primary_production_add_4_levels
+		trade_good_textiles_production_mult = domicile_primary_production_mult_4_levels
 	}
 
 	parameters = {
 		estate_improved_inspirations_2 = yes
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9236,7 +9782,7 @@ storage_01 = {
 	parameters = {
 		house_head_can_ask_for_building_support = yes
 	}
-	
+
 	ai_value = {
 		value = 9
 		if = {
@@ -9245,9 +9791,13 @@ storage_01 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9321,7 +9871,7 @@ storage_02 = {
 	parameters = {
 		house_head_can_ask_for_building_support = yes
 	}
-	
+
 	ai_value = {
 		value = 8
 		if = {
@@ -9330,9 +9880,13 @@ storage_02 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9406,19 +9960,23 @@ storage_warehouse_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = estate_income_small
 		build_gold_cost = -0.05
 	}
 
 	parameters = {
 		house_head_can_ask_for_building_support = yes
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9490,19 +10048,23 @@ storage_warehouse_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
-		build_gold_cost = -0.05
+		domicile_monthly_gold_add = estate_income_small
+		build_gold_cost = -0.05 #Darkages
 	}
 
 	parameters = {
 		house_head_can_ask_for_building_support = yes
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9576,11 +10138,11 @@ storage_granary_03 = {
 	}
 
 	character_modifier = {
-		development_growth_factor = 0.05
+		prosperity_growth_factor = 0.05
 		epidemic_resistance = 2
-		county_opinion_add = 5
+		popular_opinion_add = 5 #Darkages
 	}
-	
+
 	ai_value = {
 		value = 7
 		if = {
@@ -9589,9 +10151,13 @@ storage_granary_03 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9661,17 +10227,17 @@ storage_granary_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_granary_decision = yes
 	}
 
 	character_modifier = {
-		development_growth_factor = 0.05
-		epidemic_resistance = 3
-		county_opinion_add = 5
+		prosperity_growth_factor = 0.05 #Darkages
+		epidemic_resistance = 3 #Darkages
+		popular_opinion_add = 5 #Darkages
 	}
-	
+
 	ai_value = {
 		value = 6
 		if = {
@@ -9680,9 +10246,13 @@ storage_granary_04 = {
 			}
 			add = 2
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9749,15 +10319,15 @@ market_01 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_powerful_family_rating = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = estate_income_market_level_1
 	}
-	
+
 	ai_value = {
 		value = 9
 		if = { # Let's make sure the AI builds at least one good income building
@@ -9770,9 +10340,13 @@ market_01 = {
 			}
 			add = 20
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9838,21 +10412,25 @@ market_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_powerful_family_rating_2 = yes
 		estate_increase_influence_on_building_construction_1 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = estate_income_market_level_2
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -9922,7 +10500,7 @@ market_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_powerful_family_rating_3 = yes
 		estate_increase_influence_on_building_construction_2 = yes
@@ -9930,14 +10508,18 @@ market_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.1 #Darkages
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10007,7 +10589,7 @@ market_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_powerful_family_rating_4 = yes
 		estate_increase_influence_on_building_construction_3 = yes
@@ -10015,14 +10597,18 @@ market_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
+		domicile_monthly_gold_add = 0.2 #Darkages
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10092,7 +10678,7 @@ market_05 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_powerful_family_rating_5 = yes
 		estate_increase_influence_on_building_construction_4 = yes
@@ -10100,14 +10686,18 @@ market_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.4
+		domicile_monthly_gold_add = 0.35 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.4
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10177,7 +10767,7 @@ market_06 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_increase_powerful_family_rating_6 = yes
 		estate_increase_influence_on_building_construction_5 = yes
@@ -10185,14 +10775,18 @@ market_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.75
+		domicile_monthly_gold_add = 0.562 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.75
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10266,6 +10860,11 @@ grazing_land_01 = {
 		light_cavalry_maintenance_mult = -0.05
 	}
 
+	province_modifier = {
+		trade_good_horses_production_add = domicile_primary_production_add_6_levels_level_1
+		trade_good_horses_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	parameters = {
 		cheaper_grain_fields_buildings_1 = yes
 	}
@@ -10293,7 +10892,7 @@ grazing_land_01 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 9
 		if = {
@@ -10312,9 +10911,13 @@ grazing_land_01 = {
 			}
 			add = 4
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10387,6 +10990,10 @@ grazing_land_02 = {
 		light_cavalry_maintenance_mult = -0.05
 	}
 
+	province_modifier = {
+		trade_good_horses_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	parameters = {
 		cheaper_grain_fields_buildings_1 = yes
 	}
@@ -10414,7 +11021,7 @@ grazing_land_02 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 8
 		if = {
@@ -10433,9 +11040,13 @@ grazing_land_02 = {
 			}
 			add = 4
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10508,6 +11119,10 @@ grazing_land_03 = {
 		light_cavalry_maintenance_mult = -0.05
 	}
 
+	province_modifier = {
+		trade_good_horses_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	parameters = {
 		cheaper_grain_fields_buildings_2 = yes
 	}
@@ -10535,7 +11150,7 @@ grazing_land_03 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 7
 		if = {
@@ -10554,9 +11169,13 @@ grazing_land_03 = {
 			}
 			add = 4
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10636,6 +11255,10 @@ grazing_land_04 = {
 		heavy_cavalry_maintenance_mult = -0.05
 	}
 
+	province_modifier = {
+		trade_good_horses_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	parameters = {
 		cheaper_grain_fields_buildings_2 = yes
 	}
@@ -10663,12 +11286,16 @@ grazing_land_04 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10748,6 +11375,10 @@ grazing_land_05 = {
 		heavy_cavalry_maintenance_mult = -0.05
 	}
 
+	province_modifier = {
+		trade_good_horses_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	parameters = {
 		cheaper_grain_fields_buildings_3 = yes
 	}
@@ -10775,12 +11406,16 @@ grazing_land_05 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10860,6 +11495,10 @@ grazing_land_06 = {
 		heavy_cavalry_maintenance_mult = -0.05
 	}
 
+	province_modifier = {
+		trade_good_horses_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	parameters = {
 		cheaper_grain_fields_buildings_3 = yes
 	}
@@ -10887,12 +11526,16 @@ grazing_land_06 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 4
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -10972,6 +11615,10 @@ horse_pasture_04 = {
 		archer_cavalry_maintenance_mult = -0.05
 	}
 
+	province_modifier = {
+		trade_good_horses_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	on_complete = {
 		if = {
 			limit = {
@@ -10995,12 +11642,16 @@ horse_pasture_04 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 10
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -11078,6 +11729,10 @@ horse_pasture_05 = {
 		archer_cavalry_maintenance_mult = -0.05
 	}
 
+	province_modifier = {
+		trade_good_horses_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	on_complete = {
 		if = {
 			limit = {
@@ -11101,12 +11756,16 @@ horse_pasture_05 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -11184,6 +11843,10 @@ horse_pasture_06 = {
 		archer_cavalry_maintenance_mult = -0.1
 	}
 
+	province_modifier = {
+		trade_good_horses_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	on_complete = {
 		if = {
 			limit = {
@@ -11207,12 +11870,16 @@ horse_pasture_06 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -11269,7 +11936,7 @@ camel_pasture_04 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = grazing_land_03
-	
+
 	can_construct = {
 		culture ?= { has_innovation = innovation_war_camels }
 		domicile ?= { has_domicile_building_or_higher = estate_main_03 }
@@ -11315,12 +11982,16 @@ camel_pasture_04 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 10
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -11375,7 +12046,7 @@ camel_pasture_05 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = camel_pasture_04
-	
+
 	can_construct = {
 		culture ?= { has_innovation = innovation_war_camels }
 		domicile ?= { has_domicile_building_or_higher = estate_main_04 }
@@ -11421,12 +12092,16 @@ camel_pasture_05 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -11481,7 +12156,7 @@ camel_pasture_06 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = camel_pasture_05
-	
+
 	can_construct = {
 		culture ?= { has_innovation = innovation_war_camels }
 		domicile ?= { has_domicile_building_or_higher = estate_main_05 }
@@ -11527,12 +12202,16 @@ camel_pasture_06 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -11589,7 +12268,7 @@ elephant_pasture_04 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = grazing_land_03
-	
+
 	can_construct = {
 		culture ?= { has_innovation = innovation_elephantry }
 		domicile ?= { has_domicile_building_or_higher = estate_main_03 }
@@ -11611,12 +12290,20 @@ elephant_pasture_04 = {
 		elephant_cavalry_toughness_mult = 0.02
 		elephant_cavalry_maintenance_mult = -0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_ivory_production_add = domicile_elephant_pasture_ivory_production_add
+	}
+
 	ai_value = {
 		value = 12
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -11671,7 +12358,7 @@ elephant_pasture_05 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = elephant_pasture_04
-	
+
 	can_construct = {
 		culture ?= { has_innovation = innovation_elephantry }
 		domicile ?= { has_domicile_building_or_higher = estate_main_04 }
@@ -11693,12 +12380,20 @@ elephant_pasture_05 = {
 		elephant_cavalry_toughness_mult = 0.02
 		elephant_cavalry_maintenance_mult = -0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_ivory_production_add = domicile_elephant_pasture_ivory_production_add
+	}
+
 	ai_value = {
 		value = 10
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -11753,7 +12448,7 @@ elephant_pasture_06 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = elephant_pasture_05
-	
+
 	can_construct = {
 		culture ?= { has_innovation = innovation_elephantry }
 		domicile ?= { has_domicile_building_or_higher = estate_main_05 }
@@ -11775,12 +12470,20 @@ elephant_pasture_06 = {
 		elephant_cavalry_toughness_mult = 0.02
 		elephant_cavalry_maintenance_mult = -0.1
 	}
-	
+
+	province_modifier = {
+		trade_good_ivory_production_add = domicile_elephant_pasture_ivory_production_add
+	}
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -11872,9 +12575,14 @@ grain_field_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_grain_production_add = domicile_primary_production_add_6_levels_level_1
+		trade_good_grain_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -11900,7 +12608,7 @@ grain_field_01 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 10
 		if = { # Let's make sure the AI builds at least one good income building
@@ -11913,9 +12621,13 @@ grain_field_01 = {
 			}
 			add = 20
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12005,9 +12717,14 @@ grain_field_02 = {
 		}
 	}
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_grain_production_add = domicile_primary_production_add_6_levels
+		trade_good_grain_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -12033,12 +12750,16 @@ grain_field_02 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12133,9 +12854,14 @@ grain_field_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_grain_production_add = domicile_primary_production_add_6_levels
+		trade_good_grain_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -12161,12 +12887,16 @@ grain_field_03 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12261,9 +12991,14 @@ grain_field_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_grain_production_add = domicile_primary_production_add_6_levels
+		trade_good_grain_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -12289,12 +13024,16 @@ grain_field_04 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12389,9 +13128,14 @@ grain_field_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_grain_production_add = domicile_primary_production_add_6_levels
+		trade_good_grain_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -12417,12 +13161,16 @@ grain_field_05 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12517,9 +13265,14 @@ grain_field_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_grain_production_add = domicile_primary_production_add_6_levels
+		trade_good_grain_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -12545,12 +13298,16 @@ grain_field_06 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12618,16 +13375,25 @@ rice_field_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_rice_production_add = domicile_primary_production_add_6_levels_level_1
+		trade_good_rice_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 10
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12691,16 +13457,25 @@ rice_field_02 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
+	}
+
+	province_modifier = {
+		trade_good_rice_production_add = domicile_primary_production_add_6_levels
+		trade_good_rice_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12768,16 +13543,25 @@ rice_field_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_rice_production_add = domicile_primary_production_add_6_levels
+		trade_good_rice_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12845,16 +13629,25 @@ rice_field_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_rice_production_add = domicile_primary_production_add_6_levels
+		trade_good_rice_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12922,16 +13715,25 @@ rice_field_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_rice_production_add = domicile_primary_production_add_6_levels
+		trade_good_rice_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -12999,16 +13801,25 @@ rice_field_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.2
-		development_growth_factor = 0.04
+		domicile_monthly_gold_add = 0.175 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.2
+		prosperity_growth_factor = 0.04
 		supply_limit_mult = 0.05
 	}
-	
+
+	province_modifier = {
+		trade_good_rice_production_add = domicile_primary_production_add_6_levels
+		trade_good_rice_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -13075,13 +13886,18 @@ vineyard_01 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_wine_cellar_1 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
+	}
+
+	province_modifier = {
+		trade_good_wine_production_add = domicile_primary_production_add_6_levels_level_1
+		trade_good_wine_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -13107,7 +13923,7 @@ vineyard_01 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 10
 		if = { # Let's make sure the AI builds at least one good income building
@@ -13120,9 +13936,13 @@ vineyard_01 = {
 			}
 			add = 20
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -13188,13 +14008,18 @@ vineyard_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_wine_cellar_1 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
+	}
+
+	province_modifier = {
+		trade_good_wine_production_add = domicile_primary_production_add_6_levels
+		trade_good_wine_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -13220,12 +14045,16 @@ vineyard_02 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -13294,13 +14123,18 @@ vineyard_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_wine_cellar_1 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
+	}
+
+	province_modifier = {
+		trade_good_wine_production_add = domicile_primary_production_add_6_levels
+		trade_good_wine_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -13326,12 +14160,16 @@ vineyard_03 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -13400,13 +14238,18 @@ vineyard_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_wine_cellar_2 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
+	}
+
+	province_modifier = {
+		trade_good_wine_production_add = domicile_primary_production_add_6_levels
+		trade_good_wine_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -13432,12 +14275,16 @@ vineyard_04 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -13506,13 +14353,18 @@ vineyard_05 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_wine_cellar_2 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
+	}
+
+	province_modifier = {
+		trade_good_wine_production_add = domicile_primary_production_add_6_levels
+		trade_good_wine_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -13538,12 +14390,16 @@ vineyard_05 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -13612,13 +14468,18 @@ vineyard_06 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_improved_wine_cellar_3 = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
+	}
+
+	province_modifier = {
+		trade_good_wine_production_add = domicile_primary_production_add_6_levels
+		trade_good_wine_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -13644,12 +14505,16 @@ vineyard_06 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -13707,7 +14572,7 @@ tea_01 = {
 	allowed_domicile_types = { estate }
 
 	can_construct = {
-		culture ?= { has_innovation = innovation_champa_rice }
+		culture ?= { has_innovation = innovation_tea_culture }
 	}
 
 	cost = {
@@ -13717,10 +14582,15 @@ tea_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		negate_health_penalty_add = 0.01
 	}
-	
+
+	province_modifier = {
+		trade_good_tea_production_add = domicile_primary_production_add_6_levels_level_1
+		trade_good_tea_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 10
 		if = { # Let's make sure the AI builds at least one good income building
@@ -13731,7 +14601,11 @@ tea_01 = {
 			}
 			add = 20
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_income_value
 	}
 
 	asset = {
@@ -13801,13 +14675,22 @@ tea_02 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		negate_health_penalty_add = 0.02
 	}
-	
+
+	province_modifier = {
+		trade_good_tea_production_add = domicile_primary_production_add_6_levels
+		trade_good_tea_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
 
 	asset = {
@@ -13880,13 +14763,22 @@ tea_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		negate_health_penalty_add = 0.04
 	}
-	
+
+	province_modifier = {
+		trade_good_tea_production_add = domicile_primary_production_add_6_levels
+		trade_good_tea_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
 
 	asset = {
@@ -13953,15 +14845,24 @@ tea_04 = {
 			value = estate_external_building_normal_cost_tier_4_value
 		}
 	}
-	
+
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		negate_health_penalty_add = 0.06
 	}
-	
+
+	province_modifier = {
+		trade_good_tea_production_add = domicile_primary_production_add_6_levels
+		trade_good_tea_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
 
 	asset = {
@@ -14028,15 +14929,24 @@ tea_05 = {
 			value = estate_external_building_normal_cost_tier_5_value
 		}
 	}
-	
+
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		negate_health_penalty_add = 0.08
 	}
-	
+
+	province_modifier = {
+		trade_good_tea_production_add = domicile_primary_production_add_6_levels
+		trade_good_tea_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
 
 	asset = {
@@ -14105,15 +15015,24 @@ tea_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.12 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		negate_health_penalty_add = 0.1
 	}
-	
+
+	province_modifier = {
+		trade_good_tea_production_add = domicile_primary_production_add_6_levels
+		trade_good_tea_production_mult = domicile_primary_production_mult_6_levels
+	}
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -14182,8 +15101,13 @@ olive_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.3
+		domicile_monthly_gold_add = estate_income_medium
 		epidemic_resistance = 1
+	}
+
+	province_modifier = {
+		trade_good_oil_production_add = domicile_primary_production_add_6_levels_level_1
+		trade_good_oil_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -14209,7 +15133,7 @@ olive_01 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 10
 		if = { # Let's make sure the AI builds at least one good income building
@@ -14222,9 +15146,13 @@ olive_01 = {
 			}
 			add = 20
 		}
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -14292,8 +15220,13 @@ olive_02 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.125 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		epidemic_resistance = 1
+	}
+
+	province_modifier = {
+		trade_good_oil_production_add = domicile_primary_production_add_6_levels
+		trade_good_oil_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -14319,12 +15252,16 @@ olive_02 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -14396,8 +15333,13 @@ olive_03 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.125 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		epidemic_resistance = 2
+	}
+
+	province_modifier = {
+		trade_good_oil_production_add = domicile_primary_production_add_6_levels
+		trade_good_oil_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -14423,12 +15365,16 @@ olive_03 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 8
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -14500,8 +15446,13 @@ olive_04 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.125 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		epidemic_resistance = 2
+	}
+
+	province_modifier = {
+		trade_good_oil_production_add = domicile_primary_production_add_6_levels
+		trade_good_oil_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -14527,12 +15478,16 @@ olive_04 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -14604,9 +15559,14 @@ olive_05 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.125 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		epidemic_resistance = 2
 		attraction_opinion = 4
+	}
+
+	province_modifier = {
+		trade_good_oil_production_add = domicile_primary_production_add_6_levels
+		trade_good_oil_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -14632,12 +15592,16 @@ olive_05 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 6
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -14709,9 +15673,14 @@ olive_06 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.125 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		epidemic_resistance = 4
 		attraction_opinion = 6
+	}
+
+	province_modifier = {
+		trade_good_oil_production_add = domicile_primary_production_add_6_levels
+		trade_good_oil_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -14737,12 +15706,16 @@ olive_06 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -14798,7 +15771,7 @@ olive_06 = {
 silk_01 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
-	
+
 	can_construct = {
 		custom_tooltip = {
 			text = has_unlocked_estate_silk
@@ -14821,9 +15794,14 @@ silk_01 = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
 		domicile_monthly_influence_add = 0.05
 		owned_political_scheme_success_chance_add = 3
+	}
+
+	province_modifier = {
+		trade_good_silk_production_add = domicile_primary_production_add_6_levels_level_1
+		trade_good_silk_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -14849,12 +15827,16 @@ silk_01 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 15
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_new_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -14875,7 +15857,7 @@ silk_02 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = silk_01
-	
+
 	can_construct = {
 		OR = {
 			custom_tooltip = {
@@ -14896,14 +15878,19 @@ silk_02 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
 		domicile_monthly_influence_add = 0.05
 		owned_political_scheme_success_chance_add = 3
+	}
+
+	province_modifier = {
+		trade_good_silk_production_add = domicile_primary_production_add_6_levels
+		trade_good_silk_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -14929,12 +15916,16 @@ silk_02 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 13
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -14955,7 +15946,7 @@ silk_03 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = silk_02
-	
+
 	can_construct = {
 		OR = {
 			custom_tooltip = {
@@ -14977,14 +15968,19 @@ silk_03 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
 		domicile_monthly_influence_add = 0.05
 		owned_political_scheme_success_chance_add = 3
+	}
+
+	province_modifier = {
+		trade_good_silk_production_add = domicile_primary_production_add_6_levels
+		trade_good_silk_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -15010,12 +16006,16 @@ silk_03 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 11
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -15036,7 +16036,7 @@ silk_04 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = silk_03
-	
+
 	can_construct = {
 		OR = {
 			custom_tooltip = {
@@ -15058,15 +16058,20 @@ silk_04 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_silk_regalia_decision = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
-		domicile_monthly_influence_add = 0.05
+		domicile_monthly_gold_add = 0.05 #Darkages
+		domicile_monthly_influence_add = 0.05 #Darkages
 		owned_political_scheme_success_chance_add = 3
+	}
+
+	province_modifier = {
+		trade_good_silk_production_add = domicile_primary_production_add_6_levels
+		trade_good_silk_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -15092,12 +16097,16 @@ silk_04 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 9
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -15118,7 +16127,7 @@ silk_05 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = silk_04
-	
+
 	can_construct = {
 		OR = {
 			custom_tooltip = {
@@ -15140,15 +16149,20 @@ silk_05 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_silk_regalia_decision = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
-		domicile_monthly_influence_add = 0.05
-		owned_political_scheme_success_chance_add = 3
+		domicile_monthly_gold_add = 0.05 #Darkages
+		domicile_monthly_influence_add = 0.05 #Darkages
+		owned_political_scheme_success_chance_add = 3 #Darkages
+	}
+
+	province_modifier = {
+		trade_good_silk_production_add = domicile_primary_production_add_6_levels
+		trade_good_silk_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -15174,12 +16188,16 @@ silk_05 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 7
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {
@@ -15200,7 +16218,7 @@ silk_06 = {
 	construction_time = 730
 	allowed_domicile_types = { estate }
 	previous_building = silk_05
-	
+
 	can_construct = {
 		OR = {
 			custom_tooltip = {
@@ -15222,15 +16240,20 @@ silk_06 = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		estate_unlock_silk_regalia_decision = yes
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
-		domicile_monthly_influence_add = 0.1
+		domicile_monthly_gold_add = estate_income_small
+		domicile_monthly_influence_add = 0.1 #Darkages
 		owned_political_scheme_success_chance_add = 4
+	}
+
+	province_modifier = {
+		trade_good_silk_production_add = domicile_primary_production_add_6_levels
+		trade_good_silk_production_mult = domicile_primary_production_mult_6_levels
 	}
 
 	on_complete = {
@@ -15256,12 +16279,16 @@ silk_06 = {
 			}
 		}
 	}
-	
+
 	ai_value = {
 		value = 5
-		add = estate_building_ai_modifier_value
+		multiply = ai_building_domicile_nudge_slope
+		add = ai_building_domicile_nudge_offset
+		min = ai_building_domicile_nudge_min
+		max = ai_building_domicile_nudge_max
+		multiply = ai_building_domicile_upgrade_income_value
 	}
-	
+
 	asset = {
 		trigger = {
 			domicile_location.culture = {

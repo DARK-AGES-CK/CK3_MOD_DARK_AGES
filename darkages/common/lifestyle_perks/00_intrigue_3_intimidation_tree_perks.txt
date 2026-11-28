@@ -3,7 +3,7 @@
 	tree = intimidation
 	position = { 0 0 }
 	icon = node_intrigue
-	
+
 	auto_selection_weight = {
 		value = 11
 		if = {
@@ -26,11 +26,11 @@
 			multiply = 0
 		}
 	}
-	
+
 	can_be_picked = {
 		always = yes
 	}
-	
+
 	effect = {
 		hidden_effect = { # Set tracking variable
 			set_variable = {
@@ -53,13 +53,13 @@ divine_retribution_perk = {
 	tree = intimidation
 	position = { 0 1 }
 	icon = node_intrigue
-	
+
 	parent = dark_insights_perk
 
 	can_be_picked = {
 		always = yes
 	}
-	
+
 	effect = {
 		custom_description_no_bullet = {
 			text = divine_retribution_perk_effect
@@ -72,7 +72,7 @@ dreadful_perk = {
 	tree = intimidation
 	position = { 2 0 }
 	icon = node_intrigue
-	
+
 	auto_selection_weight = {
 		value = 11
 		if = {
@@ -99,7 +99,7 @@ dreadful_perk = {
 	can_be_picked = {
 		always = yes
 	}
-	
+
 	character_modifier = {
 		dread_gain_mult = 0.3
 	}
@@ -112,11 +112,11 @@ thriving_in_chaos_perk = {
 	icon = node_intrigue
 
 	parent = dreadful_perk
-	
+
 	can_be_picked = {
 		always = yes
 	}
-	
+
 	character_modifier = {
 		martial_per_stress_level = 1
 		intrigue_per_stress_level = 1
@@ -132,34 +132,47 @@ malice_implicit_perk = {
 
 	parent = divine_retribution_perk
 	parent = thriving_in_chaos_perk
-	
+
 	name = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { has_government = landless_adventurer_government }
 				desc = malice_implicit_perk_adventurer_name
 			}
+			triggered_desc = {
+				trigger = { government_has_flag = government_is_merchant }
+				desc = malice_implicit_perk_merchant_name
+			}
 			desc = malice_implicit_perk_name
 		}
 	}
-	
+
 	can_be_picked = {
 		always = yes
 	}
-	
+
 	government_character_modifier = {
-		flag = government_is_landless_adventurer
+		flag = government_uses_landless_lifestyle_perks
 		invert_check = yes
 		dread_per_tyranny_add = 0.5
 	}
-	
+
 	effect = {
 		if = {
 			limit = {
 				government_has_flag = government_is_landless_adventurer
-			}	
+			}
 			custom_tooltip = {
 				text = adventurer_malice_implicit_perk_effect
+			}
+		}
+		if = {
+			limit = { government_has_flag = government_is_merchant }
+			custom_description_no_bullet = {
+				text = malice_implicit_perk_merchant_effect
+			}
+			hidden_effect = {
+				update_merchant_house_of_knives_effect = yes
 			}
 		}
 	}
@@ -171,19 +184,35 @@ fear_tax_perk = {
 	position = { 1 3 }
 	icon = node_intrigue
 	parent = malice_implicit_perk
-	
+
 	name = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { has_government = landless_adventurer_government }
+				trigger = {
+					exists = this # Has to be added to stop errors
+					has_government = landless_adventurer_government
+				}
 				desc = fear_tax_perk_adventurer_name
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this # Has to be added to stop errors
+					government_has_flag = government_is_merchant
+				}
+				desc = fear_tax_perk_merchant_name
 			}
 			desc = fear_tax_perk_name
 		}
 	}
-	
+
 	can_be_picked = {
 		always = yes
+	}
+
+	government_character_modifier = {
+		flag = government_is_republic
+		monthly_prestige_gain_per_dread_add = 0.05
+		trade_competitiveness_mult = 0.1
 	}
 
 	government_character_modifier = {
@@ -200,7 +229,7 @@ fear_tax_perk = {
 		flag = government_is_mandala
 		monthly_piety_gain_per_dread_add = 0.025
 	}
-	
+
 	government_character_modifier = {
 		flag = has_unique_government_perks
 		invert_check = yes
@@ -209,7 +238,7 @@ fear_tax_perk = {
 		cowed_vassal_tax_contribution_mult = 0.3
 		cowed_vassal_levy_contribution_mult = 0.3
 	}
-	
+
 	government_character_modifier = {
 		flag = government_is_nomadic
 		intimidated_vassal_herd_contribution_mult = 0.15
@@ -220,12 +249,16 @@ fear_tax_perk = {
 		flag = government_uses_domain_limit #True for governments that do not use domain_limit_max or that do not hold _any_ land.
 		domain_limit = 1
 	}
-	
+
 	effect = {
+		if = {
+			limit = { government_has_flag = government_is_merchant }
+			custom_description_no_bullet = { text = fear_tax_perk_merchant_effect }
+		}
 		if = {
 			limit = {
 				government_has_flag = government_is_landless_adventurer
-			}	
+			}
 			custom_tooltip = {
 				text = adventurer_fear_tax_perk_effect
 			}
@@ -240,19 +273,22 @@ forever_infamous_perk = {
 	icon = node_intrigue
 
 	parent = fear_tax_perk
-	
+
 	can_be_picked = {
 		always = yes
 	}
-	
+
 	character_modifier = {
 		dread_decay_mult = -10
 	}
-	
+
 	effect = {
 		if = {
 			limit = {
-				NOT = { government_has_flag = government_is_landless_adventurer }
+				NOR = {
+					government_has_flag = government_is_landless_adventurer
+					government_has_flag = government_is_merchant
+				}
 			}
 			custom_description_no_bullet = { text = murder_feast_perk_effect }
 		}
@@ -268,16 +304,34 @@ prison_feudal_complex_perk = {
 	tree = intimidation
 	position = { 2 4 }
 	icon = node_intrigue
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { government_has_flag = government_is_merchant }
+				desc = prison_feudal_complex_perk_merchant_name
+			}
+			desc = prison_feudal_complex_perk_name
+		}
+	}
 
 	parent = fear_tax_perk
-	
+
 	can_be_picked = {
 		always = yes
 	}
-	
+
 	effect = {
-		custom_description_no_bullet = {
-			text = prison_feudal_complex_perk_effect
+		if = {
+			limit = { NOT = { government_has_flag = government_is_merchant } }
+			custom_description_no_bullet = {
+				text = prison_feudal_complex_perk_effect
+			}
+		}
+		if = {
+			limit = { government_has_flag = government_is_merchant }
+			custom_description_no_bullet = {
+				text = prison_feudal_complex_perk_merchant_effect
+			}
 		}
 	}
 }
@@ -287,14 +341,14 @@ torturer_perk = {
 	tree = intimidation
 	position = { 1 5 }
 	icon = trait_torturer
-	
+
 	parent = forever_infamous_perk
 	parent = prison_feudal_complex_perk
-	
+
 	can_be_picked = {
 		always = yes
 	}
-	
+
 	trait = torturer
 	effect = {
 		add_trait_force_tooltip = torturer

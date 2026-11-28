@@ -1099,7 +1099,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_1 }
 				}
 				
-				change_county_control = -10
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1108,7 +1108,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_2 }
 				}
 				
-				change_county_control = -15
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -15 } # DA_121 2.1: DA loss -15 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 			
@@ -1117,7 +1117,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_3 }
 				}
 				
-				change_county_control = -20
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 			
@@ -1126,7 +1126,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_4 }
 				}
 				
-				change_county_control = -25
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -25 } # DA_121 2.1: DA loss -25 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1135,7 +1135,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_5 }
 				}
 				
-				change_county_control = -30
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -30 } # DA_121 2.1: DA loss -30 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1144,7 +1144,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_6 }
 				}
 				
-				change_county_control = -35
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -35 } # DA_121 2.1: DA loss -35 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1153,7 +1153,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_7 }
 				}
 				
-				change_county_control = -40
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -40 } # DA_121 2.1: DA loss -40 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1162,7 +1162,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_8 }
 				}
 				
-				change_county_control = -45
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -45 } # DA_121 2.1: DA loss -45 scaled by county control baseline (x0.5 at default 35)
 				
 			}			
 			
@@ -1259,7 +1259,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_1 }
 				}
 				
-				change_county_control = -5
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -5 } # DA_121 2.1: DA loss -5 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1268,7 +1268,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_2 }
 				}
 				
-				change_county_control = -7
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -7 } # DA_121 2.1: DA loss -7 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 			
@@ -1277,7 +1277,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_3 }
 				}
 				
-				change_county_control = -10
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 			
@@ -1286,7 +1286,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_4 }
 				}
 				
-				change_county_control = -12
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -12 } # DA_121 2.1: DA loss -12 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1295,7 +1295,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_5 }
 				}
 				
-				change_county_control = -15
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -15 } # DA_121 2.1: DA loss -15 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1304,7 +1304,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_6 }
 				}
 				
-				change_county_control = -17
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -17 } # DA_121 2.1: DA loss -17 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1313,7 +1313,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_7 }
 				}
 				
-				change_county_control = -20
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1322,7 +1322,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_8 }
 				}
 				
-				change_county_control = -25
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -25 } # DA_121 2.1: DA loss -25 scaled by county control baseline (x0.5 at default 35)
 				
 			}			
 		
@@ -1369,7 +1369,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_1 }
 				}
 				
-				change_county_control = -5
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -5 } # DA_121 2.1: DA loss -5 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1378,7 +1378,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_2 }
 				}
 				
-				change_county_control = -7
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -7 } # DA_121 2.1: DA loss -7 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 			
@@ -1387,7 +1387,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_3 }
 				}
 				
-				change_county_control = -10
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 			
@@ -1396,7 +1396,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_4 }
 				}
 				
-				change_county_control = -12
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -12 } # DA_121 2.1: DA loss -12 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1405,7 +1405,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_5 }
 				}
 				
-				change_county_control = -15
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -15 } # DA_121 2.1: DA loss -15 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1414,7 +1414,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_6 }
 				}
 				
-				change_county_control = -17
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -17 } # DA_121 2.1: DA loss -17 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1423,7 +1423,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_7 }
 				}
 				
-				change_county_control = -20
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 				
 			}
 
@@ -1432,7 +1432,7 @@ darkages_ruthless_taxation.05 = {
 					root = { has_character_flag = darkages_8 }
 				}
 				
-				change_county_control = -25
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -25 } # DA_121 2.1: DA loss -25 scaled by county control baseline (x0.5 at default 35)
 				
 			}			
 			

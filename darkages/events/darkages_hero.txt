@@ -113,7 +113,7 @@ darkages_hero.01 = {
 						factor = 0
 						is_ai = yes
 					}
-					death = { death_reason = darkages_death_heroic }
+					if = { limit = { is_alive = yes } death = { death_reason = darkages_death_heroic } }
 				}			
 			}
 			
@@ -151,7 +151,7 @@ darkages_hero.01 = {
 						factor = 0
 						is_ai = yes
 					}
-					death = { death_reason = darkages_death_heroic }
+					if = { limit = { is_alive = yes } death = { death_reason = darkages_death_heroic } }
 				}			
 			}
 			
@@ -189,7 +189,7 @@ darkages_hero.01 = {
 						factor = 0
 						is_ai = yes
 					}
-					death = { death_reason = darkages_death_heroic }
+					if = { limit = { is_alive = yes } death = { death_reason = darkages_death_heroic } }
 				}			
 			}
 			
@@ -227,7 +227,7 @@ darkages_hero.01 = {
 						factor = 0
 						is_ai = yes
 					}
-					death = { death_reason = darkages_death_heroic }
+					if = { limit = { is_alive = yes } death = { death_reason = darkages_death_heroic } }
 				}			
 			}
 			
@@ -253,8 +253,8 @@ darkages_hero.01 = {
 			
 		}
 		
-		scope:courtier = {
-			death = { death_reason = death_assassination }
+		scope:courtier ?= {
+			if = { limit = { is_alive = yes } death = { death_reason = death_assassination } }
 		}
 		
 	}

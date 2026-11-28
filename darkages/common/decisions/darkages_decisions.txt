@@ -1017,7 +1017,7 @@ darkages_revoke_harsh_rule_decision = {
 				has_county_modifier = darkages_opinion_county_harsh_rule
 			}
 			
-			change_county_control = -10
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 			remove_county_modifier = darkages_opinion_county_harsh_rule
 		}		
 		
@@ -1345,7 +1345,7 @@ darkages_increase_county_patrols_decision = {
 		any_held_title = {
 			count >= 2
 			tier = tier_county
-			county_control < 75
+			county_control < darkages_121_control_75
 			NOT = {
 				has_county_modifier = darkages_opinion_county_improve_control
 			}
@@ -1469,7 +1469,7 @@ darkages_finance_pirates_decision = {
 		
 		any_held_county = {
 			any_county_province = {
-				 has_building_or_higher = common_tradeport_01		
+				 is_coastal = yes		
 			}					
 		}
 	}
@@ -1482,7 +1482,7 @@ darkages_finance_pirates_decision = {
 		is_adult = yes
 		any_held_county = {
 			any_county_province = {
-				 has_building_or_higher = common_tradeport_01		
+				 is_coastal = yes		
 			}					
 		}
 		
@@ -1721,7 +1721,7 @@ darkages_tax_break = {
 		highest_held_title_tier > tier_barony
 		
 		any_held_county = {
-			county_opinion < -15
+			popular_opinion < -15
 		}
 	}
 
@@ -1747,7 +1747,7 @@ darkages_tax_break = {
 	
 		every_held_county = {
 			limit = {
-				county_opinion < -15
+				popular_opinion < -15
 			}
 			
 			add_county_modifier = {
@@ -1874,7 +1874,7 @@ darkages_assemble_estates = {
 			}
 					
 
-			add_legitimacy = 25
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 25 }
 				
 		}
 
@@ -1883,7 +1883,7 @@ darkages_assemble_estates = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = 50
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 50 }
 					
 		}
 
@@ -1893,7 +1893,7 @@ darkages_assemble_estates = {
 			}
 					
 
-			add_legitimacy = 100
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 100 }
 					
 		}		
 
@@ -2583,7 +2583,7 @@ darkages_plan_border_raid = {
 
 		custom_tooltip = darkages_plan_border_raid_decision_tt
 		
-		add_legitimacy = -25
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -25 }
 		
 		hidden_effect = {
 		

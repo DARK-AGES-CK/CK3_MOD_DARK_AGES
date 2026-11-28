@@ -576,11 +576,11 @@ spawn_temujin_character_effect = {
 			}
 		}
 	}
-	
+
 	if = {
 		limit = {
 			scope:temujin = {
-				is_ai = yes 
+				is_ai = yes
 			}
 		}
 		if = {
@@ -727,7 +727,7 @@ form_the_mongol_empire_effect = {
 			remove_realm_law = tribal_authority_3
 		}
 		add_realm_law_skip_effects = tribal_authority_2
-	
+
 		add_realm_law_skip_effects = high_partition_succession_law
 	}
 	if = {
@@ -1405,7 +1405,7 @@ spawn_mongol_successor_state_troops_effect = {
 			origin = capital_province
 		}
 	}
-	
+
 }
 
 ### Populating the life of Temujin...
@@ -1461,7 +1461,7 @@ spawn_temujins_court_effect = {
 		}
 		else = {
 			scope:temujin = { save_scope_as = great_khan_family_mother }
-			scope:borte = { save_scope_as = great_khan_family_father }		
+			scope:borte = { save_scope_as = great_khan_family_father }
 		}
 
 		# Create Jochi (son)...
@@ -1583,7 +1583,7 @@ spawn_temujins_court_effect = {
 		# Set friendship with Temujin
 		set_random_friendship_reason = { TARGET = scope:temujin }
 	}
-	
+
 	# Spawn some generic Bagathurs
 	create_character = {
 		gender_female_chance = temujin_soldier_female_chance
@@ -1649,7 +1649,7 @@ spawn_temujins_court_effect = {
 		rite = scope:temujin.rite
 		culture = scope:temujin.culture
 	}
-	
+
 	# Spawn some captured Han siege engineers
 	create_character = {
 		gender_female_chance = temujin_soldier_female_chance
@@ -1808,7 +1808,7 @@ spawn_dynamic_mongol_court_effect = {
 	recruit_three_nomadic_capital_characters_effect = {
 		NOMAD_TEMPLATE_CHARACTER = nomadic_commander_template
 	}
-	
+
 	# Spawn some generic Bagathurs
 	create_character = {
 		gender_female_chance = temujin_soldier_female_chance
@@ -1874,7 +1874,7 @@ spawn_dynamic_mongol_court_effect = {
 		rite = scope:temujin.rite
 		culture = scope:temujin.culture
 	}
-	
+
 	# Spawn some captured Han siege engineers
 	create_character = {
 		gender_female_chance = temujin_soldier_female_chance
@@ -2159,8 +2159,8 @@ mongol_war_target_evaluation_and_declaration_effect = {
 }
 
 mongols_devastate_county_effect = {
-	change_development_level = {
-		subtract = scope:county.development_level
+	change_prosperity_level = {
+		subtract = scope:county.prosperity_level
 		multiply = 0.5
 		floor = yes
 	}
@@ -2193,7 +2193,7 @@ assign_core_mongol_titles_to_heir_effect = {
 			NOT = { exists = global_var:handed_out_mongolia_in_mongol_succession }
 			NOT = { exists = title:e_mongolia.holder }
 		}
-		
+
 		# If the character doesn't hold any titles in the relevant
 		if = {
 			limit = {
@@ -2255,7 +2255,7 @@ assign_core_mongol_titles_to_heir_effect = {
 			}
 			resolve_title_and_vassal_change = scope:title_change
 		}
-		
+
 		# Create and grant title
 		create_title_and_vassal_change = {
 			type = granted
@@ -2286,7 +2286,7 @@ assign_core_mongol_titles_to_heir_effect = {
 	}
 	save_scope_as = mongolia_ruler
 	add_to_list = candidate_granted_title
-	
+
 	every_character_war = {
 		end_war = white_peace
 	}
@@ -2313,7 +2313,7 @@ assign_core_mongol_titles_to_heir_effect = {
 		domicile = {
 			change_herd = 1000 #Darkages
 		}
-	} 
+	}
 	add_gold = 1000
 	add_dread = 100
 	create_story = story_conqueror
@@ -2436,7 +2436,7 @@ grant_mongol_successor_nomadic_bonuses_effect = {
 				change_herd = {
 					value = monumental_herd_value
 					multiply = 1.5
-				} 
+				}
 			}
 		}
 	}
@@ -2551,7 +2551,7 @@ grant_ilkhanate_effect = {
 		}
 		resolve_title_and_vassal_change = scope:title_change
 	}
-	
+
 	every_character_war = {
 		end_war = white_peace
 	}
@@ -2658,7 +2658,7 @@ grant_golden_horde_effect = {
 		name = golden_horde_handed_out
 		value = yes
 	}
-	
+
 	# Give the character the appropriate capital area, if possible
 	if = {
 		limit = {
@@ -2813,7 +2813,7 @@ grant_chagatai_effect = {
 		name = chagatai_handed_out
 		value = yes
 	}
-	
+
 	# Give the character the appropriate capital area, if possible
 	if = {
 		limit = {
@@ -2968,7 +2968,7 @@ grant_red_horde_effect = {
 		name = red_horde_handed_out
 		value = yes
 	}
-	
+
 	# Give the character the appropriate capital area, if possible
 	if = {
 		limit = {
@@ -3101,7 +3101,7 @@ grant_white_horde_effect = {
 		}
 		resolve_title_and_vassal_change = scope:title_change
 	}
-	
+
 	create_title_and_vassal_change = {
 		type = created
 		save_scope_as = title_change
@@ -3123,7 +3123,7 @@ grant_white_horde_effect = {
 		name = white_horde_handed_out
 		value = yes
 	}
-	
+
 	# Give the character the appropriate capital area, if possible
 	if = {
 		limit = {
@@ -3278,7 +3278,7 @@ grant_aarlud_khanate_effect = {
 		name = aarlud_khanate_handed_out
 		value = yes
 	}
-	
+
 	# Give the character the appropriate capital area, if possible
 	if = {
 		limit = {
@@ -3433,7 +3433,7 @@ grant_togskol_khanate_effect = {
 		name = togskol_khanate_handed_out
 		value = yes
 	}
-	
+
 	# Give the character the appropriate capital area, if possible
 	if = {
 		limit = {
@@ -3588,7 +3588,7 @@ grant_baruun_khanate_effect = {
 		name = baruun_khanate_handed_out
 		value = yes
 	}
-	
+
 	# Give the character the appropriate capital area, if possible
 	if = {
 		limit = {
@@ -4182,7 +4182,7 @@ grant_blue_horde_effect = {
 		name = blue_horde_handed_out
 		value = yes
 	}
-	
+
 	# Give the character the appropriate capital area, if possible
 	if = {
 		limit = {
@@ -4337,7 +4337,7 @@ grant_omnod_dalai_khanate_effect = {
 		name = omnod_dalai_khanate_handed_out
 		value = yes
 	}
-	
+
 	# Give the character the appropriate capital area, if possible
 	if = {
 		limit = {
@@ -5050,7 +5050,7 @@ set_correct_mongol_breakup_vassalage_effect = {
 			debug_log_scopes = no
 
 			save_scope_as = vassal
-			
+
 			# Note: the variables for counting counties is set before checking whether the relevant title will be created, to prevent null-reference errors later
 			set_global_variable = {
 				name = ilkhanate_county_count
@@ -5610,7 +5610,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = chagatai_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5629,7 +5629,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = great_yuan_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5648,7 +5648,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = red_horde_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5667,7 +5667,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = white_horde_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5686,7 +5686,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = blue_horde_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5705,7 +5705,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = omnod_dalai_khanate_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5724,7 +5724,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = aarlud_khanate_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5743,7 +5743,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = togskol_khanate_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5762,7 +5762,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = baruun_khanate_titles_for_transfer
 					}
 				}
-				
+
 			}
 		}
 	}
@@ -5789,7 +5789,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = ilkhanate_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5808,7 +5808,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = golden_horde_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5827,7 +5827,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = chagatai_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5846,7 +5846,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = great_yuan_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5865,7 +5865,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = red_horde_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5884,7 +5884,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = white_horde_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5903,7 +5903,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = blue_horde_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5922,7 +5922,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = omnod_dalai_khanate_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5941,7 +5941,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = aarlud_khanate_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5960,7 +5960,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = togskol_khanate_titles_for_transfer
 					}
 				}
-				
+
 			}
 			if = {
 				limit = {
@@ -5979,7 +5979,7 @@ shift_counties_on_mongol_succession_effect = {
 						add_to_list = baruun_khanate_titles_for_transfer
 					}
 				}
-				
+
 			}
 		}
 	}
@@ -5988,7 +5988,7 @@ shift_counties_on_mongol_succession_effect = {
 		save_scope_as = mongol_succession
 		add_claim_on_loss = no
 	}
-	
+
 	# Ilkhanate
 	if = {
 		limit = {
@@ -6270,7 +6270,7 @@ shift_counties_on_mongol_succession_effect = {
 			}
 		}
 	}
-	
+
 	# Extra backup safety
 	# Ilkhanate
 	if = {
@@ -6670,7 +6670,7 @@ shift_counties_on_mongol_succession_effect = {
 							geographical_region = special_mongol_empire_great_yuan_region
 							geographical_region = special_mongol_empire_blue_horde_region
 							geographical_region = special_mongol_empire_omnod_dalai_khanate_region
-						} 
+						}
 					}
 				}
 				change_liege = {
@@ -6682,7 +6682,7 @@ shift_counties_on_mongol_succession_effect = {
 	}
 
 	resolve_title_and_vassal_change = scope:mongol_succession
-	
+
 	# Extra-extra cleanup
 	create_title_and_vassal_change = {
 		type = granted
@@ -10496,7 +10496,7 @@ shift_counties_on_mongol_succession_effect = {
 		}
 	}
 	resolve_title_and_vassal_change = scope:mongol_cleanup_succession
-	
+
 	every_in_list = { # If tengri, switch to an organized faith in your new realm
 		list = selected_mongol_heirs
 		limit = {
@@ -10529,13 +10529,13 @@ shift_counties_on_mongol_succession_effect = {
 		}
 	}
 }
-	
-	
+
+
 ### END Title creation effects
-	
+
 grant_suitable_title_to_candidate_effect = {
 	save_temporary_scope_as = candidate
-	
+
 	# Runs through available titles and grants an available one
 	random_list = {
 		# Ilkhanate
@@ -10804,7 +10804,7 @@ break_up_mongol_empire_effect = { # Intended to run in the Mongol Emperor's scop
 	every_tributary = {
 		add_to_list = mongol_tributaries
 	}
-	
+
 	every_held_title = { # Clean up excess kingdoms
 		limit = {
 			is_landless_type_title = no
@@ -11168,7 +11168,7 @@ break_up_mongol_empire_effect = { # Intended to run in the Mongol Emperor's scop
 	}
 
 	# Find the "main" heir
-	
+
 	if = {
 		limit = {
 			is_ai = no
@@ -11197,7 +11197,7 @@ break_up_mongol_empire_effect = { # Intended to run in the Mongol Emperor's scop
 			remove_from_list = selected_mongol_heirs
 		}
 	}
-	
+
 	if = {
 		limit = {
 			is_ai = no
@@ -11218,7 +11218,7 @@ break_up_mongol_empire_effect = { # Intended to run in the Mongol Emperor's scop
 		debug_log = "Found another Mongol Heir"
 		debug_log_scopes = yes
 		grant_suitable_title_to_candidate_effect = yes
-		
+
 		debug_log = "Tried granting title to heir"
 	}
 
@@ -11296,7 +11296,7 @@ break_up_mongol_empire_effect = { # Intended to run in the Mongol Emperor's scop
 			days = 1
 		}
 	}
-	
+
 	# Assign appropriate De Jure, so that the successors do not switch away from their empires immediately
 	if = {
 		limit = {
@@ -11862,7 +11862,7 @@ temujin_conqueror_bonuses_effect = {
 				}
 			}
 		}
-		
+
 		if = {
 			limit = {
 				NOR = {
@@ -11928,7 +11928,7 @@ convert_great_yuan_to_admin_effect = {
 
 	#Human vassals are given a choice to convert or not in the ping event, even if powerful or having very good relation.
 
-	hidden_effect = { 
+	hidden_effect = {
 		save_scope_as = actor
 		every_vassal = {
 			limit = {
@@ -11941,14 +11941,14 @@ convert_great_yuan_to_admin_effect = {
 					tgp_mongol_vassal_will_become_admin = yes #We still don't want mayors and bishops
 					is_ai = yes
 				}
-				save_scope_as = recipient	
+				save_scope_as = recipient
 				change_to_administrative_effect = yes
 				every_vassal = { #Everyone below also converts (Could be Counts, could be Barons)
 					limit = {
 						tgp_mongol_vassal_will_become_admin = yes #We still don't want mayors and bishops
 						is_ai = yes
 					}
-					save_scope_as = recipient	
+					save_scope_as = recipient
 					change_to_administrative_effect = yes
 					every_vassal = { #Everyone below also converts (could be Barons)
 						limit = {
@@ -11974,7 +11974,7 @@ convert_great_yuan_to_admin_effect = {
 			modifier = first_admin_emperor
 		}
 	}
-	
+
 	change_influence = 1500
 	add_treasury = 2500
 
@@ -12029,10 +12029,10 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			add_to_list = disconnected_counties
 		}
 	}
-	
+
 	every_in_list = {
 		list = disconnected_counties
-		
+
 		limit = {
 			any_connected_county = {
 				NOT = { is_in_list = disconnected_counties }
@@ -12041,7 +12041,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 		}
 		add_to_list = cull_naval_connection_counties
 	}
-	
+
 	while = {
 		limit = {
 			any_in_list = {
@@ -12050,9 +12050,9 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 		}
 		random_in_list = {
 			list = cull_naval_connection_counties
-			
+
 			save_scope_as = cull_origin_county
-			
+
 			every_connected_county = {
 				remove_from_list = cull_naval_connection_counties
 				remove_from_list = disconnected_counties
@@ -12061,16 +12061,16 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			remove_from_list = disconnected_counties
 		}
 	}
-	
+
 	every_in_list = {
 		list = disconnected_counties
-		
+
 		limit = {
 			target_is_de_jure_liege_or_above = scope:mongol_exclaves_target.primary_title
 		}
 		add_to_list = cull_de_jure_connection_counties
 	}
-	
+
 	while = {
 		limit = {
 			any_in_list = {
@@ -12079,9 +12079,9 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 		}
 		random_in_list = {
 			list = cull_de_jure_connection_counties
-			
+
 			save_scope_as = cull_origin_county
-			
+
 			every_connected_county = {
 				remove_from_list = cull_de_jure_connection_counties
 				remove_from_list = disconnected_counties
@@ -12093,7 +12093,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 	#Make them vassals if they are de jure vassals of another successor
 	every_in_list = { # Transfer Kings first
 		list = disconnected_counties
-		
+
 		limit = {
 			holder.primary_title = {
 				tier = tier_kingdom
@@ -12138,7 +12138,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 	}
 	every_in_list = { # Transfer Dukes second
 		list = disconnected_counties
-		
+
 		limit = {
 			holder.primary_title = {
 				tier = tier_duchy
@@ -12184,7 +12184,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 
 	every_in_list = { # transfer Counts last
 		list = disconnected_counties
-		
+
 		limit = {
 			holder.primary_title = {
 				tier = tier_county
@@ -12229,7 +12229,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 	}
 	every_in_list = { # Finally, transfer contiguous areas under someone from the pool
 		list = disconnected_counties
-		
+
 		limit = {
 			empire.holder ?= {
 				OR = {
@@ -12245,9 +12245,9 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 				holder = scope:mongol_exclaves_target
 			}
 		}
-		
+
 		save_scope_as = county_of_origin
-		
+
 		every_pool_character = {
 			province = scope:county_of_origin.title_province
 			limit = {
@@ -12255,7 +12255,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			}
 			add_to_list = potential_holders
 		}
-		
+
 		every_pool_character = {
 			province = scope:county_of_origin.holder.capital_province
 			limit = {
@@ -12263,7 +12263,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			}
 			add_to_list = potential_holders
 		}
-		
+
 		if = {
 			limit = {
 				NOT = {
@@ -12286,7 +12286,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 				add_to_list = potential_holders
 			}
 		}
-		
+
 		random_in_list = {
 			list = potential_holders
 			limit = {
@@ -12344,13 +12344,13 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			alternative_limit = {
 				is_available_adult = yes
 			}
-			
+
 			save_scope_as = new_county_holder
 			add_character_flag = {
 				flag = domicile_culture_and_faith_check
 				days = 1
 			}
-			
+
 			create_title_and_vassal_change = {
 				type = granted
 				save_scope_as = change
@@ -12418,11 +12418,11 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 		}
 		remove_from_list = disconnected_counties
 	}
-	
+
 	#Make the rest independent
 	every_in_list = { # Release Kings first
 		list = disconnected_counties
-		
+
 		limit = {
 			holder.primary_title.tier = tier_kingdom
 			NOR = {
@@ -12447,10 +12447,10 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			resolve_title_and_vassal_change = scope:change
 		}
 	}
-	
+
 	every_in_list = { # Release Dukes second
 		list = disconnected_counties
-		
+
 		limit = {
 			holder.primary_title.tier = tier_duchy
 			NOR = {
@@ -12475,10 +12475,10 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			resolve_title_and_vassal_change = scope:change
 		}
 	}
-	
+
 	every_in_list = { # Release Counts last
 		list = disconnected_counties
-		
+
 		limit = {
 			holder.primary_title.tier = tier_county
 			NOR = {
@@ -12503,19 +12503,19 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			resolve_title_and_vassal_change = scope:change
 		}
 	}
-	
+
 	every_in_list = { # Finally, release contiguous areas under someone from the pool
 		list = disconnected_counties
-		
+
 		limit = {
 			OR = {
 				holder.top_liege = scope:mongol_exclaves_target
 				holder = scope:mongol_exclaves_target
 			}
 		}
-		
+
 		save_scope_as = county_of_origin
-		
+
 		every_pool_character = {
 			province = scope:county_of_origin.title_province
 			limit = {
@@ -12523,7 +12523,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			}
 			add_to_list = potential_holders
 		}
-		
+
 		every_pool_character = {
 			province = scope:county_of_origin.holder.capital_province
 			limit = {
@@ -12531,7 +12531,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			}
 			add_to_list = potential_holders
 		}
-		
+
 		if = {
 			limit = {
 				NOT = {
@@ -12554,7 +12554,7 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 				add_to_list = potential_holders
 			}
 		}
-		
+
 		random_in_list = {
 			list = potential_holders
 			limit = {
@@ -12612,14 +12612,14 @@ mongol_breakup_purge_mongolia_exclaves_effect = {
 			alternative_limit = {
 				is_available_adult = yes
 			}
-			
+
 			save_scope_as = new_county_holder
 			add_character_flag = {
 				flag = domicile_culture_and_faith_check
 				days = 1
 			}
 			#get_title = scope:county_of_origin
-			
+
 			create_title_and_vassal_change = {
 				type = independency
 				save_scope_as = change

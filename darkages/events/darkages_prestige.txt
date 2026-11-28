@@ -1109,7 +1109,7 @@ darkages_prestige.05 = {
 				primary_title.tier = tier_county
 			}
 			
-			add_legitimacy = { -25 -45 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -45 } }
 			
 		}
 
@@ -1118,7 +1118,7 @@ darkages_prestige.05 = {
 				primary_title.tier = tier_duchy
 			}
 			
-			add_legitimacy = { -40 -60 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -40 -60 } }
 			
 		}
 
@@ -1127,7 +1127,7 @@ darkages_prestige.05 = {
 				primary_title.tier = tier_kingdom
 			}
 			
-			add_legitimacy = { -50 -90 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -90 } }
 			
 		}
 
@@ -1136,7 +1136,7 @@ darkages_prestige.05 = {
 				primary_title.tier >= tier_empire
 			}
 			
-			add_legitimacy = { -60 -110 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -60 -110 } }
 			
 		}		
 		
@@ -1195,7 +1195,7 @@ darkages_prestige.06 = {
 				primary_title.tier = tier_county
 			}
 			
-			add_legitimacy = { 25 45 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 45 } }
 			
 		}
 
@@ -1204,7 +1204,7 @@ darkages_prestige.06 = {
 				primary_title.tier = tier_duchy
 			}
 			
-			add_legitimacy = { 40 60 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 40 60 } }
 			
 		}
 
@@ -1213,7 +1213,7 @@ darkages_prestige.06 = {
 				primary_title.tier = tier_kingdom
 			}
 			
-			add_legitimacy = { 50 90 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 90 } }
 			
 		}
 
@@ -1222,7 +1222,7 @@ darkages_prestige.06 = {
 				primary_title.tier >= tier_empire
 			}
 			
-			add_legitimacy = { 60 110 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 60 110 } }
 			
 		}
 		
@@ -1434,7 +1434,7 @@ darkages_prestige.10 = {	#CRAVEN
 				primary_title.tier = tier_county
 			}
 			
-			add_legitimacy = { -25 -45 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -45 } }
 			
 		}
 
@@ -1443,7 +1443,7 @@ darkages_prestige.10 = {	#CRAVEN
 				primary_title.tier = tier_duchy
 			}
 			
-			add_legitimacy = { -40 -60 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -40 -60 } }
 			
 		}
 
@@ -1452,7 +1452,7 @@ darkages_prestige.10 = {	#CRAVEN
 				primary_title.tier = tier_kingdom
 			}
 			
-			add_legitimacy = { -50 -90 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -90 } }
 			
 		}
 
@@ -1461,7 +1461,7 @@ darkages_prestige.10 = {	#CRAVEN
 				primary_title.tier >= tier_empire
 			}
 			
-			add_legitimacy = { -60 -110 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -60 -110 } }
 			
 		}		
 		

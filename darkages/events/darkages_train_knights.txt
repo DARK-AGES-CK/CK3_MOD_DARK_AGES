@@ -70,7 +70,7 @@ darkages_train_knights.01 = {
 					15 = {
 						add_trait = wounded_1
 						
-						liege = {
+						liege ?= {
 							send_interface_toast = {
 								type = event_toast_effect_bad
 								title = darkages_train_knights_toast.1.t
@@ -82,7 +82,7 @@ darkages_train_knights.01 = {
 					7 = {
 						add_trait = wounded_2
 						
-						liege = {
+						liege ?= {
 							send_interface_toast = {
 								type = event_toast_effect_bad
 								title = darkages_train_knights_toast.1.t
@@ -95,7 +95,7 @@ darkages_train_knights.01 = {
 					5 = {
 						add_trait = wounded_3
 						
-						liege = {
+						liege ?= {
 							send_interface_toast = {
 								type = event_toast_effect_bad
 								title = darkages_train_knights_toast.1.t
@@ -106,11 +106,11 @@ darkages_train_knights.01 = {
 			
 					}
 					3 = {
-						death = { 
+						if = { limit = { is_alive = yes } death = { 
 							death_reason = death_training_accident
-						}
+						} }
 						
-						liege = {
+						liege ?= {
 							send_interface_toast = {
 								type = event_toast_effect_bad
 								title = darkages_train_knights_toast.2.t

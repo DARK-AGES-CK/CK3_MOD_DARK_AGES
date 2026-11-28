@@ -99,7 +99,7 @@ contest_ongoing_event_melee_random_pulse = { # 1st pool of random events
 		10 = contest_events.1130 # Attack rival
 		5 = ep2_tournament_events.1005 #Death Event: You step into a throat strike
 	}
-	
+
 }
 
 contest_ongoing_event_melee_ai_pulse = { # AI maintenance/score events
@@ -170,7 +170,7 @@ contest_archery_mysterious_event = {
 	random_events = {
 		100 = contest_events.1553 # Arrested
 		100 = contest_events.1554 # Disappeared
-	}	
+	}
 }
 
 # RECITAL
@@ -516,7 +516,7 @@ tournament_locale_settlement_events = {
 		20 = tournament_events.6500 # The Things We Do For Love
 		20 = tournament_events.6900 # Local Lancer
 		20 = tournament_events.8000 # Someone offers you a favor
-		
+
 		#AI Only
 		10 = ep2_locale_events.0001 # Miniscule AI score change
 		10 = ep2_locale_events.0002 # Minor AI score change
@@ -576,7 +576,7 @@ tournament_locale_visitor_camp_events = {
 		20 = tournament_events.6500 # The Things We Do For Love
 		20 = tournament_events.6900 # Local Lancer
 		20 = tournament_events.8000 # Someone offers you a favor
-		
+
 		#AI Only
 		10 = ep2_locale_events.0001 # Miniscule AI score change
 		10 = ep2_locale_events.0002 # Minor AI score change
@@ -604,7 +604,7 @@ tournament_locale_religious_building_events = {
 		# Intents (shared)
 		100 = tournament_events.6010 # General Murder
 		20 = tournament_events.6500 # The Things We Do For Love
-		
+
 		#AI Only
 		10 = ep2_locale_events.0001 # Miniscule AI score change
 		10 = ep2_locale_events.0002 # Minor AI score change
@@ -642,7 +642,7 @@ tournament_locale_tavern_events = {
 		20 = tournament_events.6500 # The Things We Do For Love
 		20 = tournament_events.6900 # Local Lancer
 		20 = tournament_events.8000 # Someone offers you a favor
-		
+
 		#AI Only
 		10 = ep2_locale_events.0001 # Miniscule AI score change
 		10 = ep2_locale_events.0002 # Minor AI score change
@@ -675,7 +675,7 @@ tournament_locale_artisans_events = {
 		# Farrier
 		10 = ep2_locale_events.3500 # A Little Prick
 		50 = ep2_locale_events.3510 # Get new horseshoes
-		# Bowyer 
+		# Bowyer
 		10 = ep2_locale_events.4001 # Bowyer breaks your bow
 		50 = ep2_locale_events.4010 # Ballistic Gifts
 		50 = ep2_locale_events.4050 # Bracing Talk

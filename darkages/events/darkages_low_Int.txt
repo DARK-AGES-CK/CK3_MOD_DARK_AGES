@@ -76,7 +76,7 @@ darkages_low_intrigue.01 = {
 			
 		}
 		
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = darkages_spymaster_637
 		}
 		
@@ -115,7 +115,7 @@ darkages_low_intrigue.01 = {
 			}
 		}
 		
-		scope:darkages_ruler_209 = {
+		scope:darkages_ruler_209 ?= {
 			set_relation_rival = {
 				target = root
 				reason = darkages_rival_offended_intrigue
@@ -324,7 +324,7 @@ darkages_low_intrigue.01 = {
 
 				}
 
-				scope:darkages_ruler_209 = {
+				scope:darkages_ruler_209 ?= {
 					set_relation_rival = {
 						target = root
 						reason = darkages_rival_offended_intrigue
@@ -378,7 +378,7 @@ darkages_low_intrigue.01 = {
 					
 				}	
 				
-				scope:darkages_ruler_209 = {
+				scope:darkages_ruler_209 ?= {
 					set_relation_friend = {
 						target = root
 						reason = darkages_friend_make_amends
@@ -505,27 +505,27 @@ darkages_low_intrigue.01 = {
 				
 				modifier = {
 					add = 15
-					scope:darkages_spymaster_637 = { has_trait = callous }
+					scope:darkages_spymaster_637 ?= { has_trait = callous }
 				}
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_637 = { has_trait = wrathful }
+					scope:darkages_spymaster_637 ?= { has_trait = wrathful }
 				}
 				modifier = {
 					add = 5
-					scope:darkages_spymaster_637 = { has_trait = honest }
+					scope:darkages_spymaster_637 ?= { has_trait = honest }
 				}
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_637 = { has_trait = arbitrary }
+					scope:darkages_spymaster_637 ?= { has_trait = arbitrary }
 				}
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_637 = { has_trait = fickle }
+					scope:darkages_spymaster_637 ?= { has_trait = fickle }
 				}
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_637 = { has_trait = impatient }
+					scope:darkages_spymaster_637 ?= { has_trait = impatient }
 				}
 					
 				hidden_effect = {
@@ -538,7 +538,7 @@ darkages_low_intrigue.01 = {
 					}
 				}
 				
-				scope:darkages_ruler_209 = {
+				scope:darkages_ruler_209 ?= {
 					set_relation_rival = {
 						target = root
 						reason = darkages_rival_offended_intrigue
@@ -617,7 +617,7 @@ darkages_low_intrigue.02 = {
 			days = 5000
 		}	
 
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = darkages_spymaster_045
 		}
 		
@@ -779,35 +779,35 @@ darkages_low_intrigue.02 = {
 			
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_045 = { has_trait = diligent }
+					scope:darkages_spymaster_045 ?= { has_trait = diligent }
 				}
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_045 = { has_trait = patient }
+					scope:darkages_spymaster_045 ?= { has_trait = patient }
 				}					
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_045 = { has_trait = stubborn }
+					scope:darkages_spymaster_045 ?= { has_trait = stubborn }
 				}					
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_045 = { has_trait = calm }
+					scope:darkages_spymaster_045 ?= { has_trait = calm }
 				}					
 				modifier = {
 					add = 40
-					scope:darkages_spymaster_045 = { has_trait = schemer }
+					scope:darkages_spymaster_045 ?= { has_trait = schemer }
 				}
 				modifier = {
 					add = 15
-					scope:darkages_spymaster_045 = { intrigue >= 18 }
+					scope:darkages_spymaster_045 ?= { intrigue >= 18 }
 				}	
 				modifier = {
 					add = 15
-					scope:darkages_spymaster_045 = { intrigue >= 21 }
+					scope:darkages_spymaster_045 ?= { intrigue >= 21 }
 				}
 				modifier = {
 					factor = 0.1
-					scope:darkages_spymaster_045 = { is_vassal_of = root }
+					scope:darkages_spymaster_045 ?= { is_vassal_of = root }
 				}					
 				
 				hidden_effect = {
@@ -834,23 +834,23 @@ darkages_low_intrigue.02 = {
 					
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_045 = { has_trait = callous }
+					scope:darkages_spymaster_045 ?= { has_trait = callous }
 				}
 				modifier = {
 					add = 15
-					scope:darkages_spymaster_045 = { has_trait = wrathful }
+					scope:darkages_spymaster_045 ?= { has_trait = wrathful }
 				}
 				modifier = {
 					add = 10
-					scope:darkages_spymaster_045 = { has_trait = fickle }
+					scope:darkages_spymaster_045 ?= { has_trait = fickle }
 				}
 				modifier = {
 					add = 15
-					scope:darkages_spymaster_045 = { has_trait = impatient }
+					scope:darkages_spymaster_045 ?= { has_trait = impatient }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spymaster_045 = { intrigue < 15 }
+					scope:darkages_spymaster_045 ?= { intrigue < 15 }
 				}				
 				
 				hidden_effect = {
@@ -1140,12 +1140,12 @@ darkages_low_intrigue.03 = {
 
 				hidden_effect = {
 
-					death = { 
+					if = { limit = { is_alive = yes } death = { 
 						death_reason = death_murder
 						killer = scope:darkages_vassal_murder_186
-					}				
+					} }				
 					
-					scope:darkages_vassal_murder_186 = {
+					scope:darkages_vassal_murder_186 ?= {
 						add_secret = {
 							type = secret_murder
 							target = root
@@ -1403,7 +1403,7 @@ darkages_low_intrigue.05 = {
 			days = 5000
 		}	
 
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = darkages_spymaster_820
 		}
 		
@@ -1738,35 +1738,35 @@ darkages_low_intrigue.05 = {
 			
 				modifier = {
 					add = 15
-					scope:darkages_spymaster_820 = { intrigue >= 15 }
+					scope:darkages_spymaster_820 ?= { intrigue >= 15 }
 				}
 				modifier = {
 					add = 20
-					scope:darkages_spymaster_820 = { intrigue >= 18 }
+					scope:darkages_spymaster_820 ?= { intrigue >= 18 }
 				}			
 				modifier = {
 					add = 25
-					scope:darkages_spymaster_820 = { intrigue >= 21 }
+					scope:darkages_spymaster_820 ?= { intrigue >= 21 }
 				}
 				modifier = {
 					add = 30
-					scope:darkages_spymaster_820 = { has_trait = deceitful }
+					scope:darkages_spymaster_820 ?= { has_trait = deceitful }
 				}
 				modifier = {
 					add = 30
-					scope:darkages_spymaster_820 = { has_trait = diligent }
+					scope:darkages_spymaster_820 ?= { has_trait = diligent }
 				}
 				modifier = {
 					add = 35
-					scope:darkages_spymaster_820 = { has_trait = administrator }
+					scope:darkages_spymaster_820 ?= { has_trait = administrator }
 				}	
 				modifier = {
 					add = 20
-					scope:darkages_spymaster_820 = { has_trait = shrewd }
+					scope:darkages_spymaster_820 ?= { has_trait = shrewd }
 				}
 				modifier = {
 					add = 30
-					scope:darkages_spymaster_820 = { has_trait = darkages_experienced_politician }
+					scope:darkages_spymaster_820 ?= { has_trait = darkages_experienced_politician }
 				}	
 
 				custom_tooltip = darkages_success.toast
@@ -1792,31 +1792,31 @@ darkages_low_intrigue.05 = {
 			
 				modifier = {
 					add = 15
-					scope:darkages_spymaster_820 = { intrigue < 15 }
+					scope:darkages_spymaster_820 ?= { intrigue < 15 }
 				}
 				modifier = {
 					add = 30
-					scope:darkages_spymaster_820 = { intrigue < 12 }
+					scope:darkages_spymaster_820 ?= { intrigue < 12 }
 				}			
 				modifier = {
 					add = 60
-					scope:darkages_spymaster_820 = { intrigue < 8 }
+					scope:darkages_spymaster_820 ?= { intrigue < 8 }
 				}			
 				modifier = {
 					add = 35
-					scope:darkages_spymaster_820 = { has_trait = lazy }
+					scope:darkages_spymaster_820 ?= { has_trait = lazy }
 				}	
 				modifier = {
 					add = 30
-					scope:darkages_spymaster_820 = { has_trait = honest }
+					scope:darkages_spymaster_820 ?= { has_trait = honest }
 				}
 				modifier = {
 					add = 20
-					scope:darkages_spymaster_820 = { has_trait = generous }
+					scope:darkages_spymaster_820 ?= { has_trait = generous }
 				}						
 				modifier = {
 					add = 25
-					scope:darkages_spymaster_820 = { has_trait = dull }
+					scope:darkages_spymaster_820 ?= { has_trait = dull }
 				}
 				
 				custom_tooltip = darkages_failure.toast
@@ -1917,11 +1917,11 @@ darkages_low_intrigue.06 = {
 			days = 5000
 		}	
 		
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = darkages_spymaster_054
 		}
 		
-		cp:councillor_spouse = {
+		cp:councillor_spouse ?= {
 			save_scope_as = darkages_spouse_321
 		}
 		
@@ -1953,7 +1953,7 @@ darkages_low_intrigue.06 = {
 		
 		if = {
 			limit = { 
-				scope:darkages_spymaster_054 = { has_relation_friend = root }
+				scope:darkages_spymaster_054 ?= { has_relation_friend = root }
 			}
 			
 			remove_relation_friend = scope:darkages_spymaster_054
@@ -1961,7 +1961,7 @@ darkages_low_intrigue.06 = {
 		
 		if = {
 			limit = { 
-				scope:darkages_spymaster_054 = { has_relation_best_friend = root }
+				scope:darkages_spymaster_054 ?= { has_relation_best_friend = root }
 			}
 			
 			remove_relation_best_friend = scope:darkages_spymaster_054
@@ -1981,7 +1981,7 @@ darkages_low_intrigue.06 = {
 			
 		}
 		
-		scope:darkages_spymaster_054 = {
+		scope:darkages_spymaster_054 ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_livid
@@ -2030,39 +2030,39 @@ darkages_low_intrigue.06 = {
 			
 			modifier = {
 				factor = 0.5
-				scope:darkages_spouse_321 = { diplomacy < 8 }
+				scope:darkages_spouse_321 ?= { diplomacy < 8 }
 			}
 			modifier = {
 				factor = 0.5
-				scope:darkages_spouse_321 = { diplomacy < 6 }
+				scope:darkages_spouse_321 ?= { diplomacy < 6 }
 			}
 			modifier = {
 				factor = 0.5
-				scope:darkages_spouse_321 = { diplomacy < 4 }
+				scope:darkages_spouse_321 ?= { diplomacy < 4 }
 			}
 			modifier = {
 				factor = 0.5
-				scope:darkages_spouse_321 = { diplomacy < 2 }
+				scope:darkages_spouse_321 ?= { diplomacy < 2 }
 			}
 			modifier = {
 				add = 15
-				scope:darkages_spouse_321 = { has_trait = gregarious }
+				scope:darkages_spouse_321 ?= { has_trait = gregarious }
 			}
 			modifier = {
 				add = 15
-				scope:darkages_spouse_321 = { has_trait = diligent }
+				scope:darkages_spouse_321 ?= { has_trait = diligent }
 			}
 			modifier = {
 				add = 15
-				scope:darkages_spouse_321 = { has_trait = lustful }
+				scope:darkages_spouse_321 ?= { has_trait = lustful }
 			}
 			modifier = {
 				add = 15
-				scope:darkages_spouse_321 = { has_trait = shrewd }
+				scope:darkages_spouse_321 ?= { has_trait = shrewd }
 			}
 			modifier = {
 				add = 15
-				scope:darkages_spouse_321 = { has_trait = seducer }
+				scope:darkages_spouse_321 ?= { has_trait = seducer }
 			}			
 		}		
 		custom_tooltip = darkages_low_intrigue.06.tt2
@@ -2078,51 +2078,51 @@ darkages_low_intrigue.06 = {
 			
 				modifier = {
 					add = 15
-					scope:darkages_spouse_321 = { diplomacy >= 12 }
+					scope:darkages_spouse_321 ?= { diplomacy >= 12 }
 				}
 				modifier = {
 					add = 20
-					scope:darkages_spouse_321 = { diplomacy >= 15 }
+					scope:darkages_spouse_321 ?= { diplomacy >= 15 }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spouse_321 = { diplomacy >= 18 }
+					scope:darkages_spouse_321 ?= { diplomacy >= 18 }
 				}
 				modifier = {
 					add = 30
-					scope:darkages_spouse_321 = { diplomacy >= 21 }
+					scope:darkages_spouse_321 ?= { diplomacy >= 21 }
 				}
 				modifier = {
 					add = 10
 					OR = {
-						scope:darkages_spouse_321 = { has_trait = beauty_good_1 }
-						scope:darkages_spouse_321 = { has_trait = beauty_good_2 }
-						scope:darkages_spouse_321 = { has_trait = beauty_good_3 }
+						scope:darkages_spouse_321 ?= { has_trait = beauty_good_1 }
+						scope:darkages_spouse_321 ?= { has_trait = beauty_good_2 }
+						scope:darkages_spouse_321 ?= { has_trait = beauty_good_3 }
 					}
 				}
 				modifier = {
 					add = 30
-					scope:darkages_spouse_321 = { has_trait = gregarious }
+					scope:darkages_spouse_321 ?= { has_trait = gregarious }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spouse_321 = { has_trait = diligent }
+					scope:darkages_spouse_321 ?= { has_trait = diligent }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spouse_321 = { has_trait = lustful }
+					scope:darkages_spouse_321 ?= { has_trait = lustful }
 				}				
 				modifier = {
 					add = 30
-					scope:darkages_spouse_321 = { has_trait = shrewd }
+					scope:darkages_spouse_321 ?= { has_trait = shrewd }
 				}
 				modifier = {
 					add = 40
-					scope:darkages_spouse_321 = { has_trait = diplomat }
+					scope:darkages_spouse_321 ?= { has_trait = diplomat }
 				}
 				modifier = {
 					add = 40
-					scope:darkages_spouse_321 = { has_trait = seducer }
+					scope:darkages_spouse_321 ?= { has_trait = seducer }
 				}
 				
 				hidden_effect = {
@@ -2136,7 +2136,7 @@ darkages_low_intrigue.06 = {
 				}
 				
 				
-				scope:darkages_spymaster_054 = {
+				scope:darkages_spymaster_054 ?= {
 					add_opinion = {
 						target = root
 						modifier = darkages_opinion_relieved
@@ -2152,44 +2152,44 @@ darkages_low_intrigue.06 = {
 
 				modifier = {
 					add = 25
-					scope:darkages_spouse_321 = { diplomacy < 8 }
+					scope:darkages_spouse_321 ?= { diplomacy < 8 }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spouse_321 = { diplomacy < 6 }
+					scope:darkages_spouse_321 ?= { diplomacy < 6 }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spouse_321 = { diplomacy < 4 }
+					scope:darkages_spouse_321 ?= { diplomacy < 4 }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spouse_321 = { diplomacy < 2 }
+					scope:darkages_spouse_321 ?= { diplomacy < 2 }
 				}
 				
 				modifier = {
 					add = 50
-					scope:darkages_spymaster_054 = { has_trait = vengeful }
+					scope:darkages_spymaster_054 ?= { has_trait = vengeful }
 				}
 				modifier = {
 					add = 30
-					scope:darkages_spymaster_054 = { has_trait = callous }
+					scope:darkages_spymaster_054 ?= { has_trait = callous }
 				}
 				modifier = {
 					add = 50
-					scope:darkages_spymaster_054 = { has_trait = arrogant }
+					scope:darkages_spymaster_054 ?= { has_trait = arrogant }
 				}	
 				modifier = {
 					factor = 0.33
-					scope:darkages_spymaster_054 = { has_trait = forgiving }
+					scope:darkages_spymaster_054 ?= { has_trait = forgiving }
 				}
 				modifier = {
 					factor = 0.33
-					scope:darkages_spymaster_054 = { has_trait = humble }
+					scope:darkages_spymaster_054 ?= { has_trait = humble }
 				}
 				modifier = {
 					factor = 0.33
-					scope:darkages_spymaster_054 = { has_trait = compassionate }
+					scope:darkages_spymaster_054 ?= { has_trait = compassionate }
 				}
 
 				hidden_effect = {
@@ -2207,7 +2207,7 @@ darkages_low_intrigue.06 = {
 				
 				if = {
 					limit = { 
-						scope:darkages_spymaster_054 = { has_relation_friend = root }
+						scope:darkages_spymaster_054 ?= { has_relation_friend = root }
 					}
 					
 					remove_relation_friend = scope:darkages_spymaster_054
@@ -2215,13 +2215,13 @@ darkages_low_intrigue.06 = {
 				
 				if = {
 					limit = { 
-						scope:darkages_spymaster_054 = { has_relation_best_friend = root }
+						scope:darkages_spymaster_054 ?= { has_relation_best_friend = root }
 					}
 					
 					remove_relation_best_friend = scope:darkages_spymaster_054
 				}				
 				
-				scope:darkages_spymaster_054 = {
+				scope:darkages_spymaster_054 ?= {
 					add_opinion = {
 						target = root
 						modifier = darkages_opinion_livid
@@ -2312,19 +2312,19 @@ darkages_low_intrigue.06 = {
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spymaster_054 = { has_trait = compassionate }
+					scope:darkages_spymaster_054 ?= { has_trait = compassionate }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spymaster_054 = { has_trait = humble }
+					scope:darkages_spymaster_054 ?= { has_trait = humble }
 				}				
 				modifier = {
 					add = 25
-					scope:darkages_spymaster_054 = { has_trait = forgiving }
+					scope:darkages_spymaster_054 ?= { has_trait = forgiving }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spymaster_054 = { has_trait = loyal }
+					scope:darkages_spymaster_054 ?= { has_trait = loyal }
 				}				
 
 				hidden_effect = {
@@ -2338,7 +2338,7 @@ darkages_low_intrigue.06 = {
 				}
 				
 				
-				scope:darkages_spymaster_054 = {
+				scope:darkages_spymaster_054 ?= {
 					add_opinion = {
 						target = root
 						modifier = darkages_opinion_relieved
@@ -2354,11 +2354,11 @@ darkages_low_intrigue.06 = {
 				
 				modifier = {
 					add = 25
-					scope:darkages_spymaster_054 = { has_trait = vengeful }
+					scope:darkages_spymaster_054 ?= { has_trait = vengeful }
 				}
 				modifier = {
 					add = 25
-					scope:darkages_spymaster_054 = { has_trait = callous }
+					scope:darkages_spymaster_054 ?= { has_trait = callous }
 				}
 				modifier = {
 					add = 30
@@ -2374,7 +2374,7 @@ darkages_low_intrigue.06 = {
 				}
 				modifier = {
 					add = 30
-					scope:darkages_spymaster_054 = { has_trait = disloyal }
+					scope:darkages_spymaster_054 ?= { has_trait = disloyal }
 				}				
 
 				hidden_effect = {
@@ -2392,7 +2392,7 @@ darkages_low_intrigue.06 = {
 
 				if = {
 					limit = { 
-						scope:darkages_spymaster_054 = { has_relation_friend = root }
+						scope:darkages_spymaster_054 ?= { has_relation_friend = root }
 					}
 					
 					remove_relation_friend = scope:darkages_spymaster_054
@@ -2400,14 +2400,14 @@ darkages_low_intrigue.06 = {
 				
 				if = {
 					limit = { 
-						scope:darkages_spymaster_054 = { has_relation_best_friend = root }
+						scope:darkages_spymaster_054 ?= { has_relation_best_friend = root }
 					}
 					
 					remove_relation_best_friend = scope:darkages_spymaster_054
 				}				
 
 				
-				scope:darkages_spymaster_054 = {
+				scope:darkages_spymaster_054 ?= {
 					add_opinion = {
 						target = root
 						modifier = darkages_opinion_livid

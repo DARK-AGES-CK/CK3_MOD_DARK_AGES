@@ -27,6 +27,7 @@ darkages_on_death = {
 		##############################
 			
 		every_heir = {
+			limit = { is_alive = yes }
 		
 			set_variable = {
 				name = darkages_disinherited_counter
@@ -35,12 +36,7 @@ darkages_on_death = {
 		
 			add_character_flag = {
 				flag = darkages_recent_estates
-				years = {
-					value = 16
-					subtract = age
-					min = 0
-					add = 6
-				}
+				years = darkages_121_recent_estates_years
 			}
 		
 			

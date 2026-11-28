@@ -20,14 +20,16 @@
 @provisions_cost_special_expensive = 18
 @provisions_cost_special_bankrupting = 24
 
-asawira = { #Iranian knights in early caliphal armies. Can be restored as a military unit with Khvarenah 4 dynasty legacy perk. 
+asawira = { #Iranian knights in early caliphal armies. Can be restored as a military unit with Khvarenah 4 dynasty legacy perk.
 	type = archer_cavalry
-	
+
 	damage = 90
 	toughness = 35
 	pursuit = 35
 	screen = 10
-	
+
+	control_value = 6
+
 	terrain_bonus = {
 		plains = { damage = 30 }
 		drylands = { damage = 30 }
@@ -46,18 +48,18 @@ asawira = { #Iranian knights in early caliphal armies. Can be restored as a mili
 		normal_winter = { damage = -15 toughness = -5 }
 		harsh_winter = { damage = -30 toughness = -10 }
 	}
-	
+
 	can_recruit = {
 		dynasty ?= {
 			has_dynasty_perk = fp3_khvarenah_legacy_4
-		}	
+		}
 	}
 
 	buy_cost = { gold = asawira_recruitment_cost }
 	low_maintenance_cost = { gold = asawira_low_maint_cost }
 	high_maintenance_cost = { gold = asawira_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_expensive
-	
+
 	stack = 25
 	ai_quality = { value = @[cultural_maa_extra_ai_score + 30] }
 	icon = asawira
@@ -65,12 +67,14 @@ asawira = { #Iranian knights in early caliphal armies. Can be restored as a mili
 
 tarkhan = {
 	type = heavy_cavalry
-	
+
 	damage = 110
 	toughness = 30
 	pursuit = 30
 	screen = 10
-	
+
+	control_value = 10
+
 	terrain_bonus = {
 		oasis = { damage = 30 }
 		drylands = { damage = 25 }
@@ -89,7 +93,7 @@ tarkhan = {
 		normal_winter = { damage = -10 toughness = -5 }
 		harsh_winter = { damage = -20 toughness = -5 }
 	}
-	
+
 	can_recruit = {
 		OR = {
 			AND = {
@@ -108,7 +112,7 @@ tarkhan = {
 	low_maintenance_cost = { gold = cataphract_low_maint_cost }
 	high_maintenance_cost = { gold = cataphract_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_expensive
-	
+
 	stack = 25
 	ai_quality = { value = @[cultural_maa_extra_ai_score + 60] }
 	icon = tarkhan
@@ -117,12 +121,14 @@ tarkhan = {
 
 zupin_warrior = {
 	type = pikemen
-	
+
 	damage = 16
 	toughness = 16
 	pursuit = 0
 	screen = 10
-	
+
+	control_value = 2
+
 	can_recruit = {
 		OR = {
 			AND = {
@@ -133,7 +139,7 @@ zupin_warrior = {
 			culture = { has_cultural_parameter = unlock_maa_zupin_warrior }
 		}
 	}
-	
+
 	terrain_bonus = {
 		mountains = { toughness = 12 }
 		desert_mountains = { toughness = 12 }
@@ -155,7 +161,7 @@ zupin_warrior = {
 	low_maintenance_cost = { gold = bondi_low_maint_cost }
 	high_maintenance_cost = { gold = bondi_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @[cultural_maa_extra_ai_score + 20] }
 	icon = zupin_spearmen
@@ -163,12 +169,14 @@ zupin_warrior = {
 
 tawashi = {
 	type = light_cavalry
-	
+
 	damage = 25
 	toughness = 15
 	pursuit = 30
 	screen = 30
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		plains = { damage = 10 }
 		drylands = { damage = 10 }

@@ -1109,28 +1109,28 @@ darkages_councillors_negative_opinion.05 = {
 				highest_held_title_tier = tier_county
 			}
 
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 		}
 		else_if = {
 			limit = {
 				highest_held_title_tier = tier_duchy
 			}
 
-			add_legitimacy = { -50 -75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 		}
 		else_if = {
 			limit = {
 				highest_held_title_tier = tier_kingdom
 			}
 
-			add_legitimacy = { -75 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 		}
 		else_if = {
 			limit = {
 				highest_held_title_tier >= tier_empire
 			}
 			
-			add_legitimacy = { -100 -125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 					
 		}		
 		
@@ -1209,28 +1209,28 @@ darkages_councillors_negative_opinion.05 = {
 						highest_held_title_tier = tier_county
 					}
 
-					add_legitimacy = { -75 -100 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 				}
 				else_if = {
 					limit = {
 						highest_held_title_tier = tier_duchy
 					}
 
-					add_legitimacy = { -100 -130 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -130 } }
 				}
 				else_if = {
 					limit = {
 						highest_held_title_tier = tier_kingdom
 					}
 
-					add_legitimacy = { -130 -150 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { -130 -150 } }
 				}
 				else_if = {
 					limit = {
 						highest_held_title_tier >= tier_empire
 					}
 
-					add_legitimacy = { -150 -200 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { -150 -200 } }
 				}
 			}
 		}

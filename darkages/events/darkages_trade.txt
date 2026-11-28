@@ -369,31 +369,31 @@ darkages_trade.01 = {
 			
 				modifier = {
 					add = 15
-					scope:trader = { intrigue >= 12 }
+					scope:trader ?= { intrigue >= 12 }
 				}
 				modifier = {
 					add = 25
-					scope:trader = { intrigue >= 18 }
+					scope:trader ?= { intrigue >= 18 }
 				}
 				modifier = {
 					add = 50
-					scope:trader = { has_trait = vengeful }
+					scope:trader ?= { has_trait = vengeful }
 				}
 				modifier = {
 					add = 25
-					scope:trader = { has_trait = callous }
+					scope:trader ?= { has_trait = callous }
 				}
 				modifier = {
 					add = 15
-					scope:trader = { has_trait = sadistic }
+					scope:trader ?= { has_trait = sadistic }
 				}
 				modifier = {
 					add = 20
-					scope:trader = { has_trait = arbitrary }
+					scope:trader ?= { has_trait = arbitrary }
 				}
 				modifier = {
 					add = 30
-					scope:trader = { has_trait = wrathful }
+					scope:trader ?= { has_trait = wrathful }
 				}			
 				
 		
@@ -458,31 +458,31 @@ darkages_trade.01 = {
 		
 			modifier = {
 				add = 15
-				scope:trader = { intrigue >= 12 }
+				scope:trader ?= { intrigue >= 12 }
 			}
 			modifier = {
 				add = 25
-				scope:trader = { intrigue >= 18 }
+				scope:trader ?= { intrigue >= 18 }
 			}
 			modifier = {
 				add = 50
-				scope:trader = { has_trait = vengeful }
+				scope:trader ?= { has_trait = vengeful }
 			}
 			modifier = {
 				add = 25
-				scope:trader = { has_trait = callous }
+				scope:trader ?= { has_trait = callous }
 			}
 			modifier = {
 				add = 15
-				scope:trader = { has_trait = sadistic }
+				scope:trader ?= { has_trait = sadistic }
 			}
 			modifier = {
 				add = 20
-				scope:trader = { has_trait = arbitrary }
+				scope:trader ?= { has_trait = arbitrary }
 			}
 			modifier = {
 				add = 30
-				scope:trader = { has_trait = wrathful }
+				scope:trader ?= { has_trait = wrathful }
 			}			
 			
 			hidden_effect = {
@@ -707,7 +707,9 @@ darkages_trade.03 = {
 	}
 	
 	after = {
+		if = { limit = { is_alive = yes }
 		remove_character_flag = darkages_trader_01
+		}
 	}
 	
 }
@@ -768,12 +770,12 @@ darkages_trade.04 = {
 			
 				hidden_effect = {
 
-					death = { 
+					if = { limit = { is_alive = yes } death = { 
 						death_reason = death_murder
 						killer = scope:trader
-					}				
+					} }				
 					
-					scope:trader = {
+					scope:trader ?= {
 						add_secret = {
 							type = secret_murder
 							target = root
@@ -828,12 +830,12 @@ darkages_trade.04 = {
 			
 				hidden_effect = {
 
-					death = { 
+					if = { limit = { is_alive = yes } death = { 
 						death_reason = death_murder
 						killer = scope:trader
-					}				
+					} }				
 					
-					scope:trader = {
+					scope:trader ?= {
 						add_secret = {
 							type = secret_murder
 							target = root
@@ -890,12 +892,12 @@ darkages_trade.04 = {
 			
 				hidden_effect = {
 
-					death = { 
+					if = { limit = { is_alive = yes } death = { 
 						death_reason = death_murder
 						killer = scope:trader
-					}				
+					} }				
 					
-					scope:trader = {
+					scope:trader ?= {
 						add_secret = {
 							type = secret_murder
 							target = root
@@ -952,12 +954,12 @@ darkages_trade.04 = {
 			
 				hidden_effect = {
 
-					death = { 
+					if = { limit = { is_alive = yes } death = { 
 						death_reason = death_murder
 						killer = scope:trader
-					}				
+					} }				
 					
-					scope:trader = {
+					scope:trader ?= {
 						add_secret = {
 							type = secret_murder
 							target = root
@@ -1001,10 +1003,12 @@ darkages_trade.04 = {
 	}	
 
 	after = {
+		if = { limit = { is_alive = yes }
 		remove_character_flag = darkages_a
 		remove_character_flag = darkages_b		
 		remove_character_flag = darkages_c
 		remove_character_flag = darkages_d
+		}
 	}
 	
 }
@@ -1178,7 +1182,7 @@ darkages_trade.05 = {
 				has_character_flag = darkages_a
 			}
 			
-			scope:darkages_county = {
+			scope:darkages_county ?= {
 				add_county_modifier = {
 					modifier = darkages_county_trade_local_council_1
 					years = 6				
@@ -1191,7 +1195,7 @@ darkages_trade.05 = {
 				has_character_flag = darkages_b
 			}
 			
-			scope:darkages_county = {
+			scope:darkages_county ?= {
 				add_county_modifier = {
 					modifier = darkages_county_trade_local_council_2
 					years = 6			
@@ -1204,7 +1208,7 @@ darkages_trade.05 = {
 				has_character_flag = darkages_c
 			}
 			
-			scope:darkages_county = {
+			scope:darkages_county ?= {
 				add_county_modifier = {
 					modifier = darkages_county_trade_local_council_3
 					years = 6
@@ -1217,7 +1221,7 @@ darkages_trade.05 = {
 				has_character_flag = darkages_d
 			}
 			
-			scope:darkages_county = {
+			scope:darkages_county ?= {
 				add_county_modifier = {
 					modifier = darkages_county_trade_local_council_4
 					years = 6
@@ -1308,7 +1312,7 @@ darkages_trade.05 = {
 				has_character_flag = darkages_a
 			}
 			
-			scope:darkages_county = {
+			scope:darkages_county ?= {
 				add_county_modifier = {
 					modifier = darkages_county_trade_local_council_1
 					years = 8				
@@ -1317,7 +1321,7 @@ darkages_trade.05 = {
 				random = {
 					chance = 35
 					
-					change_development_level = 1
+					change_prosperity_level = 1
 				}
 				
 			}
@@ -1329,7 +1333,7 @@ darkages_trade.05 = {
 				has_character_flag = darkages_b
 			}
 			
-			scope:darkages_county = {
+			scope:darkages_county ?= {
 				add_county_modifier = {
 					modifier = darkages_county_trade_local_council_2
 					years = 8			
@@ -1338,7 +1342,7 @@ darkages_trade.05 = {
 				random = {
 					chance = 40
 					
-					change_development_level = 1
+					change_prosperity_level = 1
 				}				
 			}
 		}	
@@ -1348,7 +1352,7 @@ darkages_trade.05 = {
 				has_character_flag = darkages_c
 			}
 			
-			scope:darkages_county = {
+			scope:darkages_county ?= {
 				add_county_modifier = {
 					modifier = darkages_county_trade_local_council_3
 					years = 8
@@ -1357,7 +1361,7 @@ darkages_trade.05 = {
 				random = {
 					chance = 45
 					
-					change_development_level = 1
+					change_prosperity_level = 1
 				}				
 			}
 		}
@@ -1367,7 +1371,7 @@ darkages_trade.05 = {
 				has_character_flag = darkages_d
 			}
 			
-			scope:darkages_county = {
+			scope:darkages_county ?= {
 				add_county_modifier = {
 					modifier = darkages_county_trade_local_council_4
 					years = 8
@@ -1376,7 +1380,7 @@ darkages_trade.05 = {
 				random = {
 					chance = 50
 					
-					change_development_level = 1
+					change_prosperity_level = 1
 				}				
 			}
 		}		
@@ -1424,7 +1428,7 @@ darkages_trade.05 = {
 			compassionate = 15
 		}
 
-		scope:darkages_county = {
+		scope:darkages_county ?= {
 			add_county_modifier = {
 				modifier = darkages_county_trade_local_council_5
 				years = 5
@@ -1461,7 +1465,7 @@ darkages_trade.05 = {
 			greedy = -20
 		}
 		
-		scope:darkages_county = {
+		scope:darkages_county ?= {
 			add_county_modifier = {
 				modifier = darkages_county_trade_local_council_6
 				years = 7
@@ -1508,10 +1512,12 @@ darkages_trade.05 = {
 	
 
 	after = {
+		if = { limit = { is_alive = yes }
 		remove_character_flag = darkages_a
 		remove_character_flag = darkages_b		
 		remove_character_flag = darkages_c
 		remove_character_flag = darkages_d
+		}
 	}
 	
 }
@@ -1638,7 +1644,7 @@ darkages_trade.06 = {
 				
 				if = {
 					limit = {
-						scope:darkages_player = {
+						scope:darkages_player ?= {
 							OR = {
 								has_trait = deceitful
 								has_trait = schemer
@@ -1753,14 +1759,14 @@ darkages_trade.06 = {
 					modifier = {
 						add = 20
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							has_trait = impatient
 						}
 					}
 					modifier = {
 						add = 20
 
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							has_trait = wrathful
 						}						
 
@@ -1768,7 +1774,7 @@ darkages_trade.06 = {
 					modifier = {
 						add = 20
 						
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							has_trait = lazy
 						}						
 					}					
@@ -1782,14 +1788,14 @@ darkages_trade.06 = {
 					modifier = {
 						add = 25
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 12
 						}
 					}
 					modifier = {
 						add = 25
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 15
 						}
 					}
@@ -1804,14 +1810,14 @@ darkages_trade.06 = {
 					modifier = {
 						add = 20
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 18
 						}
 					}
 					modifier = {
 						add = 20
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 21
 						}
 					}
@@ -1905,14 +1911,14 @@ darkages_trade.06 = {
 					modifier = {
 						add = 20
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							has_trait = impatient
 						}
 					}
 					modifier = {
 						add = 20
 
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							has_trait = wrathful
 						}						
 
@@ -1920,7 +1926,7 @@ darkages_trade.06 = {
 					modifier = {
 						add = 20
 						
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							has_trait = lazy
 						}						
 					}				
@@ -1934,14 +1940,14 @@ darkages_trade.06 = {
 					modifier = {
 						add = 25
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 12
 						}
 					}
 					modifier = {
 						add = 25
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 15
 						}
 					}
@@ -1956,14 +1962,14 @@ darkages_trade.06 = {
 					modifier = {
 						add = 20
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 18
 						}
 					}
 					modifier = {
 						add = 20
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 21
 						}
 					}
@@ -2057,14 +2063,14 @@ darkages_trade.06 = {
 					modifier = {
 						add = 20
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							has_trait = honest
 						}
 					}
 					modifier = {
 						add = 20
 
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							has_trait = just
 						}						
 
@@ -2072,7 +2078,7 @@ darkages_trade.06 = {
 					modifier = {
 						add = 20
 						
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							has_trait = lazy
 						}						
 					}
@@ -2086,28 +2092,28 @@ darkages_trade.06 = {
 					modifier = {
 						add = 15
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 12
 						}
 					}
 					modifier = {
 						add = 15
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 15
 						}
 					}
 					modifier = {
 						add = 25
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							intrigue >= 12
 						}
 					}
 					modifier = {
 						add = 25
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							intrigue >= 15
 						}
 					}					
@@ -2122,28 +2128,28 @@ darkages_trade.06 = {
 					modifier = {
 						add = 10
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 18
 						}
 					}
 					modifier = {
 						add = 10
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							stewardship >= 21
 						}
 					}
 					modifier = {
 						add = 35
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							intrigue >= 18
 						}
 					}
 					modifier = {
 						add = 35
 					
-						scope:darkages_trader = {
+						scope:darkages_trader ?= {
 							intrigue >= 21
 						}
 					}					
@@ -2267,8 +2273,8 @@ darkages_trade.07 = {
 	
 	immediate = {
 		
-		scope:darkages_trader = {
-			death = { death_reason = darkages_death_bandits }
+		scope:darkages_trader ?= {
+			if = { limit = { is_alive = yes } death = { death_reason = darkages_death_bandits } }
 		}
 		
 	}
@@ -2281,8 +2287,10 @@ darkages_trade.07 = {
 	}
 	
 	after = {
+		if = { limit = { is_alive = yes }
 		remove_character_flag = darkages_trade_double
 		remove_character_flag = darkages_trade_smuggler
+		}
 	}
 	
 }
@@ -2511,12 +2519,14 @@ darkages_trade.08 = {
 	}	
 	
 	after = {
+		if = { limit = { is_alive = yes }
 		remove_character_flag = darkages_trade_double
 		remove_character_flag = darkages_trade_smuggler
+		}
 		
 		hidden_effect = {
-			scope:darkages_trader = {
-				death = { death_reason = death_vanished }
+			scope:darkages_trader ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}		
 		}
 	}
@@ -2747,12 +2757,14 @@ darkages_trade.09 = {
 	}	
 	
 	after = {
+		if = { limit = { is_alive = yes }
 		remove_character_flag = darkages_trade_double
 		remove_character_flag = darkages_trade_smuggler
+		}
 		
 		hidden_effect = {
-			scope:darkages_trader = {
-				death = { death_reason = death_vanished }
+			scope:darkages_trader ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}		
 		}		
 	}
@@ -2910,7 +2922,7 @@ darkages_trade.10 = {
 			remove_short_term_gold = 170
 		}
 
-		scope:darkages_trade_county = {
+		scope:darkages_trade_county ?= {
 			add_county_modifier = {
 				modifier = darkages_county_upbeat
 				years = 6			
@@ -2935,7 +2947,7 @@ darkages_trade.10 = {
 		
 		add_dread = 20
 		
-		scope:darkages_trade_county = {
+		scope:darkages_trade_county ?= {
 			add_county_modifier = {
 				modifier = darkages_county_sold_to_slavery
 				years = 10	
@@ -2962,7 +2974,7 @@ darkages_trade.10 = {
 			greedy = -20
 		}
 		
-		scope:darkages_trade_county = {
+		scope:darkages_trade_county ?= {
 			add_county_modifier = {
 				modifier = darkages_county_nohelp
 				years = 10			
@@ -3085,8 +3097,8 @@ darkages_trade.11 = {
 	option = {
 		name = darkages_trade.11.optb	#Let the traders finance their own security
 		
-		scope:darkages_trade_county = {
-			change_county_control = -20
+		scope:darkages_trade_county ?= {
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 			
 			add_county_modifier = {
 				modifier = darkages_county_merc_traders
@@ -3159,7 +3171,7 @@ darkages_trade.11 = {
 			remove_short_term_gold = { 150 175 }
 		}
 
-		scope:darkages_trade_county = {
+		scope:darkages_trade_county ?= {
 			
 			add_county_modifier = {
 				modifier = darkages_county_above_traders
@@ -3226,8 +3238,8 @@ darkages_trade.11 = {
 			add_gold = { 110 135 }
 		}
 		
-		scope:darkages_trade_county = {
-			change_development_level = -1
+		scope:darkages_trade_county ?= {
+			change_prosperity_level = -1
 			
 			add_county_modifier = {
 				modifier = darkages_county_cruel_traders

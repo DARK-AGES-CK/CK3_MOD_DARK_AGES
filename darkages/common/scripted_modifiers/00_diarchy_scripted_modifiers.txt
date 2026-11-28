@@ -206,7 +206,7 @@ ai_wants_junior_or_co_emperor_modifier = {
 	modifier = {
 		add = -35
 		scope:secondary_recipient = { has_trait = disloyal }
-	}	
+	}
 	## --- reverse trait Diligent
 	modifier = {
 		add = 25
@@ -221,7 +221,7 @@ ai_wants_junior_or_co_emperor_modifier = {
 	modifier = {
 		add = 25
 		scope:secondary_recipient = { has_trait = content }
-	}	
+	}
 	## --- reverse trait Paranoid
 	modifier = {
 		add = -25
@@ -231,7 +231,7 @@ ai_wants_junior_or_co_emperor_modifier = {
 	modifier = {
 		add = 25
 		scope:secondary_recipient = { has_trait = trusting }
-	}	
+	}
 	# Age.
 	## The older we get, the more palatable this becomes.
 	first_valid = {

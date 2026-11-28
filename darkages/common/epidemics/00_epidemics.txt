@@ -51,7 +51,7 @@ smallpox = {
 			desc = trait_smallpox
 		}
 	}
-	
+
 	on_start = {
 		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
 		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
@@ -148,25 +148,43 @@ smallpox = {
 	infection_levels = {
 		10 = {
 			province_modifier = {
-				county_opinion_add = -2
+				all_tax_mult = -0.1
+				province_size_baseline_add = -40
+				monthly_province_size_change_when_above_baseline_add = -3.5
+				popular_opinion_add = -2
 				epidemic_travel_danger = 10
-				development_decline = -0.25
-			}	
+				prosperity_decline = -0.25 #Darkages
+			}
+			county_modifier = {
+				control_baseline_add = -5
+			}
 		}
 		50 = {
 			province_modifier = {
-				county_opinion_add = -3
+				all_tax_mult = -0.25
+				province_size_baseline_add = -80
+				monthly_province_size_change_when_above_baseline_add = -6.5
+				popular_opinion_add = -2
 				epidemic_travel_danger = 20
-				development_decline = -0.5
-			}	
+				prosperity_decline = -0.5 #Darkages
+			}
+			county_modifier = {
+				control_baseline_add = -10
+			}
 		}
 		80 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.1
+				all_tax_mult = -0.5
+				province_size_baseline_add = -120
+				monthly_province_size_change_when_above_baseline_add = -10
+				monthly_control_change_when_above_baseline_add = -0.1
 				supply_limit_mult = -0.2
-				county_opinion_add = -5
+				popular_opinion_add = -5
 				epidemic_travel_danger = 30
-				development_decline = -0.66
+				prosperity_decline = -0.66 #Darkages
+			}
+			county_modifier = {
+				control_baseline_add = -15
 			}
 		}
 	}
@@ -177,7 +195,7 @@ smallpox = {
 				value = outbreak_chance_minor_default_value
 				multiply = outbreak_chance_minor_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				
+
 				### NO DLC - We increase the chance to make up for the locked diseases ###
 				if = {
 					limit = {
@@ -216,7 +234,7 @@ smallpox = {
 				value = outbreak_chance_major_default_value
 				multiply = outbreak_chance_major_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				
+
 				### NO DLC - We increase the chance to make up for the locked diseases ###
 				if = {
 					limit = {
@@ -255,7 +273,7 @@ smallpox = {
 				value = outbreak_chance_apocalyptic_default_value
 				multiply = outbreak_chance_apocalyptic_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				
+
 				### NO DLC - We increase the chance to make up for the locked diseases ###
 				if = {
 					limit = {
@@ -279,7 +297,7 @@ smallpox = {
 			infection_duration = {
 				months = { 22 40 }
 			}
-			
+
 			infection_progress_duration = {
 				days = { 15 20 }
 			}
@@ -289,14 +307,15 @@ smallpox = {
 			}
 		}
 	}
-	
+
 	on_province_infected = {
 		county = {
-			apply_infection_development_loss = { BASE = 5 }
+			apply_infection_prosperity_loss = { BASE = 5 }
 		}
+		apply_infection_trade_disruption = yes
 		cant_touch_this_achievement_effect = yes
 	}
-	
+
 	on_province_recovered = {
 		county = {
 			remove_isolated_capital_modifiers_effect = yes
@@ -352,7 +371,7 @@ bubonic_plague = {
 			}
 			triggered_desc = {
 				trigger = {
-					has_ep3_dlc_trigger = yes 
+					has_ep3_dlc_trigger = yes
 					outbreak_province.county.holder = {
 						is_roman_emperor_primary_title_excluding_byzantium_trigger = yes
 						any_owned_story = { type = ep3_story_cycle_restoring_rome }
@@ -401,7 +420,7 @@ bubonic_plague = {
 			}
 		}
 	}
-	
+
 	on_start = {
 		if = {
 			limit = {
@@ -490,7 +509,7 @@ bubonic_plague = {
 			remove_global_variable = black_death
 		}
 	}
-	
+
 	on_monthly = {
 		trigger_event = {
 			on_action = epidemic_ongoing_events
@@ -514,35 +533,53 @@ bubonic_plague = {
 	infection_levels = {
 		10 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.6
-				development_decline = -1
+				all_tax_mult = -0.1
+				province_size_baseline_add = -50
+				monthly_province_size_change_when_above_baseline_add = -4
+				monthly_control_change_when_above_baseline_add = -0.6
+				prosperity_decline = -1 #Darkages
 				levy_reinforcement_rate = -0.3
 				levy_size = -0.25
 				supply_limit_mult = -0.2
-				county_opinion_add = -10
+				popular_opinion_add = -10
 				epidemic_travel_danger = 25
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -10
+			}
 		}
 		50 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.8
-				development_decline = -2
+				all_tax_mult = -0.25
+				province_size_baseline_add = -100
+				monthly_province_size_change_when_above_baseline_add = -8
+				monthly_control_change_when_above_baseline_add = -0.8
+				prosperity_decline = -2 #Darkages
 				levy_reinforcement_rate = -0.5
 				levy_size = -0.4
 				supply_limit_mult = -0.5
-				county_opinion_add = -25
+				popular_opinion_add = -25
 				epidemic_travel_danger = 40
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -20
+			}
 		}
 		80 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.8
-				development_decline = -3
+				all_tax_mult = -0.5
+				province_size_baseline_add = -150
+				monthly_province_size_change_when_above_baseline_add = -12.5
+				monthly_control_change_when_above_baseline_add = -0.8
+				prosperity_decline = -3 #Darkages
 				levy_reinforcement_rate = -1
 				levy_size = -0.5
 				supply_limit_mult = -1
-				county_opinion_add = -25
+				popular_opinion_add = -25
 				epidemic_travel_danger = 60
+			}
+			county_modifier = {
+				control_baseline_add = -25
 			}
 		}
 	}
@@ -621,58 +658,48 @@ bubonic_plague = {
 				liege_event = ""
 				realm_event = ""
 			}
-			
+
 			outbreak_chance = {
-				value = {
-					value = outbreak_chance_black_plague_default_value
-					multiply = outbreak_chance_black_plague_mult_value
-					multiply = recent_epidemics_outbreak_mult_value
-				}
 				if = {
 					limit = {
-						current_date >= 1346.1.1
-						has_game_rule = bd_occurrence_historical
-						NOT = {
-							has_global_variable = black_death_happened
-						}
-						geographical_region = world_central_asia
-					}
-					add = 100
-				}
-
-				if = {
-					limit = {
-						# Currently happening
-						has_global_variable = black_death
-					}
-					value = 0
-				}
-				if = {
-					limit = { #it can only happen once per game
-						has_global_variable = black_death_happened
-						has_game_rule = bd_frequency_once
-					}
-					value = 0
-				}
-				if = {
-					limit = { #it can never happen
-						has_game_rule = bd_frequency_never
-					}
-					value = 0
-				}
-
-				#Historical exemption
-				if = {
-					limit = {
-						has_game_rule = bd_occurrence_historical
-						OR = {
-							current_date < 1346.1.1
-							NOT = {
-								geographical_region = world_central_asia
+						NOR = {
+							#Historical exemption
+							AND = {
+								has_game_rule = bd_occurrence_historical
+								OR = {
+									current_date < 1346.1.1
+									NOT = {
+										geographical_region = world_central_asia
+									}
+								}
 							}
+							# Currently happening
+							has_global_variable = black_death
+							#it can only happen once per game
+							AND = {
+								has_global_variable = black_death_happened
+								has_game_rule = bd_frequency_once
+							}
+							#it can never happen
+							has_game_rule = bd_frequency_never
 						}
 					}
-					value = 0
+					value = {
+						value = outbreak_chance_black_plague_default_value
+						multiply = outbreak_chance_black_plague_mult_value
+						multiply = recent_epidemics_outbreak_mult_value
+					}
+					if = {
+						limit = {
+							current_date >= 1346.1.1
+							has_game_rule = bd_occurrence_historical
+							NOT = {
+								has_global_variable = black_death_happened
+							}
+							geographical_region = world_central_asia
+						}
+						add = 100
+					}
 				}
 				multiply = 0.1
 
@@ -696,14 +723,14 @@ bubonic_plague = {
 						}
 					}
 					multiply = 0.02
-				}				
+				}
 			}
 			max_provinces = { 12000 13100 }
 
 			infection_duration = {
 				months = { 24 48 }
 			}
-			
+
 			infection_progress_duration = {
 				days = { 5 9 }
 			}
@@ -713,11 +740,12 @@ bubonic_plague = {
 			}
 		}
 	}
-	
+
 	on_province_infected = {
 		county = {
-			apply_infection_development_loss = { BASE = 10 }
+			apply_infection_prosperity_loss = { BASE = 10 }
 		}
+		apply_infection_trade_disruption = yes
 		every_player = {
 			if = {
 				limit = {
@@ -752,7 +780,7 @@ bubonic_plague = {
 		}
 		cant_touch_this_achievement_effect = yes
 	}
-	
+
 	on_province_recovered = {
 		county = {
 			remove_isolated_capital_modifiers_effect = yes
@@ -764,7 +792,7 @@ bubonic_plague = {
 		}
 		set_variable = {
 			name = epidemic_cooldown_general
-			years = 15 
+			years = 15
 		}
 		# Prosperity event
 		plague_recovery_event_effect = yes
@@ -874,7 +902,7 @@ typhus = {
 			desc = trait_typhus
 		}
 	}
-	
+
 	on_start = {
 		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
 		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
@@ -942,13 +970,13 @@ typhus = {
 		#	}
 		#}
 	}
-	
+
 	on_monthly = {
 		trigger_event = {
 			on_action = epidemic_ongoing_events
 		}
 	}
-	
+
 	character_infection_chance = {
 		value = character_infection_chance_default_value
 		if = {
@@ -971,31 +999,49 @@ typhus = {
 	infection_levels = {
 		10 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.3
-				development_decline = -0.33
+				all_tax_mult = -0.1
+				province_size_baseline_add = -30
+				monthly_province_size_change_when_above_baseline_add = -2.5
+				monthly_control_change_when_above_baseline_add = -0.3
+				prosperity_decline = -0.33 #Darkages
 				levy_reinforcement_rate = -0.2
-				county_opinion_add = -2
+				popular_opinion_add = -2
 				epidemic_travel_danger = 20
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -5
+			}
 		}
 		50 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.4
-				development_decline = -0.66
+				all_tax_mult = -0.25
+				province_size_baseline_add = -60
+				monthly_province_size_change_when_above_baseline_add = -5
+				monthly_control_change_when_above_baseline_add = -0.4
+				prosperity_decline = -0.66 #Darkages
 				levy_reinforcement_rate = -0.2
 				garrison_size = -0.1
-				county_opinion_add = -3
+				popular_opinion_add = -2
 				epidemic_travel_danger = 30
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -10
+			}
 		}
 		80 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.5
-				development_decline = -1
+				all_tax_mult = -0.5
+				province_size_baseline_add = -90
+				monthly_province_size_change_when_above_baseline_add = -7.5
+				monthly_control_change_when_above_baseline_add = -0.5
+				prosperity_decline = -1 #Darkages
 				levy_reinforcement_rate = -0.2
 				garrison_size = -0.2
-				county_opinion_add = -5
+				popular_opinion_add = -5
 				epidemic_travel_danger = 40
+			}
+			county_modifier = {
+				control_baseline_add = -15
 			}
 		}
 	}
@@ -1006,7 +1052,7 @@ typhus = {
 				value = outbreak_chance_minor_default_value
 				multiply = outbreak_chance_minor_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				
+
 				### NO DLC - We increase the chance to make up for the locked diseases ###
 				if = {
 					limit = {
@@ -1046,7 +1092,7 @@ typhus = {
 				multiply = outbreak_chance_major_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
 				multiply = 0.75
-				
+
 				### NO DLC - We increase the chance to make up for the locked diseases ###
 				if = {
 					limit = {
@@ -1086,7 +1132,7 @@ typhus = {
 				multiply = outbreak_chance_apocalyptic_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
 				multiply = 0.5
-				
+
 				### NO DLC - We increase the chance to make up for the locked diseases ###
 				if = {
 					limit = {
@@ -1110,7 +1156,7 @@ typhus = {
 			infection_duration = {
 				months = { 24 48 }
 			}
-			
+
 			infection_progress_duration = {
 				days = { 15 22 }
 			}
@@ -1120,14 +1166,15 @@ typhus = {
 			}
 		}
 	}
-	
+
 	on_province_infected = {
 		county = {
-			apply_infection_development_loss = { BASE = 5 }
+			apply_infection_prosperity_loss = { BASE = 5 }
 		}
+		apply_infection_trade_disruption = yes
 		cant_touch_this_achievement_effect = yes
 	}
-	
+
 	on_province_recovered = {
 		county = {
 			remove_isolated_capital_modifiers_effect = yes
@@ -1139,7 +1186,7 @@ typhus = {
 		}
 		set_variable = {
 			name = epidemic_cooldown_general
-			years = 15 
+			years = 15
 		}
 		# Prosperity event
 		plague_recovery_event_effect = yes
@@ -1254,7 +1301,7 @@ consumption = { #Tuberculosis
 			desc = trait_consumption
 		}
 	}
-	
+
 	on_start = {
 		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
 		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
@@ -1345,24 +1392,42 @@ consumption = { #Tuberculosis
 	infection_levels = {
 		10 = {
 			province_modifier = {
-				development_decline = -0.2
+				all_tax_mult = -0.1
+				province_size_baseline_add = -30
+				monthly_province_size_change_when_above_baseline_add = -2.5
+				prosperity_decline = -0.2 #Darkages
 				epidemic_travel_danger = 20
+			}
+			county_modifier = {
+				control_baseline_add = -5
 			}
 		}
 		50 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.05
-				development_decline = -0.4
-				county_opinion_add = -2
+				all_tax_mult = -0.25
+				province_size_baseline_add = -60
+				monthly_province_size_change_when_above_baseline_add = -5
+				monthly_control_change_when_above_baseline_add = -0.05
+				prosperity_decline = -0.4 #Darkages
+				popular_opinion_add = -2
 				epidemic_travel_danger = 40
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -10
+			}
 		}
 		80 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.1
-				development_decline = -0.6
-				county_opinion_add = -3
+				all_tax_mult = -0.5
+				province_size_baseline_add = -90
+				monthly_province_size_change_when_above_baseline_add = -7.5
+				monthly_control_change_when_above_baseline_add = -0.1
+				prosperity_decline = -0.6 #Darkages
+				popular_opinion_add = -2
 				epidemic_travel_danger = 60
+			}
+			county_modifier = {
+				control_baseline_add = -15
 			}
 		}
 	}
@@ -1385,9 +1450,9 @@ consumption = { #Tuberculosis
 					limit = { has_variable = consumption_endemic_variable }
 					add = outbreak_increase_add_high
 				}
-				
+
 				multiply = outbreak_chance_minor_mult_value
-				
+
 				### NO DLC - We increase the chance to make up for the locked diseases ###
 				if = {
 					limit = {
@@ -1439,9 +1504,9 @@ consumption = { #Tuberculosis
 					limit = { has_variable = consumption_endemic_variable }
 					add = outbreak_increase_add_low
 				}
-				
+
 				multiply = outbreak_chance_major_mult_value
-				
+
 				### NO DLC - We increase the chance to make up for the locked diseases ###
 				if = {
 					limit = {
@@ -1493,9 +1558,9 @@ consumption = { #Tuberculosis
 					}
 					add = outbreak_increase_add_low
 				}
-				
+
 				multiply = outbreak_chance_apocalyptic_mult_value
-				
+
 				### NO DLC - We increase the chance to make up for the locked diseases ###
 				if = {
 					limit = {
@@ -1520,7 +1585,7 @@ consumption = { #Tuberculosis
 			infection_duration = {
 				months = { 30 45 }
 			}
-			
+
 			infection_progress_duration = {
 				days = { 15 30 }
 			}
@@ -1530,14 +1595,15 @@ consumption = { #Tuberculosis
 			}
 		}
 	}
-	
+
 	on_province_infected = {
 		county = {
-			apply_infection_development_loss = { BASE = 7 }
+			apply_infection_prosperity_loss = { BASE = 7 }
 		}
+		apply_infection_trade_disruption = yes
 		cant_touch_this_achievement_effect = yes
 	}
-	
+
 	on_province_recovered = {
 		random = { #Endemism
 			chance = 10
@@ -1650,7 +1716,7 @@ measles = {
 			desc = trait_measles
 		}
 	}
-	
+
 	on_start = {
 		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
 		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
@@ -1742,24 +1808,42 @@ measles = {
 	infection_levels = {
 		10 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.1
+				all_tax_mult = -0.1
+				province_size_baseline_add = -25
+				monthly_province_size_change_when_above_baseline_add = -2
+				monthly_control_change_when_above_baseline_add = -0.1
 				epidemic_travel_danger = 5
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -5
+			}
 		}
 		50 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.2
-				development_decline = -0.25
-				county_opinion_add = -2
+				all_tax_mult = -0.25
+				province_size_baseline_add = -50
+				monthly_province_size_change_when_above_baseline_add = -4
+				monthly_control_change_when_above_baseline_add = -0.2
+				prosperity_decline = -0.25
+				popular_opinion_add = -2
 				epidemic_travel_danger = 15
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -10
+			}
 		}
 		80 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.4
-				development_decline = -0.5
-				county_opinion_add = -5
+				all_tax_mult = -0.5
+				province_size_baseline_add = -75
+				monthly_province_size_change_when_above_baseline_add = -6
+				monthly_control_change_when_above_baseline_add = -0.4
+				prosperity_decline = -0.5
+				popular_opinion_add = -5
 				epidemic_travel_danger = 30
+			}
+			county_modifier = {
+				control_baseline_add = -15
 			}
 		}
 	}
@@ -1774,12 +1858,12 @@ measles = {
 					limit = { has_variable = measles_endemic_variable }
 					add = outbreak_increase_add_high
 				}
-				
+
 				multiply = outbreak_chance_minor_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
 				#Measles should be pretty common
 				multiply = 1.25
-				
+
 				### DLC LOCKING ###
 				if = {
 					limit = {
@@ -1816,7 +1900,7 @@ measles = {
 		major = {
 			outbreak_chance = {
 				value = outbreak_chance_major_default_value
-				
+
 				#Endemism
 				if = {
 					limit = { has_variable = measles_endemic_variable }
@@ -1825,10 +1909,10 @@ measles = {
 				else = {
 					multiply = 0.5
 				}
-				
+
 				multiply = outbreak_chance_major_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				
+
 				### DLC LOCKING ###
 				if = {
 					limit = {
@@ -1874,10 +1958,10 @@ measles = {
 				else = {
 					multiply = 0.25
 				}
-				
+
 				multiply = outbreak_chance_apocalyptic_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				
+
 				### DLC LOCKING ###
 				if = {
 					limit = {
@@ -1901,7 +1985,7 @@ measles = {
 			infection_duration = {
 				months = { 12 24 }
 			}
-			
+
 			infection_progress_duration = {
 				days = { 7 14 }
 			}
@@ -1911,14 +1995,15 @@ measles = {
 			}
 		}
 	}
-	
+
 	on_province_infected = {
 		county = {
-			apply_infection_development_loss = { BASE = 5 }
+			apply_infection_prosperity_loss = { BASE = 5 }
 		}
+		apply_infection_trade_disruption = yes
 		cant_touch_this_achievement_effect = yes
 	}
-	
+
 	on_province_recovered = {
 		random = {
 			chance = 10
@@ -1937,7 +2022,7 @@ measles = {
 		}
 		set_variable = {
 			name = epidemic_cooldown_general
-			years = 15 
+			years = 15
 		}
 		# Prosperity event
 		plague_recovery_event_effect = yes
@@ -2007,7 +2092,7 @@ dysentery = {
 			desc = trait_dysentery
 		}
 	}
-	
+
 	on_start = {
 		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
 		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
@@ -2105,28 +2190,46 @@ dysentery = {
 	infection_levels = {
 		10 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.15
-				county_opinion_add = -2
+				all_tax_mult = -0.1
+				province_size_baseline_add = -20
+				monthly_province_size_change_when_above_baseline_add = -1.5
+				monthly_control_change_when_above_baseline_add = -0.15
+				popular_opinion_add = -2
 				epidemic_travel_danger = 10
-				development_decline = -0.5
-			}	
+				prosperity_decline = -0.5 #Darkages
+			}
+			county_modifier = {
+				control_baseline_add = -5
+			}
 		}
 		50 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.3
-				development_decline = -1
+				all_tax_mult = -0.25
+				province_size_baseline_add = -40
+				monthly_province_size_change_when_above_baseline_add = -3.5
+				monthly_control_change_when_above_baseline_add = -0.3
+				prosperity_decline = -1 #Darkages
 				supply_limit_mult = -0.1
-				county_opinion_add = -3
+				popular_opinion_add = -2
 				epidemic_travel_danger = 20
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -10
+			}
 		}
 		80 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.5
-				development_decline = -1.5
+				all_tax_mult = -0.5
+				province_size_baseline_add = -60
+				monthly_province_size_change_when_above_baseline_add = -5
+				monthly_control_change_when_above_baseline_add = -0.5
+				prosperity_decline = -1.5 #Darkages
 				supply_limit_mult = -0.2
-				county_opinion_add = -5
+				popular_opinion_add = -5
 				epidemic_travel_danger = 30
+			}
+			county_modifier = {
+				control_baseline_add = -15
 			}
 		}
 	}
@@ -2137,7 +2240,7 @@ dysentery = {
 				value = outbreak_chance_dysentery_default_value #special values for armies here
 				multiply = outbreak_chance_minor_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
-				
+
 				### DLC LOCKING ###
 				if = {
 					limit = {
@@ -2152,13 +2255,13 @@ dysentery = {
 					multiply = 0
 				}
 			}
-			spread_chance = {  
+			spread_chance = {
 				value = spread_chance_epidemics_default_value
 				multiply = spread_chance_epidemics_mult_value
 			}
 
 			max_provinces = { 20 30 }
-			
+
 			infection_duration = {
 				months = { 2 4 }
 			}
@@ -2176,9 +2279,9 @@ dysentery = {
 			outbreak_chance = {
 				value = outbreak_chance_dysentery_default_value #special values for armies here
 				multiply = outbreak_chance_major_mult_value
-				multiply = recent_epidemics_outbreak_mult_value 
+				multiply = recent_epidemics_outbreak_mult_value
 				multiply = 0.25
-				
+
 				### DLC LOCKING ###
 				if = {
 					limit = {
@@ -2193,7 +2296,7 @@ dysentery = {
 					multiply = 0
 				}
 			}
-			spread_chance = {  
+			spread_chance = {
 				value = spread_chance_epidemics_default_value
 				multiply = spread_chance_epidemics_mult_value
 			}
@@ -2218,7 +2321,7 @@ dysentery = {
 				multiply = outbreak_chance_apocalyptic_mult_value
 				multiply = recent_epidemics_outbreak_mult_value
 				multiply = 0.15
-				
+
 				### DLC LOCKING ###
 				if = {
 					limit = {
@@ -2233,7 +2336,7 @@ dysentery = {
 					multiply = 0
 				}
 			}
-			spread_chance = {  
+			spread_chance = {
 				value = spread_chance_epidemics_default_value
 				multiply = spread_chance_epidemics_mult_value
 			}
@@ -2242,7 +2345,7 @@ dysentery = {
 			infection_duration = {
 				months = { 16 32 }
 			}
-			
+
 			infection_progress_duration = {
 				days = { 10 15 }
 			}
@@ -2252,14 +2355,15 @@ dysentery = {
 			}
 		}
 	}
-	
+
 	on_province_infected = {
 		county = {
-			apply_infection_development_loss = { BASE = 3 }
+			apply_infection_prosperity_loss = { BASE = 3 }
 		}
+		apply_infection_trade_disruption = yes
 		cant_touch_this_achievement_effect = yes
 	}
-	
+
 	on_province_recovered = {
 		county = {
 			remove_isolated_capital_modifiers_effect = yes
@@ -2271,7 +2375,7 @@ dysentery = {
 		}
 		set_variable = {
 			name = epidemic_cooldown_general
-			years = 15 
+			years = 15
 		}
 		# Prosperity event
 		plague_recovery_event_effect = yes
@@ -2336,7 +2440,7 @@ ergotism = { #dancing plague - not contagious
 				triggered_desc = {
 					trigger = {
 						outbreak_province = {
-							county = { development_level <= 5 }
+							county = { prosperity_level <= 5 }
 						}
 					}
 					desc = epidemic_realm_dancing_plague
@@ -2344,7 +2448,7 @@ ergotism = { #dancing plague - not contagious
 				triggered_desc = {
 					trigger = {
 						outbreak_province = {
-							county = { development_level <= 5 }
+							county = { prosperity_level <= 5 }
 						}
 					}
 					desc = epidemic_culture_dancing_plague
@@ -2352,7 +2456,7 @@ ergotism = { #dancing plague - not contagious
 				triggered_desc = {
 					trigger = {
 						outbreak_province = {
-							county = { development_level <= 5 }
+							county = { prosperity_level <= 5 }
 						}
 					}
 					desc = epidemic_location_dancing_plague
@@ -2382,7 +2486,7 @@ ergotism = { #dancing plague - not contagious
 			}
 		}
 	}
-	
+
 	on_start = {
 		# LEGITIMACY LOSS FROM EPIDEMIC OUTBREAK
 		epidemic_outbreak_legitimacy_effect = { PROVINCE = root.outbreak_province }
@@ -2450,7 +2554,7 @@ ergotism = { #dancing plague - not contagious
 		#	}
 		#}
 	}
-	
+
 	on_monthly = {
 		trigger_event = {
 			on_action = epidemic_ongoing_events
@@ -2473,30 +2577,42 @@ ergotism = { #dancing plague - not contagious
 	infection_levels = {
 		10 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.1
+				all_tax_mult = -0.1
+				monthly_control_change_when_above_baseline_add = -0.1
 				holding_build_speed = 0.5 #this is negative
 				stationed_maa_toughness_mult = -0.1
 				supply_limit_mult = -0.1 #food related
 				epidemic_travel_danger = 5
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -5
+			}
 		}
 		50 = {
 			province_modifier = {
-				monthly_county_control_decline_add = -0.15
+				all_tax_mult = -0.25
+				monthly_control_change_when_above_baseline_add = -0.15
 				holding_build_speed = 0.75
 				stationed_maa_toughness_mult = -0.2
 				supply_limit_mult = -0.2
 				epidemic_travel_danger = 10
-			}	
+			}
+			county_modifier = {
+				control_baseline_add = -10
+			}
 		}
 		80 = {
 			province_modifier = {
-				development_decline = -0.5
-				monthly_county_control_decline_add = -0.15
+				all_tax_mult = -0.5
+				prosperity_decline = -0.5
+				monthly_control_change_when_above_baseline_add = -0.15
 				holding_build_speed = 1
 				stationed_maa_toughness_mult = -1
 				supply_limit_mult = -0.3
 				epidemic_travel_danger = 15
+			}
+			county_modifier = {
+				control_baseline_add = -15
 			}
 		}
 	}
@@ -2517,7 +2633,7 @@ ergotism = { #dancing plague - not contagious
 					}
 					value = 0
 				}
-				
+
 				### DLC LOCKING ###
 				if = {
 					limit = {
@@ -2560,7 +2676,7 @@ ergotism = { #dancing plague - not contagious
 				days = { 12 20 }
 			}
 		}
-		major = { 
+		major = {
 			outbreak_chance = {
 				value = outbreak_chance_major_default_value
 				multiply = outbreak_chance_major_mult_value
@@ -2575,7 +2691,7 @@ ergotism = { #dancing plague - not contagious
 					}
 					value = 0
 				}
-				
+
 				### DLC LOCKING ###
 				if = {
 					limit = {
@@ -2618,7 +2734,7 @@ ergotism = { #dancing plague - not contagious
 				days = { 12 20 }
 			}
 		}
-		apocalyptic = { 
+		apocalyptic = {
 			outbreak_chance = {
 				value = outbreak_chance_apocalyptic_default_value
 				multiply = outbreak_chance_apocalyptic_mult_value
@@ -2633,7 +2749,7 @@ ergotism = { #dancing plague - not contagious
 					}
 					value = 0
 				}
-				
+
 				### DLC LOCKING ###
 				if = {
 					limit = {
@@ -2677,7 +2793,7 @@ ergotism = { #dancing plague - not contagious
 			}
 		}
 	}
-	
+
 	on_province_recovered = {
 		county = {
 			remove_isolated_capital_modifiers_effect = yes

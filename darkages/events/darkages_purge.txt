@@ -7,7 +7,7 @@ darkages_purge.01 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { 				
-					scope:killed = {
+					scope:killed ?= {
 						is_adult = yes
 					}
 				}		
@@ -16,7 +16,7 @@ darkages_purge.01 = {
 			
 			triggered_desc = {
 				trigger = { 				
-					scope:killed = {
+					scope:killed ?= {
 						is_adult = no
 					}
 				}		
@@ -72,14 +72,14 @@ darkages_purge.01 = {
 	option = {
 		name = darkages_purge.01.opta
 
-		scope:killed = {
+		scope:killed ?= {
 			
 			
 			
-			death = {
+			if = { limit = { is_alive = yes } death = {
 				death_reason = darkages_death_purge
 				killer = root
-			}
+			} }
 			
 			if = {
 				limit = {
@@ -277,9 +277,9 @@ darkages_purge.02 = {
 				}	
 			}	
 			
-			death = { 
+			if = { limit = { is_alive = yes } death = { 
 				death_reason = death_attacked
-			}
+			} }
 			
 		}
 
@@ -385,9 +385,9 @@ darkages_purge.02 = {
 				}	
 			}			
 					
-			death = { 
+			if = { limit = { is_alive = yes } death = { 
 				death_reason = death_attacked
-			}
+			} }
 		}		
 
 	}
@@ -493,9 +493,9 @@ darkages_purge.02 = {
 				}	
 			}			
 					
-			death = { 
+			if = { limit = { is_alive = yes } death = { 
 				death_reason = death_attacked
-			}
+			} }
 		}
 
 	}
@@ -600,18 +600,20 @@ darkages_purge.02 = {
 				}	
 			}			
 					
-			death = { 
+			if = { limit = { is_alive = yes } death = { 
 				death_reason = death_attacked
-			}
+			} }
 		}		
 
 	}	
 	
 	after = {
+		if = { limit = { is_alive = yes }
 		remove_character_flag = darkages_d_purge
 		remove_character_flag = darkages_c_purge
 		remove_character_flag = darkages_b_purge
 		remove_character_flag = darkages_a_purge
+		}
 	}
 	
 }

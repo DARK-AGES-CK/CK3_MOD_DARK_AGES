@@ -39,7 +39,6 @@ darkages_focus.01 = {
 			has_character_modifier = darkages_focus_lifestyle4
 			has_character_flag = darkages_focus_none
 			has_character_flag = darkages_focus_people
-			has_character_flag = darkages_focus_lifestyle
 		}
 	
 		#in on_action darkages_onaction_long_term_focus
@@ -570,11 +569,12 @@ darkages_focus.01 = {
 			}
 		}
 		
-		change_current_court_grandeur = 5		
+		if = { limit = { has_royal_court = yes } change_current_court_grandeur = 5 }		
 		
 		if = {
 			limit = {
 				primary_title.tier = tier_county
+				has_legitimacy = yes
 			}
 					
 			add_legitimacy = 25
@@ -584,6 +584,7 @@ darkages_focus.01 = {
 		if = {
 			limit = {
 				primary_title.tier = tier_duchy
+				has_legitimacy = yes
 			}
 					
 
@@ -594,6 +595,7 @@ darkages_focus.01 = {
 		if = {
 			limit = {
 				primary_title.tier = tier_kingdom
+				has_legitimacy = yes
 			}
 					
 			add_legitimacy = 75
@@ -603,6 +605,7 @@ darkages_focus.01 = {
 		if = {
 			limit = {
 				primary_title.tier >= tier_empire
+				has_legitimacy = yes
 			}
 					
 

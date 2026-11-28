@@ -1491,7 +1491,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion1
-					change_county_control = -5
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -5 } # DA_121 2.1: DA loss -5 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1504,7 +1504,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion1
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1517,7 +1517,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion1
-					change_county_control = -15
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -15 } # DA_121 2.1: DA loss -15 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1530,7 +1530,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion1
-					change_county_control = -20
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}			
@@ -1552,7 +1552,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion2
-					change_county_control = -5
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -5 } # DA_121 2.1: DA loss -5 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1565,7 +1565,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion2
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1578,7 +1578,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion2
-					change_county_control = -15
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -15 } # DA_121 2.1: DA loss -15 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1591,7 +1591,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion2
-					change_county_control = -20
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}			
@@ -1612,7 +1612,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion3
-					change_county_control = -5
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -5 } # DA_121 2.1: DA loss -5 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1625,7 +1625,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion3
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1638,7 +1638,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion3
-					change_county_control = -15
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -15 } # DA_121 2.1: DA loss -15 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1651,7 +1651,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion3
-					change_county_control = -20
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}			
@@ -1672,7 +1672,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion4
-					change_county_control = -5
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -5 } # DA_121 2.1: DA loss -5 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1685,7 +1685,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion4
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1698,7 +1698,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion4
-					change_county_control = -15
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -15 } # DA_121 2.1: DA loss -15 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}
@@ -1711,7 +1711,7 @@ darkages_war.11 = {
 
 				every_held_county = {
 					add_county_modifier = darkages_county_opinion_war_exhaustion4
-					change_county_control = -20
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 				}
 
 			}			
@@ -1831,9 +1831,7 @@ darkages_war.13 = {
 				has_trait = callous
 			}
 			
-			faith = {
-				NOT = { has_doctrine = tenet_warmonger }
-			}			
+			NOT = { rite ?= { rite_has_tenet = tenet_warmonger } }			
 			
 			highest_held_title_tier > tier_barony
 			count > 0			
@@ -1868,9 +1866,7 @@ darkages_war.13 = {
 					has_trait = callous
 				}
 				
-				faith = {
-					NOT = { has_doctrine = tenet_warmonger }
-				}				
+				NOT = { rite ?= { rite_has_tenet = tenet_warmonger } }				
 				
 			}
 			
@@ -2011,25 +2007,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue < 8
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue < 6
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue < 4
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue < 2
 					}
 				}				
@@ -2038,25 +2034,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue < 8
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue < 6
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue < 4
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue < 2
 					}
 				}			
@@ -2065,25 +2061,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue >= 12
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue >= 15
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue >= 18
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue >= 21
 					}
 				}			
@@ -2092,25 +2088,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue >= 12
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue >= 15
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue >= 18
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						intrigue >= 21
 					}
 				}			
@@ -2122,25 +2118,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 8
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 6
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 4
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 2
 					}
 				}			
@@ -2149,25 +2145,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 8
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 6
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 4
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 2
 					}
 				}			
@@ -2176,25 +2172,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 8
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 6
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 4
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy < 2
 					}
 				}			
@@ -2209,25 +2205,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 12
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 15
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 18
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 21
 					}
 				}			
@@ -2236,25 +2232,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 12
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 15
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 18
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 21
 					}
 				}			
@@ -2263,25 +2259,25 @@ darkages_war.15 = {
 			100 = {
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 12
 					}
 				}
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 15
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 18
 					}
 				}				
 				modifier = {
 					add = 25
-					scope:ally = {
+					scope:ally ?= {
 						diplomacy >= 21
 					}
 				}			
@@ -2614,7 +2610,7 @@ darkages_war.15 = {
 			
 		}	
 		
-		scope:ally = {
+		scope:ally ?= {
 			break_alliance = root
 		}
 		

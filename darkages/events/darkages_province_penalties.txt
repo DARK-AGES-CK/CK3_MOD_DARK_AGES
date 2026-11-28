@@ -141,7 +141,7 @@ darkages_county_penalty_control.01 = {
 			base = 90
 		}
 		scope:target_title = {
-			change_county_control = -20
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 		}
 
 	}
@@ -155,7 +155,7 @@ darkages_county_penalty_control.01 = {
 			base = 90
 		}
 		scope:target_title = {
-			change_county_control = -35
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -35 } # DA_121 2.1: DA loss -35 scaled by county control baseline (x0.5 at default 35)
 		}
 
 	}
@@ -169,7 +169,7 @@ darkages_county_penalty_control.01 = {
 			base = 90
 		}
 		scope:target_title = {
-			change_county_control = -50
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -50 } # DA_121 2.1: DA loss -50 scaled by county control baseline (x0.5 at default 35)
 		}
 
 	}	
@@ -183,7 +183,7 @@ darkages_county_penalty_control.01 = {
 			base = 90
 		}
 		scope:target_title = {
-			change_county_control = -75
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -75 } # DA_121 2.1: DA loss -75 scaled by county control baseline (x0.5 at default 35)
 		}
 
 	}
@@ -289,7 +289,7 @@ darkages_county_penalty_control.01 = {
 				}
 				
 				scope:target_title = {
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				}
 				
 				send_interface_toast = {
@@ -353,7 +353,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_a_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -20
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 				
@@ -361,7 +361,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_b_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -35
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -35 } # DA_121 2.1: DA loss -35 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -369,7 +369,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_c_county_control }
 
 					scope:target_title = {					
-						change_county_control = -50
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -50 } # DA_121 2.1: DA loss -50 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -377,7 +377,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_d_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -75
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -75 } # DA_121 2.1: DA loss -75 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -498,7 +498,7 @@ darkages_county_penalty_control.01 = {
 				}				
 
 				scope:target_title = {
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				}
 				
 				send_interface_toast = {
@@ -562,7 +562,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_a_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -20
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 				
@@ -570,7 +570,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_b_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -35
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -35 } # DA_121 2.1: DA loss -35 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -578,7 +578,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_c_county_control }
 
 					scope:target_title = {					
-						change_county_control = -50
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -50 } # DA_121 2.1: DA loss -50 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -586,7 +586,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_d_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -75
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -75 } # DA_121 2.1: DA loss -75 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -707,7 +707,7 @@ darkages_county_penalty_control.01 = {
 				}				
 
 				scope:target_title = {
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				}
 				
 				send_interface_toast = {
@@ -771,7 +771,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_a_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -20
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 				
@@ -779,7 +779,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_b_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -35
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -35 } # DA_121 2.1: DA loss -35 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -787,7 +787,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_c_county_control }
 
 					scope:target_title = {					
-						change_county_control = -50
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -50 } # DA_121 2.1: DA loss -50 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -795,7 +795,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_d_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -75
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -75 } # DA_121 2.1: DA loss -75 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -916,7 +916,7 @@ darkages_county_penalty_control.01 = {
 				}
 
 				scope:target_title = {
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				}
 				
 				send_interface_toast = {
@@ -980,7 +980,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_a_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -20
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 				
@@ -988,7 +988,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_b_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -35
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -35 } # DA_121 2.1: DA loss -35 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -996,7 +996,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_c_county_control }
 
 					scope:target_title = {					
-						change_county_control = -50
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -50 } # DA_121 2.1: DA loss -50 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -1004,7 +1004,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_d_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -75
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -75 } # DA_121 2.1: DA loss -75 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -1125,7 +1125,7 @@ darkages_county_penalty_control.01 = {
 				}				
 
 				scope:target_title = {
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 				}
 				
 				send_interface_toast = {
@@ -1189,7 +1189,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_a_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -20
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 				
@@ -1197,7 +1197,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_b_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -35
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -35 } # DA_121 2.1: DA loss -35 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -1205,7 +1205,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_c_county_control }
 
 					scope:target_title = {					
-						change_county_control = -50
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -50 } # DA_121 2.1: DA loss -50 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 
@@ -1213,7 +1213,7 @@ darkages_county_penalty_control.01 = {
 					limit = { has_character_flag = darkages_d_county_control }
 					
 					scope:target_title = {					
-						change_county_control = -75
+						change_county_control = { value = darkages_121_control_loss_factor multiply = -75 } # DA_121 2.1: DA loss -75 scaled by county control baseline (x0.5 at default 35)
 					}
 				}
 

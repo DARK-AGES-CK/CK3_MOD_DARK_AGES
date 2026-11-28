@@ -50,7 +50,7 @@ darkages_chancellor.01 = {
 			days = 7300
 		}
 		
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			save_scope_as = chancellor
 		}
 	}
@@ -59,7 +59,7 @@ darkages_chancellor.01 = {
 		name = darkages_chancellor.01.opta
 		
 		add_prestige = { 100 150 }
-		dynasty = { add_dynasty_prestige = 50 }
+		dynasty ?= { add_dynasty_prestige = 50 }
 		
 		
 		every_held_county = {
@@ -73,7 +73,7 @@ darkages_chancellor.01 = {
 			
 		}		
 
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 		
 			add_hook = {
 				type = favor_hook
@@ -82,7 +82,7 @@ darkages_chancellor.01 = {
 		
 		}
 		
-		cp:councillor_court_chaplain = {
+		cp:councillor_court_chaplain ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_livid
@@ -91,7 +91,7 @@ darkages_chancellor.01 = {
 		
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_livid
@@ -101,7 +101,7 @@ darkages_chancellor.01 = {
 		
 		}
 
-		cp:councillor_marshal = {
+		cp:councillor_marshal ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_livid
@@ -110,7 +110,7 @@ darkages_chancellor.01 = {
 
 		}
 
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_livid
@@ -124,7 +124,7 @@ darkages_chancellor.01 = {
 	option = {
 		name = darkages_chancellor.01.optb
 
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_contempt
@@ -133,7 +133,7 @@ darkages_chancellor.01 = {
 		
 		}
 
-		cp:councillor_court_chaplain = {
+		cp:councillor_court_chaplain ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_approval
@@ -142,7 +142,7 @@ darkages_chancellor.01 = {
 		
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_approval
@@ -152,7 +152,7 @@ darkages_chancellor.01 = {
 		
 		}
 
-		cp:councillor_marshal = {
+		cp:councillor_marshal ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_approval
@@ -161,7 +161,7 @@ darkages_chancellor.01 = {
 
 		}
 
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_approval
@@ -181,7 +181,7 @@ darkages_chancellor.01 = {
 		
 	
 		
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_disappointed
@@ -229,7 +229,7 @@ darkages_chancellor.02 = {
 		NOT = { has_character_flag = darkages_diplomacy_02 }
 		
 		any_held_county = {
-			county_control > 49
+			county_control > darkages_121_control_49
 		}
 
 	}
@@ -250,12 +250,12 @@ darkages_chancellor.02 = {
 			days = 7300
 		}
 		
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			save_scope_as = chancellor
 		}
 		
 		random_held_county = {
-			limit = { county_control > 49 }
+			limit = { county_control > darkages_121_control_49 }
 			save_scope_as = target_county_z
 		}
 		
@@ -263,25 +263,25 @@ darkages_chancellor.02 = {
 			20 = {
 				modifier = {
 					add = 20
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy < 12
 					}
 				}
 				modifier = {
 					add = 10
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_education_diplomacy_trigger = no
 					}
 				}
 				modifier = {
 					add = 10
-					scope:chancellor = {
+					scope:chancellor ?= {
 						dread < 1
 					}
 				}
 				modifier = {
 					add = 30
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_trait = dull
 					}
 				}				
@@ -301,31 +301,31 @@ darkages_chancellor.02 = {
 			40 = {
 				modifier = {
 					add = 10
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 12
 					}
 				}
 				modifier = {
 					add = 15
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 15
 					}
 				}				
 				modifier = {
 					add = 20
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 18
 					}
 				}				
 				modifier = {
 					add = 20
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 21
 					}
 				}
 				modifier = {
 					add = 30
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_trait = shrewd
 					}
 				}	
@@ -391,13 +391,13 @@ darkages_chancellor.02 = {
 			base = 50
 		}
 
-		scope:target_county_z = {
+		scope:target_county_z ?= {
 			add_county_modifier = {
 				modifier = darkages_opinion_county_bad_harvest
 				years = 3
 			}
 			
-			change_county_control = -50
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -50 } # DA_121 2.1: DA loss -50 scaled by county control baseline (x0.5 at default 35)
 		}		
 	}
 
@@ -557,13 +557,13 @@ darkages_chancellor.04 = {
 	option = {
 		name = darkages_chancellor.04.opta
 	
-		scope:target_county_z = {
+		scope:target_county_z ?= {
 			add_county_modifier = {
 				modifier = darkages_opinion_county_bad_harvest
 				years = 2
 			}
 			
-			change_county_control = -35
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -35 } # DA_121 2.1: DA loss -35 scaled by county control baseline (x0.5 at default 35)
 		}
 	
 	}
@@ -610,21 +610,21 @@ darkages_chancellor.05 = {
 		
 		add_prestige = { -85 -115 }
 		
-		scope:chancellor = {
+		scope:chancellor ?= {
 		
-			death = { 
+			if = { limit = { is_alive = yes } death = { 
 				death_reason = death_attacked
-			}		
+			} }		
 		
 		}
 		
-		scope:target_county_z = {
+		scope:target_county_z ?= {
 			add_county_modifier = {
 				modifier = darkages_opinion_county_bad_harvest
 				years = 5
 			}
 			
-			change_county_control = -75
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -75 } # DA_121 2.1: DA loss -75 scaled by county control baseline (x0.5 at default 35)
 		}
 	
 	}
@@ -695,7 +695,7 @@ darkages_chancellor.06 = {
 			days = 7300
 		}
 		
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			save_scope_as = chancellor
 		}
 		
@@ -724,25 +724,25 @@ darkages_chancellor.06 = {
 			40 = {
 				modifier = {
 					add = 20
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy < 12
 					}
 				}
 				modifier = {
 					add = 10
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_education_diplomacy_trigger = no
 					}
 				}
 				modifier = {
 					add = 10
-					scope:chancellor = {
+					scope:chancellor ?= {
 						dread < 1
 					}
 				}
 				modifier = {
 					add = 30
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_trait = dull
 					}
 				}				
@@ -762,37 +762,37 @@ darkages_chancellor.06 = {
 			40 = {
 				modifier = {
 					add = 10
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 12
 					}
 				}
 				modifier = {
 					add = 15
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 15
 					}
 				}				
 				modifier = {
 					add = 20
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 18
 					}
 				}				
 				modifier = {
 					add = 20
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 21
 					}
 				}
 				modifier = {
 					add = 30
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_trait = shrewd
 					}
 				}	
 				modifier = {
 					add = 60
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_trait = diplomat
 					}
 				}				
@@ -911,25 +911,25 @@ darkages_chancellor.06 = {
 			base = 50
 			
 			modifier = {
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy >= 15
 				}
 				add = 50
 			}
 			modifier = {
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy >= 18
 				}
 				add = 50
 			}			
 			modifier = {
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy >= 21
 				}
 				add = 50
 			}
 			modifier = {
-				scope:chancellor = {
+				scope:chancellor ?= {
 					has_education_diplomacy_trigger = yes
 				}
 				add = 25
@@ -1015,14 +1015,14 @@ darkages_chancellor.06 = {
 			base = 50
 			
 			modifier = {
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy < 12
 				}
 				add = 50
 			}
 			
 		}		
-		scope:ruler = {
+		scope:ruler ?= {
 			set_relation_rival = {
 				target = root
 				reason = darkages_rival_diplomatic_blunder
@@ -1116,7 +1116,7 @@ darkages_chancellor.08 = {
 
 		add_prestige = { -85 -115 }
 		
-		scope:ruler = {
+		scope:ruler ?= {
 			add_opinion = {
 				modifier = darkages_opinion_contempt
 				target = root
@@ -1168,7 +1168,7 @@ darkages_chancellor.09 = {
 	
 		add_prestige = { -220 -280 }
 	
-		scope:ruler = {
+		scope:ruler ?= {
 			set_relation_nemesis = {
 				target = root
 				reason = darkages_rival_diplomatic_blunder
@@ -1228,7 +1228,7 @@ darkages_chancellor.10 = {
 			days = 7300
 		}
 		
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			save_scope_as = chancellor
 		}
 
@@ -1236,19 +1236,19 @@ darkages_chancellor.10 = {
 			30 = {
 				modifier = {
 					add = 20
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy < 12
 					}
 				}
 				modifier = {
 					add = 10
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_education_diplomacy_trigger = no
 					}
 				}
 				modifier = {
 					add = 30
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_trait = dull
 					}
 				}
@@ -1263,31 +1263,31 @@ darkages_chancellor.10 = {
 			30 = {
 				modifier = {
 					add = 10
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 12
 					}
 				}
 				modifier = {
 					add = 15
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 15
 					}
 				}				
 				modifier = {
 					add = 20
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 18
 					}
 				}				
 				modifier = {
 					add = 20
-					scope:chancellor = {
+					scope:chancellor ?= {
 						diplomacy >= 21
 					}
 				}
 				modifier = {
 					add = 30
-					scope:chancellor = {
+					scope:chancellor ?= {
 						has_trait = shrewd
 					}
 				}				
@@ -1554,30 +1554,30 @@ darkages_chancellor.10 = {
 			limit = {
 				primary_title.tier = tier_county
 			}
-			add_legitimacy = { -90 -120 }		#should this scale more harshly while being less painful to counts?
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -90 -120 } }		#should this scale more harshly while being less painful to counts?
 			
 		}
 		else_if = {
 			limit = {
 				primary_title.tier = tier_duchy
 			}
-			add_legitimacy = { -110 -150 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -110 -150 } }
 			
 		}
 		else_if = {
 			limit = {
 				primary_title.tier = tier_kingdom
 			}
-			add_legitimacy = { -130 -220 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -130 -220 } }
 		}
 		else_if = {
 			limit = {
 				primary_title.tier >= tier_empire
 			}
-			add_legitimacy = { -150 -240 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -150 -240 } }
 		}		
 		
-		scope:chancellor = {
+		scope:chancellor ?= {
 			add_opinion = {
 				modifier = darkages_opinion_disappointed
 				target = root
@@ -1861,7 +1861,7 @@ darkages_chancellor.15 = {
 			days = 7300
 		}
 		
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			save_scope_as = chancellor
 		}
 		
@@ -1885,37 +1885,37 @@ darkages_chancellor.15 = {
 			
 			modifier = {
 				add = -25
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy < 12
 				}
 			}
 			modifier = {
 				add = -10
-				scope:chancellor = {
+				scope:chancellor ?= {
 					has_education_diplomacy_trigger = no
 				}
 			}
 			modifier = {
 				add = -20
-				scope:chancellor = {
+				scope:chancellor ?= {
 					has_trait = dull
 				}
 			}
 			modifier = {
 				add = 20
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy >= 18
 				}
 			}
 			modifier = {
 				add = 20
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy >= 21
 				}
 			}
 			modifier = {
 				add = 25
-				scope:chancellor = {
+				scope:chancellor ?= {
 					has_trait = shrewd
 				}
 			}			
@@ -1941,19 +1941,19 @@ darkages_chancellor.15 = {
 				30 = {
 					modifier = {
 						add = 20
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy < 12
 						}
 					}
 					modifier = {
 						add = 10
-						scope:chancellor = {
+						scope:chancellor ?= {
 							has_education_diplomacy_trigger = no
 						}
 					}
 					modifier = {
 						add = 30
-						scope:chancellor = {
+						scope:chancellor ?= {
 							has_trait = dull
 						}
 					}
@@ -1989,31 +1989,31 @@ darkages_chancellor.15 = {
 				30 = {
 					modifier = {
 						add = 10
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy >= 12
 						}
 					}
 					modifier = {
 						add = 15
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy >= 15
 						}
 					}				
 					modifier = {
 						add = 20
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy >= 18
 						}
 					}				
 					modifier = {
 						add = 20
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy >= 21
 						}
 					}
 					modifier = {
 						add = 30
-						scope:chancellor = {
+						scope:chancellor ?= {
 							has_trait = shrewd
 						}
 					}
@@ -2058,19 +2058,19 @@ darkages_chancellor.15 = {
 			
 			modifier = {
 				add = -25
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy < 12
 				}
 			}
 			modifier = {
 				add = -10
-				scope:chancellor = {
+				scope:chancellor ?= {
 					has_education_diplomacy_trigger = no
 				}
 			}
 			modifier = {
 				add = -20
-				scope:chancellor = {
+				scope:chancellor ?= {
 					has_trait = dull
 				}
 			}
@@ -2080,19 +2080,19 @@ darkages_chancellor.15 = {
 			}			
 			modifier = {
 				add = 20
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy >= 18
 				}
 			}
 			modifier = {
 				add = 20
-				scope:chancellor = {
+				scope:chancellor ?= {
 					diplomacy >= 21
 				}
 			}
 			modifier = {
 				add = 25
-				scope:chancellor = {
+				scope:chancellor ?= {
 					has_trait = shrewd
 				}
 			}
@@ -2124,19 +2124,19 @@ darkages_chancellor.15 = {
 				30 = {
 					modifier = {
 						add = 20
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy < 12
 						}
 					}
 					modifier = {
 						add = 10
-						scope:chancellor = {
+						scope:chancellor ?= {
 							has_education_diplomacy_trigger = no
 						}
 					}
 					modifier = {
 						add = 30
-						scope:chancellor = {
+						scope:chancellor ?= {
 							has_trait = dull
 						}
 					}
@@ -2172,31 +2172,31 @@ darkages_chancellor.15 = {
 				45 = {
 					modifier = {
 						add = 10
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy >= 12
 						}
 					}
 					modifier = {
 						add = 15
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy >= 15
 						}
 					}				
 					modifier = {
 						add = 20
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy >= 18
 						}
 					}				
 					modifier = {
 						add = 20
-						scope:chancellor = {
+						scope:chancellor ?= {
 							diplomacy >= 21
 						}
 					}
 					modifier = {
 						add = 30
-						scope:chancellor = {
+						scope:chancellor ?= {
 							has_trait = shrewd
 						}
 					}
@@ -2270,7 +2270,7 @@ darkages_chancellor.15 = {
 			add_stress = 20
 		}
 		
-		scope:chancellor = {
+		scope:chancellor ?= {
 			add_opinion = {
 				modifier = darkages_opinion_disappointed
 				target = root
@@ -2477,7 +2477,7 @@ darkages_chancellor.18 = {
 			days = 7300
 		}
 		
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			save_scope_as = chancellor
 		}
 		
@@ -2611,7 +2611,7 @@ darkages_chancellor.18 = {
 		}
 
 
-		scope:chancellor = {
+		scope:chancellor ?= {
 			add_hook = {
 				target = root
 				type = favor_hook
@@ -2621,7 +2621,7 @@ darkages_chancellor.18 = {
 		add_courtier = scope:candidate
 		
 		hidden_effect = {
-			scope:chancellor = {
+			scope:chancellor ?= {
 				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
 			}
 		}
@@ -2632,7 +2632,7 @@ darkages_chancellor.18 = {
 	option = {
 		name = darkages_chancellor.18.optb
 		
-		scope:chancellor = {
+		scope:chancellor ?= {
 			add_opinion = {
 				modifier = darkages_opinion_irritated
 				target = root
@@ -2641,11 +2641,10 @@ darkages_chancellor.18 = {
 	
 		hidden_effect = {
 		
-			scope:candidate = {
-				death = { death_reason = death_vanished }
+			scope:candidate ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}
 		
 		}
 	}	
 }
-

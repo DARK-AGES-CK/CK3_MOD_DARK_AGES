@@ -1,4 +1,4 @@
-darkages = {
+﻿darkages = {
 	sort_order = 199
 	gui_tags = { big_button }
 }

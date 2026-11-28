@@ -56,7 +56,7 @@ fp3_ending_effects_assertion = {
 	fp3_save_sunni_caliph_or_previous_effect = yes
 
 	dynasty ?= { add_dynasty_prestige = 5000 } #Darkages
-	
+
 	if = {
 		limit = {
 			NOT = { title:e_arabia.holder.dynasty ?= dynasty }
@@ -422,7 +422,7 @@ fp3_struggle_ending_vassalize_caliph_effects = {
 	}
 
 	give_nickname = nick_the_caliph_protector
-	
+
 	add_prestige = 5000
 
 	# Unlocks permanent bonuses:
@@ -749,7 +749,7 @@ fp3_struggle_ending_concession_effects = {
 				}
 			}
 		}
-		
+
 		# Silk Road bonus towards prosperity if and when Persia's turmoil comes to an end
 		tgp_silk_road_iranian_intermezzo_ending_effect = yes
 	}
@@ -862,7 +862,7 @@ fp3_struggle_rekindle_iran_effects = {
 		save_scope_as = title_e_persia
 	}
 	resolve_title_and_vassal_change = scope:title_change
-	
+
 	custom_tooltip = fp3_event_troops_reformer_effect_tt
 	hidden_effect = {
 		spawn_army = {

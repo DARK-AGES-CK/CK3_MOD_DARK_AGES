@@ -153,7 +153,7 @@ darkages_tyranny.01 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 					
 		}
 
@@ -163,7 +163,7 @@ darkages_tyranny.01 = {
 			}
 					
 
-			add_legitimacy = { -40 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -40 -100 } }
 				
 		}
 
@@ -172,7 +172,7 @@ darkages_tyranny.01 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { -75 -150 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -150 } }
 					
 		}
 
@@ -182,7 +182,7 @@ darkages_tyranny.01 = {
 			}
 					
 
-			add_legitimacy = { -125 -225 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -125 -225 } }
 					
 		}		
 		
@@ -757,7 +757,7 @@ darkages_tyranny.02 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { 25 50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 					
 		}
 
@@ -767,7 +767,7 @@ darkages_tyranny.02 = {
 			}
 					
 
-			add_legitimacy = { 50 75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 				
 		}
 
@@ -776,7 +776,7 @@ darkages_tyranny.02 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { 75 100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 					
 		}
 
@@ -786,7 +786,7 @@ darkages_tyranny.02 = {
 			}
 					
 
-			add_legitimacy = { 100 125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 					
 		}		
 		
@@ -847,7 +847,7 @@ darkages_tyranny.02 = {
 		custom_tooltip = darkages_tyranny.02.tt2
 		
 		add_prestige = { -25 -100 }
-		dynasty = { add_dynasty_prestige = -25 }
+		dynasty ?= { add_dynasty_prestige = -25 }
 
 		if = {
 			limit = { is_ai = no }
@@ -869,168 +869,168 @@ darkages_tyranny.02 = {
 			
 			modifier = {
 				add = 10
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_chancellor
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					diplomacy >= 15
 				}
 			}
 			modifier = {
 				add = 20
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_chancellor
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					diplomacy >= 18
 				}
 			}			
 			modifier = {
 				add = 30
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_chancellor
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					diplomacy >= 21
 				}
 			}
 
 			modifier = {
 				add = 10
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_marshal
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					martial >= 15
 				}
 			}
 			modifier = {
 				add = 20
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_marshal
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					martial >= 18
 				}
 			}			
 			modifier = {
 				add = 30
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_marshal
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					martial >= 21
 				}
 			}				
 
 			modifier = {
 				add = 10
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_steward
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					stewardship >= 15
 				}
 			}
 			modifier = {
 				add = 20
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_steward
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					stewardship >= 18
 				}
 			}			
 			modifier = {
 				add = 30
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_steward
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					stewardship >= 21
 				}
 			}	
 
 			modifier = {
 				add = 10
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_spymaster
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					intrigue >= 15
 				}
 			}
 			modifier = {
 				add = 20
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_spymaster
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					intrigue >= 18
 				}
 			}			
 			modifier = {
 				add = 30
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_spymaster
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					intrigue >= 21
 				}
 			}	
 
 			modifier = {
 				add = 10
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_court_chaplain
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					learning >= 15
 				}
 			}
 			modifier = {
 				add = 20
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_court_chaplain
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					learning >= 18
 				}
 			}			
 			modifier = {
 				add = 30
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_court_chaplain
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					learning >= 21
 				}
 			}	
 
 			modifier = {
 				add = 10
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_spouse
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					diplomacy >= 15
 				}
 			}
 			modifier = {
 				add = 20
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_spouse
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					diplomacy >= 18
 				}
 			}			
 			modifier = {
 				add = 30
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_spouse
 				}
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					diplomacy >= 21
 				}
 			}			
@@ -1040,7 +1040,7 @@ darkages_tyranny.02 = {
 		
 		if = {
 			limit = {
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_chancellor
 				}
 			}
@@ -1054,15 +1054,15 @@ darkages_tyranny.02 = {
 					
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { diplomacy >= 15 }
+						scope:da_tyranny02_councillor ?= { diplomacy >= 15 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { diplomacy >= 18 }
+						scope:da_tyranny02_councillor ?= { diplomacy >= 18 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { diplomacy >= 21 }
+						scope:da_tyranny02_councillor ?= { diplomacy >= 21 }
 					}
 					modifier = {
 						add = 15
@@ -1116,7 +1116,7 @@ darkages_tyranny.02 = {
 								
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { diplomacy < 15 }
+						scope:da_tyranny02_councillor ?= { diplomacy < 15 }
 					}
 				
 					modifier = {
@@ -1157,7 +1157,7 @@ darkages_tyranny.02 = {
 		
 		if = {
 			limit = {
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_marshal
 				}
 			}
@@ -1171,15 +1171,15 @@ darkages_tyranny.02 = {
 					
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { martial >= 15 }
+						scope:da_tyranny02_councillor ?= { martial >= 15 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { martial >= 18 }
+						scope:da_tyranny02_councillor ?= { martial >= 18 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { martial >= 21 }
+						scope:da_tyranny02_councillor ?= { martial >= 21 }
 					}
 					modifier = {
 						add = 15
@@ -1233,7 +1233,7 @@ darkages_tyranny.02 = {
 								
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { martial < 15 }
+						scope:da_tyranny02_councillor ?= { martial < 15 }
 					}
 				
 					modifier = {
@@ -1274,7 +1274,7 @@ darkages_tyranny.02 = {
 
 		if = {
 			limit = {
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_steward
 				}
 			}
@@ -1288,15 +1288,15 @@ darkages_tyranny.02 = {
 					
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { stewardship >= 15 }
+						scope:da_tyranny02_councillor ?= { stewardship >= 15 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { stewardship >= 18 }
+						scope:da_tyranny02_councillor ?= { stewardship >= 18 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { stewardship >= 21 }
+						scope:da_tyranny02_councillor ?= { stewardship >= 21 }
 					}
 					modifier = {
 						add = 15
@@ -1350,7 +1350,7 @@ darkages_tyranny.02 = {
 								
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { stewardship < 15 }
+						scope:da_tyranny02_councillor ?= { stewardship < 15 }
 					}
 				
 					modifier = {
@@ -1391,7 +1391,7 @@ darkages_tyranny.02 = {
 
 		if = {
 			limit = {
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_spymaster
 				}
 			}
@@ -1405,15 +1405,15 @@ darkages_tyranny.02 = {
 					
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { intrigue >= 15 }
+						scope:da_tyranny02_councillor ?= { intrigue >= 15 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { intrigue >= 18 }
+						scope:da_tyranny02_councillor ?= { intrigue >= 18 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { intrigue >= 21 }
+						scope:da_tyranny02_councillor ?= { intrigue >= 21 }
 					}
 					modifier = {
 						add = 15
@@ -1467,7 +1467,7 @@ darkages_tyranny.02 = {
 								
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { intrigue < 15 }
+						scope:da_tyranny02_councillor ?= { intrigue < 15 }
 					}
 				
 					modifier = {
@@ -1509,7 +1509,7 @@ darkages_tyranny.02 = {
 
 		if = {
 			limit = {
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_court_chaplain
 				}
 			}
@@ -1523,15 +1523,15 @@ darkages_tyranny.02 = {
 					
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { learning >= 15 }
+						scope:da_tyranny02_councillor ?= { learning >= 15 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { learning >= 18 }
+						scope:da_tyranny02_councillor ?= { learning >= 18 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { learning >= 21 }
+						scope:da_tyranny02_councillor ?= { learning >= 21 }
 					}
 					modifier = {
 						add = 15
@@ -1585,7 +1585,7 @@ darkages_tyranny.02 = {
 								
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { learning < 15 }
+						scope:da_tyranny02_councillor ?= { learning < 15 }
 					}
 				
 					modifier = {
@@ -1626,7 +1626,7 @@ darkages_tyranny.02 = {
 
 		if = {
 			limit = {
-				scope:da_tyranny02_councillor = {
+				scope:da_tyranny02_councillor ?= {
 					has_council_position = councillor_spouse
 				}
 			}
@@ -1640,15 +1640,15 @@ darkages_tyranny.02 = {
 					
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { diplomacy >= 15 }
+						scope:da_tyranny02_councillor ?= { diplomacy >= 15 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { diplomacy >= 18 }
+						scope:da_tyranny02_councillor ?= { diplomacy >= 18 }
 					}
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { diplomacy >= 21 }
+						scope:da_tyranny02_councillor ?= { diplomacy >= 21 }
 					}
 					modifier = {
 						add = 15
@@ -1702,7 +1702,7 @@ darkages_tyranny.02 = {
 								
 					modifier = {
 						add = 25
-						scope:da_tyranny02_councillor = { diplomacy < 15 }
+						scope:da_tyranny02_councillor ?= { diplomacy < 15 }
 					}
 				
 					modifier = {
@@ -2339,7 +2339,7 @@ darkages_tyranny.04 = {
 	
 	immediate = {
 	
-		cp:councillor_marshal = {
+		cp:councillor_marshal ?= {
 			save_scope_as = darkages_tyr_04
 		}
 	
@@ -2489,7 +2489,7 @@ darkages_tyranny.04 = {
 				}
 				
 				random_held_county = {
-					change_development_progress = medium_development_progress_gain
+					change_prosperity_progress_with_overflow = medium_prosperity_progress_gain
 				}
 				
 			}
@@ -2757,7 +2757,7 @@ darkages_tyranny.05 = {
 			
 		}
 		
-		scope:darkages_vassal_tyr_5 = {
+		scope:darkages_vassal_tyr_5 ?= {
 			add_character_flag = darkages_tyr5_marker
 		}		
 	
@@ -2789,14 +2789,14 @@ darkages_tyranny.05 = {
 		custom_tooltip = darkages_tyranny.05.tt1
 		
 		add_prestige = { -100 -150 }
-		dynasty = { add_dynasty_prestige = -25 }
+		dynasty ?= { add_dynasty_prestige = -25 }
 
 		if = {
 			limit = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 					
 		}
 
@@ -2806,7 +2806,7 @@ darkages_tyranny.05 = {
 			}
 					
 
-			add_legitimacy = { -50 -75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 				
 		}
 
@@ -2815,7 +2815,7 @@ darkages_tyranny.05 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { -75 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 					
 		}
 
@@ -2825,7 +2825,7 @@ darkages_tyranny.05 = {
 			}
 					
 
-			add_legitimacy = { -100 -125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 					
 		}		
 
@@ -2891,7 +2891,7 @@ darkages_tyranny.05 = {
 			}		
 		}
 		
-		scope:darkages_vassal_tyr_5 = {
+		scope:darkages_vassal_tyr_5 ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_livid
@@ -3019,7 +3019,7 @@ darkages_tyranny.05 = {
 						primary_title.tier = tier_county
 					}
 							
-					add_legitimacy = { 25 50 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 							
 				}
 
@@ -3029,7 +3029,7 @@ darkages_tyranny.05 = {
 					}
 							
 
-					add_legitimacy = { 50 75 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 						
 				}
 
@@ -3038,7 +3038,7 @@ darkages_tyranny.05 = {
 						primary_title.tier = tier_kingdom
 					}
 							
-					add_legitimacy = { 75 100 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 							
 				}
 
@@ -3048,7 +3048,7 @@ darkages_tyranny.05 = {
 					}
 							
 
-					add_legitimacy = { 100 125 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 							
 				}				
 			
@@ -3109,7 +3109,7 @@ darkages_tyranny.05 = {
 						primary_title.tier = tier_county
 					}
 							
-					add_legitimacy = { -25 -50 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 							
 				}
 
@@ -3119,7 +3119,7 @@ darkages_tyranny.05 = {
 					}
 							
 
-					add_legitimacy = { -50 -75 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 						
 				}
 
@@ -3128,7 +3128,7 @@ darkages_tyranny.05 = {
 						primary_title.tier = tier_kingdom
 					}
 							
-					add_legitimacy = { -75 -100 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 							
 				}
 
@@ -3138,7 +3138,7 @@ darkages_tyranny.05 = {
 					}
 							
 
-					add_legitimacy = { -100 -125 }
+					if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 							
 				}
 				
@@ -3154,7 +3154,7 @@ darkages_tyranny.05 = {
 					}
 				}				
 				
-				scope:darkages_vassal_tyr_5 = {
+				scope:darkages_vassal_tyr_5 ?= {
 					add_opinion = {
 						target = root
 						modifier = darkages_opinion_livid
@@ -3172,7 +3172,7 @@ darkages_tyranny.05 = {
 	}	
 	
 	after = {
-		scope:darkages_vassal_tyr_5 = {
+		scope:darkages_vassal_tyr_5 ?= {
 			remove_character_flag = darkages_tyr5_marker
 		}
 	}	

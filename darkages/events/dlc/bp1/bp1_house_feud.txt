@@ -302,11 +302,12 @@ bp1_house_feud.0002 = {
 			NOT = { has_relation_rival = scope:house_feud_attacker }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_attacker }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_attacker
-			involved_character = scope:house_feud_victim
-			reason = rival_house_feud_close_relative
+		scope:house_feud_victim = { save_scope_as = relationship_reason_involved_character }
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_attacker
+			REASON = rival_house_feud_close_relative
 		}
+		clear_saved_scope = relationship_reason_involved_character
 		reverse_add_opinion = {
 			target = scope:house_feud_victim
 			modifier = house_feud_victim_rival_opinion
@@ -426,7 +427,7 @@ bp1_house_feud.0003 = {
 		house = {
 			random_house_member = {
 				only_if_dead = yes
-				limit = {	
+				limit = {
 					exists = killer
 					save_temporary_scope_as = house_feud_victim_temp
 					killer = {
@@ -477,11 +478,12 @@ bp1_house_feud.0003 = {
 			NOT = { has_relation_rival = scope:house_feud_attacker }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_attacker }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_attacker
-			reason = rival_house_feud_vengeance
-			involved_character = scope:house_feud_victim
+		scope:house_feud_victim = { save_scope_as = relationship_reason_involved_character }
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_attacker
+			REASON = rival_house_feud_vengeance
 		}
+		clear_saved_scope = relationship_reason_involved_character
 		stress_and_fulfillment_impact = {
 			forgiving = minor_stress_impact_gain
 		}
@@ -608,7 +610,7 @@ bp1_house_feud.0004 = {
 			REASON = inherited_rivalry
 			# House Member attacker if relevant
 			ATTACKER = scope:house_feud_rival
-			# House Member victim if relevant 
+			# House Member victim if relevant
 			VICTIM = scope:old_house_head
 		}
 		# Stress effects in scripted_effect
@@ -627,9 +629,9 @@ bp1_house_feud.0004 = {
 			NOT = { has_relation_rival = scope:house_feud_rival }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_rival }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_rival
-			reason = rival_house_feud_leadership
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_rival
+			REASON = rival_house_feud_leadership
 		}
 		stress_and_fulfillment_impact = {
 			forgiving = minor_stress_impact_gain
@@ -754,11 +756,12 @@ bp1_house_feud.0005 = {
 			NOT = { has_relation_rival = scope:house_feud_attacker }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_attacker }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_attacker
-			reason = rival_house_feud_vengeance
-			involved_character = scope:house_feud_victim
+		scope:house_feud_victim = { save_scope_as = relationship_reason_involved_character }
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_attacker
+			REASON = rival_house_feud_vengeance
 		}
+		clear_saved_scope = relationship_reason_involved_character
 		if = {
 			limit = {
 				scope:house_feud_rival = {
@@ -986,7 +989,7 @@ bp1_house_feud.0006 = {
             TARGET = scope:house_feud_rival
             # Feud Reason
             REASON = competing_claim
-            # House Member attacker if relevant 
+            # House Member attacker if relevant
             ATTACKER = scope:house_feud_rival
             # House Member victim if relevant
             VICTIM = root
@@ -1007,9 +1010,9 @@ bp1_house_feud.0006 = {
 			NOT = { has_relation_rival = scope:house_feud_rival }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_rival }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_rival
-			reason = rival_house_feud_land
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_rival
+			REASON = rival_house_feud_land
 		}
 		stress_and_fulfillment_impact = {
 			forgiving = minor_stress_impact_gain
@@ -1153,9 +1156,9 @@ bp1_house_feud.0007 = {
 			NOT = { has_relation_rival = scope:house_feud_attacker }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_attacker }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_attacker
-			reason = rival_house_feud_imprisonment
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_attacker
+			REASON = rival_house_feud_imprisonment
 		}
 		stress_and_fulfillment_impact = {
 			forgiving = minor_stress_impact_gain
@@ -1338,9 +1341,9 @@ bp1_house_feud.0008 = {
 			NOT = { has_relation_rival = scope:house_feud_attacker }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_attacker }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_attacker
-			reason = rival_house_feud_imprisonment
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_attacker
+			REASON = rival_house_feud_imprisonment
 		}
 		if = {
 			limit = {
@@ -1482,11 +1485,12 @@ bp1_house_feud.0009 = {
 			NOT = { has_relation_rival = scope:house_feud_attacker }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_attacker }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_attacker
-			reason = rival_house_feud_death_of_house_head_vengeance
-			involved_character = scope:old_house_head
+		scope:old_house_head = { save_scope_as = relationship_reason_involved_character }
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_attacker
+			REASON = rival_house_feud_death_of_house_head_vengeance
 		}
+		clear_saved_scope = relationship_reason_involved_character
 		stress_and_fulfillment_impact = {
 			forgiving = minor_stress_impact_gain
 		}
@@ -1673,22 +1677,22 @@ bp1_house_feud.0010 = {
 		}
 		if = {
 			limit = { has_character_flag = house_feud_blinding_flag }
-			set_relation_rival = {
-				target = scope:house_feud_attacker
-				reason = rival_house_feud_house_head_blinded
+			set_relation_rival_effect = {
+				TARGET = scope:house_feud_attacker
+				REASON = rival_house_feud_house_head_blinded
 			}
 		}
 		else_if = {
 			limit = { has_character_flag = house_feud_castration_flag }
-			set_relation_rival = {
-				target = scope:house_feud_attacker
-				reason = rival_house_feud_house_head_castrated
+			set_relation_rival_effect = {
+				TARGET = scope:house_feud_attacker
+				REASON = rival_house_feud_house_head_castrated
 			}
 		}
 		else = {
-			set_relation_rival = {
-				target = scope:house_feud_attacker
-				reason = rival_house_feud_house_head_tortured
+			set_relation_rival_effect = {
+				TARGET = scope:house_feud_attacker
+				REASON = rival_house_feud_house_head_tortured
 			}
 		}
 		stress_and_fulfillment_impact = {
@@ -1751,13 +1755,13 @@ bp1_house_feud.0011 = {
 		}
 		first_valid = {
 			triggered_desc = {
-				trigger = {	
+				trigger = {
 					scope:house_feud_attacker = { has_government = landless_adventurer_government }
 				}
 				desc = bp1_house_feud.0011.camp
 			}
 			triggered_desc = {
-				trigger = {	
+				trigger = {
 					scope:house_feud_victim = { is_in_prison_type = house_arrest }
 				}
 				desc = bp1_house_feud.0011.house_arrest
@@ -1830,7 +1834,7 @@ bp1_house_feud.0011 = {
 				culture = { has_cultural_parameter = house_hostility_more_common }
 			}
 		}
-		
+
 	}
 
 	option = {
@@ -1843,28 +1847,31 @@ bp1_house_feud.0011 = {
 			limit = {
 				scope:house_feud_victim = { has_character_flag = house_feud_blinding_flag }
 			}
-			set_relation_rival = {
-				target = scope:house_feud_attacker
-				reason = rival_house_feud_blinding
-				involved_character = scope:house_feud_victim
+			scope:house_feud_victim = { save_scope_as = relationship_reason_involved_character }
+			set_relation_rival_effect = {
+				TARGET = scope:house_feud_attacker
+				REASON = rival_house_feud_blinding
 			}
+			clear_saved_scope = relationship_reason_involved_character
 		}
 		else_if = {
 			limit = {
 				scope:house_feud_victim = { has_character_flag = house_feud_castration_flag }
 			}
-			set_relation_rival = {
-				target = scope:house_feud_attacker
-				reason = rival_house_feud_castrated
-				involved_character = scope:house_feud_victim
+			scope:house_feud_victim = { save_scope_as = relationship_reason_involved_character }
+			set_relation_rival_effect = {
+				TARGET = scope:house_feud_attacker
+				REASON = rival_house_feud_castrated
 			}
+			clear_saved_scope = relationship_reason_involved_character
 		}
 		else =	{
-			set_relation_rival = {
-				target = scope:house_feud_attacker
-				reason = rival_house_feud_torture
-				involved_character = scope:house_feud_victim
+			scope:house_feud_victim = { save_scope_as = relationship_reason_involved_character }
+			set_relation_rival_effect = {
+				TARGET = scope:house_feud_attacker
+				REASON = rival_house_feud_torture
 			}
+			clear_saved_scope = relationship_reason_involved_character
 		}
 		reverse_add_opinion = {
 			target = scope:house_feud_victim
@@ -2006,7 +2013,7 @@ bp1_house_feud.0012 = {
 		play_music_cue = "mx_cue_negative"
 		save_scope_as = house_feud_victim
 		random_spouse = {
-			limit = {	
+			limit = {
 				any_targeting_secret = {
 					secret_type = secret_lover
 					is_known_by = root
@@ -2111,11 +2118,12 @@ bp1_house_feud.0012 = {
 			NOT = { has_relation_rival = scope:house_feud_attacker }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_attacker }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_attacker
-			reason = rival_house_feud_cuckold
-			involved_character = scope:house_feud_spouse
+		scope:house_feud_spouse = { save_scope_as = relationship_reason_involved_character }
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_attacker
+			REASON = rival_house_feud_cuckold
 		}
+		clear_saved_scope = relationship_reason_involved_character
 		stress_and_fulfillment_impact = {
 			forgiving = minor_stress_impact_gain
 		}
@@ -2267,11 +2275,12 @@ bp1_house_feud.0013 = {
 			NOT = { has_relation_rival = scope:house_feud_attacker }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_attacker }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_attacker
-			reason = rival_house_feud_cuckold
-			involved_character = scope:house_feud_spouse
+		scope:house_feud_spouse = { save_scope_as = relationship_reason_involved_character }
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_attacker
+			REASON = rival_house_feud_cuckold
 		}
+		clear_saved_scope = relationship_reason_involved_character
 		stress_and_fulfillment_impact = {
 			forgiving = minor_stress_impact_gain
 		}
@@ -2385,11 +2394,12 @@ bp1_house_feud.0014 = {
 			NOT = { has_relation_rival = scope:house_feud_attacker }
 			can_set_relation_rival_trigger = { CHARACTER = scope:house_feud_attacker }
 		}
-		set_relation_rival = {
-			target = scope:house_feud_attacker
-			reason = rival_house_feud_cuckold_family
-			involved_character = scope:house_feud_victim
+		scope:house_feud_victim = { save_scope_as = relationship_reason_involved_character }
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_attacker
+			REASON = rival_house_feud_cuckold_family
 		}
+		clear_saved_scope = relationship_reason_involved_character
 		reverse_add_opinion = {
 			target = scope:house_feud_victim
 			modifier = house_feud_victim_rival_opinion
@@ -2479,7 +2489,7 @@ bp1_house_feud.0100 = {
 							}
 						}
 						save_temporary_scope_as = other_head_temp
-					}					
+					}
 				}
 			}
 		}
@@ -2530,7 +2540,7 @@ bp1_house_feud.0100 = {
 								}
 							}
 							save_temporary_scope_as = house_feud_rival_temp
-						}					
+						}
 					}
 				}
 				save_scope_as = relation
@@ -2633,7 +2643,7 @@ bp1_house_feud.0110 = {
 							is_ruler = no
 						}
 						save_temporary_scope_as = other_head_temp
-					}					
+					}
 				}
 			}
 		}
@@ -2684,7 +2694,7 @@ bp1_house_feud.0110 = {
 								is_ruler = no
 							}
 							save_temporary_scope_as = house_feud_rival_temp
-						}					
+						}
 					}
 				}
 				save_scope_as = relation
@@ -2885,7 +2895,7 @@ bp1_house_feud.0200 = {
 			modifier = {
 				has_trait = callous
 				add = 75
-			}			
+			}
 			modifier = {
 				has_trait = sadistic
 				add = 75
@@ -2942,7 +2952,7 @@ bp1_house_feud.0200 = {
 			modifier = {
 				has_trait = callous
 				add = 75
-			}			
+			}
 			modifier = {
 				has_trait = sadistic
 				add = 75
@@ -2970,7 +2980,7 @@ bp1_house_feud.0200 = {
 			modifier = {
 				has_trait = forgiving
 				add = -20
-			}			
+			}
 			ai_value_modifier = {
 				ai_boldness = 1
 				ai_vengefulness = 1
@@ -3341,7 +3351,7 @@ bp1_house_feud.0300 = {
 						}
 					}
 					exists = var:house_relation_duration_years
-					var:house_relation_duration_years >= 10	
+					var:house_relation_duration_years >= 10
 				}
 				random_relation_house = {
 					limit = {
@@ -3689,7 +3699,7 @@ bp1_house_feud.0420 = {
 #		valid_for_feud_events_with_target_trigger = { TARGET = scope:house_feud_rival }
 #	}
 #
-#	immediate = {		
+#	immediate = {
 #		set_variable = {
 #			name = house_feud_reciprocate_cooldown
 #			value = scope:house_feud_rival.house
@@ -3706,7 +3716,7 @@ bp1_house_feud.0420 = {
 #			TARGET = scope:house_feud_rival
 #			# Feud Reason
 #			REASON = reciprocated_rivalry
-#			# House Member attacker if relevant 
+#			# House Member attacker if relevant
 #			ATTACKER = scope:house_feud_rival
 #			# House Member victim if relevant
 #			VICTIM = root
@@ -3812,7 +3822,7 @@ bp1_house_feud.0420 = {
 #            TARGET = scope:house_feud_attacker
 #            # Feud Reason
 #            REASON = reciprocated_rivalry
-#            # House Member attacker if relevant 
+#            # House Member attacker if relevant
 #            ATTACKER = scope:house_feud_attacker
 #            # House Member victim if relevant
 #            VICTIM = root
@@ -3917,7 +3927,7 @@ bp1_house_feud.0420 = {
 #		}
 #	}
 #
-#	immediate = {		
+#	immediate = {
 #		house_feud_existing_feud_effect = yes
 #		scope:house_feud_attacker = {
 #			house.house_head = { save_scope_as = house_feud_rival }
@@ -4016,7 +4026,7 @@ bp1_house_feud.0420 = {
 #			}
 #		}
 #	}
-#	
+#
 #	option = { # Ok
 #		name = bp1_house_feud.0502.d
 #		stress_and_fulfillment_impact = {
@@ -4222,13 +4232,13 @@ bp1_house_feud.0700 = {
 			desc = bp1_house_feud.0700.desc_neutral
 		}
 	}
-	
+
 	theme = seduce_scheme
 	left_portrait = scope:owner
 
 	trigger = {
 		#DLC check
-		has_bp1_dlc_trigger = yes  
+		has_bp1_dlc_trigger = yes
 		exists = scope:scheme
 		scope:owner = { is_alive = yes }
 	}
@@ -4258,8 +4268,8 @@ bp1_house_feud.0700 = {
 					save_scope_value_as = {
 						name = house_feud_seduction_outcome
 						value = flag:accept
-					}					
-				}	
+					}
+				}
 				if = {
 					limit = { NOT = { exists = scope:house_feud_seduction_outcome } }
 					save_scope_value_as = {
@@ -4321,7 +4331,7 @@ bp1_house_feud.0701 = {
 	content_source = dlc_006
 	title = bp1_house_feud.0701.t
 	desc = bp1_house_feud.0701.desc
-	
+
 	theme = seduce_scheme
 	left_portrait = scope:target
 	widget = {
@@ -4350,7 +4360,7 @@ bp1_house_feud.0701 = {
 				end_scheme = yes
 			}
 		}
-		
+
 		reverse_add_opinion = {
 			target = scope:target
 			modifier = respect_opinion
@@ -4789,7 +4799,7 @@ bp1_house_feud.7003 = {
 #					has_house_relation_level = feud
 #					any_relation_house = { scope:house_feud_rival.house ?= this }
 #				}
-#				save_scope_as = relation 
+#				save_scope_as = relation
 #			}
 #		}
 #	}
@@ -5086,9 +5096,9 @@ bp1_house_feud.0840 = {
 
 	option = {
 		name = bp1_house_feud.0840.a
-		set_relation_rival = {
-			target = scope:house_feud_rival
-			reason = rival_house_feud_feud_lives_on
+		set_relation_rival_effect = {
+			TARGET = scope:house_feud_rival
+			REASON = rival_house_feud_feud_lives_on
 		}
 		house_feud_forgiving_stress_effect = yes
 		ai_chance = {
@@ -5144,7 +5154,7 @@ bp1_house_feud.9000 = {
 	}
 
 	immediate = {
-		save_scope_as = old_house_head	
+		save_scope_as = old_house_head
 		every_relation = {
 			type = rival
 			limit = {
@@ -5420,7 +5430,7 @@ bp1_house_feud.9500 = {
 		}
 		scope:relation_temp = {
 			set_variable = {
-				name = recent_ai_feud_scheme 
+				name = recent_ai_feud_scheme
 				years = 5
 			}
 		}
@@ -5466,7 +5476,7 @@ bp1_house_feud.9501 = {
 				has_trait = forgiving
 			}
 			factor = 0.5
-		}		
+		}
 	}
 
 	immediate = {
@@ -5511,7 +5521,7 @@ bp1_house_feud.9501 = {
 		}
 		scope:relation_temp = {
 			set_variable = {
-				name = recent_ai_feud_scheme 
+				name = recent_ai_feud_scheme
 				years = 5
 			}
 		}
@@ -5560,7 +5570,7 @@ bp1_house_feud.9502 = {
 									NOR = {
 										house = scope:seducer.house
 										house = scope:target_temp.house
-									}						
+									}
 								}
 								NOR = {
 									has_any_good_relationship_with_character_trigger = { CHARACTER = scope:target_temp }
@@ -5598,7 +5608,7 @@ bp1_house_feud.9502 = {
 		}
 		scope:relation_temp ?= {
 			set_variable = {
-				name = recent_ai_feud_scheme 
+				name = recent_ai_feud_scheme
 				years = 5
 			}
 		}

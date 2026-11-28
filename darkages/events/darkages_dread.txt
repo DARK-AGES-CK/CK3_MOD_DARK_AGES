@@ -70,13 +70,13 @@ darkages_dread.01 = {
 	
 	immediate = {
 	
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = da_dread_spymaster
 		}
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			save_scope_as = da_dread_chancellor
 		}
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 			save_scope_as = da_dread_steward
 		}
 		
@@ -88,7 +88,7 @@ darkages_dread.01 = {
 		hidden_effect = {
 			every_held_county = {
 				
-				change_county_control = -15
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -15 } # DA_121 2.1: DA loss -15 scaled by county control baseline (x0.5 at default 35)
 			
 			}
 		}
@@ -269,13 +269,13 @@ darkages_dread.01 = {
 				}
 				modifier = {
 					add = 10
-					cp:councillor_chancellor = {
+					cp:councillor_chancellor ?= {
 						diplomacy >= 18
 					}
 				}
 				modifier = {
 					add = 10
-					cp:councillor_chancellor = {
+					cp:councillor_chancellor ?= {
 						diplomacy >= 21
 					}
 				}				
@@ -536,13 +536,13 @@ darkages_dread.01 = {
 				}
 				modifier = {
 					add = 10
-					cp:councillor_steward = {
+					cp:councillor_steward ?= {
 						stewardship >= 18
 					}
 				}
 				modifier = {
 					add = 10
-					cp:councillor_steward = {
+					cp:councillor_steward ?= {
 						stewardship >= 21
 					}
 				}				
@@ -630,7 +630,7 @@ darkages_dread.01 = {
 						years = 10
 					}				
 					
-					change_county_control = -5
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -5 } # DA_121 2.1: DA loss -5 scaled by county control baseline (x0.5 at default 35)
 				}
 			}
 		}
@@ -763,13 +763,13 @@ darkages_dread.01 = {
 				}
 				modifier = {
 					add = 10
-					cp:councillor_spymaster = {
+					cp:councillor_spymaster ?= {
 						intrigue >= 18
 					}
 				}
 				modifier = {
 					add = 10
-					cp:councillor_spymaster = {
+					cp:councillor_spymaster ?= {
 						intrigue >= 21
 					}
 				}				
@@ -853,7 +853,7 @@ darkages_dread.01 = {
 						years = 15
 					}				
 					
-					change_county_control = -10
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 					
 				}
 			}
@@ -928,6 +928,7 @@ darkages_dread.02 = {
 
 	
 	trigger = {
+		any_councillor = { always = yes }
 	
 		is_imprisoned = no
 		is_incapable = no
@@ -1077,19 +1078,19 @@ darkages_dread.02 = {
 			#same with this
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { intrigue >= 12 }
+				scope:darkages_dread_councillor ?= { intrigue >= 12 }
 			}
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { intrigue >= 15 }
+				scope:darkages_dread_councillor ?= { intrigue >= 15 }
 			}				
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { intrigue >= 18 }
+				scope:darkages_dread_councillor ?= { intrigue >= 18 }
 			}				
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { intrigue >= 21 }
+				scope:darkages_dread_councillor ?= { intrigue >= 21 }
 			}			
 
 		}
@@ -1345,19 +1346,19 @@ darkages_dread.02 = {
 				
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { diplomacy >= 12 }
+				scope:darkages_dread_councillor ?= { diplomacy >= 12 }
 			}
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { diplomacy >= 15 }
+				scope:darkages_dread_councillor ?= { diplomacy >= 15 }
 			}				
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { diplomacy >= 18 }
+				scope:darkages_dread_councillor ?= { diplomacy >= 18 }
 			}				
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { diplomacy >= 21 }
+				scope:darkages_dread_councillor ?= { diplomacy >= 21 }
 			}				
 			
 			
@@ -1587,19 +1588,19 @@ darkages_dread.02 = {
 				
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { learning >= 12 }
+				scope:darkages_dread_councillor ?= { learning >= 12 }
 			}
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { learning >= 15 }
+				scope:darkages_dread_councillor ?= { learning >= 15 }
 			}				
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { learning >= 18 }
+				scope:darkages_dread_councillor ?= { learning >= 18 }
 			}				
 			modifier = {
 				factor = 0.9
-				scope:darkages_dread_councillor = { learning >= 21 }
+				scope:darkages_dread_councillor ?= { learning >= 21 }
 			}				
 			
 		}
@@ -1748,13 +1749,13 @@ darkages_dread.03 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_dread_vassal = { is_female = no }
+					scope:darkages_dread_vassal ?= { is_female = no }
 				}
 				desc = darkages_dread.03.desc1
 			}		
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_dread_vassal = { is_female = yes }
+					scope:darkages_dread_vassal ?= { is_female = yes }
 				}
 				desc = darkages_dread.03.desc2
 			}
@@ -1865,7 +1866,7 @@ darkages_dread.03 = {
 			vengeful = -15
 		}		
 		
-		scope:darkages_dread_vassal = {
+		scope:darkages_dread_vassal ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_livid
@@ -2156,7 +2157,7 @@ darkages_dread.03 = {
 
 				add_prestige = { 75 150 }
 				
-				scope:darkages_dread_vassal = {
+				scope:darkages_dread_vassal ?= {
 					add_opinion = {
 						target = root
 						modifier = darkages_opinion_crestfallen
@@ -2250,7 +2251,7 @@ darkages_dread.03 = {
 				has_trait = sadistic
 			}
 			exists = cp:councillor_spymaster
-			scope:darkages_dread_vassal = {
+			scope:darkages_dread_vassal ?= {
 				NOT = { has_council_position = councillor_spymaster }
 			}
 		}
@@ -2306,7 +2307,7 @@ darkages_dread.03 = {
 			}
 			modifier = {
 				factor = 0.33
-				scope:darkages_dread_vassal = { intrigue >= 15 }
+				scope:darkages_dread_vassal ?= { intrigue >= 15 }
 			}
 			
 			
@@ -2331,15 +2332,15 @@ darkages_dread.03 = {
 				50 = {	#WIN
 					modifier = {
 						add = 10
-						cp:councillor_spymaster = { intrigue >= 15 }
+						cp:councillor_spymaster ?= { intrigue >= 15 }
 					}
 					modifier = {
 						add = 20
-						cp:councillor_spymaster = { intrigue >= 18 }
+						cp:councillor_spymaster ?= { intrigue >= 18 }
 					}					
 					modifier = {
 						add = 30
-						cp:councillor_spymaster = { intrigue >= 21 }
+						cp:councillor_spymaster ?= { intrigue >= 21 }
 					}
 
 					trigger_event = {
@@ -2386,7 +2387,7 @@ darkages_dread.03 = {
 				has_trait = sadistic
 			}
 			
-			scope:darkages_dread_vassal = {
+			scope:darkages_dread_vassal ?= {
 				has_council_position = councillor_spymaster
 			}
 			
@@ -2441,7 +2442,7 @@ darkages_dread.03 = {
 			}
 			modifier = {
 				factor = 0.33
-				scope:darkages_dread_vassal = { intrigue >= 15 }
+				scope:darkages_dread_vassal ?= { intrigue >= 15 }
 			}
 			
 			
@@ -2491,19 +2492,19 @@ darkages_dread.03 = {
 				70 = {	#LOSE
 					modifier = {
 						add = 10
-						scope:darkages_dread_vassal = { intrigue >= 12 }
+						scope:darkages_dread_vassal ?= { intrigue >= 12 }
 					}
 					modifier = {
 						add = 20
-						scope:darkages_dread_vassal = { intrigue >= 15 }
+						scope:darkages_dread_vassal ?= { intrigue >= 15 }
 					}			
 					modifier = {
 						add = 30
-						scope:darkages_dread_vassal = { intrigue >= 18 }
+						scope:darkages_dread_vassal ?= { intrigue >= 18 }
 					}			
 					modifier = {
 						add = 40
-						scope:darkages_dread_vassal = { intrigue >= 21 }
+						scope:darkages_dread_vassal ?= { intrigue >= 21 }
 					}
 
 					trigger_event = {
@@ -2549,11 +2550,11 @@ darkages_dread.04 = {
 	
 	immediate = {
 
-		scope:darkages_dread_vassal = { 
-			death = { 
+		scope:darkages_dread_vassal ?= { 
+			if = { limit = { is_alive = yes } death = { 
 				death_reason = death_murder 
 				killer = root
-			}		
+			} }		
 		}
 		
 	}
@@ -2628,7 +2629,7 @@ darkages_dread.05 = {
 				}
 			}
 
-			scope:darkages_dread_vassal = { 
+			scope:darkages_dread_vassal ?= { 
 			
 				set_relation_rival = {
 					target = root
@@ -2642,7 +2643,7 @@ darkages_dread.05 = {
 				has_relation_rival = scope:darkages_dread_vassal 
 			}
 			
-			scope:darkages_dread_vassal = { 
+			scope:darkages_dread_vassal ?= { 
 			
 				set_relation_nemesis = {
 					target = root
@@ -2946,7 +2947,7 @@ darkages_dread.06 = {
 		
 		add_gold = { 15 75 }
 		
-		scope:darkages_dread_county = {
+		scope:darkages_dread_county ?= {
 			
 			add_county_modifier = {
 				modifier = darkages_opinion_county_justice_served
@@ -3034,7 +3035,7 @@ darkages_dread.06 = {
 			remove_short_term_gold = { 85 110 }
 		}		
 		
-		scope:darkages_dread_county = {
+		scope:darkages_dread_county ?= {
 			add_county_modifier = {
 				modifier = darkages_county_economic_boon
 				years = 5				
@@ -3205,7 +3206,7 @@ darkages_dread.07 = {
 			days = 3650
 		}
 
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = darkages_dread_spymaster
 		}
 		
@@ -3235,7 +3236,7 @@ darkages_dread.07 = {
 						add = 1
 						multiply = 20
 					}
-					scope:darkages_dread_traitor = {
+					scope:darkages_dread_traitor ?= {
 						opinion = {
 							target = root
 							value < 0
@@ -3245,42 +3246,42 @@ darkages_dread.07 = {
 				modifier = {
 					add = 20
 				
-					scope:darkages_dread_traitor = {
+					scope:darkages_dread_traitor ?= {
 						has_trait = callous
 					}
 				}
 				modifier = {
 					add = 20
 				
-					scope:darkages_dread_traitor = {
+					scope:darkages_dread_traitor ?= {
 						has_trait = deceitful
 					}
 				}
 				modifier = {
 					add = 20
 				
-					scope:darkages_dread_traitor = {
+					scope:darkages_dread_traitor ?= {
 						has_trait = vengeful
 					}
 				}				
 				modifier = {
 					add = 50
 				
-					scope:darkages_dread_traitor = {
+					scope:darkages_dread_traitor ?= {
 						has_trait = schemer
 					}
 				}
 				modifier = {
 					add = 100
 				
-					scope:darkages_dread_traitor = {
+					scope:darkages_dread_traitor ?= {
 						has_relation_rival = root
 					}
 				}	
 				modifier = {
 					add = 200
 				
-					scope:darkages_dread_traitor = {
+					scope:darkages_dread_traitor ?= {
 						has_relation_nemesis = root
 					}
 				}				
@@ -3350,11 +3351,11 @@ darkages_dread.07 = {
 			
 		}
 
-		scope:darkages_dread_traitor = { 
-			death = { 
+		scope:darkages_dread_traitor ?= { 
+			if = { limit = { is_alive = yes } death = { 
 				death_reason = death_execution 
 				killer = root
-			}
+			} }
 		}
 
 		hidden_effect = {
@@ -3390,7 +3391,7 @@ darkages_dread.07 = {
 		
 		add_dread = 10
 		
-		scope:darkages_dread_traitor = { 
+		scope:darkages_dread_traitor ?= { 
 			banish = yes
 			
 			add_opinion = {
@@ -3485,7 +3486,7 @@ darkages_dread.07 = {
 			if = {
 				limit = { scope:guilty ?= flag:no }
 
-				scope:darkages_dread_traitor = { 
+				scope:darkages_dread_traitor ?= { 
 					add_opinion = {
 						modifier = darkages_opinion_grateful
 						target = root
@@ -3576,11 +3577,11 @@ darkages_dread.08 = {
 				custom_tooltip = darkages_death_warning
 				
 				hidden_effect = {
-					death = { 
+					if = { limit = { is_alive = yes } death = { 
 						death_reason = death_murder
 						killer = scope:darkages_dread_traitor
-					}
-					scope:darkages_dread_traitor = { 
+					} }
+					scope:darkages_dread_traitor ?= { 
 						banish = yes
 						add_secret = {
 							type = secret_murder
@@ -3623,7 +3624,7 @@ darkages_dread.08 = {
 				custom_tooltip = darkages_dread.08.tt1
 				
 				hidden_effect = {
-					scope:darkages_dread_traitor = { 
+					scope:darkages_dread_traitor ?= { 
 						banish = yes
 						add_opinion = {
 							modifier = darkages_opinion_hate

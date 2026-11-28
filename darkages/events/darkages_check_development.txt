@@ -23,50 +23,50 @@ darkages_check_development.01 = {
 		#This is still kind of jank but much better than iterating through all the counties 9 times
 		any_held_county = {
 			NOT = { has_county_modifier = darkages_development_penalty }
-			development_level > 9
+			prosperity_level > 9
 			OR = {
 				AND = {
 					NOT = { has_county_modifier = darkages_development_10 }
-					development_level < 19
+					prosperity_level < 19
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_20 }
-					development_level > 19
-					development_level <= 29
+					prosperity_level > 19
+					prosperity_level <= 29
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_30 }
-					development_level > 29
-					development_level <= 39
+					prosperity_level > 29
+					prosperity_level <= 39
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_40 }
-					development_level > 39
-					development_level <= 49
+					prosperity_level > 39
+					prosperity_level <= 49
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_50 }
-					development_level > 49
-					development_level <= 59
+					prosperity_level > 49
+					prosperity_level <= 59
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_60 }
-					development_level > 59
-					development_level <= 69
+					prosperity_level > 59
+					prosperity_level <= 69
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_70 }
-					development_level > 69
-					development_level <= 79
+					prosperity_level > 69
+					prosperity_level <= 79
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_80 }
-					development_level > 79
-					development_level <= 89
+					prosperity_level > 79
+					prosperity_level <= 89
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_90 }
-					development_level > 89
+					prosperity_level > 89
 				}
 			}
 		}		
@@ -83,50 +83,50 @@ darkages_check_development.01 = {
 			limit = {
 				#Moved those here because early-out is a thing.
 				NOT = { has_county_modifier = darkages_development_penalty }
-				development_level > 9
+				prosperity_level > 9
 				OR = {
 					AND = {
 						NOT = { has_county_modifier = darkages_development_10 }
-						development_level < 19
+						prosperity_level < 19
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_20 }
-						development_level > 19
-						development_level <= 29
+						prosperity_level > 19
+						prosperity_level <= 29
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_30 }
-						development_level > 29
-						development_level <= 39
+						prosperity_level > 29
+						prosperity_level <= 39
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_40 }
-						development_level > 39
-						development_level <= 49
+						prosperity_level > 39
+						prosperity_level <= 49
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_50 }
-						development_level > 49
-						development_level <= 59
+						prosperity_level > 49
+						prosperity_level <= 59
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_60 }
-						development_level > 59
-						development_level <= 69
+						prosperity_level > 59
+						prosperity_level <= 69
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_70 }
-						development_level > 69
-						development_level <= 79
+						prosperity_level > 69
+						prosperity_level <= 79
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_80 }
-						development_level > 79
-						development_level <= 89
+						prosperity_level > 79
+						prosperity_level <= 89
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_90 }
-						development_level > 89
+						prosperity_level > 89
 					}
 				}
 			}
@@ -137,7 +137,7 @@ darkages_check_development.01 = {
 		save_scope_value_as = {
 			name = county_dev_level_div_10
 			value = {
-				add = scope:my_county.development_level
+				add = scope:my_county.prosperity_level
 				multiply = 0.1
 				floor = yes
 				max = 9		#coz i use it in other places and we dont treat 100 dev any different from 90
@@ -146,17 +146,17 @@ darkages_check_development.01 = {
 		save_scope_value_as = {
 			name = gold_to_pay
 			value = {
-				add = scope:my_county.development_level
+				add = scope:my_county.prosperity_level
 				multiply = 0.1
 				floor = yes
 				multiply = 50
 				max = 350
 				if = {
-					limit = { scope:my_county.development_level > 89 }
+					limit = { scope:my_county.prosperity_level > 89 }
 					add = 650
 				}
 				else_if = {
-					limit = { scope:my_county.development_level > 79 }
+					limit = { scope:my_county.prosperity_level > 79 }
 					add = 150
 				}
 			}
@@ -523,50 +523,50 @@ darkages_check_development.04 = {
 		#This is still kind of jank but much better than iterating through all the counties 9 times
 		any_held_county = {
 			has_county_modifier = darkages_development_penalty
-			development_level > 9
+			prosperity_level > 9
 			OR = {
 				AND = {
 					NOT = { has_county_modifier = darkages_development_10 }
-					development_level < 19
+					prosperity_level < 19
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_20 }
-					development_level > 19
-					development_level <= 29
+					prosperity_level > 19
+					prosperity_level <= 29
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_30 }
-					development_level > 29
-					development_level <= 39
+					prosperity_level > 29
+					prosperity_level <= 39
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_40 }
-					development_level > 39
-					development_level <= 49
+					prosperity_level > 39
+					prosperity_level <= 49
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_50 }
-					development_level > 49
-					development_level <= 59
+					prosperity_level > 49
+					prosperity_level <= 59
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_60 }
-					development_level > 59
-					development_level <= 69
+					prosperity_level > 59
+					prosperity_level <= 69
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_70 }
-					development_level > 69
-					development_level <= 79
+					prosperity_level > 69
+					prosperity_level <= 79
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_80 }
-					development_level > 79
-					development_level <= 89
+					prosperity_level > 79
+					prosperity_level <= 89
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_90 }
-					development_level > 89
+					prosperity_level > 89
 				}
 			}
 		}
@@ -586,50 +586,50 @@ darkages_check_development.04 = {
 			limit = {
 				#Moved those here because early-out is a thing.
 				has_county_modifier = darkages_development_penalty
-				development_level > 9
+				prosperity_level > 9
 				OR = {
 					AND = {
 						NOT = { has_county_modifier = darkages_development_10 }
-						development_level < 19
+						prosperity_level < 19
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_20 }
-						development_level > 19
-						development_level <= 29
+						prosperity_level > 19
+						prosperity_level <= 29
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_30 }
-						development_level > 29
-						development_level <= 39
+						prosperity_level > 29
+						prosperity_level <= 39
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_40 }
-						development_level > 39
-						development_level <= 49
+						prosperity_level > 39
+						prosperity_level <= 49
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_50 }
-						development_level > 49
-						development_level <= 59
+						prosperity_level > 49
+						prosperity_level <= 59
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_60 }
-						development_level > 59
-						development_level <= 69
+						prosperity_level > 59
+						prosperity_level <= 69
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_70 }
-						development_level > 69
-						development_level <= 79
+						prosperity_level > 69
+						prosperity_level <= 79
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_80 }
-						development_level > 79
-						development_level <= 89
+						prosperity_level > 79
+						prosperity_level <= 89
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_90 }
-						development_level > 89
+						prosperity_level > 89
 					}
 				}
 			}
@@ -644,7 +644,7 @@ darkages_check_development.04 = {
 		custom_tooltip = darkages_check_development.04.tt1
 		
 		scope:my_county = {
-			change_development_level = -1
+			change_prosperity_level = -1
 		}
 		
 	}

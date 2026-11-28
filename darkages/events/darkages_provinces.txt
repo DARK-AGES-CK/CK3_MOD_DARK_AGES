@@ -570,7 +570,7 @@ darkages_provinces.02 = {
 				has_character_flag = darkages_provinces_a
 			}
 		
-			scope:darkages_target_province = {
+			scope:darkages_target_province ?= {
 				
 				add_county_modifier = {
 					modifier = darkages_county_mde
@@ -585,7 +585,7 @@ darkages_provinces.02 = {
 				has_character_flag = darkages_provinces_b
 			}
 		
-			scope:darkages_target_province = {
+			scope:darkages_target_province ?= {
 				
 				add_county_modifier = {
 					modifier = darkages_county_ms
@@ -600,7 +600,7 @@ darkages_provinces.02 = {
 				has_character_flag = darkages_provinces_c
 			}
 		
-			scope:darkages_target_province = {
+			scope:darkages_target_province ?= {
 				
 				add_county_modifier = {
 					modifier = darkages_county_ms2
@@ -1776,7 +1776,7 @@ darkages_provinces.06 = {
 		
 		random_held_county = {
 			hidden_effect = {
-				change_county_control = -25
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -25 } # DA_121 2.1: DA loss -25 scaled by county control baseline (x0.5 at default 35)
 			}
 			save_scope_as = darkages_target_province_4
 			
@@ -1793,7 +1793,7 @@ darkages_provinces.06 = {
 		}
 
 		hidden_effect = {
-			scope:darkages_target_province_4 = {
+			scope:darkages_target_province_4 ?= {
 				remove_county_modifier = darkages_county_dummy
 			}
 		}
@@ -1866,7 +1866,7 @@ darkages_provinces.06 = {
 			}
 		}
 		
-		scope:darkages_target_province_4 = {
+		scope:darkages_target_province_4 ?= {
 			change_county_control = 10
 			
 			add_county_modifier = {
@@ -1875,7 +1875,7 @@ darkages_provinces.06 = {
 			}
 		}
 		
-		scope:darkages_target_province_4_1 = {
+		scope:darkages_target_province_4_1 ?= {
 			
 			add_county_modifier = {
 				modifier = darkages_county_envy
@@ -1967,7 +1967,7 @@ darkages_provinces.06 = {
 			}
 		}
 		
-		scope:darkages_target_province_4 = {
+		scope:darkages_target_province_4 ?= {
 			change_county_control = 10
 			
 			add_county_modifier = {
@@ -1997,7 +1997,7 @@ darkages_provinces.06 = {
 				
 				custom_tooltip = darkages_provinces.06.tt2
 				
-				scope:darkages_target_province_4_1 = {
+				scope:darkages_target_province_4_1 ?= {
 					
 					add_county_modifier = {
 						modifier = darkages_county_envy
@@ -2143,7 +2143,7 @@ darkages_provinces.06 = {
 			}
 		}
 		
-		scope:darkages_target_province_4 = {
+		scope:darkages_target_province_4 ?= {
 			change_county_control = 10
 			
 			add_county_modifier = {
@@ -2173,7 +2173,7 @@ darkages_provinces.06 = {
 				
 				custom_tooltip = darkages_provinces.06.tt2
 				
-				scope:darkages_target_province_4_1 = {
+				scope:darkages_target_province_4_1 ?= {
 					
 					add_county_modifier = {
 						modifier = darkages_county_envy
@@ -2245,7 +2245,7 @@ darkages_provinces.06 = {
 		
 		add_prestige = { -50 -100 }
 		
-		scope:darkages_target_province_4 = {
+		scope:darkages_target_province_4 ?= {
 			
 			add_county_modifier = {
 				modifier = darkages_county_abandoned

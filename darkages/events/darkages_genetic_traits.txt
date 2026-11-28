@@ -407,10 +407,10 @@ darkages_genetic_traits.02 = {
 		add_trait = depressed_genetic
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -461,10 +461,10 @@ darkages_genetic_traits.03 = {
 		add_trait = lunatic_genetic
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -515,10 +515,10 @@ darkages_genetic_traits.04 = {
 		add_trait = possessed_genetic
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -568,10 +568,10 @@ darkages_genetic_traits.05 = {
 		add_trait = beauty_bad_1
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -622,10 +622,10 @@ darkages_genetic_traits.06 = {
 		add_trait = beauty_bad_2
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -676,10 +676,10 @@ darkages_genetic_traits.07 = {
 		add_trait = beauty_bad_3
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -730,10 +730,10 @@ darkages_genetic_traits.08 = {
 		add_trait = beauty_good_1
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -800,10 +800,10 @@ darkages_genetic_traits.09 = {
 		add_trait = beauty_good_2
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -854,10 +854,10 @@ darkages_genetic_traits.10 = {
 		add_trait = beauty_good_3
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -907,10 +907,10 @@ darkages_genetic_traits.11 = {
 		add_trait = intellect_bad_1
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -961,10 +961,10 @@ darkages_genetic_traits.12 = {
 		add_trait = intellect_bad_2
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1015,10 +1015,10 @@ darkages_genetic_traits.13 = {
 		add_trait = intellect_bad_3
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1069,10 +1069,10 @@ darkages_genetic_traits.14 = {
 		add_trait = intellect_good_1
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1123,10 +1123,10 @@ darkages_genetic_traits.15 = {
 		add_trait = intellect_good_2
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1177,10 +1177,10 @@ darkages_genetic_traits.16 = {
 		add_trait = intellect_good_3
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1233,10 +1233,10 @@ darkages_genetic_traits.17 = {
 		add_trait = physique_bad_1
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1287,10 +1287,10 @@ darkages_genetic_traits.18 = {
 		add_trait = physique_bad_2
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1341,10 +1341,10 @@ darkages_genetic_traits.19 = {
 		add_trait = physique_bad_3
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1395,10 +1395,10 @@ darkages_genetic_traits.20 = {
 		add_trait = physique_good_1
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1449,10 +1449,10 @@ darkages_genetic_traits.21 = {
 		add_trait = physique_good_2
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1530,10 +1530,10 @@ darkages_genetic_traits.22 = {
 		add_trait = physique_good_3
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1584,10 +1584,10 @@ darkages_genetic_traits.23 = {
 		add_trait = hunchbacked
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1638,10 +1638,10 @@ darkages_genetic_traits.24 = {
 		add_trait = lisping
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1692,10 +1692,10 @@ darkages_genetic_traits.25 = {
 		add_trait = stuttering
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1746,10 +1746,10 @@ darkages_genetic_traits.26 = {
 		add_trait = dwarf
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1800,10 +1800,10 @@ darkages_genetic_traits.27 = {
 		add_trait = giant
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1854,10 +1854,10 @@ darkages_genetic_traits.28 = {
 		add_trait = spindly
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1909,10 +1909,10 @@ darkages_genetic_traits.29 = {
 		add_trait = wheezing
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -1964,10 +1964,10 @@ darkages_genetic_traits.30 = {
 		add_trait = bleeder
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -2018,10 +2018,10 @@ darkages_genetic_traits.31 = {
 		add_trait = blind
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -2072,10 +2072,10 @@ darkages_genetic_traits.32 = {
 		add_trait = fecund
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -2126,10 +2126,10 @@ darkages_genetic_traits.33 = {
 		add_trait = scaly
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_genetic_traits.100
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_genetic_traits.100
 			}			
 		}
@@ -2153,7 +2153,7 @@ darkages_genetic_traits.100 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_1
 					}
 				}
@@ -2161,7 +2161,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_2
 					}
 				}
@@ -2169,7 +2169,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_3
 					}
 				}
@@ -2177,7 +2177,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_4
 					}
 				}
@@ -2185,7 +2185,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_5
 					}
 				}
@@ -2193,7 +2193,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_6
 					}
 				}
@@ -2201,7 +2201,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_7
 					}
 				}
@@ -2209,7 +2209,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_8
 					}
 				}
@@ -2217,7 +2217,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_9
 					}
 				}
@@ -2225,7 +2225,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_10
 					}
 				}
@@ -2233,7 +2233,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_11
 					}
 				}
@@ -2241,7 +2241,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_12
 					}
 				}
@@ -2249,7 +2249,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_13
 					}
 				}
@@ -2257,7 +2257,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_14
 					}
 				}
@@ -2265,7 +2265,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_15
 					}
 				}
@@ -2273,7 +2273,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_16
 					}
 				}
@@ -2281,7 +2281,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_17
 					}
 				}
@@ -2289,7 +2289,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_18
 					}
 				}
@@ -2297,7 +2297,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_19
 					}
 				}
@@ -2305,7 +2305,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_20
 					}
 				}
@@ -2313,7 +2313,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_21_1
 					}
 				}
@@ -2321,7 +2321,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_21_2
 					}
 				}
@@ -2329,7 +2329,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_22
 					}
 				}
@@ -2337,7 +2337,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_23
 					}
 				}
@@ -2345,7 +2345,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_24
 					}
 				}
@@ -2353,7 +2353,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_25
 					}
 				}
@@ -2361,7 +2361,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_26
 					}
 				}
@@ -2369,7 +2369,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_27
 					}
 				}
@@ -2377,7 +2377,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_28
 					}
 				}
@@ -2385,7 +2385,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_29
 					}
 				}
@@ -2393,7 +2393,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_30
 					}
 				}
@@ -2401,7 +2401,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_31
 					}
 				}
@@ -2409,7 +2409,7 @@ darkages_genetic_traits.100 = {
 			}
 			triggered_desc = {
 				trigger = { 				
-					scope:darkages_child_genetic = {
+					scope:darkages_child_genetic ?= {
 						has_character_flag = darkages_genetic_32
 					}
 				}
@@ -2577,4 +2577,3 @@ darkages_genetic_traits.1000 = {
 	
 	
 }
-

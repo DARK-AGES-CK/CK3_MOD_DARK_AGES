@@ -174,16 +174,19 @@ darkages_startup.01 = {
 			}
 			
 			create_character = {
+				location = root.location
 				template = darkages_chargen_starting_follower
 				save_scope_as  = follower_1
 			}
 			
 			create_character = {
+				location = root.location
 				template = darkages_chargen_starting_follower
 				save_scope_as  = follower_2
 			}
 
 			create_character = {
+				location = root.location
 				template = darkages_chargen_starting_follower
 				save_scope_as  = follower_3
 			}
@@ -192,6 +195,7 @@ darkages_startup.01 = {
 				chance = 75
 
 				create_character = {
+				location = root.location
 					template = darkages_chargen_starting_follower
 					
 					save_scope_as  = follower_4
@@ -204,6 +208,7 @@ darkages_startup.01 = {
 				chance = 50
 
 				create_character = {
+				location = root.location
 					template = darkages_chargen_starting_follower
 					
 					save_scope_as  = follower_5
@@ -215,6 +220,7 @@ darkages_startup.01 = {
 				chance = 33
 
 				create_character = {
+				location = root.location
 					template = darkages_chargen_starting_follower
 					
 					save_scope_as  = follower_6
@@ -226,6 +232,7 @@ darkages_startup.01 = {
 				chance = 25
 
 				create_character = {
+				location = root.location
 					template = darkages_chargen_starting_follower
 					
 					save_scope_as  = follower_7
@@ -357,7 +364,7 @@ darkages_startup.01 = {
 		add_prestige = 1
 		add_piety = 1
 		add_gold = 1
-		dynasty = { add_dynasty_prestige = 1 }
+		dynasty ?= { add_dynasty_prestige = 1 }
 		
 		hidden_effect = {
 			trigger_event = darkages_startup.06
@@ -440,7 +447,7 @@ darkages_startup.01 = {
 		add_prestige = 1
 		add_piety = 1
 		add_gold = 1
-		dynasty = { add_dynasty_prestige = 1 }
+		dynasty ?= { add_dynasty_prestige = 1 }
 		
 		hidden_effect = {
 		
@@ -686,7 +693,3 @@ darkages_startup.08 = {
 	}	
 	
 }
-
-
-
-

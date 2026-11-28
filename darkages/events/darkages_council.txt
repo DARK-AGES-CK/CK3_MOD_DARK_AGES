@@ -403,7 +403,7 @@ darkages_council.02 = {
 		
 		every_held_county = {
 			custom = custom.every_held_county
-			change_county_control = -15
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -15 } # DA_121 2.1: DA loss -15 scaled by county control baseline (x0.5 at default 35)
 		}				
 		
 	}
@@ -669,7 +669,7 @@ darkages_council.02 = {
 				
 				every_held_county = {
 					custom = custom.every_held_county
-					change_county_control = -5
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -5 } # DA_121 2.1: DA loss -5 scaled by county control baseline (x0.5 at default 35)
 				}				
 
 				every_councillor = {

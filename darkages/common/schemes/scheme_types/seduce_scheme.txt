@@ -16,11 +16,11 @@
 
 	# Parameters
 	speed_per_skill_point = -2.5
-	spymaster_speed_per_skill_point = 0	
+	spymaster_speed_per_skill_point = 0
 	base_progress_goal = 365
 	base_maximum_success = 95
 	minimum_success = 5
-	
+
 	# Core Triggers
 	allow = {
 		is_adult = yes
@@ -45,7 +45,7 @@
 		# Mutual attraction is a hard limit because this scheme implies real romantic feelings and we don't model romantic attraction separately from sexual attraction
 		trigger_if = {
 			limit = { is_ai = yes }
-			scope:owner = { is_attracted_to_gender_of = scope:target }	
+			scope:owner = { is_attracted_to_gender_of = scope:target }
 		}
 
 		# Have I been blocked from targeting this character?
@@ -144,8 +144,8 @@
 			is_adult = yes
 		}
 		#HARD-BLOCK: Incest Target is too young
-		NOT = { 
-			custom_description = { 
+		NOT = {
+			custom_description = {
 				text = SCHEME_SEDUCE_UNWILLING_INCEST_TOO_YOUNG
 				object = scope:target
 				guaranteed_under_20_incest_rejection_trigger = {
@@ -154,7 +154,7 @@
 				}
 			}
 		}
-		
+
 		#we're already lovers
 		NOT = {
 			custom_description = {
@@ -177,13 +177,13 @@
 		}
 
 		#You've been kicked out of bed
-		custom_description = { 
+		custom_description = {
 			text = seduce_blocked
 			object = scope:target
 			NOT = {
 				scope:owner = {
 					any_relation = { type = wedding_very_bad_fertility }
-					is_spouse_of = scope:target 
+					is_spouse_of = scope:target
 				}
 			}
 		}
@@ -195,7 +195,7 @@
 		# One of you is celibate
 		NOT = { has_trait = celibate }
 		scope:target = { NOT = { has_trait = celibate } }
-		
+
 		# One of you is imprisoned
 		is_imprisoned = no
 		scope:target = {
@@ -267,7 +267,7 @@
 	base_success_chance = {
 		base = 0
 		scheme_type_skill_success_chance_modifier = { SKILL = INTRIGUE }
-		
+
 		# Countermeasures.
 		apply_opportunistic_scheme_success_chance_adjustments_modifier = yes
 
@@ -333,7 +333,7 @@
 				pam_clergy_continence_expected_trigger = yes
 			}
 		}
-		
+
 		# You got a wedding night memento
 		modifier = {
 			add = 20
@@ -355,14 +355,14 @@
 				ai_zeal > medium_positive_ai_value
 			}
 		}
-		
+
 		#Language
 		modifier = {
 			add = 5
 			desc = YOU_SPEAK_THE_LANGUAGE
 			scope:owner = { knows_language_of_culture = scope:target.culture }
 		}
-		
+
 		modifier = { # Home Advantage perk bonus against own Courtiers and Guests
 			desc = SEDUCE_COURTIER_GUEST_PERK_BONUS
 			scope:owner = { has_perk = home_advantage_perk }
@@ -381,7 +381,7 @@
 			always = yes
 			add = smooth_operator_perk_bonus
 		}
-		
+
 		modifier = { # Legacy bonus
 			desc = LEGACY_PERK_BONUS
 			scope:owner = {
@@ -554,7 +554,7 @@
 		# Too honorable for adultery
 		modifier = {
 			trigger = {
-				scope:target = {			
+				scope:target = {
 					is_married = yes
 					NOT = { is_consort_of = scope:owner }
 					ai_honor >= high_positive_ai_value
@@ -578,7 +578,7 @@
 			add = {
 				value = 0
 				scope:target = {
-					if = { # Hard block for AI seducers, they don't need the granularity and opinion checks are expensive performance-wise. 
+					if = { # Hard block for AI seducers, they don't need the granularity and opinion checks are expensive performance-wise.
 						limit = { scope:owner = { is_ai = yes }}
 						add = -1000
 					}
@@ -856,7 +856,7 @@
 			}
 		}
 		modifier = { #1 lower rank
-			trigger = { 
+			trigger = {
 				scope:owner = {
 					personal_scheme_should_not_evaluate_tier_differences_trigger = yes
 					NOT = { has_perk = subtle_desire_perk }
@@ -875,7 +875,7 @@
 			}
 		}
 		modifier = { #2 lower rank
-			trigger = { 
+			trigger = {
 				scope:owner = {
 					personal_scheme_should_not_evaluate_tier_differences_trigger = yes
 					NOT = { has_perk = subtle_desire_perk }
@@ -894,7 +894,7 @@
 			}
 		}
 		modifier = { #3 or less lower rank
-			trigger = { 
+			trigger = {
 				scope:owner = {
 					personal_scheme_should_not_evaluate_tier_differences_trigger = yes
 					NOT = { has_perk = subtle_desire_perk }
@@ -1046,7 +1046,7 @@
 			}
 			scope:target.house = scope:owner.house
 		}
-		
+
 		# Charmer Accolade
 		modifier = {
 			add = accolade_seduction_vulnerability_value
@@ -1097,7 +1097,7 @@
 		add = secrecy_base_value
 		add = countermeasure_apply_secrecy_maluses_value
 	}
-	
+
 	# On Actions
 	on_start = {
 		set_variable = {
@@ -1264,12 +1264,12 @@
 					#You've been kicked out of bed
 					scope:owner = {
 						any_relation = { type = wedding_very_bad_fertility }
-						is_spouse_of = scope:target 
+						is_spouse_of = scope:target
 					}
-						
+
 					scope:owner = {  has_trait = celibate  }
 					scope:target = {  has_trait = celibate }
-					
+
 					scope:owner = { is_imprisoned = yes }
 					scope:target = { is_imprisoned = yes }
 
@@ -1293,8 +1293,8 @@
 
 		if = {
 			limit = {
-				scope:target = { 
-					NOT = { in_diplomatic_range = scope:owner } 
+				scope:target = {
+					NOT = { in_diplomatic_range = scope:owner }
 				}
 			}
 			scope:owner = {

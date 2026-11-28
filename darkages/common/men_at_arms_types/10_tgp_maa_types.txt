@@ -28,7 +28,9 @@ emishi_horse_archers = {
 	toughness = 12
 	pursuit = 35
 	screen = 30
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		forest = { damage = 12 pursuit = 12 }
 		plains = { damage = 6 pursuit = 8 }
@@ -49,7 +51,7 @@ emishi_horse_archers = {
 	low_maintenance_cost = { gold = light_cavalry_low_maint_cost }
 	high_maintenance_cost = { gold = light_cavalry_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_cheap
-	
+
 	stack = 50
 	ai_quality = {
 		value = @cultural_maa_extra_ai_score
@@ -60,12 +62,14 @@ emishi_horse_archers = {
 
 japanese_horse_archers = {
 	type = archer_cavalry
-	
+
 	damage = 96
 	toughness = 34
 	pursuit = 40
 	screen = 20
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		steppe = { damage = 20 }
 		plains = { damage = 20 }
@@ -92,7 +96,7 @@ japanese_horse_archers = {
 	low_maintenance_cost = { gold = horse_archers_low_maint_cost }
 	high_maintenance_cost = { gold = horse_archers_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_moderate
-	
+
 	stack = 25
 	ai_quality = {
 		value = @cultural_maa_extra_ai_score
@@ -108,6 +112,8 @@ warrior_monks = {
 	toughness = 16
 	pursuit = 0
 	screen = 20
+
+	control_value = 4
 
 	terrain_bonus = {
 		mountains = { toughness = 8 }
@@ -150,17 +156,19 @@ warrior_monks = {
 
 fire_lancers = {
 	type = gunpowder
-	
+
 	damage = 40
 	toughness = 8
 	pursuit = 0
 	screen = 0
 
+	control_value = 4
+
 	can_recruit = {
 		gunpowder_raise_limit_existing_gunpowder_units < gunpowder_raise_limit_existing_gunpowder_buildings	# one powder magazine must be owned to support three handgunner regiments, regardless of maa size
 		culture = { has_cultural_parameter = unlock_fire_lancers_units }
 	}
-	
+
 	terrain_bonus = {
 		wetlands = { damage = -10 }
 		floodplains = { damage = -5 }
@@ -178,7 +186,7 @@ fire_lancers = {
 	ai_quality = {
 		value = counter_synergy_ai_weight_gunpowder
 	}
-	
+
 	stack = 50
 	hired_stack_size = 50
 
@@ -191,12 +199,14 @@ gakgung_archers = {
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_gakgung_archers }
 	}
-	
+
 	damage = 25
 	toughness = 8
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		hills = { damage = 10 toughness = 6 }
 		terraced_hills = { damage = 10 toughness = 6 }
@@ -215,7 +225,7 @@ gakgung_archers = {
 	low_maintenance_cost = { gold = gakgung_archers_low_maint_cost }
 	high_maintenance_cost = { gold = gakgung_archers_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = gakgung_archers
@@ -223,17 +233,19 @@ gakgung_archers = {
 
 ballista_elephant = {
 	type = elephant_cavalry
-	
+
 	damage = 180
 	toughness = 75
 	pursuit = 30
 	screen = 20
-	
+
 	siege_value = 0.1
 
+	control_value = 10
+
 	can_recruit = {
-		culture ?= { 
-			has_innovation = innovation_elephantry 
+		culture ?= {
+			has_innovation = innovation_elephantry
 			has_innovation = innovation_advanced_bowmaking
 		}
 		NOT = { is_landless_adventurer = yes }
@@ -241,14 +253,14 @@ ballista_elephant = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	terrain_bonus = {
 		jungle = { damage = 50 }
 		mountains = { damage = -50 }
 		desert_mountains = { damage = -50 }
 		wetlands = { damage = -50 toughness = -20 }
 	}
-	
+
 	counters = {
 		skirmishers = 2
 		heavy_infantry = 2
@@ -263,7 +275,7 @@ ballista_elephant = {
 	low_maintenance_cost = { gold = ballista_elephant_low_maint_cost }
 	high_maintenance_cost = { gold = ballista_elephant_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_bankrupting
-	
+
 	stack = 13
 	hired_stack_size = 10
 	ai_quality = { value = culture_ai_weight_elephants }
@@ -277,6 +289,8 @@ pesilat_warriors = {
 	toughness = 10
 	pursuit = 12
 	screen = 5
+
+	control_value = 2
 
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_pesilat }
@@ -304,37 +318,39 @@ pesilat_warriors = {
 
 samurai = {
 	type = heavy_infantry
-	
+
 	damage = 45
 	toughness = 25
 	pursuit = 12
 	screen = 0
-	
+
+	control_value = 6
+
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_infantry_samurai_units }
 		NOT = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	terrain_bonus = {
 		farmlands = { damage = 6 toughness = 4 }
 		plains = { damage = 6 toughness = 4 }
 		terraced_hills = { damage = 6 toughness = 4 }
 		mountains = { damage = 6 toughness = 4 }
 	}
-	
+
 	counters = {
 		pikemen = 1
 		peasant_militia = 2
 		heavy_cavalry = 1
 	}
-	
+
 	buy_cost = { gold = samurai_recruitment_cost }
 	low_maintenance_cost = { gold = samurai_low_maint_cost }
 	high_maintenance_cost = { gold = samurai_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_expensive
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = samurai
@@ -342,12 +358,14 @@ samurai = {
 
 zhanmadao_infantry = {
 	type = heavy_infantry
-	
+
 	damage = 85
 	toughness = 35
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_zhanmadao }
 		OR = {
@@ -359,13 +377,13 @@ zhanmadao_infantry = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	terrain_bonus = {
 		farmlands = { damage = 12 toughness = 8 }
 		plains = { damage = 12 toughness = 8 }
 		terraced_hills = { damage = 12 toughness = 8 }
 	}
-	
+
 	counters = {
 		pikemen = 0.5
 		peasant_militia = 1
@@ -373,12 +391,12 @@ zhanmadao_infantry = {
 		heavy_cavalry = 1
 		camel_cavalry = 1
 	}
-	
+
 	buy_cost = { gold = zhanmadao_infantry_recruitment_cost }
 	low_maintenance_cost = { gold = zhanmadao_infantry_low_maint_cost }
 	high_maintenance_cost = { gold = zhanmadao_infantry_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_expensive
-	
+
 	stack = 25
 	ai_quality = {
 		value = @[cultural_maa_extra_ai_score + 80 ]
@@ -389,12 +407,14 @@ zhanmadao_infantry = {
 
 black_armor_cavalry = {
 	type = heavy_cavalry
-	
+
 	damage = 45
 	toughness = 20
 	pursuit = 15
 	screen = 10
-	
+
+	control_value = 10
+
 	terrain_bonus = {
 		plains = { damage = 15 toughness = 2 }
 		drylands = { damage = 15 }
@@ -416,7 +436,7 @@ black_armor_cavalry = {
 		normal_winter = { damage = -8 toughness = -2 }
 		harsh_winter = { damage = -15 toughness = -5 }
 	}
-	
+
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_black_armor_cavalry }
 		NOT = {
@@ -428,7 +448,7 @@ black_armor_cavalry = {
 	low_maintenance_cost = { gold = tiefutu_low_maint_cost }
 	high_maintenance_cost = { gold = tiefutu_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_bankrupting
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 
@@ -437,12 +457,14 @@ black_armor_cavalry = {
 
 tiefutu = {
 	type = heavy_cavalry
-	
+
 	damage = 100
 	toughness = 40
 	pursuit = 15
 	screen = 10
-	
+
+	control_value = 10
+
 	terrain_bonus = {
 		plains = { damage = 30 toughness = 5 }
 		drylands = { damage = 30 }
@@ -469,7 +491,7 @@ tiefutu = {
 	low_maintenance_cost = { gold = black_armor_cavalry_low_maint_cost }
 	high_maintenance_cost = { gold = black_armor_cavalry_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_bankrupting
-	
+
 	stack = 25
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 
@@ -478,37 +500,39 @@ tiefutu = {
 
 burenjia = {
 	type = heavy_infantry
-	
+
 	damage = 22
 	toughness = 38
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_burenjia }
 		NOT = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	terrain_bonus = {
 		farmlands = { damage = 5 toughness = 6 }
 		plains = { damage = 5 toughness = 6 }
 		terraced_hills = { damage = 5 toughness = 6 }
 		hills = { damage = 5 toughness = 6 }
 	}
-	
+
 	counters = {
 		pikemen = 1
 		peasant_militia = 2
 		archers = 1.5
 	}
-	
+
 	buy_cost = { gold = burenjia_recruitment_cost }
 	low_maintenance_cost = { gold = burenjia_low_maint_cost }
 	high_maintenance_cost = { gold = burenjia_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_expensive
-	
+
 	stack = 50
 	ai_quality = {
 		value = @[cultural_maa_extra_ai_score + 40 ]
@@ -527,6 +551,8 @@ rocket_carts = {
 	screen = 0
 
 	siege_value = 0.1
+
+	control_value = 2
 
 	terrain_bonus = {
 		farmlands = { damage = 8 toughness = 6 }
@@ -567,7 +593,10 @@ ballista = {
 			has_innovation = innovation_catapult
 			culture_uses_eastern_siege_weapons_trigger = yes
 		}
-		NOT = { government_has_flag = government_is_in_steppe }
+		NOR = {
+			government_has_flag = government_is_in_steppe
+			government_has_flag = government_is_merchant
+		}
 	}
 
 	should_show_when_unavailable = {
@@ -599,7 +628,10 @@ cloud_ladder = {
 			has_innovation = innovation_mangonel
 			culture_uses_eastern_siege_weapons_trigger = yes
 		}
-		NOT = { government_has_flag = government_is_in_steppe }
+		NOR = {
+			government_has_flag = government_is_in_steppe
+			government_has_flag = government_is_merchant
+		}
 	}
 
 	should_show_when_unavailable = {
@@ -632,7 +664,10 @@ siege_tower = {
 			has_innovation = innovation_trebuchet
 			culture_uses_eastern_siege_weapons_trigger = yes
 		}
-		NOT = { government_has_flag = government_is_in_steppe }
+		NOR = {
+			government_has_flag = government_is_in_steppe
+			government_has_flag = government_is_merchant
+		}
 	}
 
 	should_show_when_unavailable = {
@@ -665,7 +700,10 @@ cannon = {
 			has_cultural_parameter = unlock_late_medieval_gunpowder_units
 			culture_uses_eastern_siege_weapons_trigger = yes
 		}
-		NOT = { government_has_flag = government_is_in_steppe }
+		NOR = {
+			government_has_flag = government_is_in_steppe
+			government_has_flag = government_is_merchant
+		}
 	}
 
 	should_show_when_unavailable = {

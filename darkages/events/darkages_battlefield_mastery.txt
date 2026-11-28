@@ -1,4 +1,4 @@
-namespace = darkages_battlefield_mastery
+﻿namespace = darkages_battlefield_mastery
 
 
 darkages_battlefield_mastery.01 = {

@@ -52,7 +52,7 @@ darkages_loans.01 = {
 			zealous = 15
 		}
 
-		add_legitimacy = -40		
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -40 }		
 
 		add_character_flag = darkages_loan_value_100
 		
@@ -124,7 +124,7 @@ darkages_loans.02 = {
 			zealous = 15
 		}
 		
-		add_legitimacy = -40
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -40 }
 
 		add_character_flag = darkages_loan_value_100
 	
@@ -156,7 +156,7 @@ darkages_loans.02 = {
 			zealous = 25
 		}
 		
-		add_legitimacy = -70
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -70 }
 
 		add_character_flag = darkages_loan_value_250	
 
@@ -228,7 +228,7 @@ darkages_loans.03 = {
 			zealous = 15
 		}
 		
-		add_legitimacy = -40		
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -40 }		
 
 		add_character_flag = darkages_loan_value_100	
 		
@@ -260,7 +260,7 @@ darkages_loans.03 = {
 			zealous = 25
 		}
 		
-		add_legitimacy = -70
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -70 }
 
 		add_character_flag = darkages_loan_value_250	
 		
@@ -292,7 +292,7 @@ darkages_loans.03 = {
 			zealous = 35
 		}
 		
-		add_legitimacy = -100
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 
 		add_character_flag = darkages_loan_value_500
 
@@ -363,7 +363,7 @@ darkages_loans.04 = {
 			zealous = 15
 		}
 		
-		add_legitimacy = -40
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -40 }
 
 		add_character_flag = darkages_loan_value_100	
 		
@@ -395,7 +395,7 @@ darkages_loans.04 = {
 			zealous = 25
 		}
 		
-		add_legitimacy = -70
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -70 }
 
 		add_character_flag = darkages_loan_value_250	
 		
@@ -427,7 +427,7 @@ darkages_loans.04 = {
 			zealous = 35
 		}
 		
-		add_legitimacy = -100
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 
 		add_character_flag = darkages_loan_value_500
 
@@ -460,7 +460,7 @@ darkages_loans.04 = {
 			zealous = 45
 		}
 		
-		add_legitimacy = -150
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -150 }
 
 		add_character_flag = darkages_loan_value_1000
 

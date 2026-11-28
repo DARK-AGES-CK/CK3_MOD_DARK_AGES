@@ -66,10 +66,10 @@ darkages_loyal_disloyal.01 = {
 		add_trait = loyal
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_loyal_disloyal.03
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_loyal_disloyal.03
 			}			
 		}		
@@ -161,10 +161,10 @@ darkages_loyal_disloyal.02 = {
 		add_trait = disloyal
 		
 		hidden_effect = {
-			father = {
+			father ?= {
 				trigger_event = darkages_loyal_disloyal.04
 			}
-			mother = {
+			mother ?= {
 				trigger_event = darkages_loyal_disloyal.04
 			}			
 		}				

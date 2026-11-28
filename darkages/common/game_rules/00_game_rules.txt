@@ -1,15 +1,15 @@
 ﻿difficulty = {
-	
+
 	categories = {
 		difficulty ai
 	}
-	
+
 	default = normal_difficulty
 
 	normal_difficulty = {
 
 	}
-	
+
 	hard_difficulty = {
 		apply_modifier = ai:hard_difficulty
 		apply_modifier = player:hard_difficulty_player
@@ -19,12 +19,12 @@
 		apply_modifier = ai:very_hard_difficulty
 		apply_modifier = player:very_hard_difficulty_player
 	}
-	
+
 	easy_difficulty = {
 		apply_modifier = player:easy_difficulty
 		flag = blocks_achievements
 	}
-	
+
 	very_easy_difficulty = {
 		apply_modifier = player:very_easy_difficulty
 		flag = blocks_achievements
@@ -32,18 +32,18 @@
 }
 
 gender_equality = {
-	
+
 	categories = {
 		game_modes
 	}
-	
+
 	default = default_gender_equality
 
 	default_gender_equality = {
-	
+
 	}
 	lenient_gender_equality = {
-		
+
 	}
 	full_gender_equality = {
 		flag = blocks_achievements
@@ -55,36 +55,36 @@ gender_equality = {
 }
 
 end_date = {
-	
+
 	categories = {
 		game_modes
 	}
-	
+
 	default = 1453_end_date
 
 	1453_end_date = {
-	
+
 	}
-	
+
 	no_end_date_end_date = {
 		flag = no_end_date
 	}
 }
 
 historical_characters = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = default_historical_characters
 
 	default_historical_characters = {
-	
+
 	}
-	
+
 	all_historical_characters = {
-		
+
 	}
 
 	no_historical_characters = {
@@ -93,141 +93,141 @@ historical_characters = {
 }
 
 random_harm = {
-		
+
 	categories = {
 		difficulty health
 	}
-		
+
 	default = harm_dangerous
-	
+
 	harm_dangerous = {}
-	
+
 	harm_illusion_of_safety = {}
-	
+
 	harm_safe = {}
-	
+
 	harm_tragic = {}
-	
+
 	harm_spiteful = {}
-	
+
 	harm_tragically_spiteful = {}
 }
 
 random_harm_target = {
-		
+
 	categories = {
 		difficulty health
 	}
-		
+
 	default = harm_target_ai_only
-	
+
 	harm_target_all = {}
-		
+
 	harm_target_player_only = {}
-		
+
 	harm_target_ai_only = {}
 }
 conquerors_frequency = {
-	
+
 	categories = {
 		difficulty ai
 	}
-	
+
 	default = default_conquerors_frequency
 
 	default_conquerors_frequency = {
 
 	}
-	
+
 	no_conquerors_frequency = {
-	
+
 	}
-	
+
 	few_conquerors_frequency = {
-	
+
 	}
-	
+
 	very_few_conquerors_frequency = {
-	
+
 	}
-	
+
 	many_conquerors_frequency = {
-	
+
 	}
 
 	strong_default_conquerors_frequency = {
 
 	}
-	
+
 	strong_few_conquerors_frequency = {
-	
+
 	}
-	
+
 	strong_very_few_conquerors_frequency = {
-	
+
 	}
-	
+
 	strong_many_conquerors_frequency = {
-	
+
 	}
 }
 
 conquerors_bonuses = {
-	
+
 	categories = {
 		difficulty ai
 	}
-	
+
 	default = default_conquerors_bonuses
 
 	default_conquerors_bonuses = {
 
 	}
-	
+
 	no_conquerors_bonuses = {
-	
+
 	}
-	
+
 	extreme_conquerors_bonuses = {
-	
+
 	}
-	
+
 	random_conquerors_bonuses = {
-	
+
 	}
-	
+
 	reduced_random_conquerors_bonuses = {
-	
+
 	}
 }
 
 conquerors_inheritance = {
-	
+
 	categories = {
 		difficulty ai
 	}
-	
+
 	default = primary_conquerors_inheritance
 
 	default_conquerors_inheritance = {
 
 	}
-	
+
 	primary_conquerors_inheritance = {
-	
+
 	}
-	
+
 	no_conquerors_inheritance = {
-	
+
 	}
 }
 
 black_death_occurrence = {
-	
+
 	categories = {
 		difficulty health historicity
 	}
-	
+
 	default = bd_occurrence_historical
 	bd_occurrence_historical = {}
 	bd_occurrence_organic = {}
@@ -235,11 +235,11 @@ black_death_occurrence = {
 }
 
 black_death_frequency = {
-	
+
 	categories = {
 		difficulty health historicity
 	}
-	
+
 	default = bd_frequency_once
 	bd_frequency_once = {}
 	bd_frequency_unlimited = {}
@@ -247,11 +247,11 @@ black_death_frequency = {
 }
 
 other_epidemic_frequency = {
-	
+
 	categories = {
 		difficulty health
 	}
-	
+
 	default = epidemic_frequency_normal
 	epidemic_frequency_normal = {}
 	epidemic_frequency_often = {}
@@ -263,49 +263,49 @@ other_epidemic_frequency = {
 }
 
 minor_disease_frequency = {
-	
+
 	categories = {
 		difficulty health
 	}
-	
+
 	default = default_minor_disease_frequency
 
 	default_minor_disease_frequency = {
-	
+
 	}
-	
+
 	fewer_minor_disease_frequency = {
 		flag = blocks_achievements
 	}
 }
 
 elderly_health = {
-	
+
 	categories = {
 		difficulty health
 	}
-	
+
 	default = default_elderly_health
 
 	default_elderly_health = {
-	
+
 	}
 
 	infirm_only_elderly_health = {
-	
+
 	}
-	
+
 	off_elderly_health = {
 		flag = blocks_achievements
 	}
 }
 
 same_sex_relations = {
-	
+
 	categories = {
 		game_modes
 	}
-	
+
 	default = default_same_sex_relations
 
 	default_same_sex_relations = {
@@ -318,11 +318,11 @@ same_sex_relations = {
 }
 
 same_sex_marriage = {
-	
+
 	categories = {
 		game_modes
 	}
-	
+
 	default = default_same_sex_marriage
 
 	default_same_sex_marriage = {
@@ -335,11 +335,11 @@ same_sex_marriage = {
 }
 
 sexuality_distribution = {
-	
+
 	categories = {
 		game_modes
 	}
-	
+
 	default = sexuality_distribution_default
 
 	sexuality_distribution_default = { }
@@ -354,11 +354,11 @@ sexuality_distribution = {
 }
 
 adoption = {
-	
+
 	categories = {
 		game_modes
 	}
-	
+
 	default = default_adoption
 
 	no_adoption = {
@@ -375,19 +375,19 @@ adoption = {
 }
 
 matrilineal_marriages = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = default_matrilineal_marriages
 
 	default_matrilineal_marriages = {
-	
+
 	}
-	
+
 	matrilineal_marriages_no_player_exception = {
-		
+
 	}
 
 	matrilineal_marriages_always = {
@@ -404,69 +404,69 @@ matrilineal_marriages = {
 }
 
 exclave_independence = {
-	
+
 	categories = {
 		titles tweaks
 	}
-	
+
 	default = ai_significant_exclave_independence
-	
+
 	off_exclave_independence = {
-	
+
 	}
-	
+
 	ai_limited_exclave_independence = {
-	
+
 	}
-	
+
 	ai_significant_exclave_independence = {
-	
+
 	}
-	
+
 	ai_total_exclave_independence = {
-	
+
 	}
 
 	limited_exclave_independence = {
-	
+
 	}
-	
+
 	significant_exclave_independence = {
-	
+
 	}
-	
+
 	total_exclave_independence = {
-	
+
 	}
 }
 
 multiplayer_murder_schemes = {
-	
+
 	categories = {
 		multiplayer
 	}
-	
+
 	default = default_multiplayer_murder_schemes
 
 	default_multiplayer_murder_schemes = {
-	
+
 	}
-	
+
 	no_players_multiplayer_murder_schemes = {
-	
+
 	}
-	
+
 	no_player_families_multiplayer_murder_schemes = {
-	
+
 	}
 }
 
 legend_spread_chance = {
-	
+
 	categories = {
 		tweaks
 	}
-	
+
 	default = legend_spread_chance_normal
 	legend_spread_chance_normal = {}
 	legend_spread_chance_high = {}
@@ -476,11 +476,11 @@ legend_spread_chance = {
 }
 
 legend_cost = {
-	
+
 	categories = {
 		tweaks
 	}
-	
+
 	default = legend_cost_normal
 	legend_cost_normal = {}
 	legend_cost_high = {}
@@ -490,30 +490,30 @@ legend_cost = {
 }
 
 historical_legends = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = historical_legends_dynamic
 	historical_legends_dynamic = {}
 	historical_legends_only = {}
 }
 
 name_of_byzantium = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = default_name_of_byzantium
 
 	default_name_of_byzantium = {
-	
+
 	}
-	
+
 	eastern_rome_name_of_byzantium = {
-		
+
 	}
 
 	roman_empire_name_of_byzantium = {
@@ -538,11 +538,11 @@ name_of_byzantium = {
 }
 
 realm_stability = {
-	
+
 	categories = {
 		difficulty tweaks ai
 	}
-	
+
 	default = default_realm_stability
 
 	lesser_realm_stability_ai_only = {
@@ -558,7 +558,7 @@ realm_stability = {
 	}
 
 	default_realm_stability = {
-	
+
 	}
 
 	higher_realm_stability_ai_only = {
@@ -595,11 +595,11 @@ realm_stability = {
 }
 
 hybrid_culture_ai_frequency = {
-	
+
 	categories = {
 		ai culture
 	}
-	
+
 	default = default_hybrid_culture_ai_frequency
 	#dlc = "The Royal Court"
 
@@ -617,11 +617,11 @@ hybrid_culture_ai_frequency = {
 }
 
 hybrid_culture_ai_restrictions = {
-	
+
 	categories = {
 		ai historicity culture
 	}
-	
+
 	default = default_hybrid_culture_ai_restrictions
 	#dlc = "The Royal Court"
 
@@ -639,11 +639,11 @@ hybrid_culture_ai_restrictions = {
 }
 
 divergent_culture_ai_frequency = {
-	
+
 	categories = {
 		ai culture
 	}
-	
+
 	default = default_divergent_culture_ai_frequency
 	#dlc = "The Royal Court"
 
@@ -665,11 +665,11 @@ divergent_culture_ai_frequency = {
 }
 
 hybrid_and_divergence_cooldowns = {
-	
+
 	categories = {
 		tweaks culture
 	}
-	
+
 	default = default_hybrid_and_divergence_cooldowns
 	#dlc = "The Royal Court"
 
@@ -691,11 +691,11 @@ hybrid_and_divergence_cooldowns = {
 }
 
 branched_rite_frequency = {
-	
+
 	categories = {
 		ai faith
 	}
-	
+
 	default = default_branched_rite_frequency
 
 	default_branched_rite_frequency = {
@@ -724,11 +724,11 @@ branched_rite_frequency = {
 }
 
 branched_rite_amount = {
-	
+
 	categories = {
 		tweaks faith
 	}
-	
+
 	default = default_branched_rite_amount
 
 	default_branched_rite_amount = {
@@ -753,11 +753,11 @@ branched_rite_amount = {
 }
 
 heresy_outbreak_frequency = {
-	
+
 	categories = {
 		ai faith
 	}
-	
+
 	default = default_heresy_outbreak_frequency
 
 	default_heresy_outbreak_frequency = {
@@ -782,11 +782,11 @@ heresy_outbreak_frequency = {
 }
 
 regional_heresy = {
-	
+
 	categories = {
 		historicity faith
 	}
-	
+
 	default = default_regional_heresy
 
 	default_regional_heresy = {
@@ -803,57 +803,57 @@ regional_heresy = {
 }
 
 mongol_invasion = {
-	
+
 	categories = {
 		difficulty historicity
 	}
-	
+
 	default = default_mongol_invasion
 
 	default_mongol_invasion = {
-	
+
 	}
-	
+
 	never_mongol_invasion = {
 		flag = blocks_achievements
 	}
-	
+
 	random_mongol_invasion = {
-	
+
 	}
 }
 
 random_nickname_frequency = {
-	
+
 	categories = {
 		tweaks flavor
 	}
-	
+
 	default = random_nickname_frequency_default
 
 	random_nickname_frequency_default = {}
-	
+
 	random_nickname_frequency_halved = {}
-	
+
 	random_nickname_frequency_quartered = {}
-	
+
 	random_nickname_frequency_none = {}
-	
+
 	random_nickname_frequency_doubled = {}
 }
 
 casus_belli_costs = {
-	
+
 	categories = {
 		difficulty game_modes
 	}
-	
+
 	default = default_casus_belli_costs
 
 	default_casus_belli_costs = {
-	
+
 	}
-	
+
 	no_cost_casus_belli_costs = {
 		# Multiplies every cost by 0, remember to add this to all new CB's with a cost!
 		flag = blocks_achievements
@@ -861,79 +861,79 @@ casus_belli_costs = {
 }
 
 culture_conversion_speed = {
-	
+
 	categories = {
 		tweaks historicity culture
 	}
-	
+
 	default = default_culture_conversion_speed
 
 	default_culture_conversion_speed = {
-	
+
 	}
-	
+
 	faster_culture_conversion_speed = {
 		flag = blocks_achievements
 	}
-	
+
 	significantly_faster_culture_conversion_speed = {
 		flag = blocks_achievements
 	}
-	
+
 	significantly_slower_culture_conversion_speed = {
-	
+
 	}
-	
+
 	slower_culture_conversion_speed = {
-	
+
 	}
 }
 
 faith_conversion_speed = {
-	
+
 	categories = {
 		tweaks historicity faith
 	}
-	
+
 	default = default_faith_conversion_speed
 
 	default_faith_conversion_speed = {
-	
+
 	}
-	
+
 	faster_faith_conversion_speed = {
 		flag = blocks_achievements
 	}
-	
+
 	significantly_faster_faith_conversion_speed = {
 		flag = blocks_achievements
 	}
-	
+
 	significantly_slower_faith_conversion_speed = {
-	
+
 	}
-	
+
 	slower_faith_conversion_speed = {
-	
+
 	}
 }
 
 diplomatic_range = {
-	
+
 	categories = {
 		tweaks historicity
 	}
-	
+
 	default = default_diplomatic_range
 
 	default_diplomatic_range = {
-	
+
 	}
-	
+
 	restricted_diplomatic_range = {
 		flag = restricted_diplomatic_range
 	}
-	
+
 	unrestricted_diplomatic_range = {
 		flag = no_diplomatic_range
 		flag = blocks_achievements
@@ -941,40 +941,40 @@ diplomatic_range = {
 }
 
 de_jure_requirement = {
-	
+
 	categories = {
 		titles tweaks
 	}
-	
+
 	default = on_limited_de_jure_requirement
 
 	on_limited_de_jure_requirement = {
-	
+
 	}
 
 	on_de_jure_requirement = {
-	
+
 	}
-	
+
 	off_de_jure_requirement = {
-	
+
 	}
 }
 
 empire_obscurity_requirement = {
-	
+
 	categories = {
 		titles tweaks
 	}
-	
+
 	default = on_empire_obscurity_requirement
 
 	on_empire_obscurity_requirement = {
-	
+
 	}
-	
+
 	off_empire_obscurity_requirement = {
-	
+
 	}
 }
 
@@ -983,7 +983,7 @@ custom_duchies = {
 		historicity titles
 	}
 
-	default = on_custom_duchies
+	default = on_custom_duchies_player
 
 	on_custom_duchies = {}
 
@@ -993,49 +993,49 @@ custom_duchies = {
 }
 
 custom_kingdoms = {
-	
+
 	categories = {
 		historicity titles
 	}
-	
+
 	default = on_custom_kingdoms
 
 	on_custom_kingdoms = {
-	
+
 	}
-	
+
 	off_custom_kingdoms = {
-	
+
 	}
 }
 
 generate_families = {
-	
+
 	categories = {
 		tweaks flavor
 	}
-	
+
 	default = on_generate_families
 
 	on_generate_families = {
-	
+
 	}
-	
+
 	on_generate_families_ai_only = {
-	
+
 	}
 
 	off_generate_families = {
-	
+
 	}
 }
 
 faith_acceptance = {
-	
+
 	categories = {
 		game_modes faith
 	}
-	
+
 	default = default_faith_acceptance
 
 	default_faith_acceptance = {
@@ -1048,11 +1048,11 @@ faith_acceptance = {
 }
 
 randomized_faiths = {
-	
+
 	categories = {
 		game_modes faith
 	}
-	
+
 	default = randomized_faiths_off
 
 	randomized_faiths_off = {
@@ -1065,11 +1065,11 @@ randomized_faiths = {
 }
 
 random_ruler_placement = {
-	
+
 	categories = {
 		game_modes
 	}
-	
+
 	default = random_ruler_placement_off
 
 	random_ruler_placement_off = {
@@ -1086,32 +1086,32 @@ random_ruler_placement = {
 }
 
 ai_embarkation_cost = {
-	
+
 	categories = {
 		difficulty ai tweaks
 	}
-	
+
 	default = regular_embarkation_costs
 
 	regular_embarkation_costs = {
 
 	}
-	
+
 	no_ai_embarkation_costs = {
 		apply_modifier = ai:no_embarkation_cost
 	}
 }
 
 domain_limit_tweaks = {
-	
+
 	categories = {
 		difficulty tweaks
 	}
-	
+
 	default = domain_limit_default
 
 	domain_limit_default = {
-	
+
 	}
 
 	domain_limit_minus_one_player = {
@@ -1167,11 +1167,11 @@ domain_limit_tweaks = {
 }
 
 hungarian_migration = {
-	
+
 	categories = {
 		historicity flavor
 	}
-	
+
 	default = launch_immediate
 	launch_historical = {}
 	launch_immediate = {}
@@ -1180,11 +1180,11 @@ hungarian_migration = {
 }
 
 dlc_fp1_scandinavian_adventurers = {
-	
+
 	categories = {
 		difficulty historicity flavor
 	}
-	
+
 	default = fp1_scandi_adventurers_frequent
 	#dlc = "The Northern Lords"
 	fp1_scandi_adventurers_rare = { flag = blocks_achievements }
@@ -1195,11 +1195,11 @@ dlc_fp1_scandinavian_adventurers = {
 }
 
 dissolution_umayyad = {
-	
+
 	categories = {
 		historicity flavor
 	}
-	
+
 	default = dissolution_unconstrained
 	dissolution_unconstrained = {}
 	dissolution_after_caliph_death = {}
@@ -1211,11 +1211,11 @@ dlc_fp3_seljuk_invasion = {
 	categories = {
 		difficulty historicity
 	}
-	
+
 	default = default_seljuk_invasion
 
 	default_seljuk_invasion = {}
-	
+
 	never_seljuk_invasion = {
 		flag = blocks_achievements
 	}
@@ -1224,9 +1224,9 @@ dlc_fp3_seljuk_invasion = {
 }
 
 situation_the_great_steppe = {
-	
+
 	categories = { historicity game_modes }
-	
+
 	default = situation_the_great_steppe_toggle_on
 
 	situation_the_great_steppe_toggle_on = {}
@@ -1235,9 +1235,9 @@ situation_the_great_steppe = {
 }
 
 struggle_iberia = {
-	
+
 	categories = { historicity game_modes }
-	
+
 	default = struggle_iberia_toggle_on
 
 	struggle_iberia_toggle_on = {}
@@ -1246,9 +1246,9 @@ struggle_iberia = {
 }
 
 struggle_persia = {
-	
+
 	categories = { historicity game_modes }
-	
+
 	default = struggle_persia_toggle_on
 
 	struggle_persia_toggle_on = {}
@@ -1257,9 +1257,9 @@ struggle_persia = {
 }
 
 historicity_ruler_of_munster = {
-	
+
 	categories = { historicity flavor }
-	
+
 	default = historicity_ruler_of_munster_classic_murchad
 
 	historicity_ruler_of_munster_classic_murchad = {}
@@ -1268,36 +1268,36 @@ historicity_ruler_of_munster = {
 }
 
 historicity_norman_conquest = {
-	
+
 	categories = { historicity }
-	
+
 	default = historicity_norman_conquest_default_random
 
 	historicity_norman_conquest_default_random = {}
 
 	historicity_norman_conquest_determined_harold = {}
-	
+
 	historicity_norman_conquest_determined_harald = {}
-	
+
 	historicity_norman_conquest_determined_william = {}
-	
+
 	historicity_norman_conquest_determined_edgar = {}
-	
+
 	historicity_norman_conquest_determined_margaret = {}
-	
+
 	historicity_norman_conquest_determined_aelfwine = {}
-	
+
 	historicity_norman_conquest_determined_svend = {}
-	
+
 	historicity_norman_conquest_determined_cadoc = {}
 }
 
 northeast_asia_nomad_region = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = northeast_asia_nomad_region_off
 
 	northeast_asia_nomad_region_off = {
@@ -1310,11 +1310,11 @@ northeast_asia_nomad_region = {
 }
 
 tibet_nomad_region = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = tibet_nomad_region_off
 
 	tibet_nomad_region_off = {
@@ -1327,11 +1327,11 @@ tibet_nomad_region = {
 }
 
 sami_nomad_region = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = sami_nomad_region_off
 
 	sami_nomad_region_off = {
@@ -1344,11 +1344,11 @@ sami_nomad_region = {
 }
 
 arabia_nomad_region = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = arabia_nomad_region_off
 
 	arabia_nomad_region_off = {
@@ -1361,11 +1361,11 @@ arabia_nomad_region = {
 }
 
 sahel_nomad_region = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = sahel_nomad_region_off
 
 	sahel_nomad_region_off = {
@@ -1378,11 +1378,11 @@ sahel_nomad_region = {
 }
 
 horn_of_africa_nomad_region = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = horn_of_africa_nomad_region_off
 
 	horn_of_africa_nomad_region_off = {
@@ -1395,9 +1395,9 @@ horn_of_africa_nomad_region = {
 }
 
 historicity_extra_admin_egypt = {
-	
+
 	categories = { historicity }
-	
+
 	default = historicity_extra_admin_egypt_gameplay_not_administrative
 
 	historicity_extra_admin_egypt_gameplay_not_administrative = {}
@@ -1406,9 +1406,9 @@ historicity_extra_admin_egypt = {
 }
 
 historicity_extra_admin_arabia = {
-	
+
 	categories = { historicity }
-	
+
 	default = historicity_extra_admin_arabia_gameplay_not_administrative
 
 	historicity_extra_admin_arabia_gameplay_not_administrative = {}
@@ -1417,9 +1417,9 @@ historicity_extra_admin_arabia = {
 }
 
 historicity_extra_admin_ghana = {
-	
+
 	categories = { historicity }
-	
+
 	default = historicity_extra_admin_ghana_gameplay_not_administrative
 
 	historicity_extra_admin_ghana_gameplay_not_administrative = {}
@@ -1428,9 +1428,9 @@ historicity_extra_admin_ghana = {
 }
 
 historicity_extra_admin_kabulistan = {
-	
+
 	categories = { historicity }
-	
+
 	default = historicity_extra_admin_kabulistan_gameplay_not_administrative
 
 	historicity_extra_admin_kabulistan_gameplay_not_administrative = {}
@@ -1439,9 +1439,9 @@ historicity_extra_admin_kabulistan = {
 }
 
 historicity_extra_admin_persia = {
-	
+
 	categories = { historicity }
-	
+
 	default = historicity_extra_admin_persia_gameplay_not_administrative
 
 	historicity_extra_admin_persia_gameplay_not_administrative = {}
@@ -1452,9 +1452,9 @@ historicity_extra_admin_persia = {
 }
 
 historicity_extra_admin_maghreb = {
-	
+
 	categories = { historicity }
-	
+
 	default = historicity_extra_admin_maghreb_gameplay_not_administrative
 
 	historicity_extra_admin_maghreb_gameplay_not_administrative = {}
@@ -1465,9 +1465,9 @@ historicity_extra_admin_maghreb = {
 }
 
 historicity_extra_admin_tamilakam = {
-	
+
 	categories = { historicity }
-	
+
 	default = historicity_extra_admin_tamilakam_gameplay_not_administrative
 
 	historicity_extra_admin_tamilakam_gameplay_not_administrative = {}
@@ -1478,9 +1478,9 @@ historicity_extra_admin_tamilakam = {
 }
 
 historicity_extra_admin_carolingians = {
-	
+
 	categories = { historicity }
-	
+
 	default = historicity_extra_admin_carolingians_gameplay_not_administrative
 
 	historicity_extra_admin_carolingians_gameplay_not_administrative = {}
@@ -1497,9 +1497,9 @@ historicity_extra_admin_carolingians = {
 }
 
 historicity_extra_admin_player_wherever = {
-	
+
 	categories = { historicity game_modes }
-	
+
 	default = historicity_extra_admin_player_wherever_gameplay_not_administrative
 
 	historicity_extra_admin_player_wherever_gameplay_not_administrative = {}
@@ -1510,9 +1510,9 @@ historicity_extra_admin_player_wherever = {
 }
 
 title_creation_imperial_power_projection = {
-	
+
 	categories = { titles tweaks }
-	
+
 	default = title_creation_imperial_power_projection_none
 
 	title_creation_imperial_power_projection_none = {}
@@ -1531,7 +1531,7 @@ title_creation_imperial_power_projection = {
 title_creation_imperial_power_projection_targeting = {
 
 	categories = { titles tweaks }
-	
+
 	default = title_creation_imperial_power_projection_targeting_ai_only
 
 	title_creation_imperial_power_projection_targeting_ai_only = {}
@@ -1570,15 +1570,15 @@ ai_laamp_numbers = {
 
 
 easteregg_characters = {
-	
+
 	categories = {
 		historicity
 	}
-	
+
 	default = default_easteregg_characters
 
 	default_easteregg_characters = {
-	
+
 	}
 
 	no_easteregg_characters = {
@@ -1599,7 +1599,7 @@ silk_road_starting_innovations = {
 	categories = {
 		historicity
 	}
-	
+
 	default = silk_road_starting_innovations_preset
 
 	silk_road_starting_innovations_preset = {}

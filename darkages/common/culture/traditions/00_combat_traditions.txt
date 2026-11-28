@@ -10,7 +10,7 @@ tradition_winter_warriors = {
 		1 = western
 		4 = fight.dds
 	}
-	
+
 	can_pick = {
 		culture_not_pacifistic_trigger = yes
 		culture_in_winter_geographical_region_trigger = yes
@@ -117,7 +117,7 @@ tradition_forest_fighters = {
 		1 = western
 		4 = forest.dds
 	}
-	
+
 	can_pick = {
 		culture_not_pacifistic_trigger = yes
 		custom_description = {
@@ -193,7 +193,7 @@ tradition_forest_fighters = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -239,7 +239,7 @@ tradition_mountaineers = {
 		1 = western
 		4 = mountain.dds
 	}
-	
+
 	is_shown = { #Replaced by Horn Mountain Skirmishing & Caucasian Wolves
 		NOR = {
 			has_cultural_pillar = heritage_somalian
@@ -326,7 +326,7 @@ tradition_mountaineers = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -392,7 +392,7 @@ tradition_warriors_of_the_dry = {
 	is_shown = { #Replaced by Mubarizuns
 		NOT = { has_cultural_pillar = heritage_arabic }
 	}
-	
+
 	can_pick = {
 		culture_not_pacifistic_trigger = yes
 		custom_description = {
@@ -470,7 +470,7 @@ tradition_warriors_of_the_dry = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -550,7 +550,7 @@ tradition_highland_warriors = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		rough_terrain_expert_trait_more_common = yes
 		hill_trait_bonuses = yes
@@ -564,7 +564,7 @@ tradition_highland_warriors = {
 	character_modifier = {
 		hills_travel_danger = hills_low_danger_reduction
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -611,11 +611,11 @@ tradition_highland_warriors = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 100
 		if = {
@@ -679,7 +679,7 @@ tradition_jungle_warriors = {
 			has_cultural_tradition = tradition_bush_hunting
 		}
 	}
-	
+
 	can_pick = {
 		culture_not_pacifistic_trigger = yes
 		custom_description = {
@@ -695,6 +695,7 @@ tradition_jungle_warriors = {
 		jungle_stalker_trait_more_common = yes
 		jungle_trait_bonuses = yes
 		can_recruit_jungle_specialist = yes
+		jungle_warriors_jungle_fort = yes
 	}
 	character_modifier = {
 		jungle_travel_danger = jungle_low_danger_reduction
@@ -749,7 +750,7 @@ tradition_jungle_warriors = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -808,7 +809,7 @@ tradition_only_the_strong = {
 		1 = mena
 		4 = soldiers2.dds
 	}
-	
+
 	can_pick = {
 		custom_description = {
 			text = culture_not_egalitarian
@@ -817,7 +818,7 @@ tradition_only_the_strong = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		minimum_prowess_for_knights = yes
 		blademaster_trait_bonuses = yes
@@ -836,7 +837,7 @@ tradition_only_the_strong = {
 		maa_damage_mult = 0.05
 		maa_toughness_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -882,11 +883,11 @@ tradition_only_the_strong = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 		if = {
@@ -924,11 +925,11 @@ tradition_warriors_by_merit = {
 		1 = mediterranean
 		4 = soldiers2.dds
 	}
-	
+
 	can_pick = {
-		
+
 	}
-	
+
 	parameters = {
 		high_prowess_ignores_knight_restrictions = yes
 		blademaster_traits_more_common = yes
@@ -937,7 +938,7 @@ tradition_warriors_by_merit = {
 		prowess_per_prestige_level = 1
 		accolade_glory_gain_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -988,11 +989,11 @@ tradition_warriors_by_merit = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 150
 		if = {
@@ -1027,22 +1028,23 @@ tradition_warrior_monks = {
 		1 = indian
 		4 = temple.dds
 	}
-	
+
 	can_pick = {
 		NOT = {
 			culture_tradition:tradition_tgp_warrior_monks = { is_in_list = traits }
 		}
 	}
-	
+
 	parameters = {
+		monastery_prowess_martial_bonus = yes
 		prowess_from_religious_traits = yes
 		culture_clergy_can_fight = yes
-		monastery_prowess_martial_bonus = yes
+		warrior_monks_temple_martial_prowess = yes
 	}
 	character_modifier = {
 		prowess_per_piety_level = 1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1106,11 +1108,11 @@ tradition_warrior_monks = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 		if = {
@@ -1133,11 +1135,11 @@ tradition_talent_acquisition = {
 		1 = mena
 		4 = greeting.dds
 	}
-	
+
 	can_pick = {
-		
+
 	}
-	
+
 	parameters = {
 		can_recruit_prisoners_easily = yes
 		better_knights_from_decision = yes
@@ -1146,7 +1148,7 @@ tradition_talent_acquisition = {
 	character_modifier = {
 		accolade_glory_gain_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1205,11 +1207,11 @@ tradition_talent_acquisition = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 		if = {
@@ -1235,10 +1237,10 @@ tradition_strength_in_numbers = {
 	}
 
 	parameters = {
-		strength_in_numbers_maa_limit_bonus = yes
+		strength_in_numbers_levy_buildings_bonuses = yes
 		strength_in_numbers_heavy_maa_ban = yes
 	}
-	
+
 	province_modifier = {
 		levy_size = 0.25
 	}
@@ -1246,7 +1248,7 @@ tradition_strength_in_numbers = {
 		supply_limit_mult = 0.5
 		herd_conversion = 0.04
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1273,7 +1275,7 @@ tradition_strength_in_numbers = {
 							number_maa_soldiers_of_base_type = {
 								type = skirmishers
 								value >= 500
-							}	
+							}
 							number_maa_soldiers_of_base_type = {
 								type = archers
 								value >= 500
@@ -1296,11 +1298,11 @@ tradition_strength_in_numbers = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 5 # The AI shouldn't really pick this very often
 		if = {
@@ -1331,17 +1333,18 @@ tradition_frugal_armorsmiths = {
 		frugal_blacksmith_cheaper_invite_knight_decision = yes
 		frugal_blacksmith_cheaper_recruit_to_court = yes
 	}
-	
+
 	character_modifier = {
 		army_maintenance_mult = -0.25
-		men_at_arms_recruitment_cost = -0.25
-		knight_effectiveness_mult = -0.6
-		levy_toughness = -8
-		heavy_cavalry_toughness_mult = -0.5
+		men_at_arms_recruitment_cost = -0.15
+		knight_effectiveness_mult = -0.6 #Darkages
+		levy_toughness = -8 #Darkages
+		heavy_cavalry_toughness_mult = -0.5 #Darkages
 		pikemen_toughness_mult = -0.15
 		heavy_infantry_toughness_mult = -0.25
+		trade_good_iron_buy_price_mult = -0.01
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1363,13 +1366,13 @@ tradition_frugal_armorsmiths = {
 				}
 			}
 			if = {
-				limit = {	
+				limit = {
 					NOT = {
-						scope:character = {	
+						scope:character = {
 							number_maa_soldiers_of_base_type = {
 								type = skirmishers
 								value >= 500
-							}	
+							}
 							number_maa_soldiers_of_base_type = {
 								type = archers
 								value >= 500
@@ -1392,11 +1395,11 @@ tradition_frugal_armorsmiths = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 5 # The AI shouldn't really pick this very often
 		if = {
@@ -1406,15 +1409,15 @@ tradition_frugal_armorsmiths = {
 						number_maa_soldiers_of_base_type = {
 							type = heavy_infantry
 							value >= 100
-						}	
+						}
 						number_maa_soldiers_of_base_type = {
 							type = pikemen
 							value >= 100
-						}	
+						}
 						number_maa_soldiers_of_base_type = {
 							type = heavy_cavalry
 							value >= 1
-						}	
+						}
 						number_maa_soldiers_of_base_type = {
 							type = elephant_cavalry
 							value >= 1
@@ -1445,7 +1448,7 @@ tradition_malleable_invaders = {
 		1 = mena
 		4 = diplomacy.dds
 	}
-	
+
 	is_shown = {
 		has_dlc_feature = hybridize_culture
 	}
@@ -1461,7 +1464,7 @@ tradition_malleable_invaders = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		easier_to_hybridize = yes
 		cheaper_to_hybridize = yes
@@ -1469,12 +1472,12 @@ tradition_malleable_invaders = {
 	}
 	character_modifier = {
 		faith_conversion_piety_cost_mult = -0.2
-		different_faith_county_opinion_mult = -0.2
-		
+		different_faith_popular_opinion_mult = -0.2
+
 		ai_war_chance = 0.5
 		ai_war_cooldown = -0.25
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1517,11 +1520,11 @@ tradition_malleable_invaders = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 0
 	}
@@ -1535,11 +1538,11 @@ tradition_quarrelsome = {
 		1 = mediterranean
 		4 = speech.dds
 	}
-	
+
 	can_pick = {
 		culture_not_pacifistic_trigger = yes
 	}
-	
+
 	parameters = {
 		can_use_conquest_cbs = yes
 		cb_lower_prestige_level_requirement = yes
@@ -1548,13 +1551,13 @@ tradition_quarrelsome = {
 		disloyal_trait_more_common = yes
 	}
 	character_modifier = {
-		monthly_county_control_growth_factor = -0.4
-		
+		control_baseline_add = -5
+
 		ai_honor = -20
 		ai_war_chance = 0.5
 		ai_war_cooldown = -0.25
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1585,7 +1588,7 @@ tradition_quarrelsome = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								is_at_war = yes
 							}
@@ -1610,11 +1613,11 @@ tradition_quarrelsome = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 50
 		if = {
@@ -1652,11 +1655,11 @@ tradition_swords_for_hire = {
 	is_shown = {
 		NOT = { has_cultural_tradition = tradition_ep3_audacious_cadets }
 	}
-	
+
 	can_pick = {
-		
+
 	}
-	
+
 	parameters = {
 		wanderers_gain_extra_combat_skills = yes
 		mercenary_courtiers_gain_extra_skills = yes
@@ -1673,7 +1676,7 @@ tradition_swords_for_hire = {
 		character_travel_speed_mult = 0.1
 		character_travel_safety_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1705,7 +1708,7 @@ tradition_swords_for_hire = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = education_martial_4
 							}
@@ -1730,11 +1733,11 @@ tradition_swords_for_hire = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 50
 		if = {
@@ -1754,13 +1757,13 @@ tradition_reverence_for_veterans = {
 		1 = mediterranean
 		4 = knight.dds
 	}
-	
+
 	parameters = {
 		wounds_and_scars_give_bonuses = yes
 		guardians_can_transfer_commander_traits = yes
-		warrior_lodges_lift_restrictions = yes
+		reverence_for_veterans_military_infirmaries_bonuses = yes
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1792,7 +1795,7 @@ tradition_reverence_for_veterans = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								OR = {
 									has_trait = scarred
@@ -1823,11 +1826,11 @@ tradition_reverence_for_veterans = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = { # Generally good & flavorful
 		value = 400
 	}
@@ -1841,12 +1844,12 @@ tradition_stalwart_defenders = {
 		1 = mediterranean
 		4 = shield.dds
 	}
-	
+
 	parameters = {
 		can_end_defensive_wars_earlier = yes
 		more_fame_for_successful_defensive_wars = yes
 		more_gold_for_successful_defensive_wars = yes
-		next_level_fortification = yes
+		stalwart_defenders_walls_building_slot = yes
 		stalwart_defenders_internal_yurt_unlock = yes
 	}
 	character_modifier = {
@@ -1857,7 +1860,7 @@ tradition_stalwart_defenders = {
 	province_modifier = {
 		garrison_size = 0.25
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1912,11 +1915,11 @@ tradition_stalwart_defenders = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 400
 		if = {
@@ -1950,15 +1953,15 @@ tradition_battlefield_looters = {
 		1 = mediterranean
 		4 = swords.dds
 	}
-	
+
 	parameters = {
 		gain_gold_from_battles = yes
 		less_prestige_from_battles = yes
 	}
 	character_modifier = {
-		max_loot_mult = 0.75
+		max_loot_mult = 0.5
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1989,7 +1992,7 @@ tradition_battlefield_looters = {
 						NOT = {
 							any_ruler = {
 								count >= 3
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = reaver
 
@@ -2018,11 +2021,11 @@ tradition_battlefield_looters = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 75
 		if = {
@@ -2048,7 +2051,7 @@ tradition_hit_and_run = {
 		1 = mediterranean
 		4 = soldiers4.dds
 	}
-	
+
 	is_shown = {
 		NOR = { #Replaced by Konni Raids (tradition_hussar)
 			has_cultural_pillar = heritage_south_slavic
@@ -2062,7 +2065,7 @@ tradition_hit_and_run = {
 				OR = {
 					NOT = { exists = scope:replacing }
 					NOT = { scope:replacing = culture_tradition:tradition_hussar }
-				}	
+				}
 			}
 			NOT = { has_cultural_tradition = tradition_hussar } #To prevent stacking after hybridization
 		}
@@ -2083,7 +2086,7 @@ tradition_hit_and_run = {
 	parameters = {
 		hit_run_nomadic_cultrad_stationing_bonus = yes
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2107,11 +2110,11 @@ tradition_hit_and_run = {
 			if = {
 				limit = {
 					NOT = {
-						scope:character = {	
+						scope:character = {
 							number_maa_soldiers_of_base_type = {
 								type = skirmishers
 								value >= 500
-							}	
+							}
 							number_maa_soldiers_of_base_type = {
 								type = light_cavalry
 								value >= 500
@@ -2134,11 +2137,11 @@ tradition_hit_and_run = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 		if = {
@@ -2176,7 +2179,7 @@ tradition_stand_and_fight = {
 		1 = indian
 		4 = battle.dds
 	}
-	
+
 	character_modifier = {
 		levy_toughness = 2
 		maa_toughness_mult = 0.1
@@ -2190,7 +2193,7 @@ tradition_stand_and_fight = {
 	parameters = {
 		stand_fight_nomadic_cultrad_stationing_bonus = yes
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2214,11 +2217,11 @@ tradition_stand_and_fight = {
 			if = {
 				limit = {
 					NOT = {
-						scope:character = {	
+						scope:character = {
 							number_maa_soldiers_of_base_type = {
 								type = heavy_infantry
 								value >= 500
-							}	
+							}
 							number_maa_soldiers_of_base_type = {
 								type = pikemen
 								value >= 500
@@ -2241,11 +2244,11 @@ tradition_stand_and_fight = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 400
 		if = {
@@ -2279,10 +2282,10 @@ tradition_adaptive_skirmishing = {
 	}
 
 	parameters = {
-		next_level_military_camps = yes
+		adaptive_skirmishing_militia_camps_bonuses = yes
 		skirmisher_nomadic_cultrad_stationing_bonus = yes
 	}
-	
+
 	character_modifier = {
 		enemy_terrain_advantage = -0.25
 		archers_damage_mult = 0.1
@@ -2290,9 +2293,9 @@ tradition_adaptive_skirmishing = {
 		archers_maintenance_mult = -0.05
 		skirmishers_damage_mult = 0.1
 		skirmishers_toughness_mult = 0.15
-		skirmishers_maintenance_mult = -0.05	
+		skirmishers_maintenance_mult = -0.05
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2320,7 +2323,7 @@ tradition_adaptive_skirmishing = {
 							number_maa_soldiers_of_base_type = {
 								type = skirmishers
 								value >= 500
-							}	
+							}
 							number_maa_soldiers_of_base_type = {
 								type = archers
 								value >= 500
@@ -2343,11 +2346,11 @@ tradition_adaptive_skirmishing = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 400
 		if = {
@@ -2357,7 +2360,7 @@ tradition_adaptive_skirmishing = {
 						number_maa_soldiers_of_base_type = {
 							type = heavy_infantry
 							value >= 200
-						}	
+						}
 						number_maa_soldiers_of_base_type = {
 							type = pikemen
 							value >= 200
@@ -2404,13 +2407,13 @@ tradition_formation_fighting = {
 		1 = mediterranean
 		4 = soldiers3.dds
 	}
-	
+
 	layers = {
 		0 = martial
 	}
 
 	parameters = {
-		next_level_barracks = yes
+		formation_fighting_archery_ranges_bonuses = yes
 		formation_fighting_strategist = yes
 		formation_nomadic_cultrad_stationing_bonus = yes
 	}
@@ -2425,7 +2428,7 @@ tradition_formation_fighting = {
 		nomadic_horde_toughness_mult = 0.02
 		nomadic_horde_damage_mult = 0.02
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2453,7 +2456,7 @@ tradition_formation_fighting = {
 							number_maa_soldiers_of_base_type = {
 								type = pikemen
 								value >= 500
-							}	
+							}
 							number_maa_soldiers_of_base_type = {
 								type = archers
 								value >= 500
@@ -2476,11 +2479,11 @@ tradition_formation_fighting = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 		if = {
@@ -2490,7 +2493,7 @@ tradition_formation_fighting = {
 						number_maa_soldiers_of_base_type = {
 							type = light_cavalry
 							value >= 300
-						}	
+						}
 						number_maa_soldiers_of_base_type = {
 							type = skirmishers
 							value >= 400
@@ -2550,18 +2553,26 @@ tradition_horse_breeder = {
 	}
 
 	parameters = {
-		next_level_stables = yes
+		horse_breeder_cavalry_buildings_bonuses = yes
 		horse_breeder_internal_yurt_unlock = yes
+		horse_breeder_productivity_bonus = yes
+		training_grounds_cavalry_horse_need = yes
 	}
-	
+
 	character_modifier = {
 		herd_conversion = 0.02
 		light_cavalry_maintenance_mult = -0.15
-		light_cavalry_recruitment_cost_mult = -0.25
+		light_cavalry_recruitment_cost_mult = -0.15
 		heavy_cavalry_maintenance_mult = -0.15
-		heavy_cavalry_recruitment_cost_mult = -0.25
+		heavy_cavalry_recruitment_cost_mult = -0.15
 		archer_cavalry_maintenance_mult = -0.15
-		archer_cavalry_recruitment_cost_mult = -0.25
+		archer_cavalry_recruitment_cost_mult = -0.15
+		trade_category_beasts_of_burden_xp_gain_mult = 0.2
+		trade_good_horses_sell_price_mult = 0.02
+	}
+
+	county_modifier = {
+		trade_good_horses_production_mult = 0.2
 	}
 
 	cost = {
@@ -2618,11 +2629,11 @@ tradition_horse_breeder = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 		if = {
@@ -2652,7 +2663,7 @@ tradition_longbow_competitions = {
 		1 = western
 		4 = bow.dds
 	}
-	
+
 	is_shown = {
 		OR = {
 			has_cultural_pillar = heritage_west_germanic
@@ -2667,9 +2678,10 @@ tradition_longbow_competitions = {
 			has_cultural_pillar = heritage_goidelic
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_longbowmen = yes
+		perk_tactician_archers = yes
 		archer_era_improvement = yes
 	}
 	character_modifier = {
@@ -2677,7 +2689,7 @@ tradition_longbow_competitions = {
 		heavy_cavalry_max_size_add = -2
 		pikemen_max_size_add = -2
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2724,11 +2736,11 @@ tradition_longbow_competitions = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 800
 		if = {

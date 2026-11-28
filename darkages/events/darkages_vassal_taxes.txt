@@ -358,7 +358,7 @@ darkages_vassal_bureaucracy.01 = {
 				limit = {
 			
 					any_vassal = {
-						count >= 75
+						count >= 70
 						is_landed = yes
 					}
 					

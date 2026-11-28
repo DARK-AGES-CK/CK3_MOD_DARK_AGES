@@ -18,7 +18,7 @@ pregnancy.0001 = {
 				modifier = {
 					has_game_rule = darkages_pregnancy_lowrisk
 					factor = 2
-				}				
+				}
 				#Less likely if health is bad
 				modifier = {
 					health <= fine_health
@@ -118,8 +118,8 @@ pregnancy.0001 = {
 				modifier = {
 					factor = 0.5 # Reduce mortality for AI descendance
 					is_ai = yes
-					primary_spouse = { is_ai = yes }
-				}				
+					primary_spouse ?= { is_ai = yes }
+				}
 				add_character_flag = { #Flags blocks other birth events
 					flag = birth_child_will_become_sickly
 					days = 270
@@ -177,7 +177,7 @@ pregnancy.1001 = {
 			}
 		}
 	}
-	
+
 	option = {
 		name = pregnancy.1001.a
 	}
@@ -206,7 +206,7 @@ pregnancy.1002 = {
 				scope:mother = { has_variable = suppress_bastardy }
 			}
 			animation = worry
-		}	
+		}
 		animation = love
 	}
 	right_portrait = {
@@ -278,7 +278,7 @@ pregnancy.1101 = {
 				desc = pregnancy.1101.desc.dead
 			}
 			desc = pregnancy.1101.desc.divorced
-			
+
 		}
 		desc = pregnancy.1101.desc.end
 	}
@@ -353,7 +353,7 @@ pregnancy.1102 = {
 		}
 		animation = happiness
 	}
-	
+
 
 	option = {
 		name = pregnancy.1102.a
@@ -584,7 +584,7 @@ pregnancy.2002 = {
 	}
 	right_portrait = scope:father
 	lower_center_portrait = scope:real_father
-	
+
 	trigger = {
 		# If we are married and/or have concubines, but the real father is not one of them, it's a bastard!
 		any_consort = {
@@ -611,7 +611,7 @@ pregnancy.2002 = {
 		}
 
 		save_scope_as = mother
-		hidden_effect = {	
+		hidden_effect = {
 			set_num_pregnancy_children = 1
 			if = {
 				limit = {
@@ -661,7 +661,7 @@ pregnancy.2002 = {
 			modifier = {
 				add = 50
 				accepts_adultery_without_penalty_trigger = yes
-				scope:father = { is_lowborn = yes }
+				scope:father ?= { is_lowborn = yes }
 				scope:real_father = { is_lowborn = no }
 			}
 			modifier = {
@@ -853,7 +853,7 @@ pregnancy.2005 = {
 		animation = sadness
 	}
 
-	immediate = {	
+	immediate = {
 		if = {
 			limit = {
 				is_married = no
@@ -931,7 +931,7 @@ pregnancy.2050 = {
 		play_music_cue = "mx_cue_succession"
 
 		save_scope_as = mother
-		hidden_effect = {	
+		hidden_effect = {
 			set_num_pregnancy_children = 1
 			if = {
 				limit = {
@@ -1008,7 +1008,7 @@ pregnancy.2101 = {
 		character = root
 		animation = personality_cynical
 	}
-	
+
 	trigger = {
 		is_pregnant = yes
 	}
@@ -1114,7 +1114,7 @@ pregnancy.3001 = {
 	}
 	theme = pregnancy
 	left_portrait = scope:mother
-	
+
 	trigger = {
 		scope:mother = {
 			is_pregnant = yes
@@ -1314,7 +1314,7 @@ pregnancy.3003 = {
 		ai_chance = {
 			base = 25
 		}
-	}	
+	}
 }
 
 
@@ -1343,7 +1343,7 @@ pregnancy.3004 = {
 			}
 		}
 		#For portrait and desc purposes
-		primary_spouse = {
+		primary_spouse ?= {
 			save_scope_as = spouse
 		}
 		show_as_tooltip = {
@@ -1353,7 +1353,7 @@ pregnancy.3004 = {
 
 	option = { #This must be kept secret!
 		name = pregnancy.3004.a
-	}	
+	}
 }
 
 #5000: Follow-ups
@@ -1496,10 +1496,10 @@ pregnancy.5003 = {
 		character = scope:mother
 		animation = personality_callous
 	}
-	
+
 	option = { #Are they really telling the truth?
 		name = pregnancy.5003.a
-	}	
+	}
 }
 
 

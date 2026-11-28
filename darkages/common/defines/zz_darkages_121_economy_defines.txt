@@ -1,0 +1,17 @@
+﻿# Dark Ages - 1.21 fix: equivalents of removed DA defines + trade scaling
+# DA had TAX_AT_MAX_COUNTY_DEVELOPMENT = 0.25 vs vanilla 1.20 = 0.5 (-50%). In 1.21 development -> prosperity.
+NDomain = {
+	TAX_AT_MAX_COUNTY_PROSPERITY = 0.125	# vanilla 1.21: 0.25
+}
+
+# Trade from 1.21 (unknown to DA): prices x0.8, i.e. income from trade routes and tolls -20%, same as building taxes
+NTrade = {
+	BUY_PRICE_SCALAR = 0.95	# DA_121 2.1: back to vanilla 1.21 (2.0 had 0.76, which made buying goods cheaper than vanilla)
+	SELL_PRICE_SCALAR = 0.8	# vanilla 1.21: 1.0
+}
+
+# Control from 1.21: tends toward the baseline level (35 + modifiers) at 0.1/month, so losing 20 points takes ~17 years to recover.
+# DA reduced the conquest penalty to 1/3 of vanilla (25 at 75), so: 20 x 1/3 = ~7 (overrides DA's 25)
+NCounty = {
+	COUNTY_CONTROL_LOSS_ON_HOSTILE_OWNER_CHANGE = 0	# DA_121 2.1: was 7 (vanilla 1.21: 20, DA: 25); now -7 x baseline/35 in common/on_action/darkages_121_conquest_control_on_actions.txt
+}

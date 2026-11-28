@@ -51,7 +51,7 @@ darkages_spouse.01 = {
 			days = 7300
 		}
 		
-		cp:councillor_spouse = {
+		cp:councillor_spouse ?= {
 			save_scope_as = spouse
 		}
 		
@@ -65,10 +65,13 @@ darkages_spouse.01 = {
 		}
 		
 		hidden_effect = {
-			scope:spouse = {
-				add_opinion = {
-					modifier = darkages_opinion_hate
-					target = scope:courtier
+			scope:spouse ?= {
+				if = {
+					limit = { exists = scope:courtier NOT = { this = scope:courtier } } # DA_121 2.1: the random courtier can be the spouse (error.log: opinion of themself)
+					add_opinion = {
+						modifier = darkages_opinion_hate
+						target = scope:courtier
+					}
 				}
 			}
 		}
@@ -97,14 +100,14 @@ darkages_spouse.01 = {
 			just = 20
 		}
 			
-		scope:spouse = {
+		scope:spouse ?= {
 			add_opinion = {
 				modifier = darkages_opinion_grateful
 				target = root
 			}		
 		}
 		
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -113,7 +116,7 @@ darkages_spouse.01 = {
 		
 		}
 		
-		cp:councillor_court_chaplain = {
+		cp:councillor_court_chaplain ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -122,7 +125,7 @@ darkages_spouse.01 = {
 		
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -132,7 +135,7 @@ darkages_spouse.01 = {
 		
 		}
 
-		cp:councillor_marshal = {
+		cp:councillor_marshal ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -141,7 +144,7 @@ darkages_spouse.01 = {
 
 		}
 
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -159,14 +162,14 @@ darkages_spouse.01 = {
 		}
 		add_prestige = { 40 60 }
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_opinion = {
 				modifier = darkages_opinion_enraged
 				target = root
 			}		
 		}
 
-		scope:courtier = {
+		scope:courtier ?= {
 			add_opinion = {
 				modifier = darkages_opinion_grateful
 				target = root
@@ -193,61 +196,61 @@ darkages_spouse.01 = {
 				60 = {	#FAILURE
 					modifier = {
 						add = 20
-						scope:spouse = {
+						scope:spouse ?= {
 							diplomacy >= 12
 						}
 					}
 					modifier = {
 						add = 20
-						scope:spouse = {
+						scope:spouse ?= {
 							diplomacy >= 15
 						}
 					}					
 					modifier = {
 						add = 20
-						scope:spouse = {
+						scope:spouse ?= {
 							diplomacy >= 18
 						}
 					}
 					modifier = {
 						add = 20
-						scope:spouse = {
+						scope:spouse ?= {
 							diplomacy >= 21
 						}
 					}					
 					modifier = {
 						add = 20
-						scope:spouse = {
+						scope:spouse ?= {
 							intrigue >= 12
 						}
 					}
 					modifier = {
 						add = 20
-						scope:spouse = {
+						scope:spouse ?= {
 							intrigue >= 15
 						}
 					}					
 					modifier = {
 						add = 20
-						scope:spouse = {
+						scope:spouse ?= {
 							intrigue >= 18
 						}
 					}
 					modifier = {
 						add = 20
-						scope:spouse = {
+						scope:spouse ?= {
 							intrigue >= 21
 						}
 					}
 					modifier = {
 						add = 50
-						scope:spouse = {
+						scope:spouse ?= {
 							has_trait = schemer
 						}
 					}
 					modifier = {
 						add = 50
-						scope:spouse = {
+						scope:spouse ?= {
 							has_trait = diplomat
 						}
 					}
@@ -339,49 +342,49 @@ darkages_spouse.01 = {
 					}
 					modifier = {
 						add = 10
-						scope:spouse = {
+						scope:spouse ?= {
 							diplomacy < 8
 						}
 					}
 					modifier = {
 						add = 10
-						scope:spouse = {
+						scope:spouse ?= {
 							diplomacy < 6
 						}
 					}					
 					modifier = {
 						add = 10
-						scope:spouse = {
+						scope:spouse ?= {
 							diplomacy < 4
 						}
 					}
 					modifier = {
 						add = 10
-						scope:spouse = {
+						scope:spouse ?= {
 							diplomacy < 2
 						}
 					}					
 					modifier = {
 						add = 10
-						scope:spouse = {
+						scope:spouse ?= {
 							intrigue < 8
 						}
 					}
 					modifier = {
 						add = 10
-						scope:spouse = {
+						scope:spouse ?= {
 							intrigue < 6
 						}
 					}					
 					modifier = {
 						add = 10
-						scope:spouse = {
+						scope:spouse ?= {
 							intrigue < 4
 						}
 					}
 					modifier = {
 						add = 10
-						scope:spouse = {
+						scope:spouse ?= {
 							intrigue < 2
 						}
 					}					
@@ -461,7 +464,7 @@ darkages_spouse.02 = {
 			just = 20
 		}
 			
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -470,7 +473,7 @@ darkages_spouse.02 = {
 		
 		}
 		
-		cp:councillor_court_chaplain = {
+		cp:councillor_court_chaplain ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -479,7 +482,7 @@ darkages_spouse.02 = {
 		
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -489,7 +492,7 @@ darkages_spouse.02 = {
 		
 		}
 
-		cp:councillor_marshal = {
+		cp:councillor_marshal ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -498,7 +501,7 @@ darkages_spouse.02 = {
 
 		}
 
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_wary
@@ -556,7 +559,7 @@ darkages_spouse.03 = {
 	
 		add_prestige = { 125 175 }
 		
-		scope:courtier = {
+		scope:courtier ?= {
 			add_opinion = {
 				modifier = darkages_opinion_grateful
 				target = root
@@ -596,7 +599,7 @@ darkages_spouse.04 = {
 		exists = cp:councillor_spouse
 		exists = primary_heir
 
-		cp:councillor_spouse = {
+		cp:councillor_spouse ?= {
 			NOR = {
 				has_trait = forgiving
 				has_trait = just
@@ -607,10 +610,10 @@ darkages_spouse.04 = {
 
 		primary_heir = {
 			OR = {
-				father = {
+				father ?= {
 					this = root
 				}
-				mother = {
+				mother ?= {
 					this = root
 				}				
 			}
@@ -640,7 +643,7 @@ darkages_spouse.04 = {
 			days = 7300
 		}
 
-		cp:councillor_spouse = {
+		cp:councillor_spouse ?= {
 			save_scope_as = spouse
 		}
 	
@@ -658,7 +661,7 @@ darkages_spouse.04 = {
 		custom_tooltip = darkages_spouse.04.tt2
 		
 		add_prestige = { -260 -340 }
-		dynasty = { add_dynasty_prestige = -150 }
+		dynasty ?= { add_dynasty_prestige = -150 }
 		
 		stress_impact = {
 			loyal = 35
@@ -705,7 +708,7 @@ darkages_spouse.04 = {
 			
 		}
 
-		scope:spouse = {
+		scope:spouse ?= {
 			add_opinion = {
 				modifier = darkages_opinion_enraged
 				target = root
@@ -769,7 +772,7 @@ darkages_spouse.05 = {
 			days = 7300
 		}
 
-		cp:councillor_spouse = {
+		cp:councillor_spouse ?= {
 			save_scope_as = spouse
 		}
 		
@@ -862,9 +865,9 @@ darkages_spouse.05 = {
 		}
 		
 		add_prestige = { 60 90 }
-		change_current_court_grandeur = minor_court_grandeur_gain
+		if = { limit = { has_royal_court = yes } change_current_court_grandeur = minor_court_grandeur_gain }
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_prestige = { 220 280 }
 			
 			add_opinion = {
@@ -936,7 +939,7 @@ darkages_spouse.05 = {
 			gregarious = 15
 		}
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_opinion = {
 				modifier = darkages_opinion_enraged
 				target = root
@@ -1032,7 +1035,7 @@ darkages_spouse.06 = {
 			days = 7300
 		}
 
-		cp:councillor_spouse = {
+		cp:councillor_spouse ?= {
 			save_scope_as = spouse
 		}
 
@@ -1112,7 +1115,7 @@ darkages_spouse.06 = {
 		
 		add_piety = { 55 125 }
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_prestige = 125
 			add_piety = 125
 			
@@ -1167,7 +1170,7 @@ darkages_spouse.06 = {
 			compassionate = 30
 		}
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_opinion = {
 				modifier = darkages_opinion_enraged
 				target = root
@@ -1236,7 +1239,7 @@ darkages_spouse.07 = {
 			days = 7300
 		}
 
-		cp:councillor_spouse = {
+		cp:councillor_spouse ?= {
 			save_scope_as = spouse
 		}
 
@@ -1415,7 +1418,7 @@ darkages_spouse.07 = {
 		}
 		
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_prestige = 125
 			
 			add_diplomacy_skill = 3
@@ -1542,7 +1545,7 @@ darkages_spouse.07 = {
 		}
 		
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_prestige = 75
 			
 			add_diplomacy_skill = 1
@@ -1592,7 +1595,7 @@ darkages_spouse.07 = {
 			gregarious = 25
 		}
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_opinion = {
 				modifier = darkages_opinion_enraged
 				target = root
@@ -1657,21 +1660,21 @@ darkages_spouse.08 = {
 		
 		modifier = {
 			add = 4
-			cp:councillor_spouse = {
+			cp:councillor_spouse ?= {
 				has_relation_friend = root
 			}
 		}
 		
 		modifier = {
 			add = 9
-			cp:councillor_spouse = {
+			cp:councillor_spouse ?= {
 				has_relation_lover = root
 			}
 		}		
 		
 		modifier = {
 			add = 19
-			cp:councillor_spouse = {
+			cp:councillor_spouse ?= {
 				has_relation_soulmate = root
 			}
 		}		
@@ -1689,7 +1692,7 @@ darkages_spouse.08 = {
 			days = 7300
 		}
 		
-		cp:councillor_spouse = {
+		cp:councillor_spouse ?= {
 			save_scope_as = spouse
 		}
 		
@@ -1806,7 +1809,7 @@ darkages_spouse.08 = {
 		add_prestige = { -135 -271 }
 		
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_hook = {
 				target = root
 				type = favor_hook
@@ -1817,7 +1820,7 @@ darkages_spouse.08 = {
 		
 		hidden_effect = {
 		
-			scope:spouse = {
+			scope:spouse ?= {
 				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
 			}		
 			
@@ -1829,7 +1832,7 @@ darkages_spouse.08 = {
 	option = {
 		name = darkages_spouse.08.optb
 		
-		scope:spouse = {
+		scope:spouse ?= {
 			add_opinion = {
 				modifier = darkages_opinion_irritated
 				target = root
@@ -1838,8 +1841,8 @@ darkages_spouse.08 = {
 	
 		hidden_effect = {
 		
-			scope:candidate = {
-				death = { death_reason = death_vanished }
+			scope:candidate ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}
 		
 		}
@@ -1850,6 +1853,3 @@ darkages_spouse.08 = {
 	}
 	
 }
-
-
-

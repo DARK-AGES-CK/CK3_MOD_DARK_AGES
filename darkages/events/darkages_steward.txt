@@ -51,7 +51,7 @@ darkages_steward.01 = {
 			days = 7300
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 			save_scope_as = steward
 		}
 
@@ -158,28 +158,28 @@ darkages_steward.01 = {
 			modifier = {
 				add = 100
 				
-				scope:steward = {
+				scope:steward ?= {
 					has_trait = architect
 				}
 			}
 			modifier = {
 				add = 33
 				
-				scope:steward = {
+				scope:steward ?= {
 					stewardship > 15
 				}
 			}
 			modifier = {
 				add = 33
 				
-				scope:steward = {
+				scope:steward ?= {
 					stewardship > 18
 				}
 			}			
 			modifier = {
 				add = 33
 				
-				scope:steward = {
+				scope:steward ?= {
 					stewardship > 21
 				}
 			}			
@@ -250,25 +250,25 @@ darkages_steward.01 = {
 				45 = {	#WIN
 					modifier = {
 						add = 15
-						scope:steward = {
+						scope:steward ?= {
 							stewardship >= 15
 						}
 					}
 					modifier = {
 						add = 20
-						scope:steward = {
+						scope:steward ?= {
 							stewardship >= 18
 						}
 					}
 					modifier = {
 						add = 25
-						scope:steward = {
+						scope:steward ?= {
 							stewardship >= 21
 						}
 					}
 					modifier = {
 						add = 50
-						scope:steward = {
+						scope:steward ?= {
 							has_trait = architect
 						}
 					}
@@ -283,43 +283,43 @@ darkages_steward.01 = {
 
 					modifier = {
 						add = 15
-						scope:steward = {
+						scope:steward ?= {
 							has_education_stewardship_trigger = no
 						}
 					}				
 					modifier = {
 						add = 15
-						scope:steward = {
+						scope:steward ?= {
 							stewardship < 12
 						}
 					}
 					modifier = {
 						add = 20
-						scope:steward = {
+						scope:steward ?= {
 							stewardship < 8
 						}
 					}
 					modifier = {
 						add = 25
-						scope:steward = {
+						scope:steward ?= {
 							stewardship < 6
 						}
 					}
 					modifier = {
 						add = 30
-						scope:steward = {
+						scope:steward ?= {
 							stewardship < 4
 						}
 					}
 					modifier = {
 						add = 35
-						scope:steward = {
+						scope:steward ?= {
 							stewardship < 2
 						}
 					}
 					modifier = {
 						add = 15
-						scope:steward = {
+						scope:steward ?= {
 							stewardship < 12
 						}
 					}	
@@ -542,7 +542,7 @@ darkages_steward.01 = {
 			diligent = 30
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 		
 			add_opinion = {
 				modifier = darkages_opinion_disappointed
@@ -714,7 +714,7 @@ darkages_steward.04 = {
 		name = darkages_steward.04.opta
 
 		add_prestige = { 170 230 }
-		dynasty = { add_dynasty_prestige = 100 }
+		dynasty ?= { add_dynasty_prestige = 100 }
 		
 	
 		every_held_county = {
@@ -838,7 +838,7 @@ darkages_steward.06 = {
 			days = 7300
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 			save_scope_as = steward
 		}
 		
@@ -1496,7 +1496,7 @@ darkages_steward.07 = {
 			days = 7300
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 			save_scope_as = steward
 		}
 		
@@ -1511,7 +1511,7 @@ darkages_steward.07 = {
 		
 		add_piety = -250
 		add_dread = 15
-		dynasty = { add_dynasty_prestige = -125 }
+		dynasty ?= { add_dynasty_prestige = -125 }
 
 		stress_impact = {
 			generous = 30
@@ -1526,7 +1526,7 @@ darkages_steward.07 = {
 				years = 5
 			}
 			
-			change_county_control = -13
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -13 } # DA_121 2.1: DA loss -13 scaled by county control baseline (x0.5 at default 35)
 		}
 
 		hidden_effect = {
@@ -1548,7 +1548,7 @@ darkages_steward.07 = {
 		
 		add_piety = -250
 		add_dread = 30		
-		dynasty = { add_dynasty_prestige = -125 }
+		dynasty ?= { add_dynasty_prestige = -125 }
 
 		stress_impact = {
 			generous = 50
@@ -1563,7 +1563,7 @@ darkages_steward.07 = {
 				years = 10
 			}
 			
-			change_county_control = -20
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 			
 		}		
 
@@ -1832,7 +1832,7 @@ darkages_steward.09 = {
 			days = 7300
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 			save_scope_as = steward
 		}
 		
@@ -1912,28 +1912,28 @@ darkages_steward.09 = {
 		
 			random_list = {
 				1 = {
-					change_county_control = -7
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -7 } # DA_121 2.1: DA loss -7 scaled by county control baseline (x0.5 at default 35)
 				}
 				1 = {
-					change_county_control = -17
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -17 } # DA_121 2.1: DA loss -17 scaled by county control baseline (x0.5 at default 35)
 				}
 				1 = {
-					change_county_control = -22
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -22 } # DA_121 2.1: DA loss -22 scaled by county control baseline (x0.5 at default 35)
 				}
 				1 = {
-					change_county_control = -26
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -26 } # DA_121 2.1: DA loss -26 scaled by county control baseline (x0.5 at default 35)
 				}
 				1 = {
-					change_county_control = -30
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -30 } # DA_121 2.1: DA loss -30 scaled by county control baseline (x0.5 at default 35)
 				}
 				1 = {
-					change_county_control = -34
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -34 } # DA_121 2.1: DA loss -34 scaled by county control baseline (x0.5 at default 35)
 				}
 				1 = {
-					change_county_control = -41
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -41 } # DA_121 2.1: DA loss -41 scaled by county control baseline (x0.5 at default 35)
 				}
 				1 = {
-					change_county_control = -48
+					change_county_control = { value = darkages_121_control_loss_factor multiply = -48 } # DA_121 2.1: DA loss -48 scaled by county control baseline (x0.5 at default 35)
 				}				
 			}
 		}		
@@ -2133,7 +2133,7 @@ darkages_steward.10 = {
 			days = 7300
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 			save_scope_as = steward
 		}
 		
@@ -2434,7 +2434,7 @@ darkages_steward.11 = {
 			days = 7300
 		}
 		
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 			save_scope_as = steward
 		}
 		
@@ -2562,7 +2562,7 @@ darkages_steward.11 = {
 			remove_short_term_gold = { 100 150 }
 		}
 		
-		scope:steward = {
+		scope:steward ?= {
 			add_hook = {
 				target = root
 				type = favor_hook
@@ -2572,7 +2572,7 @@ darkages_steward.11 = {
 		add_courtier = scope:candidate
 		
 		hidden_effect = {
-			scope:steward = {
+			scope:steward ?= {
 				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
 			}
 		}
@@ -2583,7 +2583,7 @@ darkages_steward.11 = {
 	option = {
 		name = darkages_steward.11.optb
 		
-		scope:steward = {
+		scope:steward ?= {
 			add_opinion = {
 				modifier = darkages_opinion_irritated
 				target = root
@@ -2592,8 +2592,8 @@ darkages_steward.11 = {
 	
 		hidden_effect = {
 		
-			scope:candidate = {
-				death = { death_reason = death_vanished }
+			scope:candidate ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}
 		
 		}
@@ -2646,7 +2646,7 @@ darkages_steward.12 = {
 	
 	immediate = {
 	
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 			save_scope_as = da_steward
 		}
 		
@@ -2671,4 +2671,3 @@ darkages_steward.12 = {
 	}	
 	
 }
-

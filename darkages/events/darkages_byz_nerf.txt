@@ -1,4 +1,4 @@
-namespace = darkages_byz_nerf
+﻿namespace = darkages_byz_nerf
 
 darkages_byz_nerf.01 = {
 	type = character_event

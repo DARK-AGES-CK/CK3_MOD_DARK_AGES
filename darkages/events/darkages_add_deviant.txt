@@ -65,7 +65,7 @@ darkages_add_deviant.01 = {
 	option = {
 		name = darkages_add_deviant.01.opta
 	
-		add_secret = { type = secret_deviant }
+		if = { limit = { NOT = { any_secret = { secret_type = secret_deviant } } } add_secret = { type = secret_deviant } }
 		
 	}
 	
@@ -123,8 +123,8 @@ darkages_add_deviant.02 = {
 	
 	immediate = {
 
-		add_secret = { type = secret_deviant }
-	
+		if = { limit = { NOT = { any_secret = { secret_type = secret_deviant } } is_adult = yes NOT = { has_trait = deviant } } add_secret = { type = secret_deviant } } # DA_121 2.1: 1.21 secret_deviant is invalid for open deviants / children (error.log)
+
 		random_secret = {
 			limit = { secret_type = secret_deviant }
 			save_scope_as = da_secret_deviant
@@ -168,49 +168,49 @@ darkages_add_deviant.02 = {
 		
 			25 = {
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						intrigue < 8
 					}
 					add = 5
 				}
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						intrigue < 6
 					}
 					add = 10
 				}			
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						intrigue < 4
 					}
 					add = 15
 				}				
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						intrigue < 2
 					}
 					add = 20
 				}			
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						intrigue >= 12
 					}
 					add = -5
 				}
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						intrigue >= 15
 					}
 					add = -5
 				}
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						intrigue >= 18
 					}
 					add = -5
 				}				
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						intrigue >= 21
 					}
 					add = -5
@@ -247,7 +247,7 @@ darkages_add_deviant.02 = {
 
 			75 = {
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						OR = {
 							has_relation_friend = root
 							has_relation_lover = root
@@ -259,10 +259,10 @@ darkages_add_deviant.02 = {
 				}
 				
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						NOT = { has_relation_friend = root }
 			
-						scope:da_character_discovery_deviant = {
+						scope:da_character_discovery_deviant ?= {
 							opinion = {
 								target = root
 								value >= 50
@@ -274,10 +274,10 @@ darkages_add_deviant.02 = {
 				}
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						NOT = { has_relation_friend = root }
 			
-						scope:da_character_discovery_deviant = {
+						scope:da_character_discovery_deviant ?= {
 							opinion = {
 								target = root
 								value >= 75
@@ -289,7 +289,7 @@ darkages_add_deviant.02 = {
 				}
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						NOT = { has_relation_friend = root }
 
 						opinion = {
@@ -303,7 +303,7 @@ darkages_add_deviant.02 = {
 
 				modifier = {
 					dread > 9
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						NOT = { 
 							has_trait = brave
 						}
@@ -313,7 +313,7 @@ darkages_add_deviant.02 = {
 
 				modifier = {
 					dread > 24
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						NOT = { 
 							has_trait = brave
 						}
@@ -323,7 +323,7 @@ darkages_add_deviant.02 = {
 				
 				modifier = {
 					dread > 39
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						NOT = { 
 							has_trait = brave
 						}
@@ -333,7 +333,7 @@ darkages_add_deviant.02 = {
 				
 				modifier = {
 					dread > 59
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						NOT = { 
 							has_trait = brave
 						}
@@ -343,7 +343,7 @@ darkages_add_deviant.02 = {
 
 				modifier = {
 					dread > 74
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						NOT = { 
 							has_trait = brave
 						}
@@ -353,7 +353,7 @@ darkages_add_deviant.02 = {
 
 				modifier = {
 					dread = 100
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						NOT = { 
 							has_trait = brave
 						}
@@ -370,7 +370,7 @@ darkages_add_deviant.02 = {
 					}
 				}
 				
-				scope:da_secret_deviant = {
+				scope:da_secret_deviant ?= {
 					reveal_to = scope:da_character_discovery_deviant
 				}
 				
@@ -380,21 +380,21 @@ darkages_add_deviant.02 = {
 			25 = {
 			
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						has_education_diplomacy_trigger = yes
 					}
 					add = 10
 				}			
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						has_education_intrigue_trigger = yes
 					}
 					add = 25
 				}	
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						OR = {
 							has_relation_rival = root
 							has_relation_nemesis = root
@@ -404,9 +404,9 @@ darkages_add_deviant.02 = {
 				}
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 			
-						scope:da_character_discovery_deviant = {
+						scope:da_character_discovery_deviant ?= {
 							opinion = {
 								target = root
 								value < -10
@@ -418,9 +418,9 @@ darkages_add_deviant.02 = {
 				}
 				
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 			
-						scope:da_character_discovery_deviant = {
+						scope:da_character_discovery_deviant ?= {
 							opinion = {
 								target = root
 								value < -25
@@ -432,9 +432,9 @@ darkages_add_deviant.02 = {
 				}	
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 			
-						scope:da_character_discovery_deviant = {
+						scope:da_character_discovery_deviant ?= {
 							opinion = {
 								target = root
 								value < -40
@@ -446,9 +446,9 @@ darkages_add_deviant.02 = {
 				}				
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 			
-						scope:da_character_discovery_deviant = {
+						scope:da_character_discovery_deviant ?= {
 							opinion = {
 								target = root
 								value < -60
@@ -460,9 +460,9 @@ darkages_add_deviant.02 = {
 				}	
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 			
-						scope:da_character_discovery_deviant = {
+						scope:da_character_discovery_deviant ?= {
 							opinion = {
 								target = root
 								value < -80
@@ -474,7 +474,7 @@ darkages_add_deviant.02 = {
 				}				
 				
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 			
 						opinion = {
 							target = root
@@ -486,28 +486,28 @@ darkages_add_deviant.02 = {
 				}
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						has_trait = vengeful
 					}					
 					add = 15
 				}
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						has_trait = callous
 					}					
 					add = 10
 				}
 
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						has_trait = sadistic
 					}					
 					add = 5
 				}
 				
 				modifier = {
-					scope:da_character_discovery_deviant = {
+					scope:da_character_discovery_deviant ?= {
 						has_trait = chaste
 					}					
 					add = 50
@@ -524,7 +524,7 @@ darkages_add_deviant.02 = {
 				
 				custom_tooltip = darkages_add_deviant.02.tt4
 			
-				scope:da_secret_deviant = {
+				scope:da_secret_deviant ?= {
 					reveal_to = scope:da_character_discovery_deviant
 					expose_secret = scope:da_character_discovery_deviant
 				}
@@ -599,7 +599,7 @@ darkages_add_deviant.03 = {
 	
 	trigger = {
 	
-		#parte do trigger está na on_action
+		#part of the trigger is in the on_action (DA_121 2.1: translated from Portuguese)
 
 		is_ai = yes	
 		
@@ -619,7 +619,7 @@ darkages_add_deviant.03 = {
 			has_secret_relation_best_friend = liege
 		}
 
-		liege = {
+		liege ?= {
 			exists = yes
 			NOR = {
 				has_trait = celibate
@@ -645,7 +645,7 @@ darkages_add_deviant.03 = {
 	
 	immediate = {
 		
-		liege = {
+		liege ?= {
 			add_character_flag = {
 				flag = darkages_deviant_bungabunga
 				years = 6
@@ -675,7 +675,7 @@ darkages_add_deviant.03 = {
 		}
 		
 		hidden_effect = {
-			liege = {
+			liege ?= {
 				trigger_event = {
 					id = darkages_add_deviant.04
 					days = 1
@@ -702,7 +702,7 @@ darkages_add_deviant.04 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { 				
-					scope:organizer = {
+					scope:organizer ?= {
 						NOT = { has_character_flag = darkages_bungabunga_onwards }
 					}
 				}
@@ -710,7 +710,7 @@ darkages_add_deviant.04 = {
 			}		
 			triggered_desc = {
 				trigger = { 				
-					scope:organizer = {
+					scope:organizer ?= {
 						has_character_flag = darkages_bungabunga_onwards
 					}
 				}
@@ -805,20 +805,20 @@ darkages_add_deviant.04 = {
 		
 		if = {
 			limit = { exists = scope:darkages_secret }
-			scope:darkages_secret = {
+			scope:darkages_secret ?= {
 				reveal_to = root
 			}
 		}
 		else_if = {
 			limit = {
 				#I left this in else_if as a fallback option
-				scope:organizer = {
+				scope:organizer ?= {
 					any_secret = {
 						secret_type = secret_deviant
 					}
 				}
 			}
-			scope:organizer = {
+			scope:organizer ?= {
 				random_secret = {
 					limit = { secret_type = secret_deviant }
 					reveal_to = root
@@ -830,12 +830,12 @@ darkages_add_deviant.04 = {
 			limit = {
 				is_ai = no
 				
-				scope:organizer = {
+				scope:organizer ?= {
 					NOT = { has_character_flag = darkages_bungabunga_onwards }
 				}	
 			}
 			
-			scope:organizer = {
+			scope:organizer ?= {
 				add_character_flag = darkages_bungabunga_onwards
 			}
 		}
@@ -845,7 +845,7 @@ darkages_add_deviant.04 = {
 	option = {
 		name = darkages_add_deviant.04.optb
 		trigger = { 				
-			scope:organizer = {
+			scope:organizer ?= {
 				NOT = { has_character_flag = darkages_bungabunga_onwards }
 			}
 		}		
@@ -862,12 +862,12 @@ darkages_add_deviant.04 = {
 			limit = {
 				is_ai = no
 				
-				scope:organizer = {
+				scope:organizer ?= {
 					NOT = { has_character_flag = darkages_bungabunga_onwards }
 				}	
 			}
 			
-			scope:organizer = {
+			scope:organizer ?= {
 				add_character_flag = darkages_bungabunga_onwards
 			}
 		}		
@@ -877,7 +877,7 @@ darkages_add_deviant.04 = {
 	option = {
 		name = darkages_add_deviant.04.optb
 		trigger = { 				
-			scope:organizer = {
+			scope:organizer ?= {
 				has_character_flag = darkages_bungabunga_onwards
 			}
 		}		

@@ -14,7 +14,7 @@ tradition_futuwaa = {
 		1 = mena
 		4 = soldiers.dds
 	}
-	
+
 	is_shown = {
 		has_cultural_pillar = heritage_iranian
 		NOR = { #Replaces Martial Admiration
@@ -31,9 +31,10 @@ tradition_futuwaa = {
 			has_cultural_tradition = tradition_martial_admiration
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_ayyar = yes
+		perk_tactician_heavy_infantry = yes
 		can_use_sparring_duel = yes
 		martial_education_more_valued = yes
 		prowess_traits_more_valued = yes
@@ -47,7 +48,7 @@ tradition_futuwaa = {
 		negate_prowess_penalty_add = 5
 		accolade_glory_gain_mult = 0.2
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -94,7 +95,7 @@ tradition_futuwaa = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -110,7 +111,7 @@ tradition_mubarizuns = {
 		1 = mena
 		4 = soldiers.dds
 	}
-	
+
 	#Can pick this if you have arabic heritage.
 	is_shown = { #Replaces Warriors of the Dry
 		has_cultural_pillar = heritage_arabic
@@ -127,9 +128,10 @@ tradition_mubarizuns = {
 			NOT = { has_cultural_tradition = tradition_warriors_of_the_dry } #To prevent stacking after hybridization
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_mubarizun = yes
+		perk_tactician_heavy_infantry = yes
 		desert_warrior_trait_more_common = yes
 		dry_trait_bonuses = yes
 		can_recruit_dry_specialist = yes
@@ -140,7 +142,7 @@ tradition_mubarizuns = {
 		drylands_supply_limit_mult = 0.25
 		desert_supply_limit_mult = 0.25
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -188,7 +190,7 @@ tradition_mubarizuns = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -222,7 +224,7 @@ tradition_desert_ribat = {
 		1 = mena
 		4 = city2.dds
 	}
-	
+
 	is_shown = {
 		has_cultural_pillar = heritage_berber
 	}
@@ -238,9 +240,11 @@ tradition_desert_ribat = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_mulaththamun = yes #Mulaththamun
+		perk_tactician_light_cavalry = yes
+		desert_ribats_ribat_buildings = yes
 		desert_warrior_trait_more_common = yes
 		dry_trait_bonuses = yes
 		can_recruit_dry_specialist = yes
@@ -252,7 +256,7 @@ tradition_desert_ribat = {
 		drylands_travel_danger = drylands_low_danger_reduction
 		desert_mountains_travel_danger = desert_mountains_low_danger_reduction
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -300,7 +304,7 @@ tradition_desert_ribat = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -334,17 +338,18 @@ tradition_land_of_the_bow = {
 		1 = mena
 		4 = bow.dds
 	}
-	
+
 	is_shown = {
 		has_cultural_pillar = heritage_east_african
 	}
 	can_pick = {
 		has_cultural_pillar = heritage_east_african
 	}
-	
+
 	parameters = {
 		unlock_maa_archers_of_the_nile = yes
-		hunting_archery_building_bonuses = yes
+		perk_tactician_archers = yes
+		village_hunter_riverside = yes
 	}
 	county_modifier = {
 		floodplains_levy_size = 0.1
@@ -356,7 +361,7 @@ tradition_land_of_the_bow = {
 		defender_advantage = 5
 		archers_damage_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -402,7 +407,7 @@ tradition_land_of_the_bow = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -454,9 +459,10 @@ tradition_druzhina = {
 			has_cultural_tradition = tradition_martial_admiration
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_druzhina = yes
+		perk_tactician_heavy_infantry = yes
 		martial_education_more_valued = yes
 		prowess_traits_more_valued = yes
 		blademaster_trait_bonuses = yes
@@ -470,7 +476,7 @@ tradition_druzhina = {
 		accolade_glory_gain_mult = 0.2
 		heavy_infantry_toughness_mult = 0.05
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -516,7 +522,7 @@ tradition_druzhina = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -552,9 +558,11 @@ tradition_hussar = { #Konni Raids
 			NOT = { has_cultural_tradition = tradition_hit_and_run } #To prevent stacking after hybridization
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_hussar = yes
+		perk_tactician_light_cavalry = yes
+		training_grounds_cavalry_horse_need = yes
 	}
 	character_modifier = {
 		skirmishers_screen_mult = 0.15
@@ -563,7 +571,7 @@ tradition_hussar = { #Konni Raids
 		retreat_losses = -0.1
 		hard_casualty_modifier = -0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -608,11 +616,11 @@ tradition_hussar = { #Konni Raids
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = { value = 400 }
 }
 
@@ -647,12 +655,14 @@ tradition_horn_mountain_skirmishing = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_horn_warrior = yes
+		perk_tactician_skirmishers = yes
 		rough_terrain_expert_trait_more_common = yes
 		mountain_trait_bonuses = yes
 		can_recruit_mountain_specialist = yes
+		mountain_skirmishing_castle_skirmisher_control = yes
 	}
 	province_modifier = {
 		mountains_levy_size = 0.1
@@ -664,7 +674,7 @@ tradition_horn_mountain_skirmishing = {
 		mountains_travel_danger = mountains_medium_danger_reduction
 		desert_mountains_travel_danger = desert_mountains_medium_danger_reduction
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -711,7 +721,7 @@ tradition_horn_mountain_skirmishing = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -745,7 +755,7 @@ tradition_bush_hunting = {
 		1 = mena
 		4 = jungle.dds
 	}
-	
+
 	#Replaces Jungle Warriors
 	is_shown = {
 		OR = {
@@ -756,19 +766,22 @@ tradition_bush_hunting = {
 	}
 	can_pick = {
 	}
-	
+
 	parameters = {
 		unlock_maa_bush_hunter = yes
+		perk_tactician_archers = yes
 		jungle_trait_bonuses = yes
 		dry_trait_bonuses = yes
 		can_recruit_jungle_specialist = yes
+		village_hunter_jungle = yes
 	}
 	character_modifier = {
 		archers_damage_mult = 0.1
 		jungle_supply_limit_mult = 0.25
 		jungle_travel_danger = jungle_medium_danger_reduction
+		trade_good_ivory_buy_price_mult = -0.015
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -814,7 +827,7 @@ tradition_bush_hunting = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -855,9 +868,10 @@ tradition_mobile_guards = {
 	}
 	can_pick = {
 	}
-	
+
 	parameters = {
 		unlock_maa_shomer = yes
+		perk_tactician_skirmishers = yes
 	}
 	character_modifier = {
 		maa_toughness_mult = 0.05
@@ -869,7 +883,7 @@ tradition_mobile_guards = {
 		pikemen_maintenance_mult = 0.1
 		hard_casualty_modifier = 0.25
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -914,7 +928,7 @@ tradition_mobile_guards = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -945,7 +959,7 @@ tradition_mobile_guards = {
 
 tradition_khadga_puja = {
 	category = regional
-	
+
 	layers = {
 		0 = martial
 		1 = mena
@@ -963,10 +977,11 @@ tradition_khadga_puja = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		martial_education_more_valued = yes
 		unlock_maa_khandayat = yes
+		perk_tactician_heavy_infantry = yes
 		blademaster_trait_bonuses = yes
 		craven_and_content_traits_looked_down_upon = yes
 	}
@@ -976,7 +991,7 @@ tradition_khadga_puja = {
 		knight_effectiveness_mult = 0.1
 		accolade_glory_gain_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1022,7 +1037,7 @@ tradition_khadga_puja = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -1046,9 +1061,10 @@ tradition_garuda_warriors = {
 	}
 	can_pick = {
 	}
-	
+
 	parameters = {
 		unlock_maa_garudas = yes
+		perk_tactician_heavy_infantry = yes
 		unlock_garuda_warrior_title = yes
 		martial_education_more_valued = yes
 		prowess_traits_more_valued = yes
@@ -1058,7 +1074,7 @@ tradition_garuda_warriors = {
 	character_modifier = {
 		accolade_glory_gain_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1104,7 +1120,7 @@ tradition_garuda_warriors = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -1129,9 +1145,10 @@ tradition_burman_royal_army = {
 	can_pick = {
 		has_cultural_pillar = heritage_burman
 	}
-	
+
 	parameters = {
 		unlock_maa_palace_guards = yes
+		perk_tactician_heavy_infantry = yes
 		jungle_stalker_trait_more_common = yes
 		jungle_trait_bonuses = yes
 		can_recruit_jungle_specialist = yes
@@ -1144,7 +1161,7 @@ tradition_burman_royal_army = {
 	}
 	province_modifier = {
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1189,7 +1206,7 @@ tradition_burman_royal_army = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -1231,24 +1248,23 @@ tradition_mountain_herding = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_abudrar = yes
+		perk_tactician_skirmishers = yes
 		rough_terrain_expert_trait_more_common = yes
 		desert_warrior_trait_more_common = yes
 		mountain_trait_bonuses = yes
 		can_recruit_mountain_specialist = yes
+		mountain_herding_castle_skirmisher_control = yes
 	}
 	character_modifier = {
 		mountains_travel_danger = mountains_high_danger_reduction
 		desert_mountains_travel_danger = desert_mountains_high_danger_reduction
+		trade_good_wool_sell_price_mult = 0.015
 	}
 	county_modifier = {
-		desert_mountains_development_growth_factor = 0.35
-	}
-	province_modifier = {
-		desert_mountains_construction_gold_cost = -0.1
-		desert_mountains_holding_construction_gold_cost = -0.1
+		desert_mountains_prosperity_growth_factor = 0.35
 	}
 
 	cost = {
@@ -1297,7 +1313,7 @@ tradition_mountain_herding = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -1357,28 +1373,28 @@ tradition_forest_wardens = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_metsanvartija = yes
-		logging_camps_building_bonuses = yes
+		perk_tactician_archers = yes
 		can_recruit_forest_specialist = yes
 		forest_fighter_trait_more_common = yes
 		forest_hunt_success_chance = yes
-		watermills_forestries_unlock = yes
+		forest_villages_building_slot = yes
+		village_hunter_forest_taiga = yes
 	}
 	character_modifier = {
 		forest_travel_danger = forest_high_danger_reduction
 		taiga_travel_danger = taiga_high_danger_reduction
+		trade_category_carpentry_supplies_xp_gain_mult = 0.15
+		trade_good_wood_buy_price_mult = -0.015
 	}
 	county_modifier = {
-		forest_development_growth_factor = 0.15
-		taiga_development_growth_factor = 0.15
+		forest_prosperity_growth_factor = 0.15
+		taiga_prosperity_growth_factor = 0.15
 	}
 	province_modifier = {
-		forest_construction_gold_cost = -0.1
-		taiga_construction_gold_cost = -0.1
-		forest_holding_construction_gold_cost = -0.1
-		taiga_holding_construction_gold_cost = -0.1
+		woodland_tax_mult = 0.1
 	}
 
 	cost = {
@@ -1428,11 +1444,11 @@ tradition_forest_wardens = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 400
 		if = {
@@ -1479,10 +1495,11 @@ tradition_upland_skirmishing = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_guinea_warrior = yes
-		hill_farms_building_bonuses = yes
+		perk_tactician_skirmishers = yes
+		upland_skirmishing_militia_camps_bonuses = yes
 
 		rough_terrain_expert_trait_more_common = yes
 		hill_trait_bonuses = yes
@@ -1542,11 +1559,11 @@ tradition_upland_skirmishing = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 400
 		if = {
@@ -1582,7 +1599,7 @@ tradition_strong_kinship = { #There can be only one!
 			culture_is_or_has_ancestor_trigger = { CULTURE = culture:scottish }
 		}
 	}
-	
+
 	parameters = {
 		unlock_schiltron_innovation = yes
 		bonuses_from_patriarch_matriarch_trait = yes
@@ -1592,7 +1609,7 @@ tradition_strong_kinship = { #There can be only one!
 		loyal_trait_more_common = yes
 	}
 	character_modifier = {
-		dynasty_house_opinion = 15
+		dynasty_house_opinion = 10
 		opinion_of_liege = -10
 	}
 
@@ -1643,11 +1660,11 @@ tradition_strong_kinship = { #There can be only one!
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 400
 	}
@@ -1676,24 +1693,23 @@ tradition_amharic_highlanders = { #Ethiopian Unique Tradition, replaces hill dwe
 			}
 		}
 	}
-	
+
 	parameters = {
 		unlock_sarawit_innovation = yes
 		can_castrate_prisoners = yes
-		hill_farms_building_bonuses = yes
+		hills_villages_building_slot = yes
+		hills_villages_defender_bonuses = yes
+		terrace_gardens_hills = yes
 	}
 	county_modifier = {
-		hills_development_growth_factor = 0.2
-	}
-	province_modifier = {
-		hills_construction_gold_cost = -0.1
-		hills_holding_construction_gold_cost = -0.1
+		hills_prosperity_growth_factor = 0.2
 	}
 	character_modifier = {
 		hills_advantage = 10
 		hills_travel_danger = hills_high_danger_reduction
 		mountains_travel_danger = mountains_low_danger_reduction
 		desert_mountains_travel_danger = desert_mountains_low_danger_reduction
+		trade_good_millet_buy_price_mult = -0.015
 	}
 
 	cost = {
@@ -1740,11 +1756,11 @@ tradition_amharic_highlanders = { #Ethiopian Unique Tradition, replaces hill dwe
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 400
 		if = {
@@ -1787,11 +1803,10 @@ tradition_polders = { #Dutch Unique Tradition, bonuses to buildings along coastl
 			}
 		}
 	}
-	
+
 	parameters = {
 		unlock_adaptive_militia_innovation = yes
-		coastal_agriculture_building_bonuses = yes
-		coastal_holding_bonuses = yes
+		polders_coastal_villages_building_slot = yes
 	}
 	character_modifier = {
 		skirmishers_damage_mult = 0.1
@@ -1845,11 +1860,11 @@ tradition_polders = { #Dutch Unique Tradition, bonuses to buildings along coastl
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 400
 		if = {
@@ -1887,7 +1902,7 @@ tradition_caucasian_wolves = {
 		1 = mena
 		4 = mountain.dds
 	}
-	
+
 	#For Georgians this replaces the Mountaineers tradition
 	is_shown = {
 		culture_is_or_has_ancestor_trigger = { CULTURE = culture:georgian }
@@ -1907,12 +1922,14 @@ tradition_caucasian_wolves = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_monaspa = yes
+		perk_tactician_heavy_cavalry = yes
 		rough_terrain_expert_trait_more_common = yes
 		mountain_trait_bonuses = yes
 		can_recruit_mountain_specialist = yes
+		training_grounds_cavalry_horse_need = yes
 	}
 	province_modifier = {
 		mountains_levy_size = 0.1
@@ -1924,7 +1941,7 @@ tradition_caucasian_wolves = {
 		mountains_travel_danger = mountains_medium_danger_reduction
 		desert_mountains_travel_danger = desert_mountains_medium_danger_reduction
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1972,13 +1989,13 @@ tradition_caucasian_wolves = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
 
 	ai_will_do = {
-		value = 1000 
+		value = 1000
 		if = {
 			limit = {
 				NOT = {
@@ -2006,7 +2023,7 @@ tradition_hird = {
 		1 = mena
 		4 = viking.dds
 	}
-	
+
 	is_shown = { #Replaces Warrior Culture
 		NOR = {
 			has_cultural_tradition = tradition_warrior_culture
@@ -2027,9 +2044,10 @@ tradition_hird = {
 			government_has_flag = government_is_tribal
 		}
 	}
-	
+
 	parameters = {
 		unlock_maa_huscarls = yes
+		perk_tactician_heavy_infantry = yes
 		strong_traits_more_valued = yes
 		strong_traits_more_common = yes
 		weak_traits_looked_down_upon = yes
@@ -2046,7 +2064,7 @@ tradition_hird = {
 		ai_boldness = 25
 		accolade_glory_gain_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2077,9 +2095,9 @@ tradition_hird = {
 						NOT = {
 							any_ruler = {
 								count >= 3
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
-								OR = {	
+								OR = {
 									has_trait = strong
 									has_trait = physique_good
 								}
@@ -2105,7 +2123,7 @@ tradition_hird = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -2133,7 +2151,7 @@ tradition_chanson_de_geste = {
 		1 = indian
 		4 = knight.dds
 	}
-	
+
 	is_shown = {
 		has_cultural_pillar = heritage_frankish
 		NOR = { #Replaces Martial Admiration
@@ -2170,7 +2188,7 @@ tradition_chanson_de_geste = {
 		accolade_glory_gain_mult = 0.2
 		owned_legend_spread_mult = 0.05
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2217,10 +2235,10 @@ tradition_chanson_de_geste = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = { value = 400 }
 }

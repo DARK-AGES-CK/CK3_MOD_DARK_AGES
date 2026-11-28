@@ -6,7 +6,7 @@
 #
 ###############################################
 
-darkages_legitimacy.01 = = {
+darkages_legitimacy.01 = {
 	type = character_event
 	title = darkages_legitimacy.01.t
 	desc = darkages_legitimacy.01.desc
@@ -42,217 +42,217 @@ darkages_legitimacy.01 = = {
 			limit = {
 				has_trait = lustful
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}
 		if = {
 			limit = {
 				has_trait = chaste
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}
 		if = {
 			limit = {
 				has_trait = gluttonous
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}
 		if = {
 			limit = {
 				has_trait = temperate
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}
 		if = {
 			limit = {
 				has_trait = greedy
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}
 		if = {
 			limit = {
 				has_trait = generous
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}
 		if = {
 			limit = {
 				has_trait = lazy
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}	
 		if = {
 			limit = {
 				has_trait = diligent
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}	
 		if = {
 			limit = {
 				has_trait = wrathful
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}	
 		if = {
 			limit = {
 				has_trait = calm
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}
 		if = {
 			limit = {
 				has_trait = patient
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}		
 		if = {
 			limit = {
 				has_trait = impatient
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}
 		if = {
 			limit = {
 				has_trait = arrogant
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}
 		if = {
 			limit = {
 				has_trait = humble
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}
 		if = {
 			limit = {
 				has_trait = deceitful
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}
 		if = {
 			limit = {
 				has_trait = honest
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}				
 		if = {
 			limit = {
 				has_trait = craven
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}				
 		if = {
 			limit = {
 				has_trait = brave
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}				
 		if = {
 			limit = {
 				has_trait = shy
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}				
 		if = {
 			limit = {
 				has_trait = gregarious
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}
 		if = {
 			limit = {
 				has_trait = ambitious
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}				
 		if = {
 			limit = {
 				has_trait = content
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}				
 		if = {
 			limit = {
 				has_trait = arbitrary
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}
 		if = {
 			limit = {
 				has_trait = just
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}				
 		if = {
 			limit = {
 				has_trait = cynical
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}				
 		if = {
 			limit = {
 				has_trait = zealous
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}				
 		if = {
 			limit = {
 				has_trait = paranoid
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}				
 		if = {
 			limit = {
 				has_trait = trusting
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}				
 		if = {
 			limit = {
 				has_trait = compassionate
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}
 		if = {
 			limit = {
 				has_trait = callous
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}
 		if = {
 			limit = {
 				has_trait = sadistic
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}
 		if = {
 			limit = {
 				has_trait = stubborn
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}
 		if = {
 			limit = {
 				has_trait = fickle
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}
 		if = {
 			limit = {
 				has_trait = vengeful
 			}
-			add_legitimacy = { -4 -8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 -8 } }
 		}				
 		if = {
 			limit = {
 				has_trait = forgiving
 			}
-			add_legitimacy = { 4 8 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 4 8 } }
 		}
 		if = {
 			limit = {
 				has_trait = eccentric
 			}
-			add_legitimacy = { -4 4 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -4 4 } }
 		}		
 		
 	}
@@ -390,7 +390,7 @@ darkages_legitimacy.02 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { 10 35 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 10 35 } }
 					
 		}
 
@@ -400,7 +400,7 @@ darkages_legitimacy.02 = {
 			}
 					
 
-			add_legitimacy = { 20 60 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 20 60 } }
 				
 		}
 
@@ -409,7 +409,7 @@ darkages_legitimacy.02 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { 50 120 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 120 } }
 					
 		}
 
@@ -419,7 +419,7 @@ darkages_legitimacy.02 = {
 			}
 					
 
-			add_legitimacy = { 100 200 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 200 } }
 					
 		}		
 
@@ -472,7 +472,7 @@ darkages_legitimacy.02 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 					
 		}
 
@@ -482,7 +482,7 @@ darkages_legitimacy.02 = {
 			}
 					
 
-			add_legitimacy = { -50 -75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 				
 		}
 
@@ -491,7 +491,7 @@ darkages_legitimacy.02 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { -75 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 					
 		}
 
@@ -501,7 +501,7 @@ darkages_legitimacy.02 = {
 			}
 					
 
-			add_legitimacy = { -100 -125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 					
 		}
 		
@@ -675,7 +675,7 @@ darkages_legitimacy.03 = {
 	
 	immediate = {
 	
-		primary_spouse = {
+		primary_spouse ?= {
 			save_scope_as = darkages_spouse_023
 		}
 		
@@ -727,7 +727,7 @@ darkages_legitimacy.03 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 					
 		}
 
@@ -737,7 +737,7 @@ darkages_legitimacy.03 = {
 			}
 					
 
-			add_legitimacy = { -50 -75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 				
 		}
 
@@ -746,7 +746,7 @@ darkages_legitimacy.03 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { -75 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 					
 		}
 
@@ -756,7 +756,7 @@ darkages_legitimacy.03 = {
 			}
 					
 
-			add_legitimacy = { -100 -125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 					
 		}
 
@@ -782,7 +782,7 @@ darkages_legitimacy.03 = {
 				
 			}
 			
-			scope:darkages_spouse_023 = {
+			scope:darkages_spouse_023 ?= {
 				add_opinion = {
 					target = root
 					modifier = darkages_opinion_happy
@@ -835,7 +835,7 @@ darkages_legitimacy.03 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { 25 50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 					
 		}
 
@@ -845,7 +845,7 @@ darkages_legitimacy.03 = {
 			}
 					
 
-			add_legitimacy = { 50 75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 				
 		}
 
@@ -854,7 +854,7 @@ darkages_legitimacy.03 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { 75 100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 					
 		}
 
@@ -864,7 +864,7 @@ darkages_legitimacy.03 = {
 			}
 					
 
-			add_legitimacy = { 100 125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 					
 		}
 
@@ -895,7 +895,7 @@ darkages_legitimacy.03 = {
 				
 			}
 			
-			scope:darkages_spouse_023 = {
+			scope:darkages_spouse_023 ?= {
 				add_opinion = {
 					target = root
 					modifier = darkages_opinion_enraged
@@ -965,7 +965,7 @@ darkages_legitimacy.03 = {
 				
 			}
 			
-			scope:darkages_spouse_023 = {
+			scope:darkages_spouse_023 ?= {
 				add_opinion = {
 					target = root
 					modifier = darkages_opinion_wary
@@ -1167,7 +1167,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = { 25 50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 								
 					}
 
@@ -1177,7 +1177,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 50 75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 							
 					}
 
@@ -1186,7 +1186,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = { 75 100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 								
 					}
 
@@ -1196,7 +1196,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 100 125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 								
 					}
 					
@@ -1253,7 +1253,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = -50
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -50 }
 								
 					}
 
@@ -1263,7 +1263,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -75
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -75 }
 							
 					}
 
@@ -1272,7 +1272,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = -100
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 								
 					}
 
@@ -1282,7 +1282,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -125
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -125 }
 								
 					}
 
@@ -1406,7 +1406,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = { 25 50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 								
 					}
 
@@ -1416,7 +1416,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 50 75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 							
 					}
 
@@ -1425,7 +1425,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = { 75 100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 								
 					}
 
@@ -1435,7 +1435,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 100 125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 								
 					}
 					
@@ -1492,7 +1492,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = -50
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -50 }
 								
 					}
 
@@ -1502,7 +1502,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -75
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -75 }
 							
 					}
 
@@ -1511,7 +1511,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = -100
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 								
 					}
 
@@ -1521,7 +1521,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -125
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -125 }
 								
 					}
 
@@ -1643,7 +1643,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = { 25 50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 								
 					}
 
@@ -1653,7 +1653,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 50 75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 							
 					}
 
@@ -1662,7 +1662,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = { 75 100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 								
 					}
 
@@ -1672,7 +1672,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 100 125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 								
 					}
 					
@@ -1729,7 +1729,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = -50
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -50 }
 								
 					}
 
@@ -1739,7 +1739,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -75
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -75 }
 							
 					}
 
@@ -1748,7 +1748,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = -100
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 								
 					}
 
@@ -1758,7 +1758,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -125
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -125 }
 								
 					}
 
@@ -1880,7 +1880,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = { 25 50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 								
 					}
 
@@ -1890,7 +1890,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 50 75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 							
 					}
 
@@ -1899,7 +1899,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = { 75 100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 								
 					}
 
@@ -1909,7 +1909,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 100 125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 								
 					}
 					
@@ -1966,7 +1966,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = -50
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -50 }
 								
 					}
 
@@ -1976,7 +1976,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -75
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -75 }
 							
 					}
 
@@ -1985,7 +1985,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = -100
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 								
 					}
 
@@ -1995,7 +1995,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -125
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -125 }
 								
 					}
 
@@ -2117,7 +2117,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = { 25 50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 								
 					}
 
@@ -2127,7 +2127,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 50 75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 							
 					}
 
@@ -2136,7 +2136,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = { 75 100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 								
 					}
 
@@ -2146,7 +2146,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 100 125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 								
 					}
 					
@@ -2203,7 +2203,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = -50
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -50 }
 								
 					}
 
@@ -2213,7 +2213,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -75
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -75 }
 							
 					}
 
@@ -2222,7 +2222,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = -100
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 								
 					}
 
@@ -2232,7 +2232,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -125
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -125 }
 								
 					}
 
@@ -2352,7 +2352,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = { 25 50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 								
 					}
 
@@ -2362,7 +2362,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 50 75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 							
 					}
 
@@ -2371,7 +2371,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = { 75 100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 								
 					}
 
@@ -2381,7 +2381,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = { 100 125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 								
 					}
 					
@@ -2438,7 +2438,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = -50
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -50 }
 								
 					}
 
@@ -2448,7 +2448,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -75
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -75 }
 							
 					}
 
@@ -2457,7 +2457,7 @@ darkages_legitimacy.04 = {
 							primary_title.tier = tier_kingdom
 						}
 								
-						add_legitimacy = -100
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 								
 					}
 
@@ -2467,7 +2467,7 @@ darkages_legitimacy.04 = {
 						}
 								
 
-						add_legitimacy = -125
+						if = { limit = { has_legitimacy = yes } add_legitimacy = -125 }
 								
 					}
 
@@ -2559,7 +2559,7 @@ darkages_legitimacy.04 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = -25
+			if = { limit = { has_legitimacy = yes } add_legitimacy = -25 }
 					
 		}
 
@@ -2568,7 +2568,7 @@ darkages_legitimacy.04 = {
 				primary_title.tier = tier_duchy
 			}
 					
-			add_legitimacy = -50
+			if = { limit = { has_legitimacy = yes } add_legitimacy = -50 }
 					
 		}
 
@@ -2577,7 +2577,7 @@ darkages_legitimacy.04 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = -75
+			if = { limit = { has_legitimacy = yes } add_legitimacy = -75 }
 					
 		}
 
@@ -2586,7 +2586,7 @@ darkages_legitimacy.04 = {
 				primary_title.tier >= tier_empire
 			}
 					
-			add_legitimacy = -100
+			if = { limit = { has_legitimacy = yes } add_legitimacy = -100 }
 							
 		}
 
@@ -2778,8 +2778,8 @@ darkages_legitimacy.05 = {
 
 		hidden_effect = {
 
-			scope:da_servant = {
-				death = { death_reason = death_vanished }
+			scope:da_servant ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}
 		
 			random_list = {
@@ -2826,7 +2826,7 @@ darkages_legitimacy.05 = {
 							primary_title.tier = tier_county
 						}
 											
-						add_legitimacy = { 25 50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 										
 					}
 
@@ -2835,7 +2835,7 @@ darkages_legitimacy.05 = {
 							primary_title.tier = tier_duchy
 						}
 											
-						add_legitimacy = { 50 75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 										
 					}
 
@@ -2844,7 +2844,7 @@ darkages_legitimacy.05 = {
 							primary_title.tier = tier_kingdom
 						}
 											
-						add_legitimacy = { 75 100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 											
 					}
 
@@ -2853,7 +2853,7 @@ darkages_legitimacy.05 = {
 							primary_title.tier >= tier_empire
 						}
 											
-						add_legitimacy = { 100 125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 											
 					}						
 					
@@ -2965,10 +2965,10 @@ darkages_legitimacy.05 = {
 		
 		add_courtier = scope:da_servant
 
-		appoint_court_position = {
+		if = { limit = { can_employ_court_position_type = seneschal_court_position scope:da_servant = { has_any_court_position = no } } appoint_court_position = { # DA_121 2.1: vanilla vacancy check (error.log: already hired max amount)
 			recipient = scope:da_servant
 			court_position = seneschal_court_position
-		}		
+		} }		
 
 		hidden_effect = {
 		
@@ -3016,7 +3016,7 @@ darkages_legitimacy.05 = {
 							primary_title.tier = tier_county
 						}
 											
-						add_legitimacy = { 25 50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 										
 					}
 
@@ -3025,7 +3025,7 @@ darkages_legitimacy.05 = {
 							primary_title.tier = tier_duchy
 						}
 											
-						add_legitimacy = { 50 75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 										
 					}
 
@@ -3034,7 +3034,7 @@ darkages_legitimacy.05 = {
 							primary_title.tier = tier_kingdom
 						}
 											
-						add_legitimacy = { 75 100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 											
 					}
 
@@ -3043,7 +3043,7 @@ darkages_legitimacy.05 = {
 							primary_title.tier >= tier_empire
 						}
 											
-						add_legitimacy = { 100 125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 											
 					}					
 					
@@ -3174,7 +3174,7 @@ darkages_legitimacy.05 = {
 				primary_title.tier = tier_county
 			}
 								
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 							
 		}
 
@@ -3183,7 +3183,7 @@ darkages_legitimacy.05 = {
 				primary_title.tier = tier_duchy
 			}
 								
-			add_legitimacy = { -50 -75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 							
 		}
 
@@ -3192,7 +3192,7 @@ darkages_legitimacy.05 = {
 				primary_title.tier = tier_kingdom
 			}
 								
-			add_legitimacy = { -75 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 								
 		}
 
@@ -3201,13 +3201,13 @@ darkages_legitimacy.05 = {
 				primary_title.tier >= tier_empire
 			}
 								
-			add_legitimacy = { -100 -125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 								
 		}
 
 		hidden_effect = {
-			scope:da_servant = {
-				death = { death_reason = death_vanished }
+			scope:da_servant ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}		
 		}
 		
@@ -3341,7 +3341,7 @@ darkages_legitimacy.06 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 					
 		}
 
@@ -3350,7 +3350,7 @@ darkages_legitimacy.06 = {
 				primary_title.tier = tier_duchy
 			}
 						
-			add_legitimacy = { -50 -75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 					
 		}
 
@@ -3359,7 +3359,7 @@ darkages_legitimacy.06 = {
 				primary_title.tier = tier_kingdom
 			}
 						
-			add_legitimacy = { -75 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 						
 		}
 
@@ -3368,7 +3368,7 @@ darkages_legitimacy.06 = {
 				primary_title.tier >= tier_empire
 			}
 
-			add_legitimacy = { -100 -125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 						
 		}
 
@@ -3399,8 +3399,8 @@ darkages_legitimacy.06 = {
 		
 		hidden_effect = {
 		
-			scope:darkages_critic = {
-				death = { death_reason = death_vanished }
+			scope:darkages_critic ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}
 		
 			random_list = {
@@ -3480,7 +3480,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = { -25 -50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 								
 					}
 
@@ -3489,7 +3489,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier = tier_duchy
 						}
 									
-						add_legitimacy = { -50 -75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 								
 					}
 
@@ -3498,7 +3498,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier = tier_kingdom
 						}
 									
-						add_legitimacy = { -75 -100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 									
 					}
 
@@ -3507,7 +3507,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier >= tier_empire
 						}
 
-						add_legitimacy = { -100 -125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 
 					}
 					
@@ -3546,8 +3546,8 @@ darkages_legitimacy.06 = {
 		
 		hidden_effect = {
 		
-			scope:darkages_critic = {
-				death = { death_reason = death_vanished }
+			scope:darkages_critic ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}		
 		
 			random_list = {
@@ -3627,7 +3627,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = { -25 -50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 								
 					}
 
@@ -3636,7 +3636,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier = tier_duchy
 						}
 									
-						add_legitimacy = { -50 -75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 								
 					}
 
@@ -3645,7 +3645,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier = tier_kingdom
 						}
 									
-						add_legitimacy = { -75 -100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 									
 					}
 
@@ -3654,7 +3654,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier >= tier_empire
 						}
 
-						add_legitimacy = { -100 -125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 
 					}
 					
@@ -3734,8 +3734,8 @@ darkages_legitimacy.06 = {
 		
 		hidden_effect = {
 		
-			scope:darkages_critic = {
-				death = { death_reason = death_vanished }
+			scope:darkages_critic ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}		
 		
 			random_list = {
@@ -3817,7 +3817,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier = tier_county
 						}
 								
-						add_legitimacy = { -25 -50 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 								
 					}
 
@@ -3826,7 +3826,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier = tier_duchy
 						}
 									
-						add_legitimacy = { -50 -75 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 								
 					}
 
@@ -3835,7 +3835,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier = tier_kingdom
 						}
 									
-						add_legitimacy = { -75 -100 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 									
 					}
 
@@ -3844,7 +3844,7 @@ darkages_legitimacy.06 = {
 							primary_title.tier >= tier_empire
 						}
 
-						add_legitimacy = { -100 -125 }
+						if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 
 					}
 					
@@ -3878,7 +3878,7 @@ darkages_legitimacy.07 = {
 
 		exists = cp:councillor_chancellor
 
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			diplomacy >= 12
 		}
 
@@ -3900,7 +3900,7 @@ darkages_legitimacy.07 = {
 			years = 10
 		}
 	
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			save_scope_as = da_councillor
 		}
 
@@ -3910,13 +3910,13 @@ darkages_legitimacy.07 = {
 			desc = {
 				triggered_desc = {
 					trigger = {
-						scope:da_councillor = { diplomacy < 15 }
+						scope:da_councillor ?= { diplomacy < 15 }
 					}
 					desc = darkages_legitimacy.07.desc1
 				}
 				triggered_desc = {
 					trigger = {
-						scope:da_councillor = { diplomacy >= 15 }
+						scope:da_councillor ?= { diplomacy >= 15 }
 					}
 					desc = darkages_legitimacy.07.desc2
 				}
@@ -3931,7 +3931,7 @@ darkages_legitimacy.07 = {
 					primary_title.tier = tier_county
 				}
 						
-				add_legitimacy = { 25 50 }
+				if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 50 } }
 						
 			}
 
@@ -3941,7 +3941,7 @@ darkages_legitimacy.07 = {
 				}
 						
 
-				add_legitimacy = { 50 75 }
+				if = { limit = { has_legitimacy = yes } add_legitimacy = { 50 75 } }
 					
 			}
 
@@ -3950,7 +3950,7 @@ darkages_legitimacy.07 = {
 					primary_title.tier = tier_kingdom
 				}
 						
-				add_legitimacy = { 75 100 }
+				if = { limit = { has_legitimacy = yes } add_legitimacy = { 75 100 } }
 						
 			}
 
@@ -3960,7 +3960,7 @@ darkages_legitimacy.07 = {
 				}
 						
 
-				add_legitimacy = { 100 125 }
+				if = { limit = { has_legitimacy = yes } add_legitimacy = { 100 125 } }
 						
 			}			
 			
@@ -3996,7 +3996,7 @@ darkages_legitimacy.08 = {
 			years = 10
 		}
 		
-		cp:councillor_chancellor = {
+		cp:councillor_chancellor ?= {
 			save_scope_as = da_councillor
 		}
 
@@ -4006,13 +4006,13 @@ darkages_legitimacy.08 = {
 			desc = {
 				triggered_desc = {
 					trigger = {
-						scope:da_councillor = { diplomacy < 15 }
+						scope:da_councillor ?= { diplomacy < 15 }
 					}
 					desc = darkages_legitimacy.08.desc1
 				}
 				triggered_desc = {
 					trigger = {
-						scope:da_councillor = { diplomacy >= 15 }
+						scope:da_councillor ?= { diplomacy >= 15 }
 					}
 					desc = darkages_legitimacy.08.desc2
 				}
@@ -4027,7 +4027,7 @@ darkages_legitimacy.08 = {
 					primary_title.tier = tier_county
 				}
 						
-				add_legitimacy = { -25 -50 }
+				if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 						
 			}
 
@@ -4037,7 +4037,7 @@ darkages_legitimacy.08 = {
 				}
 						
 
-				add_legitimacy = { -50 -75 }
+				if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 					
 			}
 
@@ -4046,7 +4046,7 @@ darkages_legitimacy.08 = {
 					primary_title.tier = tier_kingdom
 				}
 						
-				add_legitimacy = { -75 -100 }
+				if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 						
 			}
 
@@ -4056,7 +4056,7 @@ darkages_legitimacy.08 = {
 				}
 						
 
-				add_legitimacy = { -100 -125 }
+				if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 						
 			}			
 			
@@ -4151,7 +4151,7 @@ darkages_legitimacy.09 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 					
 		}
 
@@ -4161,7 +4161,7 @@ darkages_legitimacy.09 = {
 			}
 					
 
-			add_legitimacy = { -50 -75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 				
 		}
 
@@ -4170,7 +4170,7 @@ darkages_legitimacy.09 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { -75 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 					
 		}
 
@@ -4180,7 +4180,7 @@ darkages_legitimacy.09 = {
 			}
 					
 
-			add_legitimacy = { -100 -125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 					
 		}		
 
@@ -4516,45 +4516,45 @@ darkages_legitimacy.10 = {
 		
 		if = {
 			limit = {
-				dynasty = { dynasty_prestige_level < 1 } #Dynasty prestige levels goes from 0 to 10
+				dynasty ?= { dynasty_prestige_level < 1 } #Dynasty prestige levels goes from 0 to 10
 			}
 			
-			dynasty = { add_dynasty_prestige = 60 }
+			dynasty ?= { add_dynasty_prestige = 60 }
 		}
 
 		if = {
 			limit = {
-				dynasty = { dynasty_prestige_level >= 1 } #Dynasty prestige levels goes from 0 to 10
-				dynasty = { dynasty_prestige_level < 3 } #Dynasty prestige levels goes from 0 to 10
+				dynasty ?= { dynasty_prestige_level >= 1 } #Dynasty prestige levels goes from 0 to 10
+				dynasty ?= { dynasty_prestige_level < 3 } #Dynasty prestige levels goes from 0 to 10
 			}
 			
-			dynasty = { add_dynasty_prestige = 90 }
+			dynasty ?= { add_dynasty_prestige = 90 }
 		}
 
 		if = {
 			limit = {
-				dynasty = { dynasty_prestige_level >= 3 } #Dynasty prestige levels goes from 0 to 10
-				dynasty = { dynasty_prestige_level < 5 } #Dynasty prestige levels goes from 0 to 10
+				dynasty ?= { dynasty_prestige_level >= 3 } #Dynasty prestige levels goes from 0 to 10
+				dynasty ?= { dynasty_prestige_level < 5 } #Dynasty prestige levels goes from 0 to 10
 			}
 			
-			dynasty = { add_dynasty_prestige = 125 }
+			dynasty ?= { add_dynasty_prestige = 125 }
 		}
 
 		if = {
 			limit = {
-				dynasty = { dynasty_prestige_level >= 5 } #Dynasty prestige levels goes from 0 to 10
-				dynasty = { dynasty_prestige_level < 8 } #Dynasty prestige levels goes from 0 to 10
+				dynasty ?= { dynasty_prestige_level >= 5 } #Dynasty prestige levels goes from 0 to 10
+				dynasty ?= { dynasty_prestige_level < 8 } #Dynasty prestige levels goes from 0 to 10
 			}
 			
-			dynasty = { add_dynasty_prestige = 200 }
+			dynasty ?= { add_dynasty_prestige = 200 }
 		}
 
 		if = {
 			limit = {
-				dynasty = { dynasty_prestige_level >= 8 } #Dynasty prestige levels goes from 0 to 10
+				dynasty ?= { dynasty_prestige_level >= 8 } #Dynasty prestige levels goes from 0 to 10
 			}
 			
-			dynasty = { add_dynasty_prestige = 300 }
+			dynasty ?= { add_dynasty_prestige = 300 }
 		}
 		
 		add_prestige = { 75 150 }
@@ -4602,7 +4602,7 @@ darkages_legitimacy.11 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 					
 		}
 
@@ -4612,7 +4612,7 @@ darkages_legitimacy.11 = {
 			}
 					
 
-			add_legitimacy = { -50 -75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 				
 		}
 
@@ -4621,7 +4621,7 @@ darkages_legitimacy.11 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { -75 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 					
 		}
 
@@ -4631,7 +4631,7 @@ darkages_legitimacy.11 = {
 			}
 					
 
-			add_legitimacy = { -100 -125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 					
 		}
 
@@ -4721,7 +4721,7 @@ darkages_legitimacy.13 = {
 				primary_title.tier = tier_county
 			}
 					
-			add_legitimacy = { -25 -50 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -50 } }
 					
 		}
 
@@ -4731,7 +4731,7 @@ darkages_legitimacy.13 = {
 			}
 					
 
-			add_legitimacy = { -50 -75 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -75 } }
 				
 		}
 
@@ -4740,7 +4740,7 @@ darkages_legitimacy.13 = {
 				primary_title.tier = tier_kingdom
 			}
 					
-			add_legitimacy = { -75 -100 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -75 -100 } }
 					
 		}
 
@@ -4750,7 +4750,7 @@ darkages_legitimacy.13 = {
 			}
 					
 
-			add_legitimacy = { -100 -125 }
+			if = { limit = { has_legitimacy = yes } add_legitimacy = { -100 -125 } }
 					
 		}
 

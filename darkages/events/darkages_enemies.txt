@@ -388,11 +388,11 @@ darkages_enemies.02 = {
 	
 	immediate = {
 	
-		cp:councillor_steward = {
+		cp:councillor_steward ?= {
 			save_scope_as = darkages_stw
 		}
 		
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = darkages_spm
 		}		
 
@@ -590,7 +590,7 @@ darkages_enemies.02 = {
 		add_prestige = { 75 150 }
 		add_dread = 20
 		
-		scope:darkages_robber = {
+		scope:darkages_robber ?= {
 			add_prestige = { -50 -150 }
 		}
 	}
@@ -699,7 +699,7 @@ darkages_enemies.03 = {
 			wrathful = 25
 		}
 		
-		scope:darkages_county_enemy = {
+		scope:darkages_county_enemy ?= {
 			add_county_modifier = {
 				modifier = darkages_opinion_county_enemy
 				years = 7			
@@ -836,7 +836,7 @@ darkages_enemies.03 = {
 					}
 					
 					#IMO all of this should go IN THE TOAST ITSELF. 
-					scope:darkages_county_enemy = {
+					scope:darkages_county_enemy ?= {
 						add_county_modifier = {
 							modifier = darkages_opinion_county_enemy
 							years = 10		
@@ -979,7 +979,7 @@ darkages_enemies.03 = {
 					}
 
 					#IMO all of this should go IN THE TOAST ITSELF. 
-					scope:darkages_county_enemy = {
+					scope:darkages_county_enemy ?= {
 						add_county_modifier = {
 							modifier = darkages_opinion_county_enemy
 							years = 10		
@@ -1430,7 +1430,7 @@ darkages_enemies.05 = {
 	
 		add_prestige = { -25 -200 }
 		
-		dynasty = { add_dynasty_prestige = scope:renown_to_lose }
+		dynasty ?= { add_dynasty_prestige = scope:renown_to_lose }
 		
 	}
 	
@@ -1611,7 +1611,7 @@ darkages_enemies.05 = {
 				
 				add_prestige = { -25 -200 }
 				
-				dynasty = { add_dynasty_prestige = scope:renown_to_lose }
+				dynasty ?= { add_dynasty_prestige = scope:renown_to_lose }
 				
 				hidden_effect = {
 					
@@ -1756,7 +1756,7 @@ darkages_enemies.05 = {
 				
 				add_prestige = { -25 -200 }
 			
-				dynasty = { 
+				dynasty ?= { 
 					add_dynasty_prestige = {
 						value = scope:renown_to_lose 
 						multiply = 1.2

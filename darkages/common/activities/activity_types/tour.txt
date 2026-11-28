@@ -34,7 +34,6 @@
 		scope:host = {
 			is_landed = yes
 			is_physically_able = yes
-			is_in_civil_war = no
 		}
 	}
 
@@ -86,7 +85,7 @@
 			variable = tour_vassals_to_visit
 			if = {
 				limit = {
-					has_character_flag = being_visited_on_tour 
+					has_character_flag = being_visited_on_tour
 				}
 				remove_character_flag = being_visited_on_tour
 				trigger_event = {
@@ -101,7 +100,7 @@
 		scope:host = {
 			current_travel_plan = {
 				every_entourage_character = {
-					set_location_to_default = yes 
+					set_location_to_default = yes
 				}
 			}
 			# saving the title for loc
@@ -290,7 +289,7 @@
 				desc = "King+ base value"
 			}
 		}
-		
+
 		if = {
 			limit = {
 				gold >= medium_gold_value
@@ -373,16 +372,16 @@
 		if = {
 			limit = {
 				county ?= {
-					county_control <= 100
+					county_control < county_control_baseline
 				}
 			}
-			desc = "I do not completely control this province"
+			desc = "Control is below its baseline"
 			add = 20
 		}
 		if = {
 			limit = {
 				county ?= {
-					county_control <= 75
+					county_control <= county_control_relative_40
 				}
 			}
 			desc = "Control is below average"
@@ -391,7 +390,7 @@
 		if = {
 			limit = {
 				county ?= {
-					county_control <= 50
+					county_control <= county_control_relative_25
 				}
 			}
 			desc = "Control is quite low"
@@ -400,7 +399,7 @@
 		if = {
 			limit = {
 				county ?= {
-					county_control <= 20
+					county_control <= county_control_relative_20
 				}
 			}
 			desc = "Control is catastrophically low"
@@ -449,14 +448,14 @@
 		}
 		if = {
 			limit = {
-				county = { county_opinion < 0 }
+				county = { popular_opinion < 0 }
 			}
 			desc = "They have low popular opinion"
 			add = 20
 		}
 		if = {
 			limit = {
-				county = { county_opinion < -20 }
+				county = { popular_opinion < -20 }
 			}
 			desc = "They have very low popular opinion"
 			add = 20
@@ -630,41 +629,29 @@
 					multiply = activity_cost_scale_by_era
 				}
 
-				# Options 
+				# Options
 				# Entourage Option
 				add = {
-					value = { # Calculate the average of the 3 option costs
-						value = 0 
-						add = 20 # Small Cost
-						add = 60 # Modest Cost
-						add = 180 # Grand Cost
-						# Divide by total number of option level to get an average option cost
-						divide = 3
+					value = { # Mid-range (Modest) option cost
+						value = 40 # Modest Cost
 						# Scale Option costs by era
 						multiply = activity_cost_scale_by_era
 					}
 				}
 				# Luxuries Option
 				add = {
-					value = { # Calculate the average of the 5 option costs
-						value = 0 
-						add = 20 # No Luxuries Cost
-						add = 40 # Essential Luxuries Cost
-						add = 60 # Extravagant Luxuries Cost
-						add = 120 # Luxurious Furniture Cost
-						add = 180 # Extravagant Furniture Cost
-						# Divide by total number of option level to get an average option cost
-						divide = 5
+					value = { # Mid-range (Extravagant Luxuries) option cost
+						value = 40 # Extravagant Luxuries Cost
 						# Scale Option costs by era
 						multiply = activity_cost_scale_by_era
 					}
 				}
 
-				# Tour Stops 
+				# Tour Stops
 				if = {
 					limit = { primary_title.tier >= tier_empire }
 					add = {
-						value = 114 # derived from testing 
+						value = 114 # derived from testing
 						multiply = activity_cost_scale_by_era
 						multiply = 5 # median number of tour stops (min = 1, max = 10)
 					}
@@ -672,7 +659,7 @@
 				else_if = {
 					limit = { primary_title.tier = tier_kingdom }
 					add = {
-						value = 44 # derived from testing 
+						value = 44 # derived from testing
 						multiply = activity_cost_scale_by_era
 						multiply = 5 # median number of tour stops (min = 1, max = 10)
 					}
@@ -680,7 +667,7 @@
 				else_if = {
 					limit = { primary_title.tier = tier_duchy }
 					add = {
-						value = 36 # derived from testing 
+						value = 36 # derived from testing
 						multiply = activity_cost_scale_by_era
 						multiply = 5 # median number of tour stops (min = 1, max = 10)
 					}
@@ -703,7 +690,7 @@
 
 				# Make it a multiple of 5 (rounded up)
 				divide = 5
-				ceiling = yes 
+				ceiling = yes
 				multiply = 5
 			}
 		}
@@ -721,41 +708,29 @@
 					multiply = activity_cost_scale_by_era
 				}
 
-				# Options 
+				# Options
 				# Entourage Option
 				add = {
-					value = { # Calculate the average of the 3 option costs
-						value = 0 
-						add = 20 # Small Cost
-						add = 60 # Modest Cost
-						add = 180 # Grand Cost
-						# Divide by total number of option level to get an average option cost
-						divide = 3
+					value = { # Mid-range (Modest) option cost
+						value = 40 # Modest Cost
 						# Scale Option costs by era
 						multiply = activity_cost_scale_by_era
 					}
 				}
 				# Luxuries Option
 				add = {
-					value = { # Calculate the average of the 5 option costs
-						value = 0 
-						add = 20 # No Luxuries Cost
-						add = 40 # Essential Luxuries Cost
-						add = 60 # Extravagant Luxuries Cost
-						add = 120 # Luxurious Furniture Cost
-						add = 180 # Extravagant Furniture Cost
-						# Divide by total number of option level to get an average option cost
-						divide = 5
+					value = { # Mid-range (Extravagant Luxuries) option cost
+						value = 40 # Extravagant Luxuries Cost
 						# Scale Option costs by era
 						multiply = activity_cost_scale_by_era
 					}
 				}
 
-				# Tour Stops 
+				# Tour Stops
 				if = {
 					limit = { primary_title.tier >= tier_empire }
 					add = {
-						value = 114 # derived from testing 
+						value = 114 # derived from testing
 						multiply = activity_cost_scale_by_era
 						multiply = 5 # median number of tour stops (min = 1, max = 10)
 					}
@@ -763,7 +738,7 @@
 				else_if = {
 					limit = { primary_title.tier = tier_kingdom }
 					add = {
-						value = 44 # derived from testing 
+						value = 44 # derived from testing
 						multiply = activity_cost_scale_by_era
 						multiply = 5 # median number of tour stops (min = 1, max = 10)
 					}
@@ -771,7 +746,7 @@
 				else_if = {
 					limit = { primary_title.tier = tier_duchy }
 					add = {
-						value = 36 # derived from testing 
+						value = 36 # derived from testing
 						multiply = activity_cost_scale_by_era
 						multiply = 5 # median number of tour stops (min = 1, max = 10)
 					}
@@ -785,7 +760,7 @@
 
 				# Make it a multiple of 5 (rounded up)
 				divide = 5
-				ceiling = yes 
+				ceiling = yes
 				multiply = 5
 			}
 		}
@@ -1000,13 +975,13 @@
 							add = {
 								desc = tour_entourage_small
 								add = {
-									value = 20
+									value = 13
 									desc = tour_entourage_small
 								}
 								add = {
-									value = 20
+									value = 13
 									multiply = activity_cost_scale_by_era
-									subtract = 20
+									subtract = 13
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1036,13 +1011,13 @@
 							add = {
 								desc = tour_entourage_small
 								add = {
-									value = 20
+									value = 13
 									desc = tour_entourage_small
 								}
 								add = {
-									value = 20
+									value = 13
 									multiply = activity_cost_scale_by_era
-									subtract = 20
+									subtract = 13
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1077,7 +1052,7 @@
 						}
 					}
 				}
-				
+
 				travel_entourage_selection = {
 					weight = tour_entourage_weight_value
 					max = 5
@@ -1159,13 +1134,13 @@
 							add = {
 								desc = tour_entourage_normal
 								add = {
-									value = 60
+									value = 40
 									desc = tour_entourage_normal
 								}
 								add = {
-									value = 60
+									value = 40
 									multiply = activity_cost_scale_by_era
-									subtract = 60
+									subtract = 40
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1195,13 +1170,13 @@
 							add = {
 								desc = tour_entourage_normal
 								add = {
-									value = 60
+									value = 40
 									desc = tour_entourage_normal
 								}
 								add = {
-									value = 60
+									value = 40
 									multiply = activity_cost_scale_by_era
-									subtract = 60
+									subtract = 40
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1300,13 +1275,13 @@
 							add = {
 								desc = tour_entourage_grand
 								add = {
-									value = 180
+									value = 120
 									desc = tour_entourage_grand
 								}
 								add = {
-									value = 180
+									value = 120
 									multiply = activity_cost_scale_by_era
-									subtract = 180
+									subtract = 120
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1336,13 +1311,13 @@
 							add = {
 								desc = tour_entourage_grand
 								add = {
-									value = 180
+									value = 120
 									desc = tour_entourage_grand
 								}
 								add = {
-									value = 180
+									value = 120
 									multiply = activity_cost_scale_by_era
-									subtract = 180
+									subtract = 120
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1397,13 +1372,13 @@
 							add = {
 								desc = tour_luxuries_bad
 								add = {
-									value = 20
+									value = 13
 									desc = tour_luxuries_bad
-								} 
+								}
 								add = {
-									value = 20
+									value = 13
 									multiply = activity_cost_scale_by_era
-									subtract = 20
+									subtract = 13
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1433,13 +1408,13 @@
 							add = {
 								desc = tour_luxuries_bad
 								add = {
-									value = 20
+									value = 13
 									desc = tour_luxuries_bad
-								} 
+								}
 								add = {
-									value = 20
+									value = 13
 									multiply = activity_cost_scale_by_era
-									subtract = 20
+									subtract = 13
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1530,13 +1505,13 @@
 							add = {
 								desc = tour_luxuries_normal
 								add = {
-									value = 40
+									value = 27
 									desc = tour_luxuries_normal
 								}
 								add = {
-									value = 40
+									value = 27
 									multiply = activity_cost_scale_by_era
-									subtract = 40
+									subtract = 27
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1566,13 +1541,13 @@
 							add = {
 								desc = tour_luxuries_normal
 								add = {
-									value = 40
+									value = 27
 									desc = tour_luxuries_normal
 								}
 								add = {
-									value = 40
+									value = 27
 									multiply = activity_cost_scale_by_era
-									subtract = 40
+									subtract = 27
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1672,13 +1647,13 @@
 							add = {
 								desc = tour_luxuries_good
 								add = {
-									value = 60
+									value = 40
 									desc = tour_luxuries_good
 								}
 								add = {
-									value = 60
+									value = 40
 									multiply = activity_cost_scale_by_era
-									subtract = 60
+									subtract = 40
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1708,13 +1683,13 @@
 							add = {
 								desc = tour_luxuries_good
 								add = {
-									value = 60
+									value = 40
 									desc = tour_luxuries_good
 								}
 								add = {
-									value = 60
+									value = 40
 									multiply = activity_cost_scale_by_era
-									subtract = 60
+									subtract = 40
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1784,13 +1759,13 @@
 							add = {
 								desc = tour_furniture_normal
 								add = {
-									value = 120
+									value = 80
 									desc = tour_furniture_normal
 								}
 								add = {
-									value = 120
+									value = 80
 									multiply = activity_cost_scale_by_era
-									subtract = 120
+									subtract = 80
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1820,13 +1795,13 @@
 							add = {
 								desc = tour_furniture_normal
 								add = {
-									value = 120
+									value = 80
 									desc = tour_furniture_normal
 								}
 								add = {
-									value = 120
+									value = 80
 									multiply = activity_cost_scale_by_era
-									subtract = 120
+									subtract = 80
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1909,13 +1884,13 @@
 							add = {
 								desc = tour_furniture_good
 								add = {
-									value = 180
+									value = 120
 									desc = tour_furniture_good
 								}
 								add = {
-									value = 180
+									value = 120
 									multiply = activity_cost_scale_by_era
-									subtract = 180
+									subtract = 120
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1945,13 +1920,13 @@
 							add = {
 								desc = tour_furniture_good
 								add = {
-									value = 180
+									value = 120
 									desc = tour_furniture_good
 								}
 								add = {
-									value = 180
+									value = 120
 									multiply = activity_cost_scale_by_era
-									subtract = 180
+									subtract = 120
 									desc = activity_cost_scale_by_era_desc
 								}
 								if = {
@@ -1989,7 +1964,7 @@
 			}
 		}
 	}
-	
+
 	special_option_category = special_type
 
 	###################
@@ -2000,37 +1975,37 @@
 		# tour the grounds
 		tour_phase_tour_grounds = {
 			order = 1
-		
+
 			number_of_picks = 10
 
 			# desc is only shown in debug AI watch window
 			ai_will_do = {
 				value = 0
-				add = scope:province.county.development_level
+				add = scope:province.county.prosperity_level
 				if = {
 					limit = {
-						scope:province.county = { county_control <= 100 }
+						scope:province.county = { county_control < county_control_baseline }
 					}
-					desc = "I do not completely control this province"
+					desc = "Control is below its baseline"
 					add = 20
 				}
 				if = {
 					limit = {
-						scope:province.county = { county_control <= 75 }
+						scope:province.county = { county_control <= county_control_relative_40 }
 					}
 					desc = "Control is below average"
 					add = 20
 				}
 				if = {
 					limit = {
-						scope:province.county = { county_control <= 50 }
+						scope:province.county = { county_control <= county_control_relative_25 }
 					}
 					desc = "Control is quite low"
 					add = 20
 				}
 				if = {
 					limit = {
-						scope:province.county = { county_control <= 20 }
+						scope:province.county = { county_control <= county_control_relative_20 }
 					}
 					desc = "Control is catastrophically low"
 					add = 20
@@ -2045,7 +2020,7 @@
 			}
 
 			is_shown = {
-			
+
 			}
 
 			# Is this phase valid to execute for this ongoing activity
@@ -2056,7 +2031,7 @@
 				ep2_tour_phase_invalidation_check = yes
 			}
 
-			# Run if this phase is invalidated by its is_valid trigger 
+			# Run if this phase is invalidated by its is_valid trigger
 			# root = character in this phase
 			# scope:activity = the activity
 			# scope:host = host of the activity
@@ -2236,9 +2211,9 @@
 		# Attend a Dinner
 		tour_phase_dinner = {
 			order = 1
-		
+
 			number_of_picks = 10
-			
+
 			# desc is only shown in debug AI watch window
 			ai_will_do = {
 				value = 0
@@ -2300,7 +2275,7 @@
 			}
 
 			is_shown = {
-			
+
 			}
 
 			can_pick = {
@@ -2318,7 +2293,7 @@
 				scope:province.province_owner = { age >= 12 }
 			}
 
-			# Run if this phase is invalidated by its is_valid trigger 
+			# Run if this phase is invalidated by its is_valid trigger
 			# root = character in this phase
 			# scope:activity = the activity
 			# scope:host = host of the activity
@@ -2495,9 +2470,9 @@
 		# Observe a Cultural Festival
 		tour_phase_cultural_festival = {
 			order = 1
-		
+
 			number_of_picks = 10
-			
+
 			# desc is only shown in debug AI watch window
 			ai_will_do = {
 				value = 0
@@ -2534,14 +2509,14 @@
 				}
 				if = {
 					limit = {
-						scope:province.county = { county_opinion < 0 }
+						scope:province.county = { popular_opinion < 0 }
 					}
 					desc = "They have low popular opinion"
 					add = 20
 				}
 				if = {
 					limit = {
-						scope:province.county = { county_opinion < -20 }
+						scope:province.county = { popular_opinion < -20 }
 					}
 					desc = "They have very low popular opinion"
 					add = 20
@@ -2549,7 +2524,7 @@
 			}
 
 			is_shown = {
-			
+
 			}
 
 			# Is this phase valid to execute for this ongoing activity
@@ -2560,7 +2535,7 @@
 				ep2_tour_phase_invalidation_check = yes
 			}
 
-			# Run if this phase is invalidated by its is_valid trigger 
+			# Run if this phase is invalidated by its is_valid trigger
 			# root = character in this phase
 			# scope:activity = the activity
 			# scope:host = host of the activity
@@ -2606,7 +2581,7 @@
 					remove_variable = having_end_event
 				}
 			}
-			
+
 			cost = {
 				gold = {
 					value = 0
@@ -2822,11 +2797,11 @@
 			courtiers_became_lovers courtier_friendship
 			courtier_improved_skill courtier_learned_language
 			courtiers_got_into_fight courtiers_became_rivals
-			
+
 			liege_intimidated_courtier
-			
+
 			liege_visited_benevolence liege_local_benevolence increased_control
-			
+
 			liege_local_tax levied_tax local_mayor_tax tax_rich_local church_tax local_baron_tax
 
 			apa_passive_religious_learning_host apa_passive_religious_learning_guest
@@ -2837,7 +2812,7 @@
 	# Need to fire an activity welcome event when the first active phase starts
 	on_start = {
 		# Activity count debugging
-			#if = { 
+			#if = {
 			#	limit = {
 			#		debug_only = yes
 			#	}
@@ -2858,7 +2833,7 @@
 			#			add = 1
 			#		}
 			#	}
-			#	
+			#
 			#	if = {
 			#		limit = {
 			#			scope:host = { highest_held_title_tier = tier_county }
@@ -2880,7 +2855,7 @@
 			#			add = 1
 			#		}
 			#	}
-			#	
+			#
 			#	if = {
 			#		limit = {
 			#			scope:host = { highest_held_title_tier = tier_duchy }
@@ -2902,7 +2877,7 @@
 			#			add = 1
 			#		}
 			#	}
-			#	
+			#
 			#	if = {
 			#		limit = {
 			#			scope:host = { highest_held_title_tier = tier_kingdom }
@@ -2924,7 +2899,7 @@
 			#			add = 1
 			#		}
 			#	}
-			#	
+			#
 			#	if = {
 			#		limit = {
 			#			scope:host = { highest_held_title_tier = tier_empire }
@@ -2946,7 +2921,7 @@
 			#			add = 1
 			#		}
 			#	}
-			#	
+			#
 			#	if = {
 			#		limit = {
 			#			scope:host.location = { geographical_region = world_middle_east }
@@ -2968,7 +2943,7 @@
 			#			add = 1
 			#		}
 			#	}
-			#	
+			#
 			#	if = {
 			#		limit = {
 			#			scope:host.location = { geographical_region = world_europe }
@@ -2990,7 +2965,7 @@
 			#			add = 1
 			#		}
 			#	}
-			#	
+			#
 			#	if = {
 			#		limit = {
 			#			scope:host.location = { geographical_region = world_steppe }
@@ -3012,7 +2987,7 @@
 			#			add = 1
 			#		}
 			#	}
-			#	
+			#
 			#	if = {
 			#		limit = {
 			#			scope:host.location = { geographical_region = world_africa }
@@ -3034,7 +3009,7 @@
 			#			add = 1
 			#		}
 			#	}
-			#	
+			#
 			#	if = {
 			#		limit = {
 			#			scope:host.location = { geographical_region = world_india }
@@ -3464,7 +3439,7 @@
 		}
 		reference = "building_indian_feast_01_entity"
 	}
-	
+
 	map_entity = "building_western_feast_01_entity"
 
 	###################
@@ -3492,7 +3467,7 @@
 		environment = "environment_travel_bridge"
 		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
 	}
-	
+
 	background = { # Farmland, settled
 		trigger = {
 			scope:host.location != scope:activity.activity_location
@@ -3647,7 +3622,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/bp1_wetlands.dds"
-		environment = "environment_event_bp1_wetlands" 
+		environment = "environment_event_bp1_wetlands"
 		ambience = "event:/SFX/Events/Backgrounds/deciduous_forest_day"
 	}
 
@@ -3725,7 +3700,7 @@
 		ambience = "event:/DLC/FP1/SFX/Events/event_ocean_longship"
 	}
 	# End Travel
-	
+
 	# Tour the Grounds
 	background = {	#FP2
 		trigger = {
@@ -3736,10 +3711,10 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/fp2_courtyard.dds"
-		environment = "environment_event_fp2_courtyard" 
-		ambience = "event:/DLC/FP2/SFX/Events/courtyard" 
+		environment = "environment_event_fp2_courtyard"
+		ambience = "event:/DLC/FP2/SFX/Events/courtyard"
 	}
-	
+
 	background = {	#Indian Courtyard
 		trigger = {
 			has_current_phase = tour_phase_tour_grounds
@@ -3751,7 +3726,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/bp1_courtyard_indian.dds"
-		environment = "environment_event_bp1_courtyard_indian" 
+		environment = "environment_event_bp1_courtyard_indian"
 		ambience = "event:/SFX/Events/Backgrounds/castle_courtyard_western"
 	}
 	background = {	#MENA Courtyard
@@ -3777,7 +3752,7 @@
 					culture = { has_graphical_east_asia_culture_group_trigger = yes }
 					steppe_building_gfx_use_east_asian_trigger = yes
 				}
-			}	
+			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds"
 		environment = "environment_tgp_courtyard_asia"
@@ -3792,7 +3767,7 @@
 		environment = "environment_event_courtyard"
 		ambience = "event:/SFX/Events/Backgrounds/castle_courtyard_western"
 	}
-	
+
 	# Hosted Dinner
 	background = {
 		trigger = {
@@ -3879,7 +3854,7 @@
 		environment = "environment_event_feast"
 		ambience = "event:/SFX/Events/Backgrounds/feasthall"
 	}
-	
+
 	# Cultural Festival
 	background = {
 		trigger = {
@@ -3920,7 +3895,7 @@
 				}
 			}
 		}
-		texture = "gfx/interface/illustrations/event_scenes/market_east.dds"
+		texture = "gfx/interface/illustrations/event_scenes/market_east_crowd.dds"
 		environment = "environment_event_market_east"
 		ambience = "event:/SFX/Events/Backgrounds/town_market_middleeastern_day"
 	}
@@ -3929,7 +3904,7 @@
 			has_current_phase = tour_phase_cultural_festival
 			activity_location.culture = {has_graphical_east_asia_culture_group_trigger = yes }
 		}
-		texture = "gfx/interface/illustrations/event_scenes/tgp_market_asia.dds"
+		texture = "gfx/interface/illustrations/event_scenes/tgp_market_asia_crowd.dds"
 		environment = "environment_tgp_market_asia"
 		ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_market_asia"
 	}
@@ -3950,7 +3925,7 @@
 		environment = "environment_village_festival"
 		ambience = "event:/SFX/Events/Backgrounds/corner_of_tavern"
 	}
-	
+
 	# Tour end/conclusion
 	background = { # MPO - Nomads
 		trigger = {
@@ -3981,8 +3956,8 @@
 		}
 		texture = "gfx/interface/illustrations/event_scenes/fp2_throneroom.dds"
 		environment = "environment_event_fp2_throneroom"
-		ambience = "event:/DLC/FP2/SFX/Events/throneroom" 
-	}	
+		ambience = "event:/DLC/FP2/SFX/Events/throneroom"
+	}
 
 	background = { #FP1 Tribal
 		trigger = {
@@ -4017,16 +3992,16 @@
 		}
 		texture = "gfx/interface/illustrations/event_scenes/fp3_throneroom.dds"
 		environment = "environment_event_temple"
-		ambience = "event:/SFX/Events/Backgrounds/throneroom_middleeastern_african" 
+		ambience = "event:/SFX/Events/Backgrounds/throneroom_middleeastern_african"
 	}
 
 	background = { #MENA
-		trigger = { 
+		trigger = {
 			activity_location ?= {
 				OR = {
 					culture ?= { has_graphical_mena_culture_group_trigger = yes }
 					steppe_building_gfx_use_mena_trigger = yes
-				}	
+				}
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/throneroom_east.dds"
@@ -4040,7 +4015,7 @@
 				OR = {
 					culture ?= { has_graphical_india_culture_group_trigger = yes }
 					steppe_building_gfx_use_indian_trigger = yes
-				}	
+				}
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/throneroom_india.dds"
@@ -4054,7 +4029,7 @@
 				OR = {
 					culture ?= { has_graphical_mediterranean_culture_group_trigger = yes }
 					steppe_building_gfx_use_mediterranean_trigger = yes
-				}	
+				}
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/throneroom_mediterranean.dds"
@@ -4067,7 +4042,7 @@
 				OR = {
 					culture ?= { has_graphical_east_asia_culture_group_trigger = yes }
 					steppe_building_gfx_use_east_asian_trigger = yes
-				}	
+				}
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
@@ -4089,7 +4064,7 @@
 	window_characters = {
 		tour_host = {
 			camera = camera_body_right
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -4146,10 +4121,10 @@
 				}
 			}
 		}
-		
+
 		travel_tour_host = {
 			camera = camera_event_horse_left
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -4164,18 +4139,12 @@
 				}
 			}
 
-			scripted_animation = {
-				triggered_animation = {
-					trigger = { scope:character = { has_trait = impatient } }
-					animation = { jockey_gallop }
-				}
-				animation = jockey_walk
-			}
+			scripted_animation = horse_camel_activity_travel_animation
 		}
 
 		visited_vassal = {
 			camera = camera_body_left_slight
-			
+
 			effect = {
 				every_in_list = {
 					variable = tour_vassals_to_visit

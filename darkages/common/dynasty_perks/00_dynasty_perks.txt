@@ -8,7 +8,7 @@ blood_legacy_1 = { # Noble Veins
 		positive_random_genetic_chance = 0.15	#Cardolan
 		positive_inactive_inheritance_chance = 0.15		#Cardolan
 	}
-	
+
 	ai_chance = {
 		value = 11
 		if = {
@@ -79,7 +79,7 @@ warfare_legacy_1 = { # House of Warriors
 		prowess = 4
 		knight_effectiveness_mult = 0.15
 	}
-	
+
 	ai_chance = {
 		value = 11
 		if = {
@@ -151,15 +151,15 @@ law_legacy_1 = { # Mostly Fair
 	legacy = law_legacy_track
 
 	character_modifier = {
-		county_opinion_add = 5
+		popular_opinion_add = 5
 	}
-	
+
 	effect = {
 		custom_description_no_bullet = {
 			text = law_legacy_1_effect
-		}	
+		}
 	}
-	
+
 	ai_chance = {
 		value = 11
 		if = {
@@ -176,7 +176,7 @@ law_legacy_2 = { # Faithful Magistrates
 
 	character_modifier = {
 		name = law_legacy_2_name
-		monthly_county_control_growth_add = 0.2
+		monthly_control_change_when_below_baseline_add = 0.2
 		title_creation_cost_mult = -0.2
 	}
 }
@@ -188,6 +188,7 @@ law_legacy_3 = { # Power and Prosperity
 		monthly_stewardship_lifestyle_xp_gain_mult = 0.1
 		build_gold_cost = -0.05
 		holding_build_gold_cost = -0.05
+		district_build_gold_cost = -0.05
 	}
 }
 
@@ -221,7 +222,7 @@ guile_legacy_1 = { # Ominous Reputation
 		dread_gain_mult = 0.2
 		dread_baseline_add = 15
 	}
-	
+
 	ai_chance = {
 		value = 11
 		if = {
@@ -239,7 +240,7 @@ guile_legacy_2 = { # Long Reach
 	effect = {
 		custom_description_no_bullet = {
 			text = guile_legacy_2_effect
-		}	
+		}
 	}
 
 	character_modifier = {
@@ -287,12 +288,12 @@ erudition_legacy_1 = { # Vibrant Court
 			text = erudition_legacy_1_effect
 		}
 	}
-	
+
 	character_modifier = {
 		courtier_and_guest_opinion = 10
 		court_grandeur_baseline_add = 5
 	}
-	
+
 	ai_chance = {
 		value = 11
 		if = {
@@ -329,7 +330,7 @@ erudition_legacy_3 = { # Treasured Knowledge
 
 	character_modifier = {
 		monthly_learning_lifestyle_xp_gain_mult = 0.1
-		development_growth_factor = 0.2
+		prosperity_growth_factor = 0.2
 		county_fertility_decline_mult = -0.1
 	}
 }
@@ -342,7 +343,7 @@ erudition_legacy_4 = { # True Believers
 			text = erudition_legacy_4_effect
 		}
 	}
-	
+
 	character_modifier = {
 		rite_creation_piety_cost_mult = -0.1
 	}
@@ -382,7 +383,7 @@ erudition_legacy_5 = { # Bureaucrats
 
 glory_legacy_1 = { # Desirable Match
 	legacy = glory_legacy_track
-	
+
 	character_modifier = {
 		ai_amenity_target_baseline = 0.2
 		glory_hound_opinion = 5
@@ -393,7 +394,7 @@ glory_legacy_1 = { # Desirable Match
 			text = glory_legacy_1_perk_effect
 		}
 	}
-	
+
 	ai_chance = {
 		value = 11
 		if = {
@@ -462,7 +463,7 @@ kin_legacy_1 = { # Bounteous Loins
 		fertility = 0.1
 		attraction_opinion = 5
 	}
-	
+
 	ai_chance = {
 		value = 11
 		if = {

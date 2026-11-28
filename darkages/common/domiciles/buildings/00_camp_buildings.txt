@@ -397,7 +397,7 @@ camp_main_04 = {
 		intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_pavillion_asian_level_03_mask.png"
 		soundeffect = "event:/DLC/EP3/SFX/UI/camp_buildings/ep3_ui_domicile_buildings_main_building"
 	}
-	
+
 	### WESTERN
 	asset = {
 		trigger = {
@@ -503,7 +503,7 @@ supply_tent_01 = {
 		intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_supply_tent_asian_mask.png"
 		soundeffect = "event:/DLC/EP3/SFX/UI/camp_buildings/ep3_ui_domicile_buildings_supply_tent"
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_supply_tent.dds"
 		texture = "gfx/interface/window_domiciles/laamp_building_supply_tent.dds"
@@ -1287,8 +1287,8 @@ barber_tent_01 = {
 	character_modifier = {
 		epidemic_travel_danger = -10
 		negate_health_penalty_add = 0.2
-		hard_casualty_modifier = -0.01
-		domicile_monthly_gold_add = 0.1
+		hard_casualty_modifier = -0.01 #Darkages
+		domicile_monthly_gold_add = 0.05 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
 	}
 
 	parameters = {
@@ -1311,7 +1311,7 @@ barber_tent_01 = {
 		intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_barber_asian_mask.png"
 		soundeffect = "event:/DLC/EP3/SFX/UI/camp_buildings/ep3_ui_domicile_buildings_barber_tent"
 	}
-	
+
 	asset = {
 		icon = "gfx/interface/icons/domicile_building/domicile_building_barber.dds"
 		texture = "gfx/interface/window_domiciles/laamp_building_barber.dds"
@@ -1339,8 +1339,8 @@ barber_tent_02 = {
 	character_modifier = {
 		epidemic_travel_danger = -5
 		negate_health_penalty_add = 0.2
-		hard_casualty_modifier = -0.01
-		domicile_monthly_gold_add = 0.1
+		hard_casualty_modifier = -0.01 #Darkages
+		domicile_monthly_gold_add = 0.05 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
 	}
 
 	parameters = {
@@ -1391,8 +1391,8 @@ barber_tent_03 = {
 	character_modifier = {
 		epidemic_travel_danger = -5
 		negate_health_penalty_add = 0.2
-		hard_casualty_modifier = -0.01
-		domicile_monthly_gold_add = 0.1
+		hard_casualty_modifier = -0.01 #Darkages
+		domicile_monthly_gold_add = 0.025 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
 	}
 
 	parameters = {
@@ -1444,8 +1444,8 @@ barber_tent_04 = {
 	character_modifier = {
 		epidemic_travel_danger = -7
 		negate_health_penalty_add = 0.2
-		hard_casualty_modifier = -0.01
-		domicile_monthly_gold_add = 0.1
+		hard_casualty_modifier = -0.01 #Darkages
+		domicile_monthly_gold_add = 0.025 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
 	}
 
 	parameters = {
@@ -1498,8 +1498,8 @@ barber_tent_05 = {
 	character_modifier = {
 		epidemic_travel_danger = -7
 		negate_health_penalty_add = 0.2
-		hard_casualty_modifier = -0.01
-		domicile_monthly_gold_add = 0.1
+		hard_casualty_modifier = -0.01 #Darkages
+		domicile_monthly_gold_add = 0.025 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.1
 	}
 
 	parameters = {
@@ -1553,8 +1553,8 @@ barber_tent_06 = {
 	character_modifier = {
 		epidemic_travel_danger = -10
 		negate_health_penalty_add = 0.5
-		hard_casualty_modifier = -0.02
-		domicile_monthly_gold_add = 0.2
+		hard_casualty_modifier = -0.02 #Darkages
+		domicile_monthly_gold_add = 0.05
 	}
 
 	parameters = {
@@ -3422,7 +3422,7 @@ mess_tent_brewers = { # Brewers
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.15
+		domicile_monthly_gold_add = 0.05 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.15
 		courtier_opinion = 10
 		epidemic_resistance = 5
 	}
@@ -3481,8 +3481,8 @@ mess_tent_curers = { # Curers
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.05
-		provisions_capacity_mult = 0.25
+		domicile_monthly_gold_add = 0.025 #Darkages # DA_121: v1.21 x (DA/v1.20), was 0.05
+		provisions_capacity_mult = 0.25 #Darkages
 		supply_capacity_mult = 0.25
 	}
 
@@ -3535,7 +3535,7 @@ mess_tent_bakers = { # Bakers
 	}
 
 	character_modifier = {
-		domicile_monthly_gold_add = 0.1
+		domicile_monthly_gold_add = 0.05 # DA_121: v1.21 x (DA/v1.20), was 0.1
 		courtier_opinion = 10
 		skirmishers_pursuit_mult = 0.15
 		light_cavalry_pursuit_mult = 0.15
@@ -4487,7 +4487,7 @@ proving_grounds_02 = {
 
 	character_modifier = {
 		maa_damage_mult = 0.01
-		men_at_arms_recruitment_cost = -0.05
+		men_at_arms_recruitment_cost = -0.03
 	}
 
 	parameters = {
@@ -4587,8 +4587,8 @@ proving_grounds_04 = {
 
 	character_modifier = {
 		men_at_arms_limit = 1
-		maa_damage_mult = 0.01
-		men_at_arms_recruitment_cost = -0.02
+		maa_damage_mult = 0.01 #Darkages
+		men_at_arms_recruitment_cost = -0.012 #Darkages # DA_121: v1.21 x (DA/v1.20), was -0.02
 	}
 
 	parameters = {
@@ -4691,8 +4691,8 @@ proving_grounds_06 = {
 	}
 
 	character_modifier = {
-		maa_damage_mult = 0.03
-		men_at_arms_recruitment_cost = -0.02
+		maa_damage_mult = 0.03 #Darkages
+		men_at_arms_recruitment_cost = -0.016 #Darkages # DA_121: v1.21 x (DA/v1.20), was -0.02
 	}
 
 	parameters = {

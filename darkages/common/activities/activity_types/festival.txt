@@ -112,21 +112,18 @@
 				value = festival_activity_base_cost
 				multiply = activity_cost_scale_by_era
 			}
-			add = {  
-				value = 0 # Bad Option Cost
-				add = 10 # Normal Option Cost
-				add = 35 # Good Option Cost
-				# Scale the sum of the options by era and tier
+			add = { # Mid-range (Normal) option cost
+				value = 7
 				add = {
-					value = 45
+					value = 7
 					multiply = activity_cost_scale_by_tier
+					subtract = 7
 				}
 				add = {
-					value = 45
+					value = 7
 					multiply = activity_cost_scale_by_era
+					subtract = 7
 				}
-				# Divide by 3 (num of levels for this option) so we get the average option cost
-				divide = 3
 			}
 			if = {
 				limit = {
@@ -196,9 +193,9 @@
 					scope:activity = {
 						add_activity_log_entry = {
 							key = festival_conc_reward
-							score = 100 
+							score = 100
 							show_in_conclusion = yes
-							character = root 
+							character = root
 							if = {
 								limit = {
 									scope:activity = {
@@ -209,7 +206,7 @@
 									}
 								}
 								root = {
-									add_prestige = major_prestige_gain 
+									add_prestige = major_prestige_gain
 									if = {
 										limit = {
 											government_has_flag = government_has_influence
@@ -228,18 +225,18 @@
 									}
 								}
 								root = {
-									add_prestige = minor_prestige_gain 
+									add_prestige = minor_prestige_gain
 									if = {
 										limit = {
 											government_has_flag = government_has_influence
 										}
 										change_influence = minor_influence_gain
 									}
-								}							
+								}
 							}
 							else = {
 								root = {
-									add_prestige = medium_prestige_gain 
+									add_prestige = medium_prestige_gain
 									if = {
 										limit = {
 											government_has_flag = government_has_influence
@@ -325,7 +322,7 @@
 							add_activity_log_entry = {
 								key = festival_intent_target_joined_bloc
 								character = root.intent_target
-								score = 100 
+								score = 100
 								show_in_conclusion = yes
 								root.intent_target.house = {
 									tgp_join_house_bloc_effect = {
@@ -347,14 +344,14 @@
 										value <= -30
 									}
 									house.house_confederation.cohesion < 25
-								}				
+								}
 							}
 						}
 						scope:activity = {
 							add_activity_log_entry = {
 								key = festival_intent_target_left_bloc
 								character = root.intent_target
-								score = 100 
+								score = 100
 								show_in_conclusion = yes
 								root.intent_target.house = {
 									tgp_leave_house_bloc_effect = {
@@ -383,7 +380,7 @@
 			value = 50
 			desc = "Base"
 		}
-		
+
 		# Only Bloc leaders should host, generally
 		if = {
 			limit = {
@@ -406,14 +403,14 @@
 			}
 			add = -20
 		}
-		
+
 		if = {
 			limit = {
 				has_trait = lazy
 			}
 			add = -10
 		}
-		
+
 		if = {
 			limit = {
 				has_trait = gregarious
@@ -486,26 +483,26 @@
 						NOT = { has_dlc_feature = advanced_activities }
 					}
 				}
-	
+
 				cost = {
 					gold = {
 						add = {
 							value = 0
 							desc = festival_activity_normal
 							add = {
-								value = 10
+								value = 7
 								desc = festival_activity_normal
 							}
 							add = {
-								value = 10
+								value = 7
 								multiply = activity_cost_scale_by_tier
-								subtract = 10
+								subtract = 7
 								desc = activity_cost_scale_by_tier_desc
 							}
 							add = {
-								value = 10
+								value = 7
 								multiply = activity_cost_scale_by_era
-								subtract = 10
+								subtract = 7
 								desc = activity_cost_scale_by_era_desc
 							}
 						}
@@ -536,19 +533,19 @@
 							value = 0
 							desc = festival_activity_extravagant
 							add = {
-								value = 35
+								value = 23
 								desc = festival_activity_extravagant
 							}
 							add = {
-								value = 35
+								value = 23
 								multiply = activity_cost_scale_by_tier
-								subtract = 35
+								subtract = 23
 								desc = activity_cost_scale_by_tier_desc
 							}
 							add = {
-								value = 35
+								value = 23
 								multiply = activity_cost_scale_by_era
-								subtract = 35
+								subtract = 23
 								desc = activity_cost_scale_by_era_desc
 							}
 						}
@@ -587,7 +584,7 @@
 			3 = activity_invite_rule_extended_family
 			4 = activity_invite_rule_courtiers
 			4 = activity_invite_rule_guests
-			# MP 
+			# MP
 			6 = activity_invite_mp
 		}
 	}
@@ -660,7 +657,7 @@
 		environment = "environment_travel_bridge"
 		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
 	}
-	
+
 	background = { # Farmland, settled
 		trigger = {
 			NOT = { scope:host.location = scope:activity.activity_location }
@@ -815,7 +812,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/bp1_wetlands.dds"
-		environment = "environment_event_bp1_wetlands" 
+		environment = "environment_event_bp1_wetlands"
 		ambience = "event:/SFX/Events/Backgrounds/deciduous_forest_day"
 	}
 
@@ -893,7 +890,7 @@
 		ambience = "event:/DLC/FP1/SFX/Events/event_ocean_longship"
 	}
 	# End Travel
-	
+
 	background = {
 		trigger = {
 			activity_location = {
@@ -904,7 +901,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/activity_backgrounds/fp2_garden.dds"
-		environment = "environment_event_fp2_garden" 
+		environment = "environment_event_fp2_garden"
 		ambience = "event:/DLC/FP2/SFX/Events/garden"
 	}
 	background = {
@@ -919,7 +916,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/activity_backgrounds/bp1_garden_mena_day.dds"
-		environment = "environment_event_fp2_garden" 
+		environment = "environment_event_fp2_garden"
 		ambience = "event:/DLC/FP2/SFX/Events/garden"
 	}
 	background = { #Indian
@@ -948,7 +945,7 @@
 	}
 	background = {
 		texture = "gfx/interface/illustrations/activity_backgrounds/tgp_festival_ritual_japan.dds"
-		environment = "environment_event_garden" 
+		environment = "environment_event_garden"
 		ambience = "event:/DLC/FP2/SFX/Events/garden"
 	}
 
@@ -956,7 +953,7 @@
 
 		guest = {
 			camera = camera_body_right
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -986,7 +983,7 @@
 					}
 				}
 			}
-			
+
 			scripted_animation = {
 				triggered_animation = {
 					trigger = {
@@ -999,7 +996,7 @@
 
 		guest = {
 			camera = camera_body
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1026,10 +1023,10 @@
 				}
 			}
 		}
-		
+
 		host = {
 			camera = camera_body
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1053,10 +1050,10 @@
 				}
 			}
 		}
-		
+
 		travel_host = {
 			camera = camera_activity_horse
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1083,7 +1080,7 @@
 
 		guest = {
 			camera = camera_body_left
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1113,7 +1110,7 @@
 
 		guest = {
 			camera = camera_body_left
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1154,9 +1151,9 @@
 		entries = {
 			# Tour APAs
 			courtier_improved_skill courtier_learned_language
-			
+
 			liege_visited_benevolence
-			
+
 			# Generic APAs
 			guest_friendship guest_insulted
 

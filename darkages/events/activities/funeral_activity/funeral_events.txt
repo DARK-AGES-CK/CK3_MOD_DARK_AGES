@@ -36,7 +36,7 @@ funeral.0001 = {
 	left_portrait = {
 		character = scope:host
 	}
-	
+
 	option = {
 		name = funeral.0001.a
 		custom_tooltip = funeral.0001.a.tt
@@ -55,7 +55,7 @@ funeral.0002 = {
 		animation = worry
 	}
 
-	option = { 
+	option = {
 		name = funeral.0002.a
 		custom_tooltip = funeral.0002.a.tt
 	}
@@ -76,7 +76,7 @@ funeral.0010 = {
 			}
 			triggered_desc = {
 				trigger = {
-					this != scope:host 
+					this != scope:host
 					OR = {
 						has_relation_rival = scope:activity.activity_host
 						reverse_opinion = {
@@ -89,7 +89,7 @@ funeral.0010 = {
 			}
 			triggered_desc = {
 				trigger = {
-					this != scope:host 
+					this != scope:host
 					OR = {
 						has_relation_rival = scope:activity.activity_host
 						reverse_opinion = {
@@ -341,7 +341,7 @@ funeral.0100 = {
 			add_activity_log_entry = {
 				key = funeral_conclusion_log
 				show_in_conclusion = yes
-				character = root 
+				character = root
 				root = {
 					funeral_ending_rewards = yes
 				}
@@ -370,7 +370,7 @@ funeral.0100 = {
 			add_activity_log_entry = {
 				key = funeral_conclusion_log
 				show_in_conclusion = yes
-				character = root 
+				character = root
 				root = {
 					funeral_ending_rewards = yes
 					# Get your mummy!
@@ -498,7 +498,7 @@ funeral.0100 = {
 			add_activity_log_entry = {
 				key = funeral_conclusion_log
 				show_in_conclusion = yes
-				character = root 
+				character = root
 				root = {
 					funeral_ending_rewards = yes
 					# Get your mummy heart!
@@ -626,7 +626,7 @@ funeral.0100 = {
 			add_activity_log_entry = {
 				key = funeral_conclusion_log
 				show_in_conclusion = yes
-				character = root 
+				character = root
 				root = {
 					add_piety = darkages_funeral_major_piety_gain
 					funeral_ending_rewards = yes
@@ -1019,7 +1019,7 @@ funeral.1000 = {
 				}
 			}
 		}
-		
+
 		stress_and_fulfillment_impact = {
 			callous = darkages_funeral_minor_stress_impact_gain
 			sadistic = darkages_funeral_minor_stress_impact_gain
@@ -1387,7 +1387,7 @@ funeral.1020 = {
 	trigger = {
 		this != scope:host
 		is_adult = yes
-		scope:host.primary_title = {
+		scope:host.primary_title ?= {
 			any_past_holder = { this = scope:deceased }
 		}
 		scope:host = {
@@ -1658,7 +1658,7 @@ funeral.1030 = {
 
 	option = { # Shoo it away
 		name = funeral.1030.b
-		
+
 		var:dead_dog_story = {
 			end_story = yes
 		}

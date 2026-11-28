@@ -357,7 +357,7 @@ darkages_vassals.01 = {
 		}		
 				
 		add_prestige = 100
-		add_legitimacy = 50
+		if = { limit = { has_legitimacy = yes } add_legitimacy = 50 }
 		
 		stress_impact = {
 			generous = -25
@@ -631,7 +631,7 @@ darkages_vassals.03 = {
 				}				
 				
 				add_prestige = 75
-				add_legitimacy = 50
+				if = { limit = { has_legitimacy = yes } add_legitimacy = 50 }
 
 				add_character_modifier = {
 					modifier = darkages_vassal_chamber2
@@ -1604,7 +1604,7 @@ darkages_vassals.07 = {
 		}
 		
 		add_prestige = { -25 -125 }
-		add_legitimacy = -50
+		if = { limit = { has_legitimacy = yes } add_legitimacy = -50 }
 		
 		stress_impact = {
 			arrogant = 20

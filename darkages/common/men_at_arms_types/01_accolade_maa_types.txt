@@ -34,12 +34,14 @@ accolade_maa_archers = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 30
 	toughness = 15
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		hills = { damage = 20 toughness = 8 }
 		forest = { toughness = 8 screen = 8 }
@@ -54,7 +56,7 @@ accolade_maa_archers = {
 	low_maintenance_cost = { gold = bowmen_low_maint_cost }
 	high_maintenance_cost = { gold = bowmen_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	allowed_in_hired_troops = no
 	ai_quality = {
@@ -89,12 +91,14 @@ accolade_maa_skirmishers = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 20
 	toughness = 20
 	pursuit = 16
 	screen = 20
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		forest = { damage = 8 toughness = 12 }
 		taiga = { damage = 8 toughness = 12 }
@@ -110,7 +114,7 @@ accolade_maa_skirmishers = {
 	low_maintenance_cost = { gold = skirmisher_low_maint_cost }
 	high_maintenance_cost = { gold = skirmisher_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	allowed_in_hired_troops = no
 	ai_quality = {
@@ -145,12 +149,14 @@ accolade_maa_pikes = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 30
 	toughness = 30
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		mountains = { toughness = 24 }
 		desert_mountains = { toughness = 24 }
@@ -168,7 +174,7 @@ accolade_maa_pikes = {
 	low_maintenance_cost = { gold = pikemen_low_maint_cost }
 	high_maintenance_cost = { gold = pikemen_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	allowed_in_hired_troops = no
 	ai_quality = {
@@ -203,12 +209,14 @@ accolade_maa_outriders = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 30
 	toughness = 20
 	pursuit = 40
 	screen = 40
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		plains = { damage = 30 }
 		drylands = { damage = 30 }
@@ -217,7 +225,7 @@ accolade_maa_outriders = {
 		desert_mountains = { damage = -8 pursuit = -10 }
 		wetlands = { damage = -8 toughness = -5 pursuit = -15 screen = -15 }
 	}
-	
+
 	counters = {
 		archers = 2
 		gunpowder = 2
@@ -231,7 +239,7 @@ accolade_maa_outriders = {
 	low_maintenance_cost = { gold = light_cavalry_low_maint_cost }
 	high_maintenance_cost = { gold = light_cavalry_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_cheap
-	
+
 	stack = 50
 	allowed_in_hired_troops = no
 	ai_quality = {
@@ -269,22 +277,24 @@ accolade_maa_vanguards = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 45
 	toughness = 35
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	counters = {
 		pikemen = 2
 		peasant_militia = 4
 	}
-	
+
 	buy_cost = { gold = accolade_heavy_infantry_recruitment_cost }
 	low_maintenance_cost = { gold = heavy_infantry_low_maint_cost }
 	high_maintenance_cost = { gold = heavy_infantry_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_expensive
-	
+
 	stack = 50
 	allowed_in_hired_troops = no
 	ai_quality = {
@@ -307,7 +317,7 @@ accolade_maa_vanguards = {
 
 accolade_maa_lancers = {
 	type = heavy_cavalry
-	
+
 	can_recruit = {
 		any_accolade = {
 			accolade_attribute_level = {
@@ -322,12 +332,14 @@ accolade_maa_lancers = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 200
 	toughness = 70
 	pursuit = 40
 	screen = 0
-	
+
+	control_value = 8
+
 	terrain_bonus = {
 		plains = { damage = 60 }
 		drylands = { damage = 60 }
@@ -351,7 +363,7 @@ accolade_maa_lancers = {
 	low_maintenance_cost = { gold = heavy_cavalry_low_maint_cost }
 	high_maintenance_cost = { gold = heavy_cavalry_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_expensive
-	
+
 	stack = 25
 	allowed_in_hired_troops = no
 	ai_quality = {
@@ -386,12 +398,14 @@ accolade_maa_crossbowers = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 60
 	toughness = 30
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		hills = { damage = 20 }
 		plains = { toughness = -4 }
@@ -409,7 +423,7 @@ accolade_maa_crossbowers = {
 	low_maintenance_cost = { gold = crossbowmen_low_maint_cost }
 	high_maintenance_cost = { gold = crossbowmen_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	allowed_in_hired_troops = no
 	ai_quality = {
@@ -444,12 +458,14 @@ accolade_maa_cameliers = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 30
 	toughness = 20
 	pursuit = 30
 	screen = 30
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		desert = { damage = 40 toughness = 16 }
 		drylands = { damage = 30 toughness = 16 }
@@ -460,7 +476,7 @@ accolade_maa_cameliers = {
 		mountains = { damage = -8 pursuit = -10 }
 		wetlands = { damage = -8 toughness = -5 pursuit = -10 screen = -10 }
 	}
-	
+
 	counters = {
 		light_cavalry = 2
 	}
@@ -469,12 +485,12 @@ accolade_maa_cameliers = {
 		normal_winter = { damage = -3 }
 		harsh_winter = { damage = -5 toughness = -2 }
 	}
-	
+
 	buy_cost = { gold = accolade_camel_rider_recruitment_cost }
 	low_maintenance_cost = { gold = camel_rider_low_maint_cost }
 	high_maintenance_cost = { gold = camel_rider_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_moderate
-	
+
 	stack = 50
 	allowed_in_hired_troops = no
 	ai_quality = {
@@ -503,14 +519,16 @@ accolade_maa_elephantiers = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 400
 	toughness = 100
 	pursuit = 0
 	screen = 0
-	
+
 	siege_value = 0.2
-	
+
+	control_value = 8
+
 	terrain_bonus = {
 		jungle = { damage = 100 }
 		terraced_hills = { damage = 25 }
@@ -518,7 +536,7 @@ accolade_maa_elephantiers = {
 		desert_mountains = { damage = -100 }
 		wetlands = { damage = -150 toughness = -20 }
 	}
-	
+
 	counters = {
 		skirmishers = 2
 		heavy_infantry = 2
@@ -533,7 +551,7 @@ accolade_maa_elephantiers = {
 	low_maintenance_cost = { gold = war_elephant_low_maint_cost }
 	high_maintenance_cost = { gold = war_elephant_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_bankrupting
-	
+
 	stack = 13
 	hired_stack_size = 10
 	allowed_in_hired_troops = no
@@ -560,12 +578,14 @@ accolade_maa_horse_archers = {
 	}
 
 	max_regiments = 1
-	
+
 	damage = 45
 	toughness = 20
 	pursuit = 40
 	screen = 30
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		steppe = { damage = 45 }
 		plains = { damage = 20 }
@@ -585,7 +605,7 @@ accolade_maa_horse_archers = {
 	low_maintenance_cost = { gold = horse_archers_low_maint_cost }
 	high_maintenance_cost = { gold = horse_archers_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_cheap
-	
+
 	stack = 50
 	allowed_in_hired_troops = no
 	ai_quality = {
@@ -599,11 +619,13 @@ accolade_maa_horse_archers = {
 
 accolade_maa_handgunners = {
 	type = gunpowder
-	
+
 	damage = 56
 	toughness = 20 # ARMOR
 	pursuit = 0
 	screen = 5
+
+	control_value = 4
 
 	can_recruit = {
 		any_accolade = {
@@ -618,7 +640,7 @@ accolade_maa_handgunners = {
 	}
 
 	max_regiments = 1
-	
+
 	terrain_bonus = {
 	}
 
@@ -630,7 +652,7 @@ accolade_maa_handgunners = {
 	low_maintenance_cost = { gold = handgunner_low_maint_cost }
 	high_maintenance_cost = { gold = handgunner_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	allowed_in_hired_troops = no
 	ai_quality = {

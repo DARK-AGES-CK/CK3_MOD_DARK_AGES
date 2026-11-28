@@ -27,12 +27,14 @@ huscarl = {
 	toughness = 26
 	pursuit = 0
 	screen = 24
-	
+
+	control_value = 6
+
 	terrain_bonus = {
 		taiga = { damage = 8 }
 		forest = { damage = 8 }
 	}
-	
+
 	counters = {
 		pikemen = 1
 		peasant_militia = 2
@@ -50,12 +52,12 @@ huscarl = {
 		normal_winter = { toughness = 6 screen = 6 }
 		harsh_winter = { toughness = 6 screen = 6 }
 	}
-	
+
 	buy_cost = { gold = huscarls_recruitment_cost }
 	low_maintenance_cost = { gold = huscarls_low_maint_cost }
 	high_maintenance_cost = { gold = huscarls_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = danish_huskarls
@@ -63,12 +65,14 @@ huscarl = {
 
 landsknecht = {
 	type = pikemen
-	
+
 	damage = 30
 	toughness = 24
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		mountains = { damage = 5 toughness = 12 }
 		desert_mountains = { damage = 5 toughness = 12 }
@@ -86,7 +90,7 @@ landsknecht = {
 	low_maintenance_cost = { gold = landsknecht_low_maint_cost }
 	high_maintenance_cost = { gold = landsknecht_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = pikemen
@@ -97,12 +101,14 @@ longbowmen = {
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_longbowmen }
 	}
-	
+
 	damage = 20
 	toughness = 8
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		hills = { damage = 12 toughness = 4 }
 	}
@@ -116,7 +122,7 @@ longbowmen = {
 	low_maintenance_cost = { gold = longbowmen_low_maint_cost }
 	high_maintenance_cost = { gold = longbowmen_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = bowmen
@@ -124,12 +130,14 @@ longbowmen = {
 
 goedendag = {
 	type = skirmishers
-	
+
 	damage = 13
 	toughness = 18
 	pursuit = 0
 	screen = 16
-	
+
+	control_value = 2
+
 	counters = {
 		heavy_infantry = 1
 		heavy_cavalry = 1
@@ -139,7 +147,7 @@ goedendag = {
 	low_maintenance_cost = { gold = goedendag_low_maint_cost }
 	high_maintenance_cost = { gold = goedendag_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = skirmishers
@@ -147,12 +155,14 @@ goedendag = {
 
 gendarme = {
 	type = heavy_cavalry
-	
+
 	damage = 125
 	toughness = 40
 	pursuit = 20
 	screen = 10
-	
+
+	control_value = 8
+
 	terrain_bonus = {
 		plains = { damage = 30 }
 		drylands = { damage = 30 }
@@ -177,7 +187,7 @@ gendarme = {
 	low_maintenance_cost = { gold = gendarme_low_maint_cost }
 	high_maintenance_cost = { gold = gendarme_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_expensive
-	
+
 	stack = 25
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = heavy_cavalry
@@ -185,12 +195,14 @@ gendarme = {
 
 chasseur = {
 	type = light_cavalry
-	
+
 	damage = 40
 	toughness = 15
 	pursuit = 40
 	screen = 15
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		plains = { damage = 10 }
 		drylands = { damage = 10 }
@@ -214,7 +226,7 @@ chasseur = {
 	low_maintenance_cost = { gold = chasseur_low_maint_cost }
 	high_maintenance_cost = { gold = chasseur_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = light_cavalry
@@ -222,12 +234,14 @@ chasseur = {
 
 picchieri = {
 	type = pikemen
-	
+
 	damage = 40
 	toughness = 24
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		mountains = { toughness = 12 }
 		desert_mountains = { toughness = 12 }
@@ -245,30 +259,72 @@ picchieri = {
 	low_maintenance_cost = { gold = picchieri_low_maint_cost }
 	high_maintenance_cost = { gold = picchieri_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = pikemen
 }
 
+condottieri = {
+	type = heavy_cavalry
+
+	damage = 100
+	toughness = 45
+	pursuit = 20
+	screen = 10
+
+	control_value = 4
+
+	terrain_bonus = {
+		plains = { damage = 25 }
+		drylands = { damage = 25 }
+		hills = { damage = -20 }
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+		pikemen = 0.5
+	}
+
+	can_recruit = {
+		has_gdp_dlc_trigger = yes
+		culture = { has_innovation = innovation_condottieri }
+	}
+
+	buy_cost = { gold = condottieri_recruitment_cost }
+	low_maintenance_cost = { gold = condottieri_low_maint_cost }
+	high_maintenance_cost = { gold = condottieri_high_maint_cost }
+	provision_cost = @provisions_cost_cavalry_moderate
+
+	stack = 50
+	ai_quality = { value = @cultural_maa_extra_ai_score }
+	icon = heavy_cavalry
+}
+
 praetorian = {
 	type = heavy_infantry
-	
+
 	damage = 60
 	toughness = 30
 	pursuit = 0
 	screen = 20
-	
+
+	control_value = 8
+
 	counters = {
 		pikemen = 1
 		peasant_militia = 2
 	}
-	
+
 	buy_cost = { gold = praetorian_recruitment_cost }
 	low_maintenance_cost = { gold = praetorian_low_maint_cost }
 	high_maintenance_cost = { gold = praetorian_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_bankrupting
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = heavy_infantry
@@ -276,12 +332,14 @@ praetorian = {
 
 caballero = {
 	type = light_cavalry
-	
+
 	damage = 22
 	toughness = 16
 	pursuit = 30
 	screen = 50
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		hills = { damage = 15 toughness = 10 }
 		plains = { damage = 10 }
@@ -304,7 +362,7 @@ caballero = {
 	low_maintenance_cost = { gold = caballero_low_maint_cost }
 	high_maintenance_cost = { gold = caballero_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @[cultural_maa_extra_ai_score + 20] }
 	icon = light_cavalry
@@ -312,12 +370,14 @@ caballero = {
 
 monaspa = {
 	type = heavy_cavalry
-	
+
 	damage = 110
 	toughness = 30
 	pursuit = 25
 	screen = 10
-	
+
+	control_value = 8
+
 	terrain_bonus = {
 		hills = { damage = 20 pursuit = 10 }
 		mountains = { damage = 20 pursuit = 10 }
@@ -334,7 +394,7 @@ monaspa = {
 		normal_winter = { damage = -10 toughness = -5 }
 		harsh_winter = { damage = -20 toughness = -5 }
 	}
-	
+
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_monaspa }
 		NOT = {
@@ -346,7 +406,7 @@ monaspa = {
 	low_maintenance_cost = { gold = monaspa_low_maint_cost }
 	high_maintenance_cost = { gold = monaspa_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_moderate
-	
+
 	stack = 25
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = monaspa
@@ -354,12 +414,14 @@ monaspa = {
 
 cataphract = {
 	type = heavy_cavalry
-	
+
 	damage = 125
 	toughness = 35
 	pursuit = 10
 	screen = 0
-	
+
+	control_value = 10
+
 	terrain_bonus = {
 		plains = { damage = 30 toughness = 5 }
 		drylands = { damage = 30 }
@@ -378,7 +440,7 @@ cataphract = {
 		normal_winter = { damage = -15 toughness = -5 }
 		harsh_winter = { damage = -30 toughness = -10 }
 	}
-	
+
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_cataphract }
 		NOT = {
@@ -390,7 +452,7 @@ cataphract = {
 	low_maintenance_cost = { gold = cataphract_low_maint_cost }
 	high_maintenance_cost = { gold = cataphract_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_bankrupting
-	
+
 	stack = 25
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = cataphracts
@@ -398,12 +460,14 @@ cataphract = {
 
 hobelar = {
 	type = light_cavalry
-	
+
 	damage = 22
 	toughness = 15
 	pursuit = 50
 	screen = 30
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		forest = { damage = 15 }
 		hills = { damage = 10 }
@@ -425,7 +489,7 @@ hobelar = {
 	low_maintenance_cost = { gold = hobelar_low_maint_cost }
 	high_maintenance_cost = { gold = hobelar_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = light_cavalry
@@ -433,12 +497,14 @@ hobelar = {
 
 schiltron = {
 	type = pikemen
-	
+
 	damage = 36
 	toughness = 28
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		mountains = { toughness = 12 }
 		desert_mountains = { toughness = 12 }
@@ -455,7 +521,7 @@ schiltron = {
 	low_maintenance_cost = { gold = schiltron_low_maint_cost }
 	high_maintenance_cost = { gold = schiltron_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = pikemen
@@ -463,12 +529,14 @@ schiltron = {
 
 metsanvartija = {
 	type = archers
-	
+
 	damage = 30
 	toughness = 14
 	pursuit = 10
 	screen = 10
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		forest = { damage = 10 toughness = 4 }
 		taiga = { damage = 10 toughness = 4 }
@@ -477,7 +545,7 @@ metsanvartija = {
 	counters = {
 		skirmishers = 1
 	}
-	
+
 	winter_bonus = {
 		normal_winter = { toughness = 4 screen = 8 }
 		harsh_winter = { toughness = 4 screen = 8 }
@@ -491,7 +559,7 @@ metsanvartija = {
 	low_maintenance_cost = { gold = metsanvartija_low_maint_cost }
 	high_maintenance_cost = { gold = metsanvartija_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = bowmen
@@ -499,12 +567,14 @@ metsanvartija = {
 
 horse_archers = {
 	type = archer_cavalry
-	
+
 	damage = 36
 	toughness = 18
 	pursuit = 40
 	screen = 30
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		steppe = { damage = 45 }
 		plains = { damage = 20 }
@@ -536,7 +606,7 @@ horse_archers = {
 	low_maintenance_cost = { gold = horse_archers_low_maint_cost }
 	high_maintenance_cost = { gold = horse_archers_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_cheap
-	
+
 	stack = 50
 	ai_quality = {
 		value = @cultural_maa_extra_ai_score
@@ -547,12 +617,14 @@ horse_archers = {
 
 ayyar = {
 	type = heavy_infantry
-	
+
 	damage = 35
 	toughness = 22
 	pursuit = 12
 	screen = 0
-	
+
+	control_value = 4
+
 	counters = {
 		pikemen = 1
 		peasant_militia = 2
@@ -564,12 +636,12 @@ ayyar = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	buy_cost = { gold = ayyar_recruitment_cost }
 	low_maintenance_cost = { gold = ayyar_low_maint_cost }
 	high_maintenance_cost = { gold = ayyar_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_expensive
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = ayyar
@@ -577,30 +649,32 @@ ayyar = {
 
 mubarizun = {
 	type = heavy_infantry
-	
+
 	damage = 45
 	toughness = 25
 	pursuit = 0
 	screen = 0
+
+	control_value = 4
 
 	counters = {
 		pikemen = 1
 		peasant_militia = 2
 		heavy_infantry = 1
 	}
-	
+
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_mubarizun }
 		NOT = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	buy_cost = { gold = mubarizun_recruitment_cost }
 	low_maintenance_cost = { gold = mubarizun_low_maint_cost }
 	high_maintenance_cost = { gold = mubarizun_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @[cultural_maa_extra_ai_score - 20] }
 	icon = mubarizun
@@ -608,18 +682,20 @@ mubarizun = {
 
 mulaththamun = { #Murabit Cavalry
 	type = light_cavalry
-	
+
 	damage = 22
 	toughness = 15
 	pursuit = 30
 	screen = 40
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		drylands = { damage = 10 toughness = 5 screen = 10 pursuit = 5 }
 		desert = { damage = 10 toughness = 5 screen = 20 pursuit = 10 }
 		plains = { damage = 10 toughness = 3 screen = 5 pursuit = 5 }
 		oasis = { damage = 10 }
-		
+
 		mountains = { damage = -8 pursuit = -10 }
 		desert_mountains = { damage = -12 pursuit = -20 }
 		wetlands = { damage = -15 toughness = -10 pursuit = -20 screen = -20
@@ -643,7 +719,7 @@ mulaththamun = { #Murabit Cavalry
 	low_maintenance_cost = { gold = mulaththamun_low_maint_cost }
 	high_maintenance_cost = { gold = mulaththamun_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @[cultural_maa_extra_ai_score + 20] }
 	icon = light_cavalry
@@ -651,12 +727,14 @@ mulaththamun = { #Murabit Cavalry
 
 archers_of_the_nile = { #Nile Archers
 	type = archers
-	
+
 	damage = 30
 	toughness = 14
 	pursuit = 10
 	screen = 10
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		floodplains = { damage = 15 toughness = 15 pursuit = 10 screen = 10 }
 		oasis = { damage = 15 pursuit = 5 screen = 5 }
@@ -676,7 +754,7 @@ archers_of_the_nile = { #Nile Archers
 	low_maintenance_cost = { gold = archers_of_the_nile_low_maint_cost }
 	high_maintenance_cost = { gold = archers_of_the_nile_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = bowmen
@@ -684,12 +762,14 @@ archers_of_the_nile = { #Nile Archers
 
 paiks = { #Indian Footmen - carrying bows but also swords and spears.
 	type = archers
-	
+
 	damage = 28
 	toughness = 16
 	pursuit = 10
 	screen = 10
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		jungle = { damage = 15 toughness = 15 pursuit = 10 screen = 10 }
 		forest = { damage = 15 pursuit = 5 screen = 5 }
@@ -704,7 +784,7 @@ paiks = { #Indian Footmen - carrying bows but also swords and spears.
 	low_maintenance_cost = { gold = paiks_low_maint_cost }
 	high_maintenance_cost = { gold = paiks_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @[cultural_maa_extra_ai_score - 40] }
 
@@ -713,12 +793,14 @@ paiks = { #Indian Footmen - carrying bows but also swords and spears.
 
 druzhina = {
 	type = heavy_infantry
-	
+
 	damage = 40
 	toughness = 30
 	pursuit = 0
 	screen = 30
-	
+
+	control_value = 6
+
 	counters = {
 		pikemen = 1
 		peasant_militia = 2
@@ -730,12 +812,12 @@ druzhina = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	buy_cost = { gold = druzhina_recruitment_cost }
 	low_maintenance_cost = { gold = druzhina_low_maint_cost }
 	high_maintenance_cost = { gold = druzhina_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = heavy_infantry
@@ -743,12 +825,14 @@ druzhina = {
 
 hussar = {
 	type = light_cavalry
-	
+
 	damage = 25
 	toughness = 15
 	pursuit = 60
 	screen = 20
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		plains = { damage = 15 }
 		drylands = { damage = 15 }
@@ -775,7 +859,7 @@ hussar = {
 	low_maintenance_cost = { gold = hussar_low_maint_cost }
 	high_maintenance_cost = { gold = hussar_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @[cultural_maa_extra_ai_score + 10] }
 	icon = light_cavalry
@@ -783,12 +867,14 @@ hussar = {
 
 horn_warrior = {
 	type = skirmishers
-	
+
 	damage = 12
 	toughness = 16
 	pursuit = 0
 	screen = 20
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		mountains = { damage = 10 toughness = 10 }
 		desert_mountains = { damage = 10 toughness = 10 }
@@ -807,7 +893,7 @@ horn_warrior = {
 	low_maintenance_cost = { gold = horn_warrior_low_maint_cost }
 	high_maintenance_cost = { gold = horn_warrior_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = skirmishers
@@ -815,12 +901,14 @@ horn_warrior = {
 
 bush_hunter = {
 	type = archers
-	
+
 	damage = 30
 	toughness = 12
 	pursuit = 5
 	screen = 0
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		jungle = { damage = 8 toughness = 4 }
 		forest = { damage = 8 toughness = 4 }
@@ -839,7 +927,7 @@ bush_hunter = {
 	low_maintenance_cost = { gold = bush_hunter_low_maint_cost }
 	high_maintenance_cost = { gold = bush_hunter_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = bowmen
@@ -847,12 +935,14 @@ bush_hunter = {
 
 shomer = {
 	type = skirmishers
-	
+
 	damage = 10
 	toughness = 24
 	pursuit = 0
 	screen = 40
-	
+
+	control_value = 2
+
 	counters = {
 		heavy_infantry = 1
 	}
@@ -865,7 +955,7 @@ shomer = {
 	low_maintenance_cost = { gold = shomer_low_maint_cost }
 	high_maintenance_cost = { gold = shomer_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = skirmishers
@@ -873,28 +963,30 @@ shomer = {
 
 garudas = {
 	type = heavy_infantry
-	
+
 	damage = 42
 	toughness = 22
 	pursuit = 24
 	screen = 0
-	
+
+	control_value = 6
+
 	terrain_bonus = {
 		jungle = { damage = 8 }
 		forest = { damage = 8 }
 	}
-	
+
 	counters = {
 		pikemen = 1
 		peasant_militia = 2
 		archers = 1
 	}
-	
+
 	buy_cost = { gold = garudas_recruitment_cost }
 	low_maintenance_cost = { gold = garudas_low_maint_cost }
 	high_maintenance_cost = { gold = garudas_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_expensive
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 
@@ -904,7 +996,7 @@ garudas = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 
@@ -913,12 +1005,14 @@ garudas = {
 
 khandayat = {
 	type = heavy_infantry
-	
+
 	damage = 42
 	toughness = 22
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		jungle = { damage = 12 toughness = 8 }
 	}
@@ -928,7 +1022,7 @@ khandayat = {
 		pikemen = 1
 		peasant_militia = 2
 	}
-	
+
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_khandayat }
 		NOT = {
@@ -940,7 +1034,7 @@ khandayat = {
 	low_maintenance_cost = { gold = khandayat_low_maint_cost }
 	high_maintenance_cost = { gold = khandayat_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_bankrupting
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 
@@ -949,17 +1043,19 @@ khandayat = {
 
 mountaineer = {
 	type = heavy_infantry
-	
+
 	damage = 40
 	toughness = 26
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		mountains = { damage = 12 toughness = 12 }
 		desert_mountains = { damage = 12 toughness = 12 }
 	}
-	
+
 	counters = {
 		pikemen = 1
 		peasant_militia = 2
@@ -976,12 +1072,12 @@ mountaineer = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	buy_cost = { gold = mountaineer_recruitment_cost }
 	low_maintenance_cost = { gold = mountaineer_low_maint_cost }
 	high_maintenance_cost = { gold = mountaineer_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 
@@ -990,12 +1086,14 @@ mountaineer = {
 
 sahel_horsemen = {
 	type = light_cavalry
-	
+
 	damage = 22
 	toughness = 15
 	pursuit = 30
 	screen = 30
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		drylands = { damage = 15 toughness = 3 }
 		floodplains = { damage = 15 toughness = 3 }
@@ -1021,7 +1119,7 @@ sahel_horsemen = {
 	low_maintenance_cost = { gold = sahel_rider_low_maint_cost }
 	high_maintenance_cost = { gold = sahel_rider_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @[cultural_maa_extra_ai_score + 30] }
 	icon = light_cavalry
@@ -1029,12 +1127,14 @@ sahel_horsemen = {
 
 guinea_warrior = { #AKA Guinean uplander
 	type = skirmishers
-	
+
 	damage = 18
 	toughness = 14
 	pursuit = 0
 	screen = 20
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		forest = { damage = 10 toughness = 8 }
 		hills = { damage = 6 toughness = 4 }
@@ -1053,7 +1153,7 @@ guinea_warrior = { #AKA Guinean uplander
 	low_maintenance_cost = { gold = guinea_warrior_low_maint_cost }
 	high_maintenance_cost = { gold = guinea_warrior_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = skirmishers
@@ -1061,12 +1161,14 @@ guinea_warrior = { #AKA Guinean uplander
 
 sarawit = { #AKA Ethiopian mountaineer
 	type = heavy_infantry
-	
+
 	damage = 32
 	toughness = 26
 	pursuit = 0
 	screen = 10
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		mountains = { damage = 12 toughness = 10 }
 		desert_mountains = { damage = 10 toughness = 8 }
@@ -1078,12 +1180,12 @@ sarawit = { #AKA Ethiopian mountaineer
 	counters = {
 		light_cavalry = 1
 	}
-	
+
 	buy_cost = { gold = sarawit_recruitment_cost }
 	low_maintenance_cost = { gold = sarawit_low_maint_cost }
 	high_maintenance_cost = { gold = sarawit_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = heavy_infantry
@@ -1091,19 +1193,21 @@ sarawit = { #AKA Ethiopian mountaineer
 
 abudrar = { #AKA Jabali - Berber mountaineer
 	type = skirmishers
-	
+
 	damage = 20
 	toughness = 16
 	pursuit = 20
 	screen = 10
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		desert_mountains = { damage = 10 toughness = 8 }
 		mountains = { damage = 8 toughness = 6 }
 		hills = { damage = 8 toughness = 6 }
 		desert = { pursuit = -10 screen = -10 }
 	}
-	
+
 	counters = {
 		light_cavalry = 1
 		heavy_infantry = 1
@@ -1112,12 +1216,12 @@ abudrar = { #AKA Jabali - Berber mountaineer
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_abudrar }
 	}
-	
+
 	buy_cost = { gold = abudrar_recruitment_cost }
 	low_maintenance_cost = { gold = abudrar_low_maint_cost }
 	high_maintenance_cost = { gold = abudrar_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = skirmishers
@@ -1125,11 +1229,13 @@ abudrar = { #AKA Jabali - Berber mountaineer
 
 zbrojnosh = {
 	type = heavy_infantry
-	
+
 	damage = 34
 	toughness = 20
 	pursuit = 0
 	screen = 10
+
+	control_value = 4
 
 	terrain_bonus = {
 		hills = { damage = 8 toughness = 5 }
@@ -1143,19 +1249,19 @@ zbrojnosh = {
 		peasant_militia = 2
 		archers = 1
 	}
-	
+
 	can_recruit = {
 		valid_for_maa_trigger = { PARAMETER = unlock_maa_zbrojnosh }
 		NOT = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	buy_cost = { gold = zbrojnosh_recruitment_cost }
 	low_maintenance_cost = { gold = zbrojnosh_low_maint_cost }
 	high_maintenance_cost = { gold = zbrojnosh_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_expensive
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = heavy_infantry
@@ -1163,17 +1269,19 @@ zbrojnosh = {
 
 palace_guards = {
 	type = heavy_infantry
-	
+
 	damage = 38
 	toughness = 24
 	pursuit = 0
 	screen = 20
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		jungle = { damage = 10 toughness = 6 }
 		hills = { damage = 8 toughness = 4 }
 	}
-	
+
 	counters = {
 		pikemen = 2
 		peasant_militia = 4
@@ -1185,12 +1293,12 @@ palace_guards = {
 			culture = { has_cultural_parameter = strength_in_numbers_heavy_maa_ban }
 		}
 	}
-	
+
 	buy_cost = { gold = palace_guards_recruitment_cost }
 	low_maintenance_cost = { gold = palace_guards_low_maint_cost }
 	high_maintenance_cost = { gold = palace_guards_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_bankrupting
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 
@@ -1199,12 +1307,14 @@ palace_guards = {
 
 shenbigong = {
 	type = archers
-	
+
 	damage = 44
 	toughness = 18
 	pursuit = 0
 	screen = 0
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		hills = { damage = 10 toughness = 4 }
 		mountains = { damage = 8 toughness = 2 }
@@ -1213,19 +1323,19 @@ shenbigong = {
 		desert = { toughness = -8 }
 		steppe = { toughness = -8 }
 	}
-	
+
 	counters = {
 		heavy_infantry = 1.25
 		heavy_cavalry = 1.25
 		pikemen = 1
 		peasant_militia = 2
 	}
-	
+
 	buy_cost = { gold = shenbigong_recruitment_cost }
 	low_maintenance_cost = { gold = shenbigong_low_maint_cost }
 	high_maintenance_cost = { gold = shenbigong_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_expensive
-	
+
 	stack = 50
 	ai_quality = {
 		value = counter_synergy_ai_weight_crossbowmen
@@ -1237,13 +1347,15 @@ shenbigong = {
 
 guanch_vaulter = {
 	type = skirmishers
-	
+
 	damage = 10
 	toughness = 12
 	pursuit = 15
 	screen = 20
 	siege_value = 0.1
-	
+
+	control_value = 2
+
 	terrain_bonus = {
 		hills = { damage = 4 toughness = 6 }
 		mountains = { damage = 4 pursuit = 6 }
@@ -1259,8 +1371,8 @@ guanch_vaulter = {
 	low_maintenance_cost = { gold = guanch_vaulter_low_maint_cost }
 	high_maintenance_cost = { gold = guanch_vaulter_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_moderate
-	
-	
+
+
 	stack = 50
 	ai_quality = { value = culture_ai_weight_skirmishers }
 	icon = skirmishers
@@ -1273,7 +1385,9 @@ teulu = {
 	toughness = 25
 	pursuit = 35
 	screen = 30
-	
+
+	control_value = 4
+
 	terrain_bonus = {
 		hills = { pursuit = 5 toughness = 10 }
 		forest = { pursuit = 5 toughness = 10 }
@@ -1282,7 +1396,7 @@ teulu = {
 		mountains = { damage = -10 pursuit = -20 }
 		desert_mountains = { damage = -15 pursuit = -20 }
 	}
-	
+
 	counters = {
 		archers = 1
 		gunpowder = 1
@@ -1303,12 +1417,12 @@ teulu = {
 			}
 		}
 	}
-	
+
 	buy_cost = { gold = teulu_recruitment_cost }
 	low_maintenance_cost = { gold = teulu_low_maint_cost }
 	high_maintenance_cost = { gold = teulu_high_maint_cost }
 	provision_cost = @provisions_cost_infantry_cheap
-	
+
 	stack = 50
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 

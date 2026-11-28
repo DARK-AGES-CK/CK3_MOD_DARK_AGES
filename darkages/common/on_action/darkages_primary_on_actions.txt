@@ -1617,8 +1617,14 @@ darkages_influence_medley = {
 darkages_vassal_taxes = {
 	trigger = {
 	
-		any_vassal = {
-			count > 9
+		OR = {	# Poprawka: zdejmij modyfikator, gdy liczba wasali spadnie ponizej 10
+			any_vassal = {
+				count > 9
+			}
+			has_character_modifier = darkages_vassals_bureaucracy_1
+			has_character_modifier = darkages_vassals_bureaucracy_2
+			has_character_modifier = darkages_vassals_bureaucracy_1_adm
+			has_character_modifier = darkages_vassals_bureaucracy_2_adm
 		}
 	
 		OR = {
@@ -1722,7 +1728,7 @@ darkages_dynasties_uplift = {
 darkages_herd_complications = {	#NOMADS STUFF
 	trigger = {
 		government_has_flag = government_is_nomadic
-		has_game_rule = darkages_herd_control_activated
+		has_game_rule = darkages_herd_control_enabled
 	}
 
 	random_events = {
@@ -1802,9 +1808,8 @@ darkages_landless_medley = {
 		has_government = landless_adventurer_government
 	}
 	
-	chance_to_happen = 35
-	
 	random_events = {
+		chance_to_happen = 35
 		
 		1 = darkages_landless_medley.01
 		1 = darkages_landless_medley.05

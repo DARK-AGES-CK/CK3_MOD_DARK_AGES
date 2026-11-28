@@ -10,7 +10,7 @@
 			NOT = { has_variable = conqueror }
 		}
 		house ?= { has_house_modifier = witch_coven }
-		
+
 		#Every other activity must be blocked until an uncrowned AI crowns themselves
 		trigger_if = {
 			limit = {
@@ -495,11 +495,7 @@
 		trigger = {
 			scope:host.location != scope:activity.activity_location
 			scope:host.location = {
-				terrain = farmlands
-				OR = {
-					terrain = terraced_hills
-					has_building_or_higher = paddy_fields_01
-				}
+				has_rice_fields_district = yes
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/tgp_rice_fields.dds"
@@ -859,13 +855,7 @@
 				}
 			}
 
-			scripted_animation = {
-				triggered_animation = {
-					trigger = { scope:character = { has_trait = impatient } }
-					animation = { jockey_gallop }
-				}
-				animation = jockey_walk
-			}
+			scripted_animation = horse_camel_activity_travel_animation
 		}
 
 		guest = {

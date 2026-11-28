@@ -1,54 +1,54 @@
 ﻿diplomacy_lifestyle = {
 
 	is_highlighted = {
-		has_trait = education_diplomacy		
+		has_trait = education_diplomacy
 	}
 
-	xp_per_level = 3000
-	base_xp_gain = 25
+	xp_per_level = 3000 #Darkages
+	base_xp_gain = 20
 }
 
 martial_lifestyle = {
 
 	is_highlighted = {
-		has_trait = education_martial		
+		has_trait = education_martial
 	}
 
-	xp_per_level = 3000
-	base_xp_gain = 25
+	xp_per_level = 3000 #Darkages
+	base_xp_gain = 20
 }
 
 stewardship_lifestyle = {
 
 	is_highlighted = {
-		has_trait = education_stewardship		
+		has_trait = education_stewardship
 	}
-	
-	
-	xp_per_level = 3000
-	base_xp_gain = 25
+
+
+	xp_per_level = 3000 #Darkages
+	base_xp_gain = 20
 }
 
 intrigue_lifestyle = {
 
 	is_highlighted = {
-		has_trait = education_intrigue		
+		has_trait = education_intrigue
 	}
-	
-	
-	xp_per_level = 3000
-	base_xp_gain = 25
+
+
+	xp_per_level = 3000 #Darkages
+	base_xp_gain = 20
 }
 
 learning_lifestyle = {
 
 	is_highlighted = {
-		has_trait = education_learning		
+		has_trait = education_learning
 	}
-	
-	
-	xp_per_level = 3000
-	base_xp_gain = 25
+
+
+	xp_per_level = 3000 #Darkages
+	base_xp_gain = 20
 }
 
 wanderer_lifestyle = {
@@ -57,9 +57,9 @@ wanderer_lifestyle = {
 	}
 
 	is_highlighted = {
-		always = yes
+		has_trait = lifestyle_traveler
 	}
 
-	xp_per_level = 3000
-	base_xp_gain = 50
+	xp_per_level = 3000 #Darkages
+	base_xp_gain = 50 #Darkages
 }

@@ -8,7 +8,7 @@
 
 # Add all Involved cultures with counties to a list
 fp2_struggle_ending_culture_list_effect = {
-	every_culture_global = {		
+	every_culture_global = {
 		limit = {
 			save_temporary_scope_as = this_culture
 			struggle:iberian_struggle = { is_culture_involved_in_struggle = scope:this_culture }
@@ -1397,7 +1397,7 @@ fp2_contract_assistance_invalidated_effect = {
 			scope:contract_assistance_helper = {
 				send_interface_message = {
 					type = event_gold_neutral
-					title = contract_assistance_war_msg_title					
+					title = contract_assistance_war_msg_title
 					left_icon = scope:contract_assistance_hirer
 					custom_tooltip = contract_assistance_war_msg_helper_invalidated_desc
 				}
@@ -1405,7 +1405,7 @@ fp2_contract_assistance_invalidated_effect = {
 		}
 	}
 }
-		
+
 invite_special_guest_to_activity_effect = {
 	if = {
 		limit = {
@@ -1427,7 +1427,7 @@ invite_special_guest_to_activity_effect = {
 				days = 20
 			}
 		}
-		
+
 		remove_variable = special_guest
 	}
 }
@@ -1587,9 +1587,10 @@ fp2_lyonese_monk_cancel_chain_effect = {
 
 fp2_border_raid_damage_effect = {
 	change_county_control = fp2_border_raid_control_change_value
-	change_development_level = fp2_border_raid_development_change_value
-	scope:raid_province ?= { 
-		show_as_tooltip = { destroy_random_building_effect = yes }
+	change_prosperity_level = fp2_border_raid_prosperity_change_value
+	if = {
+		limit = { scope:raid_province.county ?= this }
+		scope:raid_province = { destroy_random_building_effect = yes }
 	}
 	scope:attacker = { add_gold = fp2_border_raid_gold_change_value }
 }
@@ -1726,10 +1727,10 @@ create_artifact_fp2_votive_crowns_effect = {
 ##################################################
 
 create_artifact_fp2_armillary_sphere_core_effect = {
-	create_artifact = {	
+	create_artifact = {
 		name = fp2_armillary_sphere
 		# Description will be regenerated in the post-creation effects, since we need to nab materials.
-		description = placeholder 
+		description = placeholder
 		creator = scope:maker
 		type = $TYPE$
 		visuals = fp2_armillary_sphere
@@ -1871,7 +1872,7 @@ create_artifact_fp2_andalusian_aquamanile_core_effect = {
 	create_artifact = {
 		name = fp2_andalusian_aquamanile
 		# Description will be regenerated in the post-creation effects, since we need to nab materials.
-		description = placeholder 
+		description = placeholder
 		type = $TYPE$
 		visuals = fp2_andalusian_aquamanile
 		wealth = scope:wealth
@@ -1976,7 +1977,7 @@ fp2_enforce_truce_opinion_effect = {
 ##############################################################
 # Generic Scripted Effect: Get Lowest/Highest Player Skill
 # By Hugo Cortell
-################################ 
+################################
 
 # (simplified for readability)
 
@@ -2202,9 +2203,69 @@ fp2_struggle_conciliation_tooltip_effect = {
 	# Interfaith marriage unlocked for Involved cultures
 	custom_tooltip = fp2_struggle_conciliation_marriage_unlocked_tt
 	# Declaring holy wars is perma-disabled for locals in the region
-	custom_tooltip = fp2_struggle_conciliation_holy_war_disabled_tt 
+	custom_tooltip = fp2_struggle_conciliation_holy_war_disabled_tt
 	# Involved cultures/faiths can offer to join defensive wars with outsiders targetting Iberia
 	custom_tooltip = fp2_struggle_conciliation_join_war_tt
 	# Caravanserai line of buildings unlocked for Iberia
 	custom_tooltip = fp2_struggle_conciliation_caravanserai_unlock_tt
+}
+
+fp2_border_raid_effect = {
+	every_in_list = {
+		list = target_titles
+		save_scope_as = raid_county
+		# Set raided province modifier
+		title_province = {
+			add_province_modifier = {
+				modifier = recently_looted_modifier
+				years = 5
+			}
+		}
+		show_as_tooltip = {
+			every_in_list = {
+				list = target_titles
+				fp2_border_raid_damage_effect = yes
+			}
+		}
+		# Find province for building destruction
+		ordered_county_province = {
+			order_by = num_buildings
+			random = {
+				chance = 25
+				modifier = { factor = destroy_building_soldier_multiplier_value } # chance increases with more soldiers
+				modifier = { add = destroy_building_prosperity_multiplier_value } # chance increases with development
+				destroy_random_building_variable_effect = yes
+				if = {
+					limit = { exists = scope:destroyed_building_district }
+					custom_tooltip = destroy_random_building_tt
+					save_scope_as = raid_province
+				}
+			}
+		}
+	}
+
+	hidden_effect = {
+		scope:attacker = {
+			send_interface_message = {
+				type = event_raid_good
+				title = border_raid_message_title
+				show_as_tooltip = {
+					every_in_list = {
+						list = target_titles
+						fp2_border_raid_damage_effect = yes
+					}
+				}
+			}
+		}
+		scope:defender = {
+			send_interface_message = {
+				type = event_raid_bad
+				title = border_raid_message_title
+				every_in_list = {
+					list = target_titles
+					fp2_border_raid_damage_effect = yes
+				}
+			}
+		}
+	}
 }

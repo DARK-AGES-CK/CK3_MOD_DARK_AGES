@@ -450,7 +450,7 @@ darkages_piety.02 = {
 				tier = tier_county
 			}
 			
-			change_county_control = -20
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 			
 			add_county_modifier = {
 				modifier = darkages_opinion_county_religious_purge
@@ -4499,7 +4499,7 @@ darkages_piety.15 = {
 				tier = tier_county
 			}
 			
-			change_county_control = -35
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -35 } # DA_121 2.1: DA loss -35 scaled by county control baseline (x0.5 at default 35)
 		
 		}		
 	

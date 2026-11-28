@@ -41,8 +41,8 @@ scripted_trigger is_valid_nomad_events_0001_councillor = {
 	is_ruler = no #ditto
 	kurultai_is_skilled_trigger = { EMPLOYER = root }
 	NOR = {
-		is_spouse_of = root 
-		is_child_of = root 
+		is_spouse_of = root
+		is_child_of = root
 	}
 }
 
@@ -126,7 +126,7 @@ nomad_events.0001 = {
 		animation = anger
 	}
 	lower_center_portrait = scope:achmach_scope
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -149,7 +149,7 @@ nomad_events.0001 = {
 			}
 		}
 	}
-	
+
 	immediate = {
 		set_variable = had_ill_advised_event_chain_var
 		random_councillor = {
@@ -310,14 +310,14 @@ nomad_events.0001 = {
 		}
 		hidden_effect = {
 			scope:jealous_courtier = {
-				set_relation_grudge = {
-					target = scope:achmach_scope
-					reason = grudge_too_good
+				set_relation_grudge_effect = {
+					TARGET = scope:achmach_scope
+					REASON = grudge_too_good
 				}
 			}
 		}
 	}
-	
+
 	option = { # You're right, I'm firing them
 		name = nomad_events.0001.a
 		fire_achmach_effect = yes
@@ -335,7 +335,7 @@ nomad_events.0001 = {
 		hidden_effect = {
 			trigger_event = {
 				id = nomad_events.0002
-				days = { 25 30 } 
+				days = { 25 30 }
 			}
 		}
 		stress_and_fulfillment_impact = {
@@ -358,7 +358,7 @@ nomad_events.0001 = {
 			}
 		}
 	}
-	
+
 	option = { # You're clearly just jealous
 		name = nomad_events.0001.b
 		scope:jealous_courtier = {
@@ -371,7 +371,7 @@ nomad_events.0001 = {
 		hidden_effect = {
 			trigger_event = {
 				id = nomad_events.0003
-				days = { 25 30 } 
+				days = { 25 30 }
 			}
 		}
 		stress_and_fulfillment_impact = {
@@ -452,7 +452,7 @@ scripted_effect nomad_events_0002_rehire_achmach_effect = {
 	}
 }
 
-nomad_events.0002 = {	
+nomad_events.0002 = {
 	type = character_event
 	title = nomad_events.0002.t
 	desc = {
@@ -543,7 +543,7 @@ nomad_events.0002 = {
 		trigger = { scope:jealous_courtier = { is_courtier_or_knight_of_root = yes } }
 		character = scope:jealous_courtier
 	}
-	
+
 	trigger = {
 		# Achmach is still around
 		scope:achmach_scope = {
@@ -551,11 +551,11 @@ nomad_events.0002 = {
 		}
 		NOT = { has_variable = had_nomad_events_0002_var }
 	}
-	
+
 	immediate = {
 		set_variable = had_nomad_events_0002_var
 	}
-	
+
 	option = { #Rehire him
 		name = nomad_events.0002.a
 		#Rehire them to the position they had earlier
@@ -574,17 +574,17 @@ nomad_events.0002 = {
 		}
 		hidden_effect = {
 			random = {
-				chance = 50 
+				chance = 50
 				trigger_event = {
 					id = nomad_events.0003
-					days = { 25 30 } 
+					days = { 25 30 }
 				}
 			}
 		}
 		hidden_effect = {
 			trigger_event = {
 				id = nomad_events.0004
-				days = { 12 15 } 
+				days = { 12 15 }
 			}
 		}
 		set_variable = rehired_achmach_var
@@ -603,12 +603,12 @@ nomad_events.0002 = {
 				OR = {
 					has_trait = trusting
 					has_trait = forgiving
-				}					
+				}
 				factor = 2
 			}
 		}
 	}
-	
+
 	option = { # Go away
 		name = nomad_events.0002.b
 		scope:achmach_scope = {
@@ -652,7 +652,7 @@ scripted_trigger is_valid_nomad_events_0003_courtier = {
 	}
 }
 
-nomad_events.0003 = {	
+nomad_events.0003 = {
 	type = character_event
 	title = nomad_events.0003.t
 	desc = {
@@ -693,7 +693,7 @@ nomad_events.0003 = {
 		animation = anger
 	}
 	lower_center_portrait = scope:achmach_scope
-	
+
 	trigger = {
 		# Achmach is still around
 		scope:achmach_scope = {
@@ -704,7 +704,7 @@ nomad_events.0003 = {
 		}
 		NOT = { has_variable = had_nomad_events_0003_var }
 	}
-	
+
 	immediate = {
 		set_variable = had_nomad_events_0003_var
 		random_courtier_or_guest = {
@@ -735,15 +735,15 @@ nomad_events.0003 = {
 					}
 				}
 				scope:jealous_courtier_2 = {
-					set_relation_grudge = {
-						target = scope:achmach_scope
-						reason = grudge_too_good
+					set_relation_grudge_effect = {
+					    TARGET = scope:achmach_scope
+					    REASON = grudge_too_good
 					}
 				}
 			}
 		}
 	}
-	
+
 	option = { # I would also flee to their arms
 		name = nomad_events.0003.a
 		add_internal_flag = special
@@ -785,7 +785,7 @@ nomad_events.0003 = {
 			}
 		}
 	}
-	
+
 	option = { # Ayo, this is getting out of hand
 		name = nomad_events.0003.b
 		custom_tooltip = nomad_events_0003_b_tt
@@ -823,7 +823,7 @@ nomad_events.0003 = {
 			}
 		}
 	}
-	
+
 	option = { # Nonsense, I trust this person
 		name = nomad_events.0003.c
 		add_legitimacy_effect = { LEGITIMACY = minor_legitimacy_loss }
@@ -837,7 +837,7 @@ nomad_events.0003 = {
 		hidden_effect = {
 			trigger_event = {
 				id = nomad_events.0004
-				days = { 12 20 } 
+				days = { 12 20 }
 			}
 		}
 		stress_and_fulfillment_impact = {
@@ -851,7 +851,7 @@ nomad_events.0003 = {
 			}
 		}
 	}
-	
+
 	after = {
 		hidden_effect = {
 			trigger_event = {
@@ -863,14 +863,14 @@ nomad_events.0003 = {
 }
 
 # Letter event - Achmach thanks you for trusting/rehiring him
-nomad_events.0004 = {	
+nomad_events.0004 = {
 	type = letter_event
 	opening = {
 		desc = nomad_events.0004.opening
 	}
 	desc = nomad_events.0004.desc
 	sender = scope:achmach_scope
-	
+
 	trigger = {
 		# Achmach is still around
 		scope:achmach_scope = {
@@ -880,7 +880,7 @@ nomad_events.0004 = {
 			has_variable = had_nomad_events_0004_var
 		}
 	}
-	
+
 	immediate = {
 		set_variable = had_nomad_events_0004_var
 	}
@@ -891,7 +891,7 @@ nomad_events.0004 = {
 		hidden_effect = {
 			trigger_event = {
 				id = nomad_events.0005
-				days = { 25 30 } 
+				days = { 25 30 }
 			}
 		}
 	}
@@ -912,7 +912,7 @@ nomad_events.0005 = {
 		}
 		NOT = { has_variable = had_nomad_events_0005_var }
 	}
-	
+
 	immediate = {
 		set_variable = had_nomad_events_0005_var
 		scope:achmach_scope ?= { save_scope_as = achmach_scope }
@@ -924,7 +924,7 @@ nomad_events.0005 = {
 		name = nomad_events.0005.a
 		if = {
 			limit = {
-				exists = scope:jealous_courtier_2 
+				exists = scope:jealous_courtier_2
 			}
 			custom_tooltip = nomad_events_0005_tt
 		}
@@ -974,12 +974,12 @@ nomad_events.0005 = {
 
 		ai_chance = {
 			base = 100
-		}		
+		}
 	}
 }
 
 # Interrogation event - Ask Achmach and the courtiers if they know something
-nomad_events.0006 = {	
+nomad_events.0006 = {
 	type = character_event
 	title = nomad_events.0006.t
 	desc = {
@@ -1053,7 +1053,7 @@ nomad_events.0006 = {
 		}
 		animation = shock
 	}
-	
+
 	immediate = {
 		scope:recipient = {
 			remove_list_variable = {
@@ -1075,7 +1075,7 @@ nomad_events.0006 = {
 			}
 		}
 	}
-	
+
 	option = { # If you are a torturer you can use that
 		name = nomad_events.0006.a
 		trigger = {
@@ -1107,7 +1107,7 @@ nomad_events.0006 = {
 			}
 		}
 	}
-	
+
 	option = { # If you are a witch/mystic you can identify this as black magic
 		name = nomad_events.0006.b
 		trigger = {
@@ -1117,7 +1117,7 @@ nomad_events.0006 = {
 			}
 		}
 		add_learning_lifestyle_xp = minor_lifestyle_xp
-		
+
 		stress_and_fulfillment_impact = {
 			witch = medium_stress_impact_loss
 			lifestyle_mystic = medium_stress_impact_loss
@@ -1133,7 +1133,7 @@ nomad_events.0006 = {
 			}
 		}
 	}
-	
+
 	option = { # Find out if the courtier is nervous about something
 		name = nomad_events.0006.b
 		trigger = {
@@ -1209,7 +1209,7 @@ nomad_events.0006 = {
 			}
 		}
 	}
-	
+
 	option = { # Achmach offers to kill your enemies
 		name = nomad_events.0006.d
 		trigger = {
@@ -1240,11 +1240,11 @@ nomad_events.0006 = {
 			}
 		}
 	}
-	
+
 	option = { # Imprison them
 		name = nomad_events.0006.e
 		add_dread = medium_dread_gain
-		rightfully_imprison_character_less_verbose_effect = { 
+		rightfully_imprison_character_less_verbose_effect = {
 			TARGET = scope:recipient
 			IMPRISONER = root
 		}
@@ -1276,7 +1276,7 @@ nomad_events.0006 = {
 			}
 		}
 	}
-	
+
 	option = { # Let them be
 		name = nomad_events.0006.f
 		add_dread = minor_dread_loss
@@ -1304,7 +1304,7 @@ nomad_events.0006 = {
 			}
 		}
 	}
-	
+
 	after = {
 		if = { # We send this after interrogating Achmach
 			limit = {
@@ -1313,7 +1313,7 @@ nomad_events.0006 = {
 			hidden_effect = {
 				trigger_event = {
 					id = nomad_events.0007
-					days = { 25 30 } 
+					days = { 25 30 }
 				}
 			}
 		}
@@ -1341,7 +1341,7 @@ scripted_effect achmach_discover_nature_ritual_effect = {
 	}
 }
 
-nomad_events.0007 = {	
+nomad_events.0007 = {
 	type = character_event
 	title = nomad_events.0007.t
 	desc = {
@@ -1380,18 +1380,18 @@ nomad_events.0007 = {
 		override_imprisonment_visuals = yes
 		animation = throne_room_kneel_1
 	}
-	
+
 	trigger = {
 		# Achmach is still around
 		scope:achmach_scope = {
 			is_courtier_or_knight_of_root = yes
 		}
 	}
-	
+
 	immediate = {
 		play_music_cue = "mx_cue_murder"
 	}
-	
+
 	option = { # Everyone is scheming against me!
 		name = nomad_events.0007.aa
 		trigger = {
@@ -1423,7 +1423,7 @@ nomad_events.0007 = {
 			}
 		}
 	}
-	
+
 	option = { # Wait, I know what you're doing
 		name = nomad_events.0007.a
 		trigger = {
@@ -1449,7 +1449,7 @@ nomad_events.0007 = {
 			}
 		}
 	}
-	
+
 	option = { # What are you doing
 		name = nomad_events.0007.b
 		duel = {
@@ -1493,7 +1493,7 @@ nomad_events.0007 = {
 			}
 		}
 	}
-	
+
 	option = { # Intimidate them
 		name = nomad_events.0007.c
 		duel = {
@@ -1567,7 +1567,7 @@ scripted_effect nomad_events_magic_amulet_creation_effect = {
 	}
 }
 
-nomad_events.0008 = {	
+nomad_events.0008 = {
 	type = character_event
 	title = nomad_events.0008.t
 	desc = nomad_events.0008.desc
@@ -1586,7 +1586,7 @@ nomad_events.0008 = {
 		target = scope:newly_created_artifact
 		position = lower_right_portrait
 	}
-	
+
 	immediate = {
 		scope:achmach_scope = {
 			assign_quirk_effect = yes
@@ -1594,7 +1594,7 @@ nomad_events.0008 = {
 		}
 		add_stress = medium_stress_loss # No one is trying to kill you
 	}
-	
+
 	option = { # If you don't have the same faith, switch
 		name = nomad_events.0008.a
 		trigger = {
@@ -1602,7 +1602,7 @@ nomad_events.0008 = {
 		}
 		set_character_faith_with_conversion = scope:achmach_scope.faith
 		if = {
-		    limit = { 
+		    limit = {
 		        scope:achmach_scope.faith = { has_doctrine = doctrine_monotheist }
 		    }
 		    custom_description_no_bullet = { text = mandala_monotheist_warning_tt }
@@ -1612,7 +1612,7 @@ nomad_events.0008 = {
 			base = 0 #AI should never choose this
 		}
 	}
-	
+
 	option = { # Get the amulet
 		name = nomad_events.0008.b
 		custom_tooltip = nomad_events_0008_b_tt
@@ -1636,10 +1636,10 @@ nomad_events.0008 = {
 			}
 		}
 	}
-	
+
 	option = { # Urge them to get even better
 		name = nomad_events.0008.c
-		scope:achmach_scope = { 
+		scope:achmach_scope = {
 			if = {
 				limit = { is_councillor_of = root }
 				councillor_increase_relevant_skill_five_points_effect = yes
@@ -1673,14 +1673,14 @@ scripted_effect nomad_events_0009_imprison_effect = {
 		limit = {
 			scope:achmach_scope = { is_imprisoned = no }
 		}
-		rightfully_imprison_character_less_verbose_effect = { 
-			TARGET = scope:achmach_scope 
+		rightfully_imprison_character_less_verbose_effect = {
+			TARGET = scope:achmach_scope
 			IMPRISONER = root
 		}
 	}
 }
 
-nomad_events.0009 = {	
+nomad_events.0009 = {
 	type = character_event
 	title = nomad_events.0009.t
 	desc = nomad_events.0009.desc
@@ -1709,14 +1709,14 @@ nomad_events.0009 = {
 		target = scope:newly_created_artifact
 		position = lower_right_portrait
 	}
-	
+
 	immediate = {
 		scope:achmach_scope = {
 			assign_quirk_effect = yes
 			nomad_events_magic_amulet_creation_effect = yes
 		}
 	}
-	
+
 	option = { # Kill them on the spot
 		name = nomad_events.0009.a
 		add_dread = major_dread_gain
@@ -1749,7 +1749,7 @@ nomad_events.0009 = {
 			}
 		}
 	}
-	
+
 	option = { # Steal their amulet
 		name = {
 			trigger = {
@@ -1784,7 +1784,7 @@ nomad_events.0009 = {
 			}
 		}
 	}
-	
+
 	option = { # You'll be prepared now
 		name = nomad_events.0009.c
 		add_character_modifier = mpo_eyes_everywhere_modifier # Permanent
@@ -1807,8 +1807,8 @@ scripted_effect nomad_events_0010_imprison_effect = {
 		limit = {
 			scope:dueling_enemy = { is_imprisoned = no }
 		}
-		rightfully_imprison_character_less_verbose_effect = { 
-			TARGET = scope:dueling_enemy 
+		rightfully_imprison_character_less_verbose_effect = {
+			TARGET = scope:dueling_enemy
 			IMPRISONER = root
 		}
 	}
@@ -1819,7 +1819,7 @@ scripted_effect nomad_events_0010_imprison_effect = {
 	}
 }
 
-nomad_events.0010 = {	
+nomad_events.0010 = {
 	type = character_event
 	title = nomad_events.0010.t
 	desc = {
@@ -1863,7 +1863,7 @@ nomad_events.0010 = {
 		}
 		character = scope:assassin
 	}
-	
+
 	immediate = {
 		play_music_cue = "mx_cue_murder"
 		if = {
@@ -1891,7 +1891,7 @@ nomad_events.0010 = {
 			scope:achmach_scope = { save_scope_as = dueling_enemy }
 		}
 	}
-	
+
 	option = { # If you are a torturer you're gonna have fun
 		name = nomad_events.0010.aaa
 		trigger = {
@@ -1931,7 +1931,7 @@ nomad_events.0010 = {
 			}
 		}
 	}
-	
+
 	option = { # If you are craven you can run with all your might
 		name = nomad_events.0010.aa
 		trigger = {
@@ -1940,7 +1940,7 @@ nomad_events.0010 = {
 		custom_tooltip = nomad_events_0010_aa_tt
 		nomad_events_0010_imprison_effect = yes
 	}
-	
+
 	option = { # Encourage Achmach to take the hit for you
 		name = nomad_events.0010.a
 		trigger = {
@@ -1994,7 +1994,7 @@ nomad_events.0010 = {
 			}
 		}
 	}
-	
+
 	option = { # You call for guards
 		name = nomad_events.0010.b
 		duel = {
@@ -2037,7 +2037,7 @@ nomad_events.0010 = {
 			}
 		}
 	}
-	
+
 	option = { # Try to defend yourself
 		name = {
 			trigger = {
@@ -2123,7 +2123,7 @@ scripted_effect nomad_events_0100_friend_effect = {
 	}
 }
 
-nomad_events.0100 = {	
+nomad_events.0100 = {
 	type = character_event
 	title = nomad_events.0100.t
 	desc = nomad_events.0100.desc
@@ -2144,7 +2144,7 @@ nomad_events.0100 = {
 	lower_center_portrait = {
 		character = scope:vassal_2
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		is_available_adult = yes
@@ -2153,7 +2153,7 @@ nomad_events.0100 = {
 			count >= 2
 		}
 	}
-	
+
 	immediate = {
 		random_vassal = {
 			limit = { nomad_events_0100_valid_enemies = yes }
@@ -2197,7 +2197,7 @@ nomad_events.0100 = {
 			}
 		}
 	}
-	
+
 	option = { # Don't you mean _my_ flock
 		name = nomad_events.0100.aa
 		trigger = {
@@ -2220,7 +2220,7 @@ nomad_events.0100 = {
 			}
 		}
 	}
-	
+
 	option = { # Support vassal_1
 		name = nomad_events.0100.a
 		nomad_events_0100_friend_effect = { CHARACTER = scope:vassal_1 }
@@ -2239,7 +2239,7 @@ nomad_events.0100 = {
 			}
 		}
 	}
-	
+
 	option = { # Support vassal_2
 		name = nomad_events.0100.b
 		nomad_events_0100_friend_effect = { CHARACTER = scope:vassal_2 }
@@ -2254,7 +2254,7 @@ nomad_events.0100 = {
 			}
 		}
 	}
-	
+
 	option = { # You are both wrong
 		name = nomad_events.0100.c
 		scope:vassal_1 = {
@@ -2282,7 +2282,7 @@ nomad_events.0100 = {
 ## 0110
 ############################
 
-nomad_events.0110 = {	
+nomad_events.0110 = {
 	type = character_event
 	title = nomad_events.0110.t
 	desc = nomad_events.0110.desc
@@ -2293,7 +2293,7 @@ nomad_events.0110 = {
 		container = "foreground_shader_vfx_container"
 	}
 	cooldown = { years = 10 }
-	
+
 	left_portrait = {
 		character = root
 		triggered_animation = {
@@ -2313,7 +2313,7 @@ nomad_events.0110 = {
 		position = lower_center_portrait
 		target = scope:newly_created_artifact
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -2337,11 +2337,11 @@ nomad_events.0110 = {
 				OR = {
 					any_situation_sub_region = {
 					    sub_region_current_phase = situation_steppe_white_zud_season
-					    situation_sub_region_has_county = root.capital_county  
+					    situation_sub_region_has_county = root.capital_county
 					}
 					any_situation_sub_region = {
 					    sub_region_current_phase = situation_steppe_cold_zud_season
-					    situation_sub_region_has_county = root.capital_county  
+					    situation_sub_region_has_county = root.capital_county
 					}
 				}
 			}
@@ -2377,7 +2377,7 @@ nomad_events.0110 = {
 			}
 		}
 	}
-	
+
 	option = { # Call your men
 		name = nomad_events.0110.a
 		trigger = {
@@ -2400,7 +2400,7 @@ nomad_events.0110 = {
 			}
 		}
 	}
-	
+
 	option = { # Fight the beast
 		name = nomad_events.0110.b
 		duel = {
@@ -2447,10 +2447,10 @@ nomad_events.0110 = {
 		}
 		ai_chance = {
 			base = 100
-			
+
 		}
 	}
-	
+
 	option = { # Tell them to run away
 		name = nomad_events.0110.c
 		scope:victim = {
@@ -2470,7 +2470,7 @@ nomad_events.0110 = {
 		ai_chance = {
 			base = 100
 			modifier = {
-				has_trait = brave 
+				has_trait = brave
 				factor = 0
 			}
 		}
@@ -2500,8 +2500,8 @@ scripted_effect nomad_events_0120_improve_relationship_effect = {
 			}
 			else = {
 				scope:companion = {
-					add_opinion = {	
-						target = root 
+					add_opinion = {
+						target = root
 						modifier = love_opinion
 						opinion = 25
 					}
@@ -2518,25 +2518,25 @@ scripted_effect nomad_events_0120_improve_relationship_effect = {
 	}
 }
 
-nomad_events.0120 = {	
+nomad_events.0120 = {
 	type = character_event
 	title = nomad_events.0120.t
 	desc = nomad_events.0120.desc
 	theme = nomads
 	override_background = { reference = mpo_steppe_evening }
 	cooldown = { years = 5 }
-	
+
 	left_portrait = {
 		character = root
-		animation = jockey_walk
+		animation = jockey_walk # always horse
 		camera = camera_event_horse_left
 	}
 	right_portrait = {
 		character = scope:companion
-		animation = horse_surveying
+		animation = horse_surveying # always horse
 		camera = camera_event_horse_left
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -2546,7 +2546,7 @@ nomad_events.0120 = {
 			age >= 13
 		}
 	}
-	
+
 	immediate = {
 		random_courtier = {
 			weight = {
@@ -2592,7 +2592,7 @@ nomad_events.0120 = {
 			}
 		}
 	}
-	
+
 	option = { # If this is romantic you can smash
 		name = nomad_events.0120.a
 		trigger = {
@@ -2623,7 +2623,7 @@ nomad_events.0120 = {
 			}
 		}
 	}
-	
+
 	option = { # Talk to them
 		name = nomad_events.0120.b
 		nomad_events_0120_improve_relationship_effect = yes
@@ -2633,12 +2633,12 @@ nomad_events.0120 = {
 		ai_chance = {
 			base = 100
 			modifier = {
-				has_trait = ambitious 
+				has_trait = ambitious
 				factor = 0
 			}
 		}
 	}
-	
+
 	option = { # Focus on training
 		name = nomad_events.0120.c
 		add_martial_lifestyle_xp = medium_lifestyle_xp #Enough that you care even if you're not Martial
@@ -2671,13 +2671,13 @@ scripted_trigger nomad_events_0130_valid_merchant = {
 	stewardship >= decent_skill_rating
 }
 
-nomad_events.0130 = {	
+nomad_events.0130 = {
 	type = character_event
 	title = nomad_events.0130.t
 	desc = nomad_events.0130.desc
 	theme = nomads
 	cooldown = { years = 5 }
-	
+
 	left_portrait = {
 		character = root
 		animation = horse_archer_idle
@@ -2687,14 +2687,14 @@ nomad_events.0130 = {
 		character = scope:merchant
 		animation = shepherd_with_sheep
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
 		is_available_adult = yes
 		domicile = { herd < max_herd } # You are not at your Herd limit
 	}
-	
+
 	immediate = {
 		if = {
 			limit = {
@@ -2704,7 +2704,7 @@ nomad_events.0130 = {
 				}
 			}
 			random_pool_character = {
-				province = root.location 
+				province = root.location
 				limit = { nomad_events_0130_valid_merchant = yes }
 				save_scope_as = merchant
 			}
@@ -2721,7 +2721,7 @@ nomad_events.0130 = {
 			}
 		}
 	}
-	
+
 	option = { # Intimidate them
 		name = nomad_events.0130.a
 		trigger = {
@@ -2750,7 +2750,7 @@ nomad_events.0130 = {
 			}
 		}
 	}
-	
+
 	option = { # Invite them to court
 		name = nomad_events.0130.b
 		pay_short_term_gold = {
@@ -2765,14 +2765,14 @@ nomad_events.0130 = {
 			base = 100
 			modifier = {
 				OR = {
-					has_trait = wrathful 
+					has_trait = wrathful
 					gold <= medium_gold_value
 				}
 				factor = 0
 			}
 		}
 	}
-	
+
 	option = { # Buy herd
 		name = nomad_events.0130.c
 		pay_short_term_gold = {
@@ -2789,14 +2789,14 @@ nomad_events.0130 = {
 			base = 100
 			modifier = {
 				OR = {
-					has_trait = greedy 
+					has_trait = greedy
 					gold <= medium_gold_value
 				}
 				factor = 0
 			}
 		}
 	}
-	
+
 	option = { # I'm good
 		name = nomad_events.0130.d
 		ai_chance = {
@@ -2821,14 +2821,14 @@ scripted_trigger nomad_events_0140_valid_merchant = {
 	NOT = { has_variable = had_nomad_events_0140_var }
 }
 
-nomad_events.0140 = {	
+nomad_events.0140 = {
 	type = character_event
 	title = nomad_events.0140.t
 	desc = nomad_events.0140.desc
 	theme = nomads
 	override_background = { reference = mpo_campfire_steppe }
 	cooldown = { years = 10 }
-	
+
 	left_portrait = {
 		character = root
 		animation = horse_archer_idle
@@ -2838,13 +2838,13 @@ nomad_events.0140 = {
 		character = scope:merchant
 		animation = shepherd_with_sheep
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
 		is_available_adult = yes
 	}
-	
+
 	weight_multiplier = {
 		base = 1
 		modifier = {
@@ -2855,7 +2855,7 @@ nomad_events.0140 = {
 			factor = 2
 		}
 	}
-	
+
 	immediate = {
 		if = {
 			limit = {
@@ -2865,7 +2865,7 @@ nomad_events.0140 = {
 				}
 			}
 			random_pool_character = {
-				province = root.location 
+				province = root.location
 				limit = { nomad_events_0140_valid_merchant = yes }
 				save_scope_as = merchant
 			}
@@ -2956,7 +2956,7 @@ nomad_events.0140 = {
 			faith = { save_scope_as = target_faith }
 		}
 	}
-	
+
 	option = { # Get Faith discount
 		name = nomad_events.0140.a
 		trigger = {
@@ -2980,7 +2980,7 @@ nomad_events.0140 = {
 			}
 		}
 	}
-	
+
 	option = { # Invite them to stay
 		name = nomad_events.0140.b
 		add_piety = minor_piety_gain
@@ -2991,12 +2991,12 @@ nomad_events.0140 = {
 		ai_chance = {
 			base = 100
 			modifier = {
-				has_trait = wrathful 
+				has_trait = wrathful
 				factor = 0
 			}
 		}
 	}
-	
+
 	option = { # Tell them to go away
 		name = nomad_events.0140.c
 		add_dread = minor_dread_gain
@@ -3006,7 +3006,7 @@ nomad_events.0140 = {
 		ai_chance = {
 			base = 100
 			modifier = {
-				has_trait = greedy 
+				has_trait = greedy
 				factor = 0
 			}
 		}
@@ -3025,14 +3025,14 @@ scripted_trigger nomad_events_0150_valid_companion = {
 	age <= 50
 }
 
-nomad_events.0150 = {	
+nomad_events.0150 = {
 	type = character_event
 	title = nomad_events.0150.t
 	desc = nomad_events.0150.desc
 	theme = nomads
 	override_background = { reference = mpo_campfire_steppe }
 	cooldown = { years = 5 }
-	
+
 	left_portrait = {
 		character = root
 		animation = drink
@@ -3060,7 +3060,7 @@ nomad_events.0150 = {
 		}
 	}
 
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -3076,7 +3076,7 @@ nomad_events.0150 = {
 			nomad_events_0150_valid_companion = yes
 		}
 	}
-	
+
 	immediate = {
 		random_courtier = {
 			limit = {
@@ -3106,7 +3106,7 @@ nomad_events.0150 = {
 			}
 		}
 	}
-	
+
 	option = { # If you hate someone, shit talk them
 		name = nomad_events.0150.a
 		trigger = {
@@ -3132,7 +3132,7 @@ nomad_events.0150 = {
 			base = 0
 		}
 	}
-	
+
 	option = { # I love you, man
 		name = nomad_events.0150.b
 		set_relation_friend = {
@@ -3145,12 +3145,12 @@ nomad_events.0150 = {
 		ai_chance = {
 			base = 100
 			modifier = {
-				has_trait = wrathful 
+				has_trait = wrathful
 				factor = 0
 			}
 		}
 	}
-	
+
 	option = { # I love drinkiiiiiiiiiiing
 		name = nomad_events.0150.c
 		add_prestige = minor_prestige_gain
@@ -3162,7 +3162,7 @@ nomad_events.0150 = {
 		ai_chance = {
 			base = 100
 			modifier = {
-				has_trait = greedy 
+				has_trait = greedy
 				factor = 0
 			}
 		}
@@ -3183,7 +3183,7 @@ scripted_trigger nomad_events_0160_valid_spouse = {
 	}
 }
 
-nomad_events.0160 = {	
+nomad_events.0160 = {
 	type = character_event
 	title = nomad_events.0160.t
 	desc = {
@@ -3215,7 +3215,7 @@ nomad_events.0160 = {
 	theme = nomads
 	override_background = { reference = mpo_tent_interior_mongol }
 	cooldown = { years = 10 }
-	
+
 	left_portrait = {
 		character = root
 		animation = love
@@ -3226,7 +3226,7 @@ nomad_events.0160 = {
 		animation = admiration
 		outfit_tags = { nightgown }
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -3249,7 +3249,7 @@ nomad_events.0160 = {
 			}
 		}
 	}
-	
+
 	immediate = {
 		random_spouse = {
 			limit = {
@@ -3308,9 +3308,9 @@ nomad_events.0160 = {
 					value = flag:generic
 				}
 			}
-		}				
+		}
 	}
-	
+
 	option = { # Let's leave the past behind
 		name = nomad_events.0160.a
 		reason = rival
@@ -3326,7 +3326,7 @@ nomad_events.0160 = {
 			base = 100
 		}
 	}
-	
+
 	option = { # I love you too
 		name = nomad_events.0160.b
 		trigger = {
@@ -3349,7 +3349,7 @@ nomad_events.0160 = {
 					opinion = 25
 				}
 			}
-		}		
+		}
 		stress_and_fulfillment_impact = {
 			base = minor_stress_impact_loss
 			arrogant = medium_stress_impact_gain
@@ -3357,12 +3357,12 @@ nomad_events.0160 = {
 		ai_chance = {
 			base = 100
 			modifier = {
-				has_trait = wrathful 
+				has_trait = wrathful
 				factor = 0
 			}
 		}
 	}
-	
+
 	option = { # Thanks, bestie
 		name = nomad_events.0160.c
 		add_prestige = minor_prestige_gain
@@ -3379,14 +3379,14 @@ nomad_events.0160 = {
 			}
 			modifier = {
 				OR = {
-					has_trait = humble 
-					has_trait = shy 
+					has_trait = humble
+					has_trait = shy
 				}
 				factor = 0
 			}
 		}
 	}
-	
+
 	after = {
 		remove_variable = admiration
 	}
@@ -3412,14 +3412,14 @@ scripted_trigger is_valid_nomad_events_0170_spouse = {
 	NOT = { dread >= minor_dread_value } # In case they are landed
 }
 
-nomad_events.0170 = {	
+nomad_events.0170 = {
 	type = character_event
 	title = nomad_events.0170.t
 	desc = nomad_events.0170.desc
 	theme = nomads
 	override_background = { reference = mpo_tent_interior_mongol }
 	cooldown = { years = 10 }
-	
+
 	left_portrait = {
 		character = root
 		triggered_animation = {
@@ -3440,7 +3440,7 @@ nomad_events.0170 = {
 		animation = fear
 		outfit_tags = { nightgown }
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -3450,7 +3450,7 @@ nomad_events.0170 = {
 			is_valid_nomad_events_0170_spouse = yes
 		}
 	}
-	
+
 	immediate = {
 		random_spouse = {
 			limit = {
@@ -3465,9 +3465,9 @@ nomad_events.0170 = {
 			}
 			set_variable = had_nomad_events_1070_var
 			save_scope_as = spouse
-		}	
+		}
 	}
-	
+
 	option = { # Do you think me weak?
 		name = nomad_events.0170.a
 		trigger = {
@@ -3527,7 +3527,7 @@ nomad_events.0170 = {
 			}
 		}
 	}
-	
+
 	option = { # You're right
 		name = nomad_events.0170.b
 		add_dread = massive_dread_loss
@@ -3573,7 +3573,7 @@ nomad_events.0170 = {
 			}
 		}
 	}
-	
+
 	option = { # Nonsense
 		name = nomad_events.0170.c
 		add_prestige = minor_prestige_gain
@@ -3628,14 +3628,14 @@ scripted_trigger is_valid_nomad_events_0180_rival = {
 	NOT = { has_trait = compassionate }
 }
 
-nomad_events.0180 = {	
+nomad_events.0180 = {
 	type = character_event
 	title = nomad_events.0180.t
 	desc = nomad_events.0180.desc
 	theme = nomads
 	override_background = { reference = mpo_campfire_steppe }
 	cooldown = { years = 10 }
-	
+
 	left_portrait = {
 		character = root
 		triggered_animation = {
@@ -3656,7 +3656,7 @@ nomad_events.0180 = {
 		camera = camera_event_left_away_3_4_far
 	}
 	lower_left_portrait = scope:child
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -3669,7 +3669,7 @@ nomad_events.0180 = {
 			is_valid_nomad_events_0180_rival = { CHILD = scope:child_temp }
 		}
 	}
-	
+
 	immediate = {
 		random_child = {
 			limit = {
@@ -3702,15 +3702,15 @@ nomad_events.0180 = {
 			save_scope_as = rival
 		}
 	}
-	
+
 	option = { # What did you just say
 		name = nomad_events.0180.a
 		trigger = {
 			has_personality_malicious_trigger = yes
 		}
 		add_dread = medium_dread_gain
-		rightfully_imprison_character_less_verbose_effect = { 
-			TARGET = scope:rival 
+		rightfully_imprison_character_less_verbose_effect = {
+			TARGET = scope:rival
 			IMPRISONER = root
 		}
 		stress_and_fulfillment_impact = {
@@ -3741,14 +3741,14 @@ nomad_events.0180 = {
 			}
 		}
 	}
-	
+
 	option = { # Checks out
 		name = nomad_events.0180.b
 		scope:child = {
 			add_stress = massive_stress_impact_gain
 			add_prowess_skill = 2
 		}
-		
+
 		stress_and_fulfillment_impact = {
 			base = major_stress_impact_gain
 		}
@@ -3765,7 +3765,7 @@ nomad_events.0180 = {
 			}
 		}
 	}
-	
+
 	option = { # Whatever
 		name = nomad_events.0180.c
 		add_prestige = minor_prestige_loss
@@ -3816,7 +3816,7 @@ scripted_effect nomad_events_0190_friendship_effect = {
 			can_set_relation_friend_trigger = { CHARACTER = scope:friend }
 		}
 		set_relation_friend = {
-			reason = friend_cute_memory 
+			reason = friend_cute_memory
 			target = scope:friend
 		}
 	}
@@ -3825,7 +3825,7 @@ scripted_effect nomad_events_0190_friendship_effect = {
 			can_set_relation_best_friend_trigger = { CHARACTER = scope:friend }
 		}
 		set_relation_best_friend = {
-			reason = friend_cute_memory 
+			reason = friend_cute_memory
 			target = scope:friend
 		}
 	}
@@ -3838,14 +3838,14 @@ scripted_effect nomad_events_0190_friendship_effect = {
 	}
 }
 
-nomad_events.0190 = {	
+nomad_events.0190 = {
 	type = character_event
 	title = nomad_events.0190.t
 	desc = nomad_events.0190.desc
 	theme = nomads
 	override_background = { reference = mpo_steppe_evening }
 	cooldown = { years = 5 }
-	
+
 	left_portrait = {
 		character = root
 		animation = horse_archer_idle
@@ -3856,7 +3856,7 @@ nomad_events.0190 = {
 		animation = horse_conversing_left
 		camera = camera_event_horse_right
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -3865,7 +3865,7 @@ nomad_events.0190 = {
 			nomad_events_0190_valid_memory = yes
 		}
 	}
-	
+
 	immediate = {
 		random_memory = {
 			limit = {
@@ -3877,7 +3877,7 @@ nomad_events.0190 = {
 			}
 		}
 	}
-	
+
 	option = { # I love you, bestie
 		name = nomad_events.0190.a
 		trigger = {
@@ -3904,13 +3904,13 @@ nomad_events.0190 = {
 			}
 		}
 	}
-	
+
 	option = { # This is a pivotal moment in my life
 		name = nomad_events.0190.b
 		trigger = {
 			has_trait = shy
 		}
-		nomad_events_0190_friendship_effect = yes		
+		nomad_events_0190_friendship_effect = yes
 		stress_and_fulfillment_impact = {
 			base = major_stress_impact_loss
 			callous = major_stress_impact_gain
@@ -3931,7 +3931,7 @@ nomad_events.0190 = {
 			}
 		}
 	}
-	
+
 	option = { # I feel happy
 		name = nomad_events.0190.c
 		add_character_modifier = {
@@ -3958,7 +3958,7 @@ nomad_events.0190 = {
 			}
 		}
 	}
-	
+
 	option = { # Everyone should know how cool we are
 		name = nomad_events.0190.d
 		add_prestige = minor_prestige_gain
@@ -4011,7 +4011,7 @@ scripted_effect nomad_events_0200_learning_effect = {
 	add_learning_lifestyle_xp = medium_lifestyle_xp
 }
 
-nomad_events.0200 = {	
+nomad_events.0200 = {
 	type = character_event
 	title = nomad_events.0200.t
 	desc = {
@@ -4028,7 +4028,7 @@ nomad_events.0200 = {
 	theme = nomads
 	override_background = { reference = mpo_campfire_steppe }
 	cooldown = { years = 10 }
-	
+
 	left_portrait = {
 		character = root
 		animation = drink
@@ -4037,7 +4037,7 @@ nomad_events.0200 = {
 		character = scope:courtier
 		animation = storyteller
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -4046,7 +4046,7 @@ nomad_events.0200 = {
 			nomad_events_0200_valid_courtier = yes
 		}
 	}
-	
+
 	immediate = {
 		ordered_courtier = {
 			limit = { nomad_events_0200_valid_courtier = yes }
@@ -4082,7 +4082,7 @@ nomad_events.0200 = {
 			}
 		}
 	}
-	
+
 	option = { # I don't believe in this stuff
 		name = nomad_events.0200.a
 		trigger = {
@@ -4116,7 +4116,7 @@ nomad_events.0200 = {
 			}
 		}
 	}
-	
+
 	option = { # That's neat
 		name = nomad_events.0200.b
 		trigger = {
@@ -4138,7 +4138,7 @@ nomad_events.0200 = {
 			}
 		}
 	}
-	
+
 	option = { # We must endure
 		name = nomad_events.0200.c
 		trigger = {
@@ -4160,7 +4160,7 @@ nomad_events.0200 = {
 			}
 		}
 	}
-	
+
 	option = { # Let's pray
 		name = nomad_events.0200.d
 		add_piety = minor_piety_gain
@@ -4180,7 +4180,7 @@ nomad_events.0200 = {
 			}
 		}
 	}
-	
+
 	after = {
 		remove_variable = dream
 	}
@@ -4212,7 +4212,7 @@ nomad_events.0210 = {
 	theme = nomads
 	cooldown = { years = 10 }
 	override_effect_2d = {
-		reference = rain	
+		reference = rain
 	}
 	left_portrait = {
 		character = root
@@ -4229,7 +4229,7 @@ nomad_events.0210 = {
 		animation = sadness
 	}
 	lower_center_portrait = scope:courtier
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -4243,15 +4243,15 @@ nomad_events.0210 = {
 			NOR = {
 			    any_situation_sub_region = {
 			    	sub_region_current_phase = situation_steppe_abundant_grazing_season
-			        situation_sub_region_has_county = root.capital_county  
+			        situation_sub_region_has_county = root.capital_county
 			    }
 			    any_situation_sub_region = {
 			    	sub_region_current_phase = situation_steppe_sky_blessing_season
-			        situation_sub_region_has_county = root.capital_county  
+			        situation_sub_region_has_county = root.capital_county
 			    }
 			    any_situation_sub_region = {
 			    	sub_region_current_phase = situation_steppe_warm_nights_season
-			        situation_sub_region_has_county = root.capital_county  
+			        situation_sub_region_has_county = root.capital_county
 			    }
 			}
 		}
@@ -4264,7 +4264,7 @@ nomad_events.0210 = {
 			}
 		}
 	}
-	
+
 	immediate = {
 		random_list = {
 			1 = {
@@ -4333,7 +4333,7 @@ nomad_events.0210 = {
 			}
 		}
 	}
-	
+
 	option = { # Eat a courtier
 		name = nomad_events.0210.aa
 		trigger = {
@@ -4355,7 +4355,7 @@ nomad_events.0210 = {
 			}
 		}
 	}
-	
+
 	option = { # I can take care of this myself
 		name = nomad_events.0210.a
 		trigger = {
@@ -4382,7 +4382,7 @@ nomad_events.0210 = {
 			}
 		}
 	}
-	
+
 	option = { # I hate to see you like that
 		name = {
 			trigger = {
@@ -4423,7 +4423,7 @@ nomad_events.0210 = {
 			}
 		}
 	}
-	
+
 	option = { # Thank you
 		name = nomad_events.0210.c
 		custom_tooltip = nomad_events_0210_c_tt
@@ -4438,7 +4438,7 @@ nomad_events.0210 = {
 			base = 100
 		}
 	}
-	
+
 	after = {
 		remove_variable = family_var
 	}
@@ -4463,14 +4463,14 @@ scripted_trigger nomad_events_0220_valid_spouse = {
 	}
 }
 
-nomad_events.0220 = {	
+nomad_events.0220 = {
 	type = character_event
 	title = nomad_events.0220.t
 	desc = nomad_events.0220.desc
 	theme = nomads
 	override_background = { reference = mpo_tent_interior_mongol }
 	cooldown = { years = 10 }
-	
+
 	left_portrait = {
 		character = root
 		triggered_animation = {
@@ -4500,7 +4500,7 @@ nomad_events.0220 = {
 		animation = dismissal
 		outfit_tags = { nightgown }
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -4516,7 +4516,7 @@ nomad_events.0220 = {
 			nomad_events_0220_valid_spouse = yes
 		}
 	}
-	
+
 	immediate = {
 		random_spouse = {
 			limit = { nomad_events_0220_valid_spouse = yes }
@@ -4531,7 +4531,7 @@ nomad_events.0220 = {
 			save_scope_as = spouse
 		}
 	}
-	
+
 	option = { # You're right
 		name = nomad_events.0220.a
 		trigger = {
@@ -4561,7 +4561,7 @@ nomad_events.0220 = {
 			}
 		}
 	}
-	
+
 	option = { # I will train as hard as I can
 		name = nomad_events.0220.b
 		add_prowess_skill = 1
@@ -4590,7 +4590,7 @@ nomad_events.0220 = {
 			}
 		}
 	}
-	
+
 	option = { # This is just who I am
 		name = nomad_events.0220.c
 		bp2_lifestyle_xp_gain_per_type_effect = { VALUE = medium }
@@ -4618,14 +4618,14 @@ scripted_trigger nomad_events_0230_valid_spouse = {
 	NOT = { has_variable = had_nomad_events_0230_var }
 }
 
-nomad_events.0230 = {	
+nomad_events.0230 = {
 	type = character_event
 	title = nomad_events.0230.t
 	desc = nomad_events.0230.desc
 	theme = nomads
 	override_background = { reference = mpo_tent_interior_mongol }
 	cooldown = { years = 25 }
-	
+
 	left_portrait = {
 		character = root
 		triggered_animation = {
@@ -4645,7 +4645,7 @@ nomad_events.0230 = {
 		animation = sadness
 		outfit_tags = { nightgown }
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -4654,7 +4654,7 @@ nomad_events.0230 = {
 			nomad_events_0230_valid_spouse = yes
 		}
 	}
-	
+
 	immediate = {
 		random_spouse = {
 			limit = { nomad_events_0230_valid_spouse = yes }
@@ -4675,7 +4675,7 @@ nomad_events.0230 = {
 			save_scope_as = spouse
 		}
 	}
-	
+
 	option = { # I miss my culture too
 		name = nomad_events.0230.a
 		reason = culture
@@ -4710,7 +4710,7 @@ nomad_events.0230 = {
 			}
 		}
 	}
-	
+
 	option = { # Comfort them
 		name = nomad_events.0230.b
 		progress_towards_lover_effect = {
@@ -4738,7 +4738,7 @@ nomad_events.0230 = {
 			}
 		}
 	}
-	
+
 	option = { # Grow up
 		name = nomad_events.0230.c
 		scope:spouse = {
@@ -4778,13 +4778,13 @@ scripted_trigger nomad_events_0240_valid_courtier = {
 	is_close_family_or_spouse_of_root_trigger = no
 }
 
-nomad_events.0240 = {	
+nomad_events.0240 = {
 	type = character_event
 	title = nomad_events.0240.t
 	desc = nomad_events.0240.desc
 	theme = nomads
 	cooldown = { years = 5 }
-	
+
 	left_portrait = {
 		character = root
 		animation = thinking
@@ -4794,7 +4794,7 @@ nomad_events.0240 = {
 		animation = standing_horse
 	}
 	lower_center_portrait = scope:ruler
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -4806,7 +4806,7 @@ nomad_events.0240 = {
 			nomad_events_0240_valid_courtier = yes
 		}
 	}
-	
+
 	immediate = {
 		random_neighboring_top_liege_realm_owner = {
 			limit = { government_has_flag = government_is_nomadic }
@@ -4824,7 +4824,7 @@ nomad_events.0240 = {
 			save_scope_as = courtier
 		}
 	}
-	
+
 	option = { # Secret option if you are rivals
 		name = nomad_events.0240.a
 		reason = rival
@@ -4846,7 +4846,7 @@ nomad_events.0240 = {
 				TARGET = root
 				# Feud Reason
 				REASON = stolen_herd
-				# House Member attacker if relevant 
+				# House Member attacker if relevant
 				ATTACKER = root
 				# House Member victim if relevant
 				VICTIM = scope:ruler
@@ -4872,7 +4872,7 @@ nomad_events.0240 = {
 			}
 		}
 	}
-	
+
 	option = { # Return it
 		name = nomad_events.0240.b
 		if = {
@@ -4910,7 +4910,7 @@ nomad_events.0240 = {
 			}
 		}
 	}
-	
+
 	option = { # Let's keep it
 		name = nomad_events.0240.c
 		domicile = {
@@ -4974,7 +4974,7 @@ nomad_events.0250 = {
 	theme = nomads
 	override_background = { reference = mpo_campfire_steppe }
 	cooldown = { years = 25 }
-	
+
 	left_portrait = {
 		character = root
 		animation = drink
@@ -4983,13 +4983,13 @@ nomad_events.0250 = {
 		character = scope:priest
 		animation = holding_staff
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
 		is_available_adult = yes
 	}
-	
+
 	weight_multiplier = {
 		base = 1
 		modifier = {
@@ -5010,7 +5010,7 @@ nomad_events.0250 = {
 			factor = 2
 		}
 	}
-	
+
 	immediate = {
 		if = {
 			limit = {
@@ -5020,7 +5020,7 @@ nomad_events.0250 = {
 				}
 			}
 			random_pool_character = {
-				province = root.location 
+				province = root.location
 				limit = {
 					nomad_events_0250_valid_priest = yes
 				}
@@ -5064,7 +5064,7 @@ nomad_events.0250 = {
 			scope:priest = {
 				save_scope_as = created_priest
 			}
-		}	
+		}
 		else = {
 			if = {
 				limit = {
@@ -5264,7 +5264,7 @@ nomad_events.0250 = {
 			set_variable = had_nomad_events_0250_var
 		}
 	}
-	
+
 	option = { # Convert
 		name = nomad_events.0250.a
 		set_character_rite = scope:priest.rite
@@ -5332,7 +5332,7 @@ nomad_events.0250 = {
 			}
 		}
 	}
-	
+
 	option = { # Invite them to stay
 		name = nomad_events.0250.b
 		add_courtier = scope:priest
@@ -5367,7 +5367,7 @@ nomad_events.0250 = {
 			}
 		}
 	}
-	
+
 	option = { # Tell them to go away
 		name = nomad_events.0250.c
 		add_piety = minor_piety_gain
@@ -5397,14 +5397,14 @@ nomad_events.0250 = {
 			}
 		}
 	}
-	
+
 	after = {
-	
+
 		add_character_flag = {
 			flag = darkages_nomad_conversion
 			years = 25
 		}
-	
+
 		if = {
 			limit = {
 				scope:priest = {
@@ -5467,7 +5467,7 @@ nomad_events.0260 = {
 	theme = nomads
 	override_background = { reference = throne_room }
 	cooldown = { years = 25 }
-	
+
 	left_portrait = {
 		character = root
 		triggered_animation = {
@@ -5490,7 +5490,7 @@ nomad_events.0260 = {
 		character = scope:priest
 		animation = obsequious_bow
 	}
-	
+
 	trigger = {
 		has_mpo_dlc_trigger = yes
 		government_has_flag = government_is_nomadic
@@ -5498,7 +5498,7 @@ nomad_events.0260 = {
 		is_landed = yes
 		any_ruler = { nomad_events_0260_ruler_trigger = yes }
 	}
-	
+
 	weight_multiplier = {
 		base = 1
 		modifier = { # Tier instead of Dominance because people outside of the Steppe don't care for that
@@ -5526,7 +5526,7 @@ nomad_events.0260 = {
 			factor = 0.1
 		}
 	}
-	
+
 	immediate = {
 		random_ruler = {
 			limit = { nomad_events_0260_ruler_trigger = yes }
@@ -5557,7 +5557,7 @@ nomad_events.0260 = {
 			scope:other_ruler = { add_courtier = scope:priest }
 		}
 	}
-	
+
 	option = { # Imprison them
 		name = nomad_events.0260.a
 		trigger = {
@@ -5568,8 +5568,8 @@ nomad_events.0260 = {
 			}
 		}
 		add_dread = medium_dread_gain
-		rightfully_imprison_character_less_verbose_effect = { 
-			TARGET = scope:priest 
+		rightfully_imprison_character_less_verbose_effect = {
+			TARGET = scope:priest
 			IMPRISONER = root
 		}
 		stress_and_fulfillment_impact = {
@@ -5594,7 +5594,7 @@ nomad_events.0260 = {
 			}
 		}
 	}
-	
+
 	option = { # Convert
 		name = nomad_events.0260.b
 		set_character_rite = scope:priest.rite
@@ -5639,7 +5639,7 @@ nomad_events.0260 = {
 				factor = 2
 			}
 			modifier = {
-				has_trait = zealous 
+				has_trait = zealous
 				factor = 0
 			}
 			modifier = {
@@ -5671,7 +5671,7 @@ nomad_events.0260 = {
 			}
 		}
 	}
-	
+
 	option = { # It's time to de-bate!
 		name = nomad_events.0260.c
 		duel = {
@@ -5726,7 +5726,7 @@ nomad_events.0260 = {
 		ai_chance = {
 			base = 100
 			modifier = {
-				has_trait = cynical 
+				has_trait = cynical
 				factor = 0
 			}
 			modifier = {
@@ -5740,7 +5740,7 @@ nomad_events.0260 = {
 			}
 		}
 	}
-	
+
 	option = { # Just go away
 		name = nomad_events.0260.d
 		add_dread = minor_dread_gain
@@ -5770,7 +5770,7 @@ nomad_events.0260 = {
 			}
 		}
 	}
-	
+
 	after = {
 		hidden_effect = {
 			if = {

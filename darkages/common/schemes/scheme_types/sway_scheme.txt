@@ -8,15 +8,15 @@
 	target_type = character
 	is_secret = no
 	is_basic = yes
-	
+
 	# Parameters
 	speed_per_skill_point = -2.5
-	spymaster_speed_per_skill_point = 0	
+	spymaster_speed_per_skill_point = 0
 	uses_resistance = no
 	base_progress_goal = 365
 	base_maximum_success = 95
 	minimum_success = 20
-	
+
 	# Core Triggers
 	allow = {
 		age >= 12
@@ -25,7 +25,7 @@
 			is_imprisoned = no
 		}
 		is_imprisoned = no
-		
+
 		#Have I been blocked from targeting this character?
 		custom_description = { #Permanent
 			text = sway_blocked
@@ -77,6 +77,8 @@
 	odds_prediction = {
 		add = base_odds_prediction_target_is_char_value
 		add = odds_skill_contribution_diplomacy_value
+		add = odds_gg_same_side_positive_value
+		add = odds_gg_opposite_side_negative_value
 		add = odds_sway_scheme_misc_value
 		min = 0
 	}
@@ -115,6 +117,12 @@
 			desc = tenet_love_thy_neighbour_boon_reason
 			scope:owner = { has_personal_tenet_flag = tenet_love_thy_neighbour_foreign_sway }
 			scope:target.top_liege != scope:owner.top_liege
+			NOT = {
+				scope:owner = {
+					government_has_flag = government_is_merchant
+					suzerain.top_liege ?= scope:target.top_liege
+				}
+			}
 		}
 		modifier = {
 			desc = SCHEME_TARGET_HEAD_OF_FAITH
@@ -124,52 +132,52 @@
 			}
 		}
 		modifier = {
-		
+
 			add = 15
-			
+
 			scope:owner.diplomacy >= 18
 			scope:owner.diplomacy < 21
 			desc = DARKAGES_SCHEME_DIPLOMACY_BONUS3
 		}
 		modifier = {
-		
+
 			add = 20
-			
+
 			scope:owner.diplomacy >= 21
 			desc = DARKAGES_SCHEME_DIPLOMACY_BONUS4
 		}
 		modifier = {
-		
+
 			add = -1
-			
+
 			scope:owner.diplomacy < 8
 			scope:owner.diplomacy >= 6
 			desc = DARKAGES_SCHEME_DIPLOMACY_PENALTY1
 		}
 		modifier = {
-		
+
 			add = -2
-			
+
 			scope:owner.diplomacy < 6
 			scope:owner.diplomacy >= 4
 			desc = DARKAGES_SCHEME_DIPLOMACY_PENALTY2
-		}		
+		}
 		modifier = {
-		
+
 			add = -3
-			
+
 			scope:owner.diplomacy < 4
 			scope:owner.diplomacy >= 2
 			desc = DARKAGES_SCHEME_DIPLOMACY_PENALTY3
 		}
 		modifier = {
-		
+
 			add = -4
-			
+
 			scope:owner.diplomacy < 2
 			desc = DARKAGES_SCHEME_DIPLOMACY_PENALTY4
-		}		
-		
+		}
+
 		#SCHEME OWNER#
 		#Language
 		modifier = {
@@ -201,12 +209,12 @@
 			add = -5
 			scope:target = { has_trait = vengeful }
 			desc = DARKAGES_SCHEME_TRAIT_VENGEFUL
-		}		
+		}
 		modifier = {
 			add = -10
 			scope:target = { has_trait = arrogant }
 			desc = DARKAGES_SCHEME_TRAIT_ARROGANT
-		}		
+		}
 #		Already defined in traits
 #		modifier = {
 #			add = -25
@@ -222,12 +230,12 @@
 			add = 5
 			scope:target = { has_trait = honest }
 			desc = DARKAGES_SCHEME_TRAIT_HONEST
-		}		
+		}
 		modifier = {
 			add = 5
 			scope:target = { has_trait = humble }
 			desc = DARKAGES_SCHEME_TRAIT_HUMBLE
-		}		
+		}
 		modifier = {
 			add = 10
 			scope:target = { has_trait = gregarious }
@@ -328,6 +336,12 @@
 			desc = sway_foreign_target
 			add = -20
 			scope:target.top_liege != scope:owner.top_liege
+			NOT = {
+				scope:owner = {
+					government_has_flag = government_is_merchant
+					suzerain.top_liege ?= scope:target.top_liege
+				}
+			}
 		}
 
 		# Dynasty Kin Personal Scheme Success Chance on Dynasty Perk
@@ -359,13 +373,13 @@
 			desc = sway_my_rival
 			scope:owner = { has_relation_rival = scope:target }
 		}
-		
+
 		#Nemesis penalty
 		modifier = {
 			add = -50
 			desc = DARKAGES_SCHEME_NEMESIS_PENALTY
 			scope:owner = { has_relation_nemesis = scope:target }
-		}		
+		}
 		#Friend Bonus
 		modifier = {
 			add = 30
@@ -377,7 +391,7 @@
 			add = 50
 			desc = DARKAGES_SCHEME_BEST_FRIEND_BONUS
 			scope:owner = { has_relation_best_friend = scope:target }
-		}		
+		}
 		modifier = {
 			add = 25
 			desc = DARKAGES_SCHEME_LOVER_BONUS
@@ -396,196 +410,196 @@
 					this = scope:target
 				}
 			}
-		}		
+		}
 
-		#Rank tier difference (landed target/target whose liege doesn't care)
-		modifier = { #3 or more higher rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = 25
-			desc = "HIGHER_RANK_THAN_SCHEME_TARGET"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = no
-				NOT = {
-					is_theocratic_lessee = yes
+		#Rank tier difference (landed target/target whose liege doesn't care) (indented for easier folding)
+			modifier = { #3 or more higher rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = 25 #Darkages
+				desc = "HIGHER_RANK_THAN_SCHEME_TARGET"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = no
+					NOT = {
+						is_theocratic_lessee = yes
+					}
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target
+						value >= 3
+					}
 				}
 			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target
-					value >= 3
+			modifier = { #2 higher rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = 15 #Darkages
+				desc = "HIGHER_RANK_THAN_SCHEME_TARGET"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = no
+					NOT = {
+						is_theocratic_lessee = yes
+					}
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target
+						value = 2
+					}
 				}
 			}
-		}
-		modifier = { #2 higher rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = 15
-			desc = "HIGHER_RANK_THAN_SCHEME_TARGET"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = no
-				NOT = {
-					is_theocratic_lessee = yes
+			modifier = { #1 higher rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = 10
+				desc = "HIGHER_RANK_THAN_SCHEME_TARGET"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = no
+					NOT = {
+						is_theocratic_lessee = yes
+					}
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target
+						value = 1
+					}
 				}
 			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target
-					value = 2
+			modifier = { #1 lower rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = -10
+				desc = "LOWER_RANK_THAN_SCHEME_TARGET"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = no
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target
+						value = -1
+					}
 				}
 			}
-		}
-		modifier = { #1 higher rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = 10
-			desc = "HIGHER_RANK_THAN_SCHEME_TARGET"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = no
-				NOT = {
-					is_theocratic_lessee = yes
+			modifier = { #2 lower rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = -25 #Darkages
+				desc = "LOWER_RANK_THAN_SCHEME_TARGET"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = no
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target
+						value = -2
+					}
 				}
 			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target
-					value = 1
+			modifier = { #3 or less lower rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = -50
+				desc = "LOWER_RANK_THAN_SCHEME_TARGET"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = no
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target
+						value <= -3
+					}
 				}
 			}
-		}
-		modifier = { #1 lower rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = -10
-			desc = "LOWER_RANK_THAN_SCHEME_TARGET"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = no
-			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target
-					value = -1
+			#Rank tier difference (unlanded character)
+			modifier = { #3 or more higher rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = 15
+				desc = "HIGHER_RANK_THAN_SCHEME_TARGET_LIEGE"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = yes
+					NOT = {
+						is_theocratic_lessee = yes
+					}
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target.liege
+						value >= 3
+					}
 				}
 			}
-		}
-		modifier = { #2 lower rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = -15
-			desc = "LOWER_RANK_THAN_SCHEME_TARGET"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = no
-			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target
-					value = -2
+			modifier = { #2 higher rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = 10
+				desc = "HIGHER_RANK_THAN_SCHEME_TARGET_LIEGE"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = yes
+					NOT = {
+						is_theocratic_lessee = yes
+					}
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target.liege
+						value = 2
+					}
 				}
 			}
-		}
-		modifier = { #3 or less lower rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = -25
-			desc = "LOWER_RANK_THAN_SCHEME_TARGET"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = no
-			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target
-					value <= -3
+			modifier = { #1 higher rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = 5
+				desc = "HIGHER_RANK_THAN_SCHEME_TARGET_LIEGE"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = yes
+					NOT = {
+						is_theocratic_lessee = yes
+					}
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target.liege
+						value = 1
+					}
 				}
 			}
-		}
-		#Rank tier difference (unlanded character)
-		modifier = { #3 or more higher rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = 15
-			desc = "HIGHER_RANK_THAN_SCHEME_TARGET_LIEGE"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = yes
-				NOT = {
-					is_theocratic_lessee = yes
+			modifier = { #1 lower rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = -5
+				desc = "LOWER_RANK_THAN_SCHEME_TARGET_LIEGE"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = yes
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target.liege
+						value = -1
+					}
 				}
 			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target.liege
-					value >= 3
+			modifier = { #2 lower rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = -10
+				desc = "LOWER_RANK_THAN_SCHEME_TARGET_LIEGE"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = yes
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target.liege
+						value = -2
+					}
 				}
 			}
-		}
-		modifier = { #2 higher rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = 10
-			desc = "HIGHER_RANK_THAN_SCHEME_TARGET_LIEGE"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = yes
-				NOT = {
-					is_theocratic_lessee = yes
+			modifier = { #3 or less lower rank
+				trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
+				add = -15
+				desc = "LOWER_RANK_THAN_SCHEME_TARGET_LIEGE"
+				scope:target = {
+					personal_scheme_success_compare_target_liege_tier_trigger = yes
+				}
+				scope:owner = {
+					tier_difference = {
+						target = scope:target.liege
+						value <= -3
+					}
 				}
 			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target.liege
-					value = 2
-				}
-			}
-		}
-		modifier = { #1 higher rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = 5
-			desc = "HIGHER_RANK_THAN_SCHEME_TARGET_LIEGE"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = yes
-				NOT = {
-					is_theocratic_lessee = yes
-				}
-			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target.liege
-					value = 1
-				}
-			}
-		}
-		modifier = { #1 lower rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = -5
-			desc = "LOWER_RANK_THAN_SCHEME_TARGET_LIEGE"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = yes
-			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target.liege
-					value = -1
-				}
-			}
-		}
-		modifier = { #2 lower rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = -10
-			desc = "LOWER_RANK_THAN_SCHEME_TARGET_LIEGE"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = yes
-			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target.liege
-					value = -2
-				}
-			}
-		}
-		modifier = { #3 or less lower rank
-			trigger = { personal_scheme_should_not_evaluate_tier_differences_trigger = yes }
-			add = -15
-			desc = "LOWER_RANK_THAN_SCHEME_TARGET_LIEGE"
-			scope:target = {
-				personal_scheme_success_compare_target_liege_tier_trigger = yes
-			}
-			scope:owner = {
-				tier_difference = {
-					target = scope:target.liege
-					value <= -3
-				}
-			}
-		}
 		modifier = { # Realm Priests care about Piety Level
 			add = {
 				add = 5
@@ -647,22 +661,35 @@
 
 		#Family Feud
 		house_feud_sway_scheme_success_modifier = yes
-		
+
 		# Modifiers
 		modifier = {
 			scope:owner = { has_character_modifier = poet_for_diplo_schemes_modifier }
 			desc = poet_for_diplo_schemes_modifier
 			add = 15
-		}		
+		}
 
 		#Mandala Serenity Aspect
 		modifier = {
-			scope:owner = { 
+			scope:owner = {
 				house ?= { has_house_head_parameter = improved_befriend_schemes }
 				is_house_head = yes
 			}
 			desc = has_aspect_of_serenity
 			add = 25
+		}
+
+		#Same side in Guelphs & Ghibellines
+		modifier = {
+			gg_first_and_second_are_same_side_trigger = { FIRST = scope:owner SECOND = scope:target }
+			desc = gg_same_side_positive_scheme_modifier
+			add = 25
+		}
+		#Opposing sides in Guelphs & Ghibellines
+		modifier = {
+			gg_first_and_second_are_opposite_sides_trigger = { FIRST = scope:owner SECOND = scope:target }
+			desc = gg_opposite_side_negative_scheme_modifier
+			add = -25
 		}
 
 		# Personal Scheme Shared
@@ -722,7 +749,7 @@
 				}
 			}
 		}
-		else_if = {	
+		else_if = {
 			limit = {
 				scope:owner = {
 					is_at_war_with = scope:target
@@ -739,8 +766,8 @@
 
 		if = {
 			limit = {
-				scope:target = { 
-					NOT = { in_diplomatic_range = scope:owner } 
+				scope:target = {
+					NOT = { in_diplomatic_range = scope:owner }
 				}
 			}
 			scope:owner = {

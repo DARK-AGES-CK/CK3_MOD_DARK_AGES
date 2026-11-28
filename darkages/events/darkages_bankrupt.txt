@@ -117,35 +117,35 @@ darkages_bankrupt.02 = {
 				#In theory you can get rid of random list all together and just do value = { -24 -7 } for scope value's value
 				save_scope_value_as = {
 					name = control_malus_value
-					value = -7
+					value = -7 # DA_121 2.1: original DA value, scaled by county control baseline where applied
 				}
 			}
 			1 = {
 				#add_character_flag = darkages_2	
 				save_scope_value_as = {
 					name = control_malus_value
-					value = -11
+					value = -11 # DA_121 2.1: original DA value, scaled by county control baseline where applied
 				}
 			}
 			1 = {
 				#add_character_flag = darkages_3
 				save_scope_value_as = {
 					name = control_malus_value
-					value = -17
+					value = -17 # DA_121 2.1: original DA value, scaled by county control baseline where applied
 				}
 			}
 			1 = {
 				#add_character_flag = darkages_4	
 				save_scope_value_as = {
 					name = control_malus_value
-					value = -20
+					value = -20 # DA_121 2.1: original DA value, scaled by county control baseline where applied
 				}
 			}
 			1 = {
 				#add_character_flag = darkages_5
 				save_scope_value_as = {
 					name = control_malus_value
-					value = -24
+					value = -24 # DA_121 2.1: original DA value, scaled by county control baseline where applied
 				}
 			}			
 		}
@@ -163,11 +163,11 @@ darkages_bankrupt.02 = {
 		
 		every_held_county = {
 			custom = custom.every_held_county		#for WAY cleaner loc
-			change_county_control = scope:control_malus_value
+			change_county_control = { value = darkages_121_control_loss_factor multiply = scope:control_malus_value } # DA_121 2.1: scaled by county control baseline
 		}
 		
 		scope:darkages_county = {
-			change_development_level = -2
+			change_prosperity_level = -2
 		}
 	
 	}
@@ -220,13 +220,14 @@ darkages_bankrupt.02 = {
 			custom = custom.every_held_county
 			change_county_control = {
 				value = scope:control_malus_value
+				multiply = darkages_121_control_loss_factor # DA_121 2.1: scaled by county control baseline
 				divide = 2
 				floor = yes
 			}
 		}
 		
 		scope:darkages_county = {
-			change_development_level = -1
+			change_prosperity_level = -1
 		}		
 	}	
 }
@@ -741,13 +742,13 @@ darkages_bankrupt.05 = {
 			limit = {
 				has_realm_law_flag = uses_tribal_authority
 			}
-			decrease_tribal_authority_effect = yes
+			change_authority_effect = { CHANGE = -1 }
 		}
 		else_if = {		#now an else_if because why wasnt it?
 			limit = {
 				has_realm_law_flag = uses_crown_authority
 			}
-			decrease_crown_authority_effect = yes
+			change_authority_effect = { CHANGE = -1 }
 		}		
 		
 		every_vassal = {
@@ -774,13 +775,13 @@ darkages_bankrupt.05 = {
 			limit = {
 				has_realm_law_flag = uses_tribal_authority
 			}
-			decrease_tribal_authority_effect = yes
+			change_authority_effect = { CHANGE = -1 }
 		}
 		else_if = {
 			limit = {
 				has_realm_law_flag = uses_crown_authority
 			}
-			decrease_crown_authority_effect = yes
+			change_authority_effect = { CHANGE = -1 }
 		}		
 		
 		every_vassal = {

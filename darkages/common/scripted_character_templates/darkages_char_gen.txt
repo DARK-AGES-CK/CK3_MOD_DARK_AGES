@@ -1,4 +1,4 @@
-darkages_chargen_diplomacy = {
+﻿darkages_chargen_diplomacy = {
 	age = { 20 55 }
 	gender_female_chance = root_faith_dominant_gender_adjusted_female_chance #because chancellor gender is doctrine dependent
 	random_traits = yes
@@ -29,7 +29,7 @@ darkages_chargen_diplomacy = {
 		compassionate = {}
 		fickle = {}
 		forgiving = {}
-		poet = {}
+		lifestyle_poet = {}
 		tourney_participant = {}
 		lifestyle_traveler = {}
 	}
@@ -172,7 +172,7 @@ darkages_chargen_martial = {
 					has_cultural_parameter = poet_trait_more_common
 				}
 				NOT = {
-					has_trait = poet
+					has_trait = lifestyle_poet
 				}
 			}
 			random = {
@@ -466,7 +466,7 @@ darkages_chargen_learning = {
 		if = {
 			limit = {
 				faith = {
-					has_doctrine = tenet_monasticism
+					has_doctrine = doctrine_monasticism_encouraged
 				}
 			}
 			random_list = {
@@ -1637,6 +1637,3 @@ darkages_chargen_runaway = {
 	}
 
 }
-
-
-

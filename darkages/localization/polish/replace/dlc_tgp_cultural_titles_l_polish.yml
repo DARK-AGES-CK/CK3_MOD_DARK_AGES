@@ -2,7 +2,7 @@
  ##################################################
  # Cultural Titles
  estate_holder_male_japanese: "Tōshu" # 当主
- estate_holder_female_japanese: "Lady"
+ estate_holder_female_japanese: "Pani"
  
 
  baron_administrative_male_japanese: "#tier0 Gunji#!" # 郡司
@@ -12,10 +12,10 @@
  barony_theocracy_shintoism_religion: "Jinja" # 神社
 
  # Ritsuryō
- spouse_administrative_female_japanese: "Lady"
+ spouse_administrative_female_japanese: "Pani"
  count_administrative_male_japanese: "#tier1 Kokushi#!" # 国司
  count_administrative_female_japanese: "#tier1 $count_administrative_male_japanese$#!"
- spouse_administrative_female: "Lady"
+ spouse_administrative_female: "Pani"
  county_administrative_japanese: "Kuni" # 国
  duke_administrative_male_japanese: "#tier2 $count_administrative_male_japanese$#!"
  duke_administrative_female_japanese: "#tier2 $count_administrative_female_japanese$#!"
@@ -26,7 +26,7 @@
 
  # Sōryō
  count_feudal_male_japanese: "#tier1 Sōryō#!" # 惣領
- count_feudal_female_japanese: "#tier1 Lady#!"
+ count_feudal_female_japanese: "#tier1 Pani#!"
  county_feudal_japanese: "Bushidan" # 武士団
  duke_feudal_male_japanese: "#tier2 Tōryo#!"	# 棟梁
  duke_feudal_female_japanese: "#tier2 $duke_feudal_male_japanese$#!"
@@ -46,14 +46,14 @@
  # Japan
  emperor_administrative_male_japanese: "#tier4 Kampaku#!" # 関白
  emperor_administrative_female_japanese: "#tier4 $emperor_administrative_male_japanese$#!"
- emperor_shogun_male_japanese: "#tier4 Shōgun#!" # 将軍
+ emperor_shogun_male_japanese: "#tier4 Szogun#!" # 将軍
  emperor_shogun_female_japanese: "#tier4 $emperor_shogun_male_japanese$#!"
  emperor_shogun_male_japanese_feudal: "#tier4 $emperor_shogun_male_japanese$#!"
  emperor_shogun_female_japanese_feudal: "#tier4 $emperor_shogun_female_japanese$#!"
  emperor_daijo_daijin_male_japanese_feudal: "#tier4 Daijō-daijin#!" # 太政大臣
  emperor_daijo_daijin_female_japanese_feudal: "#tier4 $emperor_daijo_daijin_male_japanese_feudal$#!"
- empire_administration_japanese: "Administration" # 政権
- empire_shogunate_japanese: "Shōgunate" # 幕府
+ empire_administration_japanese: "Administracja" # 政権
+ empire_shogunate_japanese: "Szogunat" # 幕府
  emperor_joko_male_japanese: "#tier4 Jōkō#!" # 上皇
  emperor_joko_female_japanese: "#tier4 $emperor_joko_male_japanese$#!"
  estate_holder_joko_male_japanese: "$emperor_joko_male_japanese$"
@@ -62,13 +62,13 @@
  emperor_tenno_female_japanese: "#tier4 $king_tenno_female_japanese$#!"
  emperor_tenno_male_japanese_flag: "#tier4 $king_tenno_male_japanese$#!"
  emperor_tenno_female_japanese_flag: "#tier4 $king_tenno_female_japanese$#!"
- empire_tenno_japanese: "Empire"
+ empire_tenno_japanese: "Cesarstwo"
  councillor_court_chaplain_japanese_buddhism_religion: "Oshō" # 和尚
  
  # Fallback
  count_male_japanese: "#tier1 Daimyō#!" # 大名
  count_female_japanese: "#tier1 $count_male_japanese$#!"
- duke_male_japanese: "#tier2 Grand Daimyō#!" # 大大名
+ duke_male_japanese: "#tier2 Wielki Daimyō#!" # 大大名
  duke_female_japanese: "#tier2 $duke_male_japanese$#!"
  king_male_japanese: "#tier3 Tandai#!" # 探題
  king_female_japanese: "#tier3 $king_male_japanese$#!"
@@ -107,7 +107,7 @@
  spouse_king_male_korean: "Gukseo" # 國壻 (국서)
  spouse_king_female_korean: "Wanghu" # 王后 (왕후) 
 
- empire_unified_goryeo: "Unified Kingdom"
+ empire_unified_goryeo: "Zjednoczone Królestwo"
 
  emperor_male_korean: "#tier4 Hwangje#!" # 皇帝 (황제)
  emperor_female_korean: "#tier4 Hwanghu#!" # 皇后 (황후)
@@ -127,13 +127,13 @@
  emperor_dictator_male_korean: "#tier4 Jipjeong#!" # 집정
  emperor_dictator_female_korean: "#tier4 $emperor_dictator_male_korean$#!"
 
- emperor_prime_minister_male: "#tier4 Prime Minister#!"
+ emperor_prime_minister_male: "#tier4 Premier#!"
  emperor_prime_minister_female: "#tier4 $emperor_prime_minister_male$#!"
 
  estate_holder_male_korean: "Hojang" # 戶長 (호장)
- estate_holder_female_korean: "Lady"
+ estate_holder_female_korean: "Pani"
 
- spouse_administrative_female_korean: "Lady"
+ spouse_administrative_female_korean: "Pani"
 
  count_administrative_male_korean: "#tier1 Moksa#!" # 牧使 (목사)
  count_administrative_female_korean: "#tier1 $count_administrative_male_korean$#!" # 牧使 (목사)
@@ -189,9 +189,9 @@
  
  # TANGUT
  king_male_tangut: "#tier3 Nínglìng#!" # 寧令
- king_female_tangut: "#tier3 Queen#!"
+ king_female_tangut: "#tier3 Królowa#!"
  prince_male_tangut: "Níng" # 寧
- prince_female_tangut: "Princess"
+ prince_female_tangut: "Księżniczka"
 
  # HAN
  king_male_chinese: "#tier3 Wáng#!" # 王

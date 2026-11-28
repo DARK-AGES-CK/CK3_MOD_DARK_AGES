@@ -5,7 +5,7 @@
 		any_character_situation = {
 			situation_type = dynastic_cycle
 		}
-		title:h_china.holder ?= { 
+		title:h_china.holder ?= {
 			this = root.top_liege
 			this != root
 			government_has_flag = government_has_merit
@@ -15,7 +15,7 @@
 			NOT = { exists = global_var:has_ai_debate_cooldown }
 		}
 	}
-	
+
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_debate }
 		is_at_war = no
@@ -24,9 +24,13 @@
 			situation_type = dynastic_cycle
 			NOT = { situation_current_phase = situation_dynastic_cycle_phase_chaos }
 		}
-		# You are part of the Undecided Movement
-		NOT = {
-			top_participant_group:dynastic_cycle ?= { participant_group_type = undecided_movement }
+		# You are not part of the Undecided Movement
+		situation:dynastic_cycle ?= {
+			NOT = {
+				situation_participant_group:undecided_movement = {
+					participant_group_has_character = root
+				}
+			}
 		}
 	}
 
@@ -83,7 +87,7 @@
 		# + / plus good
 		triggered_desc = {
 			trigger = {
-				this = scope:host.top_participant_group:dynastic_cycle.var:movement_leader.capital_province
+				scope:host.top_participant_group:dynastic_cycle.var:movement_leader.capital_province ?= this
 			}
 			desc = activity_debate_province_desc_leader_capital_desc
 		}
@@ -176,7 +180,7 @@
 		}
 		if = { # Is a good confucian
 			limit = { has_trait = honest }
-			add = {	
+			add = {
 				value = 10
 				desc = honest
 			}
@@ -210,7 +214,7 @@
 
 		#Religion
 		if = {
-			limit = {	
+			limit = {
 				has_religion = religion:confucianism_religion
 			}
 			add = {
@@ -258,7 +262,7 @@
 			text = debate_location_validity_desc
 			OR = {
 				this = scope:host.capital_province
-				this = scope:host.top_participant_group:dynastic_cycle.var:movement_leader.capital_province
+				scope:host.top_participant_group:dynastic_cycle.var:movement_leader.capital_province ?= this
 				scope:host = {
 					any_liege_or_above = {
 						capital_province = root
@@ -280,7 +284,7 @@
 			limit = {
 				scope:special_option = flag:debate_type_leadership
 				exists = scope:host.top_participant_group:dynastic_cycle
-				this = scope:host.top_participant_group:dynastic_cycle.var:movement_leader.capital_province
+				scope:host.top_participant_group:dynastic_cycle.var:movement_leader.capital_province ?= this
 			}
 			add = 5
 		}
@@ -296,7 +300,7 @@
 			value = 5
 		}
 	}
-	
+
 	cost = {
 		gold = {
 			add = {
@@ -423,7 +427,7 @@
 				}
 				ai_will_do = {
 					value = 100
-					# Do we have more movement power than the current leader? 
+					# Do we have more movement power than the current leader?
 					if = {
 						limit = {
 							var:movement_power >= top_participant_group:dynastic_cycle.var:movement_leader.var:movement_power
@@ -441,7 +445,7 @@
 								has_trait = arbitrary
 								has_trait = stubborn
 							}
-							
+
 						}
 						add = 25
 					}
@@ -523,7 +527,7 @@
 								value = minor_gold_value_static_max
 								multiply = activity_cost_scale_by_era
 								subtract = minor_gold_value_static_max
-								desc = activity_cost_scale_by_era_desc 
+								desc = activity_cost_scale_by_era_desc
 							}
 						}
 					}
@@ -579,7 +583,7 @@
 								value = medium_gold_value_static_max
 								multiply = activity_cost_scale_by_era
 								subtract = medium_gold_value_static_max
-								desc = activity_cost_scale_by_era_desc 
+								desc = activity_cost_scale_by_era_desc
 							}
 						}
 					}
@@ -608,7 +612,7 @@
 								value = major_gold_value_static_max
 								multiply = activity_cost_scale_by_era
 								subtract = major_gold_value_static_max
-								desc = activity_cost_scale_by_era_desc 
+								desc = activity_cost_scale_by_era_desc
 							}
 						}
 					}
@@ -659,17 +663,18 @@
 			is_predefined = yes
 
 			on_phase_active = {
+				# on_phase_active runs once per attending character
 				if = {
 					limit = { this = scope:host }
 					set_debate_target_effect = yes
 					trigger_event = { on_action = debate_prep_opening_on_action }
-				}
-				scope:activity = {
-					progress_activity_phase_after = { months = 1 }
-					every_attending_character = {
-						set_variable = {
-							name = tgp_debate_success_score
-							value = tgp_debate_success_score_value
+					scope:activity = {
+						progress_activity_phase_after = { months = 1 }
+						every_attending_character = {
+							set_variable = {
+								name = tgp_debate_success_score
+								value = tgp_debate_success_score_value
+							}
 						}
 					}
 				}
@@ -685,9 +690,9 @@
 			is_predefined = yes
 
 			on_enter_phase = {
-				scope:activity = { 
-					progress_activity_phase_after = { days = 1 } 
-				}		
+				scope:activity = {
+					progress_activity_phase_after = { days = 1 }
+				}
 			}
 
 			on_phase_active = {
@@ -703,25 +708,31 @@
 			}
 
 			on_end = {
-				scope:activity = {
-					# Rewards for AI characters (not debating).
-					every_attending_character = {
-						if = {
-							limit = {
-								is_ai = yes
-								NOR = {
-									this = scope:activity.var:debate_contender
-									this = scope:activity.var:challenged_movement_leader
-									top_participant_group:dynastic_cycle ?= { participant_group_type = undecided_movement }
-								}
-							}
-							debate_disburse_activity_ai_guest_rewards = yes
-						}
-					}
-				}
+				# on_end runs once per attending character
 				if = {
 					limit = { this = scope:host }
+					scope:activity = {
+						# Rewards for AI characters (not debating).
+						every_attending_character = {
+							if = {
+								limit = {
+									is_ai = yes
+									NOR = {
+										this = scope:activity.var:debate_contender
+										this = scope:activity.var:challenged_movement_leader
+										top_participant_group:dynastic_cycle ?= { participant_group_type = undecided_movement }
+									}
+								}
+								debate_disburse_activity_ai_guest_rewards = yes
+							}
+						}
+					}
 					debate_disburse_activity_host_rewards = yes
+					scope:activity = {
+						every_attending_character = {
+							debate_cleanup_effect = yes
+						}
+					}
 				}
 				if = {
 					limit = {
@@ -734,13 +745,9 @@
 					limit = {
 						this != scope:host
 						this != scope:activity.var:challenged_movement_leader
+						exists = scope:activity.var:debate_winner
 					}
 					trigger_event = debate_event.5130
-				}
-				scope:activity = {
-					every_attending_character = {
-						debate_cleanup_effect = yes
-					}
 				}
 			}
 		}
@@ -751,11 +758,11 @@
 	###################
 
 	open_invite = yes
-	
-	max_guests = { 
+
+	max_guests = {
 		value = 100
 	}
-	
+
 	can_be_activity_guest = {
 		government_has_flag = government_has_merit
 		in_diplomatic_range = scope:host
@@ -784,7 +791,7 @@
 				}
 			}
 		}
-		
+
 		OR = {
 			is_any_movement_leader = yes
 			scope:host.rite = { rite_has_dominant_ruling_gender = prev }
@@ -838,7 +845,7 @@
 		# Fixed duration, because it is an open activity
 		months = 2
 	}
-	
+
 	max_guest_arrival_delay_time = { months = 1 }
 
 	guest_invite_rules = {
@@ -875,7 +882,7 @@
 		ai_max = 3
 		invite_rule_order = 1
    	}
-	
+
 	###################
 	# ON ACTIONS
 	###################
@@ -952,7 +959,7 @@
 
 			effect = {
 				if = {
-					# Find a player if they exist. 
+					# Find a player if they exist.
 					limit = {
 						scope:host.location = scope:activity.activity_location
 						OR = {
@@ -1048,7 +1055,7 @@
 		# Host
 		host = {
 			camera = camera_body
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1075,10 +1082,10 @@
 				}
 			}
 		}
-		
+
 		travel_host = {
 			camera = camera_event_horse_left
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1092,25 +1099,13 @@
 				}
 			}
 
-			scripted_animation = {
-				triggered_animation = {
-					trigger = {
-						scope:character.location = { is_sea_province = yes }
-					}
-					animation = { idle }
-				}
-				triggered_animation = {
-					trigger = { scope:character = { has_trait = impatient } }
-					animation = { jockey_gallop }
-				}
-				animation = jockey_walk
-			}
+			scripted_animation = horse_camel_activity_travel_animation
 		}
 
 		# Find a family member/spouse/heir
 		guest = {
 			camera = camera_body_left_slight
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1133,7 +1128,7 @@
 								add = 25
 							}
 							if = {
-								limit = { 
+								limit = {
 									this = scope:host.primary_spouse
 								}
 								add = 50

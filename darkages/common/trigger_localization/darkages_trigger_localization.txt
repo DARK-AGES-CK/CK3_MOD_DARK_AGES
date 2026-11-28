@@ -1,4 +1,4 @@
-darkages_interaction_relation_fail = {
+﻿darkages_interaction_relation_fail = {
 	global = TEXT_DESC_darkages_interaction_relation_fail
 }
 

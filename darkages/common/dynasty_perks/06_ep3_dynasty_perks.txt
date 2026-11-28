@@ -4,11 +4,8 @@
 	can_be_picked = { eligible_for_ep3_administrative_legacy_trigger = yes }
 
 	character_modifier = {
-		monthly_influence_mult = 0.05
-	}
-
-	effect = {
-		custom_description_no_bullet = { text = ep3_administrative_legacy_1_effect }
+		monthly_influence_mult = 0.05 #Darkages
+		governor_efficiency_add = 0.05
 	}
 
 	ai_chance = {
@@ -68,8 +65,8 @@ ep3_administrative_legacy_4 = { # The Eternal City
 	}
 
 	character_modifier = {
-		county_opinion_add = 15
-		development_growth = 0.1
+		popular_opinion_add = 15
+		prosperity_growth = 0.1
 	}
 }
 

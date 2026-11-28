@@ -1,0 +1,30 @@
+﻿# DA_121 2.1: conquest control loss scaled by the county's control baseline.
+# The hardcoded define NCounty COUNTY_CONTROL_LOSS_ON_HOSTILE_OWNER_CHANGE is set to 0 in
+# common/defines/zz_darkages_121_economy_defines.txt; the loss is applied here instead:
+# -7 x darkages_121_war_control_loss_factor (baseline / 35, clamped 0...2), so -7 at the default baseline 35.
+
+on_title_gain = {
+	on_actions = {
+		darkages_121_on_conquest_control
+	}
+}
+
+# root = the new holder, scope:title = the title that changes hands
+darkages_121_on_conquest_control = {
+	trigger = {
+		exists = scope:title
+		exists = scope:transfer_type
+		scope:title = { tier = tier_county }
+		OR = {
+			scope:transfer_type = flag:conquest
+			scope:transfer_type = flag:conquest_claim
+			scope:transfer_type = flag:conquest_holy_war
+			scope:transfer_type = flag:conquest_populist
+		}
+	}
+	effect = {
+		scope:title = {
+			change_county_control = { value = darkages_121_war_control_loss_factor multiply = -7 }
+		}
+	}
+}

@@ -10,7 +10,7 @@ tradition_xenophilic = {
 		1 = mena
 		4 = conversation.dds
 	}
-	
+
 	can_pick = {
 		custom_tooltip = {
 			text = culture_acceptance_trigger_desc
@@ -21,7 +21,7 @@ tradition_xenophilic = {
 			}
 		}
 	}
-	
+
 	culture_modifier = {
 		cultural_acceptance_gain_mult = 0.25
 	}
@@ -29,7 +29,7 @@ tradition_xenophilic = {
 		different_culture_opinion = 10
 		ignore_negative_opinion_of_culture = yes
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -71,7 +71,7 @@ tradition_xenophilic = {
 					scope:character = {
 						has_variable = tradition_xenophilic_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -93,7 +93,7 @@ tradition_xenophilic = {
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 100
 		if = {
@@ -109,7 +109,7 @@ tradition_xenophilic = {
 			}
 			multiply = 0
 		}
-	
+
 	}
 }
 
@@ -121,7 +121,7 @@ tradition_chivalry = {
 		1 = western
 		4 = knight.dds
 	}
-	
+
 	is_shown = {
 		OR = {
 			has_cultural_pillar = heritage_brythonic
@@ -133,7 +133,7 @@ tradition_chivalry = {
 			has_cultural_pillar = heritage_west_germanic
 		}
 	}
-	
+
 	parameters = {
 		can_use_sparring_duel = yes
 		romance_scheme_bonuses = yes
@@ -142,13 +142,15 @@ tradition_chivalry = {
 		poet_trait_romance_bonuses = yes
 		can_host_joust_contests = yes
 		knight_errant_trait_bonuses = yes
+		chivalry_knights_hall_popular_opinion = yes
+		training_grounds_cavalry_horse_need = yes
 	}
-	
+
 	character_modifier = {
 		tyranny_gain_mult = 0.5
 		accolade_glory_gain_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -191,7 +193,7 @@ tradition_chivalry = {
 					scope:character = {
 						has_variable = tradition_chivalry_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -199,13 +201,13 @@ tradition_chivalry = {
 					desc = tradition_travel_discount_desc
 				}
 			}
-			
+
 			if = {
 				limit = {
 					scope:character = {
 						has_variable = tradition_chivalry_tournament_discount
 					}
-					
+
 				}
 
 				add = {
@@ -223,17 +225,18 @@ tradition_chivalry = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 	}
 }
 
 tradition_hard_working = {
+	#Industrious
 	category = societal
 
 	layers = {
@@ -252,17 +255,17 @@ tradition_hard_working = {
 			}
 		}
 	}
-	
+
 	parameters = {
-		development_gain_on_building_complete = yes
-		next_level_w_mills = yes
+		prosperity_gain_on_building_complete = yes
+		industrious_productivity_bonus = yes
 	}
 	character_modifier = {
 		build_speed = -0.15
 		stress_gain_mult = 0.15
 		build_gold_cost = 0.15
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -294,7 +297,7 @@ tradition_hard_working = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = diligent
 							}
@@ -332,11 +335,11 @@ tradition_hard_working = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 400
 		if = {
@@ -367,7 +370,7 @@ tradition_loyal_soldiers = {
 		1 = mena
 		4 = hostages.dds
 	}
-	
+
 	parameters = {
 		doesnt_care_about_culture_faith_in_factions = yes
 		wants_to_learn_liege_language = yes
@@ -381,9 +384,9 @@ tradition_loyal_soldiers = {
 		opinion_of_liege = 10
 	}
 	county_modifier = {
-		county_opinion_add = 5
+		popular_opinion_add = 5
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -415,7 +418,7 @@ tradition_loyal_soldiers = {
 						NOT = {
 							any_ruler = {
 								count >= 3
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								top_liege != this
 								culture != liege.culture
@@ -454,11 +457,11 @@ tradition_loyal_soldiers = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 		if = {
@@ -478,7 +481,7 @@ tradition_pacifism = {
 		1 = indian
 		4 = diplomacy.dds
 	}
-	
+
 	can_pick = {
 		custom_description = {
 			text = culture_not_bellicose
@@ -488,19 +491,19 @@ tradition_pacifism = {
 		}
 		culture_not_warlike_trigger = yes
 	}
-	
+
 	parameters = {
 		reduced_cost_for_conversion_to_pacifist_faith = yes
 	}
 
 	county_modifier = {
-		development_growth_factor = 0.15
-		county_opinion_add = 10
+		prosperity_growth_factor = 0.15
+		popular_opinion_add = 10
 	}
 	character_modifier = {
 		martial = -1
 		monthly_martial_lifestyle_xp_gain_mult = -0.2
-		
+
 		ai_war_chance = -0.75
 		ai_war_cooldown = 10
 		ai_boldness = -25
@@ -509,7 +512,7 @@ tradition_pacifism = {
 	province_modifier = {
 		travel_danger = -5
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -546,7 +549,7 @@ tradition_pacifism = {
 					scope:character = {
 						has_variable = tradition_pacifism_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -564,11 +567,11 @@ tradition_pacifism = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 0
 		if = {
@@ -589,7 +592,7 @@ tradition_spartan = {
 		1 = indian
 		4 = council.dds
 	}
-	
+
 	is_shown = {
 		NOT = {
 			scope:character = {
@@ -597,7 +600,7 @@ tradition_spartan = {
 			}
 		}
 	}
-	
+
 	character_modifier = {
 		monthly_prestige_gain_mult = -0.35
 		monthly_court_grandeur_change_mult = -0.2
@@ -605,7 +608,7 @@ tradition_spartan = {
 		castle_holding_holding_build_gold_cost = -0.15
 		courtly_opinion = -20
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -640,7 +643,7 @@ tradition_spartan = {
 					scope:character = {
 						has_variable = tradition_spartan_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -658,11 +661,11 @@ tradition_spartan = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 50
 		if = {
@@ -686,11 +689,16 @@ tradition_diasporic = {
 	# Disaporic peoples are marginalized people who have lost their traditional homeland and been forced to live elsewhere. Any hybrid or divergent culture will, by definition, have a new homeland. As a result, new cultures can never pick this tradition, and only historical cultures may start with it.
 	is_shown = { always = no }
 	can_pick = { always = no }
-	
+	can_pick_for_hybridization = { always = no }
+
 	parameters = {
 		wanderers_learn_languages = yes
 		extra_language_cap = yes
 		unlock_voluntary_laampdom = yes
+		unlock_voluntary_mercantilism = yes
+		extra_merchant_cooperation = yes
+		increased_house_relation_gain_with_diasporic = yes
+		dresses_like_domicile_locals = yes
 	}
 
 	character_modifier = {
@@ -698,8 +706,12 @@ tradition_diasporic = {
 		learning = 1
 		ignore_negative_opinion_of_culture = yes
 		diplomatic_range_mult = 0.2
+		trade_competitiveness_mult = 0.05
+		character_travel_safety_mult = 0.15
+		character_travel_speed = 10
+		travel_danger = -20
 	}
-	
+
 	cost = { prestige = 9999 }
 	ai_will_do = { value = 0 }
 }
@@ -712,7 +724,7 @@ tradition_hunters = {
 		1 = mediterranean
 		4 = hunter.dds
 	}
-	
+
 	can_pick = {
 		culture_not_pacifistic_trigger = yes
 		custom_tooltip = {
@@ -720,18 +732,23 @@ tradition_hunters = {
 			NOT = { culture_tradition:tradition_vegetarianism = { is_in_list = traits } }
 		}
 	}
-	
+
 	parameters = {
 		more_frequent_hunts = yes
 		hunting_traits_more_valued = yes
 		hunting_traits_more_common = yes
 		always_unlock_legendary_hunting_lodge = yes
+		village_hunter_everywhere = yes
 	}
-	
+
 	character_modifier = {
 		character_travel_speed_mult = 0.15
+		trade_category_meat_xp_gain_mult = 0.1
+		trade_good_furs_sell_price_mult = 0.01
+		trade_good_ivory_sell_price_mult = 0.015
+		trade_good_meat_sell_price_mult = 0.01
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -763,7 +780,7 @@ tradition_hunters = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = lifestyle_hunter
 							}
@@ -784,7 +801,7 @@ tradition_hunters = {
 					scope:character = {
 						has_variable = tradition_hunters_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -802,11 +819,11 @@ tradition_hunters = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 100
 		if = {
@@ -828,7 +845,7 @@ tradition_vegetarianism = {
 		1 = mediterranean
 		4 = food.dds
 	}
-	
+
 	is_shown = {
 		OR = {
 			has_cultural_pillar = heritage_indo_aryan
@@ -859,20 +876,27 @@ tradition_vegetarianism = {
 			NOT = { culture_tradition:tradition_hunters = { is_in_list = traits } }
 		}
 	}
-	
+
 	parameters = {
 		cannot_hunt = yes
-		vegetarian_building_ban = yes
-		vegetarian_fruit_orchard_allowed = yes
-		vegetarian_next_level_cereal_fields = yes
+		vegetarianism_no_meat_buildings = yes
 	}
 	character_modifier = {
 		health = 0.25
+		trade_category_cereals_xp_gain_mult = 0.15
+		trade_category_fabrics_xp_gain_mult = 0.1
 	}
 	county_modifier = {
-		plains_development_growth_factor = 0.1
+		plains_prosperity_growth_factor = 0.1
+		agricultural_tax_mult = 0.1
+		trade_category_cereals_production_mult = 0.2
+		trade_good_sugar_production_mult = 0.2
+		trade_good_cotton_production_mult = 0.2
+		trade_good_flax_production_mult = 0.2
+		trade_good_fruit_production_mult = 0.2
+		trade_category_meat_production_mult = -0.5
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -899,7 +923,7 @@ tradition_vegetarianism = {
 					scope:character = {
 						has_variable = tradition_vegetarianism_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -917,11 +941,11 @@ tradition_vegetarianism = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 800
 		if = {
@@ -945,7 +969,7 @@ tradition_seafaring = {
 		1 = western
 		4 = ship.dds
 	}
-	
+
 	can_pick = {
 		custom_description = {
 			text = percentage_of_culture_on_coast_desc
@@ -980,18 +1004,23 @@ tradition_seafaring = {
 			}
 		}
 	}
-	
+
 	parameters = {
-		trade_ports_give_control_growth = yes
-		trade_ports_give_levies = yes
 		can_travel_along_rivers = yes
-		trade_ports_enabled_for_tribals = yes
+		seafarers_port_building_slot = yes
+		seafarers_port_maa_control = yes
+		port_district_enabled_for_tribals = yes
 	}
 	character_modifier = {
 		embarkation_cost_mult = -0.85
 		sea_travel_danger = medium_sea_danger_reduction
+		trade_good_fish_buy_price_mult = -0.01
+		trade_good_hemp_buy_price_mult = -0.02
 	}
-	
+	county_modifier = {
+		trade_good_fish_production_mult = 0.1
+	}
+
 	cost = {
 		prestige = {
 			add = {
@@ -1032,7 +1061,7 @@ tradition_seafaring = {
 					scope:character = {
 						has_variable = tradition_seafaring_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -1050,11 +1079,11 @@ tradition_seafaring = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 		if = { # Make stacking more less common
@@ -1106,7 +1135,7 @@ tradition_storytellers = {
 			NOT = { culture_tradition:tradition_fp1_northern_stories = { is_in_list = traits } }
 		}
 	}
-	
+
 	character_modifier = {
  		owned_scheme_secrecy_add  = -15
  		owned_legend_spread_mult = 0.05
@@ -1115,7 +1144,7 @@ tradition_storytellers = {
 		better_ward_education = yes
 		tells_stories = yes
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1147,7 +1176,7 @@ tradition_storytellers = {
 						NOT = {
 							any_ruler = {
 								count >= 3
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = lifestyle_poet
 							}
@@ -1168,7 +1197,7 @@ tradition_storytellers = {
 					scope:character = {
 						has_variable = tradition_storytellers_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -1186,11 +1215,11 @@ tradition_storytellers = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 50
 		if = {
@@ -1232,14 +1261,14 @@ tradition_music_theory = {
 	is_shown = {
 		has_ep1_court_positions_dlc_trigger = yes
 	}
-	
+
 	parameters = {
 		gregarious_trait_gives_bonuses = yes
 		characters_are_better_court_musicians = yes # Also hooked in to increase the Feast opinion bonus
 		better_court_musicians = yes
 		withering_mind_less_likely = yes
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1271,7 +1300,7 @@ tradition_music_theory = {
 						NOT = {
 							any_ruler = {
 								count >= 3
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = lifestyle_poet
 							}
@@ -1292,7 +1321,7 @@ tradition_music_theory = {
 					scope:character = {
 						has_variable = tradition_music_theory_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -1310,11 +1339,11 @@ tradition_music_theory = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 50
 		if = {
@@ -1353,7 +1382,7 @@ tradition_poetry = {
 		}
 		NOT = { culture_tradition:tradition_tgp_ephemeral_grace = { is_in_list = traits } }
 	}
-	
+
 	parameters = {
 		poet_trait_gives_bonuses = yes
 		poet_trait_more_common = yes
@@ -1364,7 +1393,7 @@ tradition_poetry = {
 	character_modifier = {
 		owned_legend_spread_mult = 0.05
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1396,7 +1425,7 @@ tradition_poetry = {
 						NOT = {
 							any_ruler = {
 								count >= 3
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = lifestyle_poet
 							}
@@ -1417,7 +1446,7 @@ tradition_poetry = {
 					scope:character = {
 						has_variable = tradition_poetry_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -1435,11 +1464,11 @@ tradition_poetry = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 50
 		if = {
@@ -1459,7 +1488,7 @@ tradition_fishermen = {
 		1 = mediterranean
 		4 = ship.dds
 	}
-	
+
 	can_pick = {
 		custom_description = {
 			text = culture_on_coast_desc
@@ -1476,18 +1505,25 @@ tradition_fishermen = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		coastal_holdings_give_defensive_bonus = yes
-		trade_ports_stationed_maa_bonus = yes
+		port_district_stationed_maa_bonus = yes
+		fishermen_productivity_bonus = yes
 	}
-	
+
 	character_modifier = {
 		coastal_advantage = 10
 		supply_capacity_mult = 0.5
 		coastal_sea_travel_danger = low_sea_danger_reduction
+		trade_category_meat_xp_gain_mult = 0.2
+		trade_good_fish_sell_price_mult = 0.02
 	}
-	
+
+	county_modifier = {
+		trade_good_fish_production_mult = 0.2
+	}
+
 	cost = {
 		prestige = {
 			add = {
@@ -1524,7 +1560,7 @@ tradition_fishermen = {
 					scope:character = {
 						has_variable = tradition_fishermen_travel_discount
 					}
-					
+
 				}
 
 				add = {
@@ -1542,11 +1578,11 @@ tradition_fishermen = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 200
 		if = { # Make stacking a bit more common
@@ -1591,13 +1627,13 @@ tradition_mendicant_mystics = {
 		1 = indian
 		4 = speech.dds
 	}
-	
+
 	parameters = {
 		mystic_trait_gives_bonuses = yes
 		mystic_trait_more_common = yes
 		mendicant_mystics_may_appear = yes
 	}
-	
+
 	character_modifier = {
 		character_travel_speed_mult = 0.1
 	}
@@ -1632,7 +1668,7 @@ tradition_mendicant_mystics = {
 						NOT = {
 							any_ruler = {
 								count >= 3
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = lifestyle_mystic
 							}
@@ -1670,11 +1706,11 @@ tradition_mendicant_mystics = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 100
 		if = {
@@ -1696,7 +1732,7 @@ tradition_warrior_culture = {
 		1 = western
 		4 = soldiers.dds
 	}
-	
+
 	is_shown = {
 		NOT = { has_cultural_tradition = tradition_hird }
 	}
@@ -1713,7 +1749,7 @@ tradition_warrior_culture = {
 			NOT = { culture_tradition:tradition_fp1_coastal_warriors = { is_in_list = traits } }
 		}
 	}
-	
+
 	parameters = {
 		strong_traits_more_valued = yes
 		strong_traits_more_common = yes
@@ -1758,9 +1794,9 @@ tradition_warrior_culture = {
 						NOT = {
 							any_ruler = {
 								count >= 3
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
-								OR = {	
+								OR = {
 									has_trait = strong
 									has_trait = physique_good
 								}
@@ -1808,7 +1844,7 @@ tradition_warrior_culture = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -1841,7 +1877,7 @@ tradition_martial_admiration = {
 		1 = indian
 		4 = knight.dds
 	}
-	
+
 	is_shown = {
 		NOR = { #Replaced by Futuwaa and Druzhina
 			has_cultural_pillar = heritage_iranian
@@ -1873,13 +1909,13 @@ tradition_martial_admiration = {
 		knights_slightly_more_prone_to_injury = yes
 		can_duel_rivals = yes
 	}
-	
+
 	character_modifier = {
 		knight_limit = 2
 		negate_prowess_penalty_add = 5 # Wounded knights fight better!
 		accolade_glory_gain_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -1938,7 +1974,7 @@ tradition_martial_admiration = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -1975,7 +2011,7 @@ tradition_philosopher_culture = {
 	is_shown = {
 		NOT = { has_cultural_tradition = tradition_fp3_beacon_of_learning }
 	}
-	
+
 	can_pick = {
 		custom_description = {
 			text = culture_not_bellicose
@@ -1985,7 +2021,7 @@ tradition_philosopher_culture = {
 		}
 		NOT = { has_cultural_tradition = tradition_warrior_culture }
 	}
-	
+
 	parameters = {
 		pensive_trait_more_common = yes
 		rowdy_trait_less_common = yes
@@ -1995,7 +2031,7 @@ tradition_philosopher_culture = {
 		monthly_learning_lifestyle_xp_gain_mult = 0.2
 		learning_per_prestige_level = 1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2027,7 +2063,7 @@ tradition_philosopher_culture = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = erudite
 							}
@@ -2065,11 +2101,11 @@ tradition_philosopher_culture = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 100
 		if = {
@@ -2093,7 +2129,7 @@ tradition_welcoming = {
 		1 = mena
 		4 = diplomat.dds
 	}
-	
+
 	parameters = {
 		diplomacy_education_better_outcomes = yes
 		charming_trait_more_common = yes
@@ -2135,7 +2171,7 @@ tradition_welcoming = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								OR = {
 									has_trait = education_diplomacy_4
@@ -2163,7 +2199,7 @@ tradition_welcoming = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -2193,7 +2229,7 @@ tradition_eye_for_an_eye = {
 		1 = mena
 		4 = king.dds
 	}
-	
+
 	parameters = {
 		vengeful_trait_more_common = yes
 		vengeful_positive_forgiving_negative = yes
@@ -2233,7 +2269,7 @@ tradition_eye_for_an_eye = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = vengeful
 							}
@@ -2258,7 +2294,7 @@ tradition_eye_for_an_eye = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -2288,13 +2324,14 @@ tradition_zealous_people = {
 		1 = mediterranean
 		4 = speech.dds
 	}
-	
+
 	parameters = {
 		zealous_trait_more_common = yes
 		humble_trait_more_common = yes
 		harder_to_convert_character_faith = yes
 		harder_to_convert_county_faith = yes
 		zealous_people_internal_yurt_unlock = yes
+		zealous_people_religious_district_popular_opinion = yes
 	}
 	character_modifier = {
 		opinion_of_different_faith = -15
@@ -2330,7 +2367,7 @@ tradition_zealous_people = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = zealous
 							}
@@ -2367,7 +2404,7 @@ tradition_zealous_people = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -2397,7 +2434,7 @@ tradition_forbearing = {
 		1 = mediterranean
 		4 = philosopher.dds
 	}
-	
+
 	parameters = {
 		patient_trait_more_common = yes
 		calm_trait_more_common = yes
@@ -2406,7 +2443,7 @@ tradition_forbearing = {
 	character_modifier = {
 		stress_gain_mult = -0.1
 		dread_baseline_add = -5
-		
+
 		ai_war_cooldown = 3
 	}
 	cost = {
@@ -2439,7 +2476,7 @@ tradition_forbearing = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = patient
 							}
@@ -2464,7 +2501,7 @@ tradition_forbearing = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -2494,11 +2531,12 @@ tradition_equitable = {
 		1 = mediterranean
 		4 = hostages.dds
 	}
-	
+
 	parameters = {
 		just_trait_more_common = yes
 		honest_trait_more_common = yes
 		more_hostage_acceptance = yes
+		equitable_court_buildings_popular_opinion = yes
 	}
 	character_modifier = {
 		hostile_scheme_phase_duration_add = medium_scheme_phase_duration_malus_value
@@ -2533,7 +2571,7 @@ tradition_equitable = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = just
 							}
@@ -2558,11 +2596,11 @@ tradition_equitable = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 100
 		if = {
@@ -2589,7 +2627,7 @@ tradition_charitable = {
 		1 = mena
 		4 = ceremony.dds
 	}
-	
+
 	parameters = {
 		generous_trait_more_common = yes
 		compassionate_trait_more_common = yes
@@ -2631,7 +2669,7 @@ tradition_charitable = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = generous
 							}
@@ -2656,7 +2694,7 @@ tradition_charitable = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -2686,7 +2724,7 @@ tradition_modest = {
 		1 = indian
 		4 = artisan.dds
 	}
-	
+
 	parameters = {
 		temperate_trait_more_common = yes
 		introverted_trait_bonuses = yes
@@ -2726,7 +2764,7 @@ tradition_modest = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = temperate
 							}
@@ -2751,7 +2789,7 @@ tradition_modest = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -2781,7 +2819,7 @@ tradition_practiced_pirates = {
 		1 = mediterranean
 		4 = battle.dds
 	}
-	
+
 	can_pick = {
 		custom_description = {
 			text = percentage_of_culture_on_coast_desc
@@ -2799,7 +2837,7 @@ tradition_practiced_pirates = {
 			}
 		}
 	}
-	
+
 	parameters = {
 		culture_can_raid_at_sea_even_if_feudal = yes
 		not_tribal_raiding_malus = yes
@@ -2808,7 +2846,7 @@ tradition_practiced_pirates = {
 	character_modifier = {
 		max_loot_mult = 0.25
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2853,11 +2891,11 @@ tradition_practiced_pirates = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 100
 		if = {
@@ -2877,12 +2915,12 @@ tradition_life_is_just_a_joke = {
 		1 = western
 		4 = noble.dds
 	}
-	
+
 	parameters = {
 		# Gregarious, Content, Cynical, & Fickle all gain +5 same-culture opinion.
 		life_is_a_joke_trait_same_culture_opinion = yes
 		#lose stress on war declaration
-		war_stress_loss = yes 
+		war_stress_loss = yes
 		#AI boldness increased
 		added_character_boldness = yes
 		cultrad_unlocks_t3_arbitrary_arrests = yes
@@ -2891,7 +2929,7 @@ tradition_life_is_just_a_joke = {
 	character_modifier = {
 		ai_boldness = high_positive_ai_value
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -2922,7 +2960,7 @@ tradition_life_is_just_a_joke = {
 						NOT = {
 							any_ruler = {
 								count >= 5
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								has_trait = cynical
 							}
@@ -2947,7 +2985,7 @@ tradition_life_is_just_a_joke = {
 					desc = inspired_by_culture_desc
 				}
 			}
-			
+
 			multiply = tradition_replacement_cost_if_relevant
 		}
 	}
@@ -2963,19 +3001,29 @@ tradition_artisans = {
 		1 = mena
 		4 = artisan.dds
 	}
-	
+
 	is_shown = {
 		has_dlc_feature = royal_court
 	}
-	
+
 	parameters = {
 		improved_artisan_inspiration = yes
 		improved_weaver_inspiration = yes
+		artisans_guild_building_slot = yes
+	}
+	character_modifier = {
+		trait_track_artisan_xp_gain_mult = 0.15
+		trade_category_luxury_items_xp_gain_mult = 0.15
+		trade_category_clothes_xp_gain_mult = 0.1
+		trade_category_luxury_items_sell_price_mult = 0.0075
+	}
+	province_modifier = {
+		artisan_tax_mult = 0.15
 	}
 	county_modifier = {
-		build_gold_cost = -0.05
+		trade_category_guild_goods_production_mult = 0.1
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {
@@ -3007,7 +3055,7 @@ tradition_artisans = {
 						NOT = {
 							any_ruler = {
 								count >= 3
-								culture = prev
+								culture_filter = root
 								primary_title.tier >= tier_county
 								OR = {
 									has_completed_inspiration = yes
@@ -3058,19 +3106,19 @@ tradition_noble_adoption = {
 		1 = mena
 		4 = diplomat.dds
 	}
-	
+
 	is_shown = {
-		NOT = { 
+		NOT = {
 			has_game_rule = no_adoption
 		}
 	}
-	
+
 	parameters = {
 		allows_adoption = yes
 		free_adoption = yes
 		better_ward_education = yes
 	}
-	
+
 	cost = {
 		prestige = {
 			add = {

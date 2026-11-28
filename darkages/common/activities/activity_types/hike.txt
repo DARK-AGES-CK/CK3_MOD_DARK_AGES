@@ -29,7 +29,8 @@
 			limit = {
 				scope:host = {
 					is_ai = no
-					is_landless_adventurer = no
+					is_landed = yes
+					is_landless_ruler = no
 				}
 			}
 			custom_tooltip = {
@@ -44,12 +45,10 @@
 		}
 		trigger_else_if = {
 			limit = {
-				scope:host = { 
-					is_ai = no 
-					OR = {
-						has_government = landless_adventurer_government
-						is_landed = no
-					}
+				scope:host = {
+					is_ai = no
+					is_landed = no
+					is_landless_ruler = yes
 				}
 			}
 			custom_tooltip = {
@@ -123,8 +122,8 @@
 					show_in_conclusion = yes
 					show_as_tooltip = {
 						ordered_attending_character = {
-							order_by = { 
-								value = 1 
+							order_by = {
+								value = 1
 								if = {
 									limit = { this = scope:host }
 									add = 20
@@ -191,7 +190,7 @@
 								add_trait_xp = {
 									trait = lifestyle_mystic
 									value = var:roaming_tally_mystic_xp
-								} 
+								}
 							}
 							if = {
 								limit = {
@@ -246,7 +245,7 @@
 
 	province_description = {
 		desc = activity_roaming_province_desc
-		
+
 		triggered_desc = {
 			trigger = {
 				has_province_modifier = wayfarer_astronomical_phenomenon
@@ -313,8 +312,8 @@
 			# Base Cost
 			value = standard_roaming_activity_cost
 			# Make it a multiple of 5 (rounded up)
-			divide = 5 
-			ceiling = yes 
+			divide = 5
+			ceiling = yes
 			multiply = 5
 			if = {
 				limit = {
@@ -438,7 +437,7 @@
 				cost = {
 					gold = {
 						add = {
-							value = 35
+							value = 23
 							if = {
 								limit = {
 									has_perk = journey_planner_perk
@@ -457,12 +456,12 @@
 	}
 
 	max_guest_arrival_delay_time = { months = 1 }
-	
-	
+
+
 	###################
 	# ACTIVITY-SPECIFIC PULSES
 	###################
-	
+
 	pulse_actions = {
 		entries = {
 			apa_roaming_feather
@@ -505,14 +504,14 @@
 	# desc is only shown in debug AI watch window
 	ai_will_do = {
 		value = 50
-		
+
 		if = {
 			limit = {
 				has_trait = lazy
 			}
 			add = -10
 		}
-		
+
 		#Can you actually afford this?
 		if = {
 			limit = {
@@ -520,7 +519,7 @@
 			}
 			add = -75
 		}
-	
+
 		add = activity_general_ai_will_do_value
 	}
 
@@ -561,15 +560,15 @@
 	special_guests = {
 		honorary_guest_traveling_companion = {
 			is_required = no
-			
-			is_shown = { 
-				
+
+			is_shown = {
+
 			}
 
 			can_pick = {
 				roaming_activity_special_guest_trigger = yes
 			}
-			
+
 			ai_will_do = {
 				value = 10
 			}
@@ -591,7 +590,7 @@
 
 		# Up to how many characters to select for a player
 		max = 2
-		
+
 		# Up to how many characters to select for an AI
 		ai_max = 2
 	}
@@ -658,11 +657,7 @@
 	#This goes before other terrain since it can override in many different terrains if built
 		trigger = {
 			scope:host.location = {
-				terrain = farmlands
-				OR = {
-					terrain = terraced_hills
-					has_building_or_higher = paddy_fields_01
-				}
+				has_rice_fields_district = yes
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/tgp_rice_fields.dds"
@@ -681,7 +676,7 @@
 		environment = "environment_tgp_farm_asia"
 		ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_farm_asia"
 	}
-	
+
 	background = { # Farmland/Plains, winter
 		trigger = {
 			scope:host.location = {
@@ -910,7 +905,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/bp3_wetlands_winter.dds"
-		environment = "environment_event_bp1_wetlands" 
+		environment = "environment_event_bp1_wetlands"
 		ambience = "event:/DLC/EP2/SFX/Events/Grand_Activities/Hunts/ep2_event_grand_hunt_waterbank"
 	}
 	background = { # Wetlands
@@ -920,7 +915,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/bp1_wetlands.dds"
-		environment = "environment_event_bp1_wetlands" 
+		environment = "environment_event_bp1_wetlands"
 		ambience = "event:/DLC/EP2/SFX/Events/Grand_Activities/Hunts/ep2_event_grand_hunt_waterbank"
 	}
 
@@ -985,10 +980,10 @@
 	}
 
 	window_characters = {
-		
+
 		host = {
 			camera = camera_body
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1004,10 +999,10 @@
 				animation = survey_staff
 			}
 		}
-		
+
 		travel_host = {
 			camera = camera_event_horse_left
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1019,24 +1014,12 @@
 				}
 			}
 
-			scripted_animation = {
-				triggered_animation = {
-					trigger = {
-						scope:character.location = { is_sea_province = yes }
-					}
-					animation = { idle }
-				}
-				triggered_animation = {
-					trigger = { scope:character = { has_trait = impatient } }
-					animation = { jockey_gallop }
-				}
-				animation = jockey_walk
-			}
+			scripted_animation = horse_camel_activity_travel_animation
 		}
 
 		guest = {
 			camera = camera_body
-			
+
 			effect = {
 				if = {
 					limit = {

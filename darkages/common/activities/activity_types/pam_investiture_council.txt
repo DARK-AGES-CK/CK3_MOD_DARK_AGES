@@ -639,7 +639,7 @@ activity_investiture_council = {
 	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_ecumenical_council.dds"
 
 	# Summons - holy site exterior (fallback western).
-	
+
 	background = { #Western generic holy site, gothic
 		trigger = {
 			scope:activity ?= {

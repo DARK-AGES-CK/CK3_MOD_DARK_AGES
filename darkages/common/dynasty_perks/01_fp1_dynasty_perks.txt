@@ -50,7 +50,7 @@ fp1_adventure_legacy_3 = { # Strange Gods
 
 	character_modifier = {
 		faith_conversion_piety_cost_mult = -0.5
-		different_faith_county_opinion_mult = -0.5
+		different_faith_popular_opinion_mult = -0.5
 		different_faith_opinion = 15
 	}
 
@@ -180,7 +180,7 @@ fp1_pillage_legacy_5 = { # No Quarter
 		custom_description_no_bullet = { text = fp1_pillage_legacy_5_effect }
 		custom_description_no_bullet = { text = mpo_nomad_legacy_2_effect_raid_intent }
 	}
-	
+
 	character_modifier = {
 		siege_morale_loss = 0.25
 	}

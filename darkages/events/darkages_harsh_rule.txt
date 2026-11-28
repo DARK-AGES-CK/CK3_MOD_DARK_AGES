@@ -176,7 +176,7 @@ darkages_harsh_rule.05 = {
 			
 			remove_county_modifier = darkages_opinion_county_harsh_rule
 			
-			change_county_control = -10
+			change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 		
 		}		
 

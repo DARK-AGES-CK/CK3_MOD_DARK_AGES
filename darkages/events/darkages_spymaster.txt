@@ -68,28 +68,28 @@ darkages_spymaster.01 = {
 			days = 7300
 		}
 		
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = spymaster
 		}
 		
 		random_list = {
 			33 = { #Lose
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						intrigue < 12
 					}
 					
 					add = 33
 				}
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						prowess < 6
 					}
 					
 					add = 25
 				}	
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						has_trait = dull
 					}
 					
@@ -107,49 +107,49 @@ darkages_spymaster.01 = {
 			25 = {	#Win
 			
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						intrigue >= 15
 					}
 					
 					add = 10
 				}			
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						intrigue >= 18
 					}
 					
 					add = 20
 				}
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						intrigue >= 21
 					}
 					
 					add = 30
 				}
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						prowess >= 10
 					}
 					
 					add = 10
 				}
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						prowess >= 15
 					}
 					
 					add = 10
 				}			
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						prowess >= 20
 					}
 					
 					add = 10
 				}			
 				modifier = {
-					scope:spymaster = {
+					scope:spymaster ?= {
 						has_trait = shrewd
 					}
 					
@@ -227,47 +227,47 @@ darkages_spymaster.01 = {
 			chance = 65
 			
 			modifier = {
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue < 12
 				}
 				
 				add = 15
 			}
 			modifier = {
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 15
 				}
 				
 				add = -10
 			}			
 			modifier = {
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 18
 				}
 				
 				add = -10
 			}
 			modifier = {
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 21
 				}
 				
 				add = -10
 			}
 			modifier = {
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = schemer
 				} 
 				add = -10
 			}			
 			modifier = {
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = deceitful
 				} 
 				add = -10
 			}
 			modifier = {
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = eccentric
 				} 
 				add = -5
@@ -286,49 +286,49 @@ darkages_spymaster.01 = {
 			modifier = {
 				add = 20
 				
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 15
 				}				
 			}
 			modifier = {
 				add = 20
 				
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 18
 				}				
 			}			
 			modifier = {
 				add = 20
 				
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 21
 				}				
 			}
 			modifier = {
 				add = 10
 				
-				scope:spymaster = {
+				scope:spymaster ?= {
 					prowess >= 15
 				}				
 			}
 			modifier = {
 				add = 10
 				
-				scope:spymaster = {
+				scope:spymaster ?= {
 					prowess >= 20
 				}				
 			}
 			modifier = {
 				add = 20
 				
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = shrewd
 				}				
 			}
 			modifier = {
 				add = -20
 				
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = dull
 				}				
 			}			
@@ -438,31 +438,31 @@ darkages_spymaster.02 = {
 			500 = {
 				modifier = {
 					add = 250
-					scope:spymaster = {
+					scope:spymaster ?= {
 						intrigue >= 18
 					}
 				} 
 				modifier = {
 					add = 500
-					scope:spymaster = {
+					scope:spymaster ?= {
 						intrigue >= 21
 					}
 				}
 				modifier = {
 					add = 100
-					scope:spymaster = {
+					scope:spymaster ?= {
 						prowess >= 10
 					}
 				}
 				modifier = {
 					add = 150
-					scope:spymaster = {
+					scope:spymaster ?= {
 						prowess >= 15
 					}
 				}				
 				modifier = {
 					add = 200
-					scope:spymaster = {
+					scope:spymaster ?= {
 						prowess >= 10
 					}
 				}				
@@ -472,7 +472,7 @@ darkages_spymaster.02 = {
 			500 = {
 				modifier = {
 					factor = 0
-					scope:spymaster = {
+					scope:spymaster ?= {
 						OR = {
 							has_trait = wounded_1
 							has_trait = wounded_2
@@ -614,7 +614,7 @@ darkages_spymaster.02 = {
 			}			
 		}
 
-		scope:spymaster = {
+		scope:spymaster ?= {
 			add_trait = wounded_1
 		}
 		
@@ -815,7 +815,7 @@ darkages_spymaster.02 = {
 			sadistic = 20
 		}
 		
-		scope:spymaster = {
+		scope:spymaster ?= {
 			add_trait = wounded_1
 		}		
 		
@@ -946,11 +946,11 @@ darkages_spymaster.04 = {
 	
 		add_prestige = { -175 -250 }
 		
-		scope:spymaster = {
+		scope:spymaster ?= {
 		
-			death = { 
+			if = { limit = { is_alive = yes } death = { 
 				death_reason = death_attacked
-			}		
+			} }		
 		
 		}
 		
@@ -973,7 +973,7 @@ darkages_spymaster.05 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { 				
-					scope:spymaster = {
+					scope:spymaster ?= {
 						is_male = yes
 					}
 				}
@@ -981,7 +981,7 @@ darkages_spymaster.05 = {
 			}		
 			triggered_desc = {
 				trigger = { 				
-					scope:spymaster = {
+					scope:spymaster ?= {
 						is_male = no
 					}
 				}
@@ -1028,7 +1028,7 @@ darkages_spymaster.05 = {
 	
 	immediate = {
 	
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = spymaster
 		}
 		
@@ -1059,49 +1059,49 @@ darkages_spymaster.05 = {
 			
 			modifier = {
 				add = 10
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 15
 				}				
 			}
 			modifier = {
 				add = 10
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 18
 				}				
 			}			
 			modifier = {
 				add = 10
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 21
 				}				
 			}			
 			modifier = {
 				add = -15
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue < 12
 				}				
 			}
 			modifier = {
 				add = 20
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = schemer
 				}				
 			}	
 			modifier = {
 				add = 20
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = deceitful
 				}				
 			}	
 			modifier = {
 				add = -15
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = honest
 				}				
 			}	
 			modifier = {
 				add = -15
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = just
 				}				
 			}			
@@ -1114,31 +1114,31 @@ darkages_spymaster.05 = {
 				40 = {	#WIN!
 					modifier = {
 						add = 15
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 15
 						}
 					}
 					modifier = {
 						add = 20
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 18
 						}
 					}			
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 21
 						}
 					}
 					modifier = {
 						add = 50
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = schemer
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = deceitful
 						}
 					}					
@@ -1152,50 +1152,50 @@ darkages_spymaster.05 = {
 				60 = {	#LOSE!
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 12
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 8
 						}
 					}			
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 6
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 4
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 2
 						}
 					}					
 					modifier = {
 						add = 10
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_education_intrigue_trigger = no
 						}
 					}
 					
 					modifier = {
 						add = 50
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = honest
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = just
 						}
 					}					
@@ -1221,49 +1221,49 @@ darkages_spymaster.05 = {
 			
 			modifier = {
 				add = 10
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 15
 				}				
 			}
 			modifier = {
 				add = 10
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 18
 				}				
 			}			
 			modifier = {
 				add = 10
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 21
 				}				
 			}			
 			modifier = {
 				add = -15
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue < 12
 				}				
 			}
 			modifier = {
 				add = 20
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = seducer
 				}				
 			}	
 			modifier = {
 				add = 20
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = lustful
 				}				
 			}	
 			modifier = {
 				add = -15
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = wrathful
 				}				
 			}	
 			modifier = {
 				add = -15
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = chaste
 				}				
 			}			
@@ -1277,31 +1277,31 @@ darkages_spymaster.05 = {
 				40 = {	#WIN!
 					modifier = {
 						add = 15
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 15
 						}
 					}
 					modifier = {
 						add = 20
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 18
 						}
 					}			
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 21
 						}
 					}
 					modifier = {
 						add = 50
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = seducer
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = lustful
 						}
 					}					
@@ -1315,50 +1315,50 @@ darkages_spymaster.05 = {
 				60 = {	#LOSE!
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 12
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 8
 						}
 					}			
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 6
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 4
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 2
 						}
 					}					
 					modifier = {
 						add = 10
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_education_intrigue_trigger = no
 						}
 					}
 					
 					modifier = {
 						add = 50
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = wrathful
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = chaste
 						}
 					}					
@@ -1384,55 +1384,55 @@ darkages_spymaster.05 = {
 			
 			modifier = {
 				add = 10
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 15
 				}				
 			}
 			modifier = {
 				add = 10
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 18
 				}				
 			}			
 			modifier = {
 				add = 10
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue >= 21
 				}				
 			}			
 			modifier = {
 				add = -15
-				scope:spymaster = {
+				scope:spymaster ?= {
 					intrigue < 12
 				}				
 			}
 			modifier = {
 				add = 20
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = torturer
 				}				
 			}	
 			modifier = {
 				add = 20
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = sadistic
 				}				
 			}	
 			modifier = {
 				add = -15
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = compassionate
 				}				
 			}	
 			modifier = {
 				add = -15
-				scope:spymaster = {
+				scope:spymaster ?= {
 					has_trait = forgiving
 				}				
 			}
 			modifier = {
 				add = -50
-				scope:spymaster = {
+				scope:spymaster ?= {
 					stress >= 50
 				}
 				OR = {
@@ -1451,7 +1451,7 @@ darkages_spymaster.05 = {
 			honest = 15
 		}
 		
-		scope:enemy_ruler = {
+		scope:enemy_ruler ?= {
 			add_opinion = {
 				modifier = darkages_opinion_enraged
 				target = root
@@ -1468,31 +1468,31 @@ darkages_spymaster.05 = {
 				50 = {	#WIN!
 					modifier = {
 						add = 15
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 15
 						}
 					}
 					modifier = {
 						add = 20
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 18
 						}
 					}			
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 21
 						}
 					}
 					modifier = {
 						add = 50
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = torturer
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = sadistic
 						}
 					}					
@@ -1506,50 +1506,50 @@ darkages_spymaster.05 = {
 				50 = {	#LOSE!
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 12
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 8
 						}
 					}			
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 6
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 4
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 2
 						}
 					}
 					modifier = {
 						add = 10
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_education_intrigue_trigger = no
 						}
 					}
 							
 					modifier = {
 						add = 50
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = compassionate
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = forgiving
 						}
 					}					
@@ -1588,7 +1588,7 @@ darkages_spymaster.05 = {
 		add_piety = { 40 60 }
 		add_dread = -20
 		
-		scope:enemy_ruler = {
+		scope:enemy_ruler ?= {
 			add_opinion = {
 				modifier = darkages_opinion_approval
 				target = root
@@ -1616,7 +1616,7 @@ darkages_spymaster.06 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { 				
-					scope:spymaster = {
+					scope:spymaster ?= {
 						is_male = yes
 					}
 				}
@@ -1624,7 +1624,7 @@ darkages_spymaster.06 = {
 			}		
 			triggered_desc = {
 				trigger = { 				
-					scope:spymaster = {
+					scope:spymaster ?= {
 						is_male = no
 					}
 				}
@@ -1860,11 +1860,11 @@ darkages_spymaster.06 = {
 		add_prestige = { 125 175 }
 		add_dread = 10
 		
-		scope:another_spy = {
-			death = {
+		scope:another_spy ?= {
+			if = { limit = { is_alive = yes } death = {
 				death_reason = death_execution
 				killer = root
-			}
+			} }
 		}
 		
 		add_character_modifier = {
@@ -1975,7 +1975,7 @@ darkages_spymaster.07 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { 				
-					scope:spymaster = {
+					scope:spymaster ?= {
 						is_male = yes
 					}
 				}
@@ -1983,7 +1983,7 @@ darkages_spymaster.07 = {
 			}		
 			triggered_desc = {
 				trigger = { 				
-					scope:spymaster = {
+					scope:spymaster ?= {
 						is_male = no
 					}
 				}
@@ -2072,7 +2072,7 @@ darkages_spymaster.13 = {
 			is_landed_or_landless_administrative = yes
 		}
 		
-		dynasty = {
+		dynasty ?= {
 			any_dynasty_member = {
 				NOT = { has_council_position = councillor_spymaster }
 				is_adult = yes
@@ -2109,11 +2109,11 @@ darkages_spymaster.13 = {
 			days = 7300
 		}
 		
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = spymaster
 		}
 	
-		dynasty = {
+		dynasty ?= {
 		
 			random_dynasty_member = {
 				limit = {
@@ -2158,20 +2158,20 @@ darkages_spymaster.13 = {
 		}
 		
 		###########CONTRIVED WAY TO CHANGE LOCATION OF CHARACTER TO PROVINCE OF RULER##################################
-		scope:family = {
-			liege = {
+		scope:family ?= {
+			liege ?= {
 				save_scope_as = liege
 			}
 		}
 		
-		scope:darkages_ruler = {
+		scope:darkages_ruler ?= {
 		
 			random_directly_owned_province = {		
 				save_scope_as = province
 			}
 		}
 		
-		scope:liege = {
+		scope:liege ?= {
 			remove_courtier_or_guest = {
 				character = scope:family
 				new_location = scope:province
@@ -2379,28 +2379,28 @@ darkages_spymaster.08 = {
 			random_list = {
 				60 = { #Lose
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 12
 						}
 						
 						add = 60
 					}
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							prowess < 6
 						}
 						
 						add = 40
 					}	
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_education_intrigue_trigger = no
 						}
 						
 						add = 30
 					}
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = craven
 						}
 						
@@ -2418,49 +2418,49 @@ darkages_spymaster.08 = {
 				40 = {	#Win
 				
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 15
 						}
 						
 						add = 20
 					}			
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 18
 						}
 						
 						add = 20
 					}
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 21
 						}
 						
 						add = 30
 					}
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							prowess >= 10
 						}
 						
 						add = 10
 					}
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							prowess >= 15
 						}
 						
 						add = 10
 					}			
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							prowess >= 20
 						}
 						
 						add = 10
 					}			
 					modifier = {
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = brave
 						}
 						
@@ -2650,7 +2650,7 @@ darkages_spymaster.08 = {
 		name = darkages_spymaster.08.optc #Forget the agent
 		custom_tooltip = darkages_spymaster.08.tt3
 
-		dynasty = { add_dynasty_prestige = -150 }
+		dynasty ?= { add_dynasty_prestige = -150 }
 		add_piety = -100
 
 		stress_impact = {
@@ -2660,11 +2660,11 @@ darkages_spymaster.08 = {
 			loyal = 33
 		}
 		
-		scope:family = {
-			death = {
+		scope:family ?= {
+			if = { limit = { is_alive = yes } death = {
 				death_reason = death_execution
 				killer = scope:darkages_ruler
-			}
+			} }
 		}
 		
 	}
@@ -2726,11 +2726,11 @@ darkages_spymaster.09 = {
 	
 		add_prestige = { -165 -235 }
 		
-		scope:family = {
-			death = {
+		scope:family ?= {
+			if = { limit = { is_alive = yes } death = {
 				death_reason = death_execution
 				killer = scope:darkages_ruler
-			}
+			} }
 		}
 		
 	}
@@ -2779,9 +2779,9 @@ darkages_spymaster.10 = {
 	
 		add_prestige = { 175 225 }
 		
-		dynasty = { add_dynasty_prestige = 50 }
+		dynasty ?= { add_dynasty_prestige = 50 }
 		
-		scope:family = {
+		scope:family ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_grateful
@@ -2941,11 +2941,11 @@ darkages_spymaster.11 = {
 			add_stress = 20
 		}
 		
-		scope:family = {
-			death = {
+		scope:family ?= {
+			if = { limit = { is_alive = yes } death = {
 				death_reason = death_execution
 				killer = scope:darkages_ruler
-			}
+			} }
 		}
 		
 	}
@@ -2968,11 +2968,11 @@ darkages_spymaster.11 = {
 			add_stress = 20
 		}
 		
-		scope:family = {
-			death = {
+		scope:family ?= {
+			if = { limit = { is_alive = yes } death = {
 				death_reason = death_execution
 				killer = scope:darkages_ruler
-			}
+			} }
 		}
 		
 	}	
@@ -2995,11 +2995,11 @@ darkages_spymaster.11 = {
 			add_stress = 20
 		}
 		
-		scope:family = {
-			death = {
+		scope:family ?= {
+			if = { limit = { is_alive = yes } death = {
 				death_reason = death_execution
 				killer = scope:darkages_ruler
-			}
+			} }
 		}
 		
 	}
@@ -3022,11 +3022,11 @@ darkages_spymaster.11 = {
 			add_stress = 20
 		}
 		
-		scope:family = {
-			death = {
+		scope:family ?= {
+			if = { limit = { is_alive = yes } death = {
 				death_reason = death_execution
 				killer = scope:darkages_ruler
-			}
+			} }
 		}
 		
 	}	
@@ -3184,9 +3184,9 @@ darkages_spymaster.12 = {
 		add_trait = darkages_hero
 		add_prestige = { 340 460 }
 		
-		dynasty = { add_dynasty_prestige = 200 }
+		dynasty ?= { add_dynasty_prestige = 200 }
 		
-		scope:family = {
+		scope:family ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_grateful
@@ -3207,9 +3207,9 @@ darkages_spymaster.12 = {
 	
 		add_prestige = { 340 460 }
 		
-		dynasty = { add_dynasty_prestige = 200 }
+		dynasty ?= { add_dynasty_prestige = 200 }
 		
-		scope:family = {
+		scope:family ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_grateful
@@ -3229,9 +3229,9 @@ darkages_spymaster.12 = {
 	
 		add_prestige = { 340 460 }
 		
-		dynasty = { add_dynasty_prestige = 200 }
+		dynasty ?= { add_dynasty_prestige = 200 }
 		
-		scope:family = {
+		scope:family ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_grateful
@@ -3251,9 +3251,9 @@ darkages_spymaster.12 = {
 	
 		add_prestige = { 340 460 }
 		
-		dynasty = { add_dynasty_prestige = 200 }
+		dynasty ?= { add_dynasty_prestige = 200 }
 		
-		scope:family = {
+		scope:family ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_grateful
@@ -3318,7 +3318,7 @@ darkages_spymaster.14 = {
 			days = 7300
 		}
 		
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = spymaster
 		}
 		
@@ -3512,7 +3512,7 @@ darkages_spymaster.14 = {
 			disloyal = 20
 		}
 		
-		scope:spymaster = {
+		scope:spymaster ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_disappointed	
@@ -3616,7 +3616,7 @@ darkages_spymaster.15 = {
 			days = 7300
 		}
 		
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = spymaster
 		}
 		
@@ -3703,55 +3703,55 @@ darkages_spymaster.15 = {
 				65 = {	#LOSE
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 12
 						}
 					}
 					modifier = {
 						add = 20
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_education_intrigue_trigger = no
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = dull
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = honest
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = just
 						}
 					}
 					modifier = {
 						add = 20
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = intellect_bad_1
 						}
 					}
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = intellect_bad_2
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = intellect_bad_3
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = loyal
 						}
 					}	
@@ -3766,43 +3766,43 @@ darkages_spymaster.15 = {
 				35 = { #WIN
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 15
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 18
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 21
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = deceitful
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = arbitrary
 						}
 					}
 					modifier = {
 						add = 33
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = disloyal
 						}
 					}
 					modifier = {
 						add = 50
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = schemer
 						}
 					}
@@ -3927,37 +3927,37 @@ darkages_spymaster.16 = {
 			chance = 50
 			modifier = {
 				add = 25
-				scope:framed = {
+				scope:framed ?= {
 					has_trait = vengeful
 				}
 			}
 			modifier = {
 				add = 10
-				scope:framed = {
+				scope:framed ?= {
 					has_trait = wrathful
 				}
 			}			
 			modifier = {
 				add = 10
-				scope:framed = {
+				scope:framed ?= {
 					has_trait = callous
 				}
 			}
 			modifier = {
 				add = -25
-				scope:framed = {
+				scope:framed ?= {
 					has_trait = forgiving
 				}
 			}
 			modifier = {
 				add = -10
-				scope:framed = {
+				scope:framed ?= {
 					has_trait = content
 				}
 			}
 			modifier = {
 				add = -10
-				scope:framed = {
+				scope:framed ?= {
 					has_trait = compassionate
 				}
 			}			
@@ -4014,7 +4014,7 @@ darkages_spymaster.17 = {
 	option = {
 		name = darkages_spymaster.17.opta
 	
-		scope:framed = {
+		scope:framed ?= {
 		
 			add_prestige = { -850 -1150 }
 			add_prestige_level = -2
@@ -4177,7 +4177,7 @@ darkages_spymaster.18 = {
 			
 		}
 		
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = spymaster
 		}
 		
@@ -4313,25 +4313,25 @@ darkages_spymaster.18 = {
 				65 = {
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 15
 						}
 					}
 					modifier = {
 						add = 30
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 18
 						}
 					}
 					modifier = {
 						add = 35
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 21
 						}
 					}			
 					modifier = {
 						add = 50
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = schemer
 						}
 					}
@@ -4346,7 +4346,7 @@ darkages_spymaster.18 = {
 				35 = {
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 12
 						}
 					}
@@ -4387,25 +4387,25 @@ darkages_spymaster.18 = {
 				50 = {
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 15
 						}
 					}
 					modifier = {
 						add = 30
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 18
 						}
 					}
 					modifier = {
 						add = 35
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue >= 21
 						}
 					}			
 					modifier = {
 						add = 50
-						scope:spymaster = {
+						scope:spymaster ?= {
 							has_trait = schemer
 						}
 					}
@@ -4420,7 +4420,7 @@ darkages_spymaster.18 = {
 				50 = {
 					modifier = {
 						add = 25
-						scope:spymaster = {
+						scope:spymaster ?= {
 							intrigue < 12
 						}
 					}
@@ -4625,7 +4625,7 @@ darkages_spymaster.19 = {
 	option = {
 		name = darkages_spymaster.19.opta
 	
-		scope:darkages_schemer = {
+		scope:darkages_schemer ?= {
 			add_prestige = { -220 -280 }
 		}
 		
@@ -4636,7 +4636,7 @@ darkages_spymaster.19 = {
 	
 		add_prestige = { 60 90 }
 	
-		scope:darkages_schemer = {
+		scope:darkages_schemer ?= {
 			add_prestige = { -220 -280 }
 		}
 		
@@ -4764,7 +4764,7 @@ darkages_spymaster.21 = {
 	option = {
 		name = darkages_spymaster.19.opta
 	
-		scope:darkages_schemer = {
+		scope:darkages_schemer ?= {
 			add_prestige = { -220 -280 }
 		}
 		
@@ -4775,7 +4775,7 @@ darkages_spymaster.21 = {
 	
 		add_prestige = { 60 90 }
 	
-		scope:darkages_schemer = {
+		scope:darkages_schemer ?= {
 			add_prestige = { -220 -280 }
 		}
 		
@@ -4849,7 +4849,7 @@ darkages_spymaster.22 = {
 			days = 7300
 		}
 		
-		cp:councillor_spymaster = {
+		cp:councillor_spymaster ?= {
 			save_scope_as = spymaster
 		}
 		
@@ -4979,7 +4979,7 @@ darkages_spymaster.22 = {
 			remove_short_term_gold = { 100 150 }
 		}
 		
-		scope:spymaster = {
+		scope:spymaster ?= {
 			add_hook = {
 				target = root
 				type = favor_hook
@@ -4989,7 +4989,7 @@ darkages_spymaster.22 = {
 		add_courtier = scope:candidate
 		
 		hidden_effect = {
-			scope:spymaster = {
+			scope:spymaster ?= {
 				set_relation_friend = { reason = friend_feast_talking_and_laughing target = scope:candidate }
 			}
 		}
@@ -5000,7 +5000,7 @@ darkages_spymaster.22 = {
 	option = {
 		name = darkages_spymaster.22.optb
 		
-		scope:spymaster = {
+		scope:spymaster ?= {
 			add_opinion = {
 				modifier = darkages_opinion_irritated
 				target = root
@@ -5009,8 +5009,8 @@ darkages_spymaster.22 = {
 	
 		hidden_effect = {
 		
-			scope:candidate = {
-				death = { death_reason = death_vanished }
+			scope:candidate ?= {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
 			}
 		
 		}
@@ -5022,4 +5022,3 @@ darkages_spymaster.22 = {
 	}
 	
 }
-

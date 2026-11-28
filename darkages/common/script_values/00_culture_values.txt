@@ -94,8 +94,16 @@ revoke_title_culture_acceptance_impact = {
 				min = 1
 			}
 			multiply = 15 #Same as used in grant above
-
-			min = 0.5
+			#GG modifier: Just stop, HRE
+			if = {
+				limit = {
+					scope:actor = {
+						gg_hre_causes_additional_tyranny_trigger = { TARGET = scope:recipient }
+					}
+				}
+				min = 2
+			}
+			else = { min = 0.5 }
 			max = 15
 		}
 	}
@@ -989,6 +997,7 @@ traditionalist_discount = {
 court_position_aptitude_eunuch_tradition_value = {
 	if = {
 		limit = {
+			has_trait = eunuch
 			liege.culture ?= {
 				OR = {
 					has_cultural_parameter = eunuch_trait_bonuses
@@ -1020,9 +1029,9 @@ court_position_aptitude_eunuch_tradition_value = {
 court_position_aptitude_boon_voyager_trait = {
 	if = {
 		limit = {
-			employer ?= { 
+			employer ?= {
 				is_landless_adventurer = no
-				has_perk = gracious_host_impeccable_guest_perk 
+				has_perk = gracious_host_impeccable_guest_perk
 			}
 		}
 		add = {
@@ -1034,3 +1043,5 @@ court_position_aptitude_boon_voyager_trait = {
 		}
 	}
 }
+
+isolationist_marriage_penalty_value = -100

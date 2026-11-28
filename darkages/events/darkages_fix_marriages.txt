@@ -56,7 +56,7 @@ darkages_fix_marriages.01 = {
 				save_scope_as = partner
 			}
 
-			marry = scope:partner
+			if = { limit = { can_marry_character_trigger = { CHARACTER = scope:partner } } marry = scope:partner }
 			
 		}
 		else = {
@@ -70,7 +70,7 @@ darkages_fix_marriages.01 = {
 				save_scope_as = partner
 			}
 
-			marry_matrilineal = scope:partner
+			if = { limit = { can_marry_character_trigger = { CHARACTER = scope:partner } } marry_matrilineal = scope:partner }
 			
 		}
 		
@@ -130,7 +130,7 @@ darkages_fix_marriages.02 = {
 		}
 		
 		scope:darkages_son = {
-			marry = scope:partner
+			if = { limit = { can_marry_character_trigger = { CHARACTER = scope:partner } } marry = scope:partner }
 		}
 			
 			

@@ -108,8 +108,8 @@
 			# Base Cost
 			value = standard_playdate_activity_cost
 			# Make it a multiple of 5 (rounded up)
-			divide = 5 
-			ceiling = yes 
+			divide = 5
+			ceiling = yes
 			multiply = 5
 		}
 	}
@@ -201,9 +201,9 @@
 					scope:activity = {
 						add_activity_log_entry = {
 							key = playdate_conc_reward
-							score = 100 
+							score = 100
 							show_in_conclusion = yes
-							character = root 
+							character = root
 							root = { add_prestige = medium_prestige_gain }
 							every_attending_character = {
 								limit = { this != root }
@@ -227,12 +227,12 @@
 
 	wait_time_before_start = { days = 7 }
 	max_guest_arrival_delay_time = { months = 5 }
-	
-	
+
+
 	###################
 	# ACTIVITY-SPECIFIC PULSES
 	###################
-	
+
 	pulse_actions = {
 		entries = {
 			apa_won_at_dice apa_good_manners apa_visited_friends_chapel apa_mentor_taught_me apa_read_a_book apa_joked_together apa_rescued_kid apa_shared_food apa_broke_toy apa_found_gold_stash apa_learned_from_kid apa_sang_nice_song apa_practiced_with_swords apa_studied_ledger apa_had_charming_convo
@@ -248,7 +248,7 @@
 	# desc is only shown in debug AI watch window
 	ai_will_do = {
 		value = 50
-		
+
 		if = {
 			limit = {
 				OR = {
@@ -260,21 +260,21 @@
 			}
 			add = -30
 		}
-		
+
 		if = {
 			limit = {
 				has_trait = lazy
 			}
 			add = -10
 		}
-		
+
 		if = {
 			limit = {
 				has_trait = gregarious
 			}
 			add = 50
 		}
-		
+
 		#Can you actually afford this?
 		if = {
 			limit = {
@@ -325,10 +325,10 @@
 			2 = activity_invite_rule_powerful_vassals_children
 			2 = activity_invite_rule_fellow_vassals
 			3 = activity_invite_rule_fellow_vassals_children
-			
+
 		}
 		rules = {
-			# MP 
+			# MP
 			6 = activity_invite_mp
 			3 = activity_invite_rule_vassals_children
 		}
@@ -394,11 +394,7 @@
 		trigger = {
 			scope:host.location != scope:activity.activity_location
 			scope:host.location = {
-				terrain = farmlands
-				OR = {
-					terrain = terraced_hills
-					has_building_or_higher = paddy_fields_01
-				}
+				has_rice_fields_district = yes
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/tgp_rice_fields.dds"
@@ -418,7 +414,7 @@
 		environment = "environment_tgp_farm_asia"
 		ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_farm_asia"
 	}
-	
+
 	background = { # Farmland, settled
 		trigger = {
 			scope:host.location != scope:activity.activity_location
@@ -573,7 +569,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/bp1_wetlands.dds"
-		environment = "environment_event_bp1_wetlands" 
+		environment = "environment_event_bp1_wetlands"
 		ambience = "event:/SFX/Events/Backgrounds/deciduous_forest_day"
 	}
 
@@ -679,7 +675,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/activity_backgrounds/fp2_garden.dds"
-		environment = "environment_event_fp2_garden" 
+		environment = "environment_event_fp2_garden"
 		ambience = "event:/DLC/FP2/SFX/Events/garden"
 	}
 	background = {
@@ -694,7 +690,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/activity_backgrounds/bp1_garden_mena_day.dds"
-		environment = "environment_event_fp2_garden" 
+		environment = "environment_event_fp2_garden"
 		ambience = "event:/DLC/FP2/SFX/Events/garden"
 	}
 	background = { #Indian
@@ -725,7 +721,7 @@
 	}
 	background = {
 		texture = "gfx/interface/illustrations/activity_backgrounds/garden.dds"
-		environment = "environment_event_garden" 
+		environment = "environment_event_garden"
 		ambience = "event:/DLC/FP2/SFX/Events/garden"
 	}
 
@@ -733,7 +729,7 @@
 
 		guest = {
 			camera = camera_event_center
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -759,7 +755,7 @@
 					}
 				}
 			}
-			
+
 			scripted_animation = {
 				triggered_animation = {
 					trigger = {
@@ -772,7 +768,7 @@
 
 		guest = {
 			camera = camera_event_center
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -797,10 +793,10 @@
 				}
 			}
 		}
-		
+
 		host = {
 			camera = camera_event_center
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -825,10 +821,10 @@
 				animation = idle
 			}
 		}
-		
+
 		travel_host = {
 			camera = camera_event_horse_left
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -843,18 +839,12 @@
 				}
 			}
 
-			scripted_animation = {
-				triggered_animation = {
-					trigger = { scope:character = { has_trait = impatient } }
-					animation = { jockey_gallop }
-				}
-				animation = jockey_walk
-			}
+			scripted_animation = horse_camel_activity_travel_animation
 		}
 
 		guest = {
 			camera = camera_event_center
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -882,7 +872,7 @@
 
 		guest = {
 			camera = camera_event_center
-			
+
 			effect = {
 				if = {
 					limit = {

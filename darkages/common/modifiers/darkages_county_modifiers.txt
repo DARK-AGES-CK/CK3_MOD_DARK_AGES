@@ -1,100 +1,100 @@
 ﻿darkages_opinion_county_penalty1 = {
 	icon = county_modifier_opinion_negative
-	county_opinion_add = -25
+	popular_opinion_add = -25
 }
 
 darkages_opinion_county_penalty2 = {
 	icon = county_modifier_opinion_negative
-	county_opinion_add = -35
+	popular_opinion_add = -35
 }
 
 darkages_opinion_county_penalty3 = {
 	icon = county_modifier_opinion_negative
-	county_opinion_add = -50
+	popular_opinion_add = -50
 }
 
 darkages_opinion_county_penalty4 = {
 	icon = county_modifier_opinion_negative
-	county_opinion_add = -75
+	popular_opinion_add = -75
 }
 
 darkages_opinion_county_purge = {
 	icon = county_modifier_opinion_mixed
 	
-	county_opinion_add = -20
-	monthly_county_control_growth_add = 0.4
+	popular_opinion_add = -20
+	monthly_control_change_when_below_baseline_add = 0.4
 }
 
 darkages_opinion_county_harsh_rule = {
 	icon = county_modifier_opinion_mixed
 	
-	county_opinion_add = -10
-	monthly_county_control_growth_add = 0.3
+	popular_opinion_add = -10
+	monthly_control_change_when_below_baseline_add = 0.3
 }
 
 darkages_opinion_county_peaceful = {
 	icon = piety_positive
-	county_opinion_add = 10
+	popular_opinion_add = 10
 }
 
 darkages_opinion_county_abbey = {
 	icon = piety_positive
-	county_opinion_add = 20
+	popular_opinion_add = 20
 }
 
 darkages_opinion_county_religious_purge = {
 	icon = piety_negative
-	county_opinion_add = -10
+	popular_opinion_add = -10
 }
 
 darkages_opinion_county_religious_refuse = {
 	icon = piety_negative
-	county_opinion_add = -10
+	popular_opinion_add = -10
 }
 
 darkages_opinion_county_religious_spendthrift = {
 	icon = stewardship_negative
-	county_opinion_add = -15
+	popular_opinion_add = -15
 }
 
 darkages_opinion_county_religious_tolerance = {
 	icon = piety_positive
-	county_opinion_add = 20
+	popular_opinion_add = 20
 }
 
 darkages_opinion_county_social_tumults = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -25
-	monthly_county_control_decline_add = -0.25
-	tax_mult = -0.2
-	development_growth_factor = -0.2
+	popular_opinion_add = -25
+	monthly_control_change_when_above_baseline_add = -0.25
+	all_tax_mult = -0.2
+	prosperity_growth_factor = -0.2
 }
 
 darkages_opinion_county_improve_control = {
 	icon = county_modifier_control_positive
 	
-	monthly_county_control_growth_add = 0.66
+	monthly_control_change_when_below_baseline_add = 0.66
 }
 
 darkages_opinion_county_pressed = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -10
+	popular_opinion_add = -10
 }
 
 darkages_opinion_county_propaganda = {
 	icon = social_positive
 	
-	county_opinion_add = 10
-	monthly_county_control_growth_add = 0.33
+	popular_opinion_add = 10
+	monthly_control_change_when_below_baseline_add = 0.33
 }
 
 darkages_opinion_county_bad_harvest = {
 	icon = food_negative
 	
-	county_opinion_add = -15
-	monthly_county_control_decline_add = -0.5
+	popular_opinion_add = -15
+	monthly_control_change_when_above_baseline_add = -0.5
 }
 
 darkages_opinion_county_building_investments = {
@@ -106,79 +106,79 @@ darkages_opinion_county_building_investments = {
 darkages_opinion_county_special_tax_1 = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -25
+	popular_opinion_add = -25
 }
 
 darkages_opinion_county_special_tax_2 = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -35
+	popular_opinion_add = -35
 }
 
 darkages_opinion_county_major_relief_efforts = {
 	icon = county_modifier_control_positive
 	
-	county_opinion_add = 10
-	monthly_county_control_growth_add = 0.5	
+	popular_opinion_add = 10
+	monthly_control_change_when_below_baseline_add = 0.5	
 }
 
 darkages_opinion_county_major_development = {
 	icon = county_modifier_development_positive
 
-	development_growth_factor = 0.4
+	prosperity_growth_factor = 0.4
 }
 
 darkages_opinion_county_religious_militia = {
 	icon = county_modifier_control_mixed
 
-	county_opinion_add = -15
-	monthly_county_control_growth_add = 0.2
+	popular_opinion_add = -15
+	monthly_control_change_when_below_baseline_add = 0.2
 }
 
 darkages_opinion_county_welfare_network = {
 	icon = county_modifier_development_positive
 	
-	county_opinion_add = 15
-	development_growth_factor = 0.1
+	popular_opinion_add = 15
+	prosperity_growth_factor = 0.1
 }
 
 darkages_opinion_county_reforms = {
 	icon = county_modifier_opinion_positive
 	
-	county_opinion_add = 5
-	development_growth_factor = 0.1
+	popular_opinion_add = 5
+	prosperity_growth_factor = 0.1
 }
 
 darkages_county_opinion_war_exhaustion1 = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -15
-	tax_mult = -0.25
-	development_growth_factor = -0.1
+	popular_opinion_add = -15
+	all_tax_mult = -0.25
+	prosperity_growth_factor = -0.1
 }
 
 darkages_county_opinion_war_exhaustion2 = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -30
-	tax_mult = -0.25
-	development_growth_factor = -0.1
+	popular_opinion_add = -30
+	all_tax_mult = -0.25
+	prosperity_growth_factor = -0.1
 }
 
 darkages_county_opinion_war_exhaustion3 = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -45
-	tax_mult = -0.25
-	development_growth_factor = -0.1
+	popular_opinion_add = -45
+	all_tax_mult = -0.25
+	prosperity_growth_factor = -0.1
 }
 
 darkages_county_opinion_war_exhaustion4 = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -60
-	tax_mult = -0.25
-	development_growth_factor = -0.1
+	popular_opinion_add = -60
+	all_tax_mult = -0.25
+	prosperity_growth_factor = -0.1
 }
 
 darkages_development_10 = {
@@ -229,71 +229,71 @@ darkages_development_90 = {
 darkages_development_penalty = {
 	icon = county_modifier_development_negative
 	
-	development_growth_factor = -0.75
-	#development_growth = -0.5 (lump value added or subtracted)
-	county_opinion_add = -5
+	prosperity_growth_factor = -0.75
+	#prosperity_growth = -0.5 (lump value added or subtracted)
+	popular_opinion_add = -5
 }
 
 darkages_county_tax_cut = {
 	icon = social_mixed
 	
-	county_opinion_add = 20
-	tax_mult = -0.50
+	popular_opinion_add = 20
+	all_tax_mult = -0.50
 }
 
 darkages_county_despondent = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -10
-	development_growth_factor = -0.10
-	tax_mult = -0.10
+	popular_opinion_add = -10
+	prosperity_growth_factor = -0.10
+	all_tax_mult = -0.10
 }
 
 darkages_county_estates_1 = {
 	icon = county_modifier_control_positive
 	
-	monthly_county_control_growth_add = 0.25
+	monthly_control_change_when_below_baseline_add = 0.25
 }
 
 darkages_county_estates_2 = {
 	icon = county_modifier_economy_positive
 	
-	monthly_county_control_growth_add = 0.15
-	tax_mult = 0.15
+	monthly_control_change_when_below_baseline_add = 0.15
+	all_tax_mult = 0.15
 }
 
 darkages_county_estates_3 = {
 	icon = economy_positive
 	
-	tax_mult = 0.25
+	all_tax_mult = 0.25
 }
 
 darkages_county_estates_4 = {
 	icon = county_modifier_development_positive
 	
-	development_growth_factor = 0.25
+	prosperity_growth_factor = 0.25
 }
 
 darkages_county_estates_5 = {
 	icon = county_modifier_development_positive
 	
-	development_growth_factor = 0.15
-	tax_mult = 0.15
+	prosperity_growth_factor = 0.15
+	all_tax_mult = 0.15
 }
 
 darkages_county_estates_6 = {
 	icon = county_modifier_development_positive
 	
-	development_growth_factor = 0.15
-	monthly_county_control_growth_add = 0.15
+	prosperity_growth_factor = 0.15
+	monthly_control_change_when_below_baseline_add = 0.15
 }
 
 darkages_county_estates_7 = {
 	icon = county_modifier_development_positive
 	
-	development_growth_factor = 0.10
-	monthly_county_control_growth_add = 0.10
-	tax_mult = 0.10
+	prosperity_growth_factor = 0.10
+	monthly_control_change_when_below_baseline_add = 0.10
+	all_tax_mult = 0.10
 }
 
 darkages_county_estates_8 = {
@@ -304,153 +304,153 @@ darkages_county_estates_8 = {
 
 darkages_opinion_county_bankrupt1 = {
 	icon = county_modifier_opinion_negative
-	county_opinion_add = -10
+	popular_opinion_add = -10
 }
 
 darkages_opinion_county_bankrupt2 = {
 	icon = county_modifier_opinion_negative
-	county_opinion_add = -15
+	popular_opinion_add = -15
 }
 
 darkages_opinion_county_bankrupt3 = {
 	icon = county_modifier_opinion_negative
-	county_opinion_add = -20
+	popular_opinion_add = -20
 }
 
 darkages_opinion_county_bankrupt4 = {
 	icon = county_modifier_opinion_negative
-	county_opinion_add = -25
+	popular_opinion_add = -25
 }
 
 darkages_opinion_county_bankrupt5 = {
 	icon = county_modifier_opinion_negative
-	county_opinion_add = -30
+	popular_opinion_add = -30
 }
 
 darkages_opinion_focus_people1 = {
 	icon = wit_positive
 	
-	development_growth_factor = 0.05
-	monthly_county_control_growth_add = 0.1
-	county_opinion_add = 10
+	prosperity_growth_factor = 0.05
+	monthly_control_change_when_below_baseline_add = 0.1
+	popular_opinion_add = 10
 }
 
 darkages_opinion_focus_people2 = {
 	icon = wit_positive
 	
-	development_growth_factor = 0.05
-	monthly_county_control_growth_add = 0.2	
-	county_opinion_add = 15
+	prosperity_growth_factor = 0.05
+	monthly_control_change_when_below_baseline_add = 0.2	
+	popular_opinion_add = 15
 }
 
 darkages_opinion_focus_people3 = {
 	icon = wit_positive
 	
-	development_growth_factor = 0.05
-	monthly_county_control_growth_add = 0.3	
-	county_opinion_add = 20
+	prosperity_growth_factor = 0.05
+	monthly_control_change_when_below_baseline_add = 0.3	
+	popular_opinion_add = 20
 }
 
 darkages_county_trade_local_council_1 = {
 	icon = goods_positive
 
-	development_growth_factor = 0.10
-	tax_mult = 0.05	
-	county_opinion_add = 10
+	prosperity_growth_factor = 0.10
+	all_tax_mult = 0.05	
+	popular_opinion_add = 10
 }
 
 darkages_county_trade_local_council_2 = {
 	icon = goods_positive
 
-	development_growth_factor = 0.10
-	tax_mult = 0.10
-	county_opinion_add = 10
+	prosperity_growth_factor = 0.10
+	all_tax_mult = 0.10
+	popular_opinion_add = 10
 }
 
 darkages_county_trade_local_council_3 = {
 	icon = goods_positive
 
-	development_growth_factor = 0.10
-	tax_mult = 0.15	
-	county_opinion_add = 10
+	prosperity_growth_factor = 0.10
+	all_tax_mult = 0.15	
+	popular_opinion_add = 10
 }
 
 darkages_county_trade_local_council_4 = {
 	icon = goods_positive
 
-	development_growth_factor = 0.10
-	tax_mult = 0.20
-	county_opinion_add = 10
+	prosperity_growth_factor = 0.10
+	all_tax_mult = 0.20
+	popular_opinion_add = 10
 }
 
 darkages_county_trade_local_council_5 = {
 	icon = intrigue_mixed
 	
-	development_growth_factor = -0.10
-	county_opinion_add = 20
+	prosperity_growth_factor = -0.10
+	popular_opinion_add = 20
 }
 
 darkages_county_trade_local_council_6 = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -15
+	popular_opinion_add = -15
 }
 
 darkages_county_upbeat = {
 	icon = county_modifier_opinion_positive
 	
-	county_opinion_add = 15
+	popular_opinion_add = 15
 }
 
 darkages_county_nohelp = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -15
-	development_growth_factor = -0.10
-	tax_mult = -0.15
+	popular_opinion_add = -15
+	prosperity_growth_factor = -0.10
+	all_tax_mult = -0.15
 }
 
 darkages_county_sold_to_slavery = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -25
-	development_growth_factor = -0.25
-	tax_mult = -0.25
+	popular_opinion_add = -25
+	prosperity_growth_factor = -0.25
+	all_tax_mult = -0.25
 }
 
 darkages_county_merc_traders = {
 	icon = blood_negative
 
-	county_opinion_add = -5
-	development_growth_factor = -0.1
-	monthly_county_control_decline_add = -0.1
+	popular_opinion_add = -5
+	prosperity_growth_factor = -0.1
+	monthly_control_change_when_above_baseline_add = -0.1
 }
 
 darkages_county_merc_traders = {
 	icon = county_modifier_corruption_negative
 
-	county_opinion_add = -20
+	popular_opinion_add = -20
 }
 
 darkages_county_above_traders = {
 	icon = county_modifier_control_positive
 
-	county_opinion_add = 15
-	development_growth_factor = 0.3
-	monthly_county_control_growth_add = 0.25
+	popular_opinion_add = 15
+	prosperity_growth_factor = 0.3
+	monthly_control_change_when_below_baseline_add = 0.25
 }
 
 darkages_county_cruel_traders = {
 	icon = county_modifier_opinion_negative
 
-	county_opinion_add = -40
-	development_growth_factor = -0.2
+	popular_opinion_add = -40
+	prosperity_growth_factor = -0.2
 }
 
 darkages_county_mde = {
 	icon = county_modifier_development_positive
 	
-	development_growth_factor = 0.50
+	prosperity_growth_factor = 0.50
 	
 }
 
@@ -464,30 +464,30 @@ darkages_county_ms = {
 darkages_county_ms2 = {
 	icon = stewardship_positive
 	
-	tax_mult = 0.50
+	all_tax_mult = 0.50
 	
 }
 
 darkages_county_local_militia = {
 	icon = martial_positive
 	
-	monthly_county_control_growth_add = 0.25
-	county_opinion_add = 5
+	monthly_control_change_when_below_baseline_add = 0.25
+	popular_opinion_add = 5
 	
 }
 
 darkages_county_envy = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -20
-	tax_mult = -0.15
+	popular_opinion_add = -20
+	all_tax_mult = -0.15
 	levy_size = -0.15
 }
 
 darkages_county_abandoned = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -25
+	popular_opinion_add = -25
 }
 
 darkages_county_dummy = {} #Dummy modifier
@@ -501,52 +501,52 @@ darkages_county_layered_defence = {
 darkages_opinion_county_enemy = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -25	
+	popular_opinion_add = -25	
 }
 
 darkages_county_rage = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -15
-	monthly_county_control_decline_add = -0.10	
+	popular_opinion_add = -15
+	monthly_control_change_when_above_baseline_add = -0.10	
 }
 
 darkages_county_cooperative = {
 	icon = county_modifier_opinion_positive
 	
-	county_opinion_add = 5
-	monthly_county_control_growth_add = 0.10	
+	popular_opinion_add = 5
+	monthly_control_change_when_below_baseline_add = 0.10	
 }
 
 darkages_county_purposeful = {
 	icon = stewardship_positive
 	
-	county_opinion_add = 5
-	tax_mult = 0.10
-	development_growth_factor = 0.10
+	popular_opinion_add = 5
+	all_tax_mult = 0.10
+	prosperity_growth_factor = 0.10
 	
 }
 
 darkages_county_economic_boon = {
 	icon = stewardship_mixed
 	
-	development_growth_factor = 0.25
-	tax_mult = 0.20
-	county_opinion_add = -5
+	prosperity_growth_factor = 0.25
+	all_tax_mult = 0.20
+	popular_opinion_add = -5
 	
 }
 
 darkages_opinion_county_justice_served = {
 	icon = county_modifier_opinion_positive
 	
-	county_opinion_add = 20
+	popular_opinion_add = 20
 	
 }
 
 darkages_county_ordinances = {
 	icon = stewardship_positive
 
-	tax_mult = 0.20
+	all_tax_mult = 0.20
 	levy_size = 0.20	
 	
 }
@@ -554,8 +554,8 @@ darkages_county_ordinances = {
 darkages_province_unimpressed = {
 	icon = county_modifier_opinion_negative
 	
-	tax_mult = -0.10
-	county_opinion_add = -25
+	all_tax_mult = -0.10
+	popular_opinion_add = -25
 }
 
 darkages_province_unprepared = {
@@ -564,107 +564,107 @@ darkages_province_unprepared = {
 	levy_size = -0.25
 	levy_reinforcement_rate = -0.25
 	
-	monthly_county_control_decline_add = -0.10
+	monthly_control_change_when_above_baseline_add = -0.10
 	
-	county_opinion_add = -15
+	popular_opinion_add = -15
 }
 
 darkages_province_chaotic = {
 	icon = stewardship_negative
 	
 	
-	tax_mult = -0.10
-	development_growth_factor = -0.15
-	monthly_county_control_decline_add = -0.10
+	all_tax_mult = -0.10
+	prosperity_growth_factor = -0.15
+	monthly_control_change_when_above_baseline_add = -0.10
 	
-	county_opinion_add = -15
+	popular_opinion_add = -15
 }
 
 darkages_province_unsafe = {
 	icon = intrigue_negative
 	
-	monthly_county_control_decline_add = -0.25
-	county_opinion_add = -10
+	monthly_control_change_when_above_baseline_add = -0.25
+	popular_opinion_add = -10
 }
 
 darkages_province_aimless = {
 	icon = learning_negative
 	
-	development_growth_factor = -0.20
-	county_opinion_add = -10
+	prosperity_growth_factor = -0.20
+	popular_opinion_add = -10
 }
 
 darkages_vassal_economic_plan = {
 	icon = county_modifier_development_positive
 
-	development_growth_factor = 0.25
-	tax_mult = 0.25
-	monthly_county_control_growth_add = 0.10
+	prosperity_growth_factor = 0.25
+	all_tax_mult = 0.25
+	monthly_control_change_when_below_baseline_add = 0.10
 }
 
 darkages_county_uninspired_approach = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -10
+	popular_opinion_add = -10
 }
 
 darkages_neglect = {
 	icon = administrative_negative
 	
-	monthly_county_control_growth_factor = -0.25
-	development_growth_factor = -0.25
-	county_opinion_add = -5
+	monthly_control_change_when_below_baseline_mult = -0.25
+	prosperity_growth_factor = -0.25
+	popular_opinion_add = -5
 	
 }
 
 darkages_ruthless_taxes = {
 	icon = county_modifier_development_negative
 	
-	development_growth_factor = -0.25
+	prosperity_growth_factor = -0.25
 	
 }
 
 darkages_county_neg_op_ruth_tax = {
 	icon = county_modifier_opinion_negative
 	
-	county_opinion_add = -40
-	monthly_county_control_growth_add = -0.25
+	popular_opinion_add = -40
+	monthly_control_change_when_below_baseline_add = -0.25
 }
 
 darkages_rt_investment = {
 	icon = county_modifier_development_positive
 	
-	development_growth_factor = 0.15
-	county_opinion_add = 5
+	prosperity_growth_factor = 0.15
+	popular_opinion_add = 5
 }
 
 darkages_improve_life = {
 	icon = county_modifier_opinion_positive
 	
-	county_opinion_add = 15
-	monthly_county_control_growth_add = 0.05
-	development_growth_factor = 0.05
-	tax_mult = -0.10
+	popular_opinion_add = 15
+	monthly_control_change_when_below_baseline_add = 0.05
+	prosperity_growth_factor = 0.05
+	all_tax_mult = -0.10
 }
 
 darkages_disaster_relief_1 = {
 	icon = county_modifier_control_positive
 	
-	monthly_county_control_growth_add = 0.35
-	development_growth_factor = 0.1
+	monthly_control_change_when_below_baseline_add = 0.35
+	prosperity_growth_factor = 0.1
 }
 
 darkages_disaster_relief_2 = {
 	icon = county_modifier_control_positive
 	
-	monthly_county_control_growth_add = 0.15
-	development_growth_factor = 0.05
+	monthly_control_change_when_below_baseline_add = 0.15
+	prosperity_growth_factor = 0.05
 }
 
 darkages_county_streamlined_management = {
 	icon = stewardship_positive
 	
-	development_growth_factor = 0.10
-	tax_mult = 0.1
+	prosperity_growth_factor = 0.10
+	all_tax_mult = 0.1
 }
 

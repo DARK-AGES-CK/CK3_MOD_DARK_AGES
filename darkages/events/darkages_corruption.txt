@@ -396,19 +396,19 @@ darkages_corruption.05 = {
 		
 		if = {
 			limit = { highest_held_title_tier = tier_county }
-			add_legitimacy = 100
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 100 }
 		}
 		else_if = {
 			limit = { highest_held_title_tier = tier_duchy }
-			add_legitimacy = 150
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 150 }
 		}
 		else_if = {
 			limit = { highest_held_title_tier = tier_kingdom }
-			add_legitimacy = 200
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 200 }
 		}
 		else_if = {
 			limit = { highest_held_title_tier >= tier_empire }
-			add_legitimacy = 250
+			if = { limit = { has_legitimacy = yes } add_legitimacy = 250 }
 		}		
 		
 		give_corruption_modifier = yes
@@ -627,7 +627,7 @@ darkages_corruption.07 = {
 	option = {
 		name = darkages_corruption.07.opta
 		
-		scope:char_darkages = {
+		scope:char_darkages ?= {
 			add_hook = {
 				target = root
 				type = favor_hook
@@ -971,7 +971,7 @@ darkages_corruption.10 = {
 	
 	immediate = {
 
-		cp:councillor_court_chaplain = {
+		cp:councillor_court_chaplain ?= {
 			save_scope_as = darkages_chaplain
 		}
 
@@ -997,7 +997,7 @@ darkages_corruption.10 = {
 			}
 		}
 		
-		cp:councillor_court_chaplain = {
+		cp:councillor_court_chaplain ?= {
 			add_opinion = {
 				target = root
 				modifier = darkages_opinion_impious
@@ -1123,7 +1123,7 @@ darkages_corruption.11 = {
 		name = darkages_corruption.11.opta
 		custom_tooltip = darkages_corruption.11.tt1
 		
-		add_legitimacy = { -50 -250 }
+		if = { limit = { has_legitimacy = yes } add_legitimacy = { -50 -250 } }
 		
 		hidden_effect = {
 		

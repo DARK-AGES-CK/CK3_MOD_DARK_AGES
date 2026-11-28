@@ -70,7 +70,7 @@
 	}
 
 	on_enter_travel_state = {
-		
+
 	}
 
 	on_invalidated = {
@@ -180,14 +180,17 @@
 		}
 		triggered_desc = {
 			trigger = {
-				has_travel_point_of_interest = poi_special_buildings_economic
+				OR = {
+					has_travel_point_of_interest = poi_special_buildings_economic
+					has_travel_point_of_interest = poi_silk_road_node
+				}
 			}
 			desc = journey_activity_province_desc_special_buildings
 		}
 		triggered_desc = {
 			trigger = {
-				scope:host = { 
-					has_variable_list = extra_journey_target 
+				scope:host = {
+					has_variable_list = extra_journey_target
 					is_target_in_variable_list = {
 						name = extra_journey_target
 						target = root
@@ -233,8 +236,8 @@
 			# Base Cost
 			value = standard_journey_activity_cost
 			# Make it a multiple of 5 (rounded up)
-			divide = 5 
-			ceiling = yes 
+			divide = 5
+			ceiling = yes
 			multiply = 5
 			if = {
 				limit = {
@@ -258,7 +261,7 @@
 					add = {
 						value = major_gold_value
 						desc = pilgrimage_cost_distance
-						
+
 						if = {
 							limit = { exists = scope:province }
 							#Tier 0
@@ -417,14 +420,14 @@
 			}
 		}
 	}
-	
-	
+
+
 
 	options = {
 		journey_option_scribes = {
 			journey_no_scribes = {
 				default = yes
-				
+
 				ai_will_do = {
 					value = 100
 					if = {
@@ -457,7 +460,7 @@
 						}
 					}
 				}
-				
+
 				ai_will_do = {
 					value = 0
 					if = {
@@ -472,12 +475,12 @@
 	}
 
 	max_guest_arrival_delay_time = { months = 1 }
-	
-	
+
+
 	###################
 	# ACTIVITY-SPECIFIC PULSES
 	###################
-	
+
 	pulse_actions = {
 		entries = {
 			apa_child_learns_something
@@ -503,14 +506,14 @@
 	# desc is only shown in debug AI watch window
 	ai_will_do = {
 		value = 100
-		
+
 		if = {
 			limit = {
 				has_trait = lazy
 			}
 			add = -25
 		}
-		
+
 		#Can you actually afford this?
 		if = {
 			limit = {
@@ -608,7 +611,7 @@
 
 		# Up to how many characters to select for a player
 		max = 20
-		
+
 		# Up to how many characters to select for an AI
 		ai_max = 15
 
@@ -620,7 +623,7 @@
 	guest_join_chance = {
 		base = 10
 	}
-	
+
 	on_enter_passive_state = {
 		if = {
 			limit = { root = scope:host }
@@ -663,11 +666,7 @@
 		trigger = {
 			scope:host.location != scope:activity.activity_location
 			scope:host.location = {
-				terrain = farmlands
-				OR = {
-					terrain = terraced_hills
-					has_building_or_higher = paddy_fields_01
-				}
+				has_rice_fields_district = yes
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/tgp_rice_fields.dds"
@@ -687,7 +686,7 @@
 		environment = "environment_tgp_farm_asia"
 		ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_farm_asia"
 	}
-	
+
 	background = { # Farmland, settled
 		trigger = {
 			scope:host.location != scope:activity.activity_location
@@ -842,7 +841,7 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/bp1_wetlands.dds"
-		environment = "environment_event_bp1_wetlands" 
+		environment = "environment_event_bp1_wetlands"
 		ambience = "event:/SFX/Events/Backgrounds/deciduous_forest_day"
 	}
 
@@ -907,7 +906,7 @@
 		environment = "environment_event_bp1_hills"
 		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
 	}
-	
+
 	# Most fitting based on special building type
 	background = {
 		trigger = {
@@ -1009,7 +1008,6 @@
 					OR = {
 						has_building_or_higher = quanzhou_seaport_01
 						has_building_or_higher = hakata_port_01
-						#has_building_or_higher = hakata_port_02
 						has_building_or_higher = byeokran_port_01
 					}
 				}
@@ -1284,8 +1282,8 @@
 			}
 		}
 		texture = "gfx/interface/illustrations/activity_splash_screens/tour_arrival_norse_neutral.dds"
-		environment = "environment_ep2_tour_arrival_norse_neutral" 
-		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day" 
+		environment = "environment_ep2_tour_arrival_norse_neutral"
+		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day"
 	}
 	# Tribal
 	background = {
@@ -1305,8 +1303,8 @@
 		}
 
 		texture = "gfx/interface/illustrations/activity_splash_screens/tour_arrival_tribal_neutral.dds"
-		environment = "environment_ep2_tour_arrival_tribal_neutral" 
-		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day" 
+		environment = "environment_ep2_tour_arrival_tribal_neutral"
+		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day"
 	}
 	# MENA
 	background = {
@@ -1323,8 +1321,8 @@
 		}
 
 		texture = "gfx/interface/illustrations/activity_splash_screens/tour_arrival_mena_neutral.dds"
-		environment = "environment_ep2_tour_arrival_mena_neutral" 
-		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day" 
+		environment = "environment_ep2_tour_arrival_mena_neutral"
+		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day"
 	}
 	# East Asian
 	background = {
@@ -1355,8 +1353,8 @@
 		}
 
 		texture = "gfx/interface/illustrations/activity_splash_screens/tour_arrival_iberian_neutral.dds"
-		environment = "environment_ep2_tour_arrival_iberian_neutral" 
-		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day" 
+		environment = "environment_ep2_tour_arrival_iberian_neutral"
+		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day"
 	}
 	# Indian
 	background = {
@@ -1372,8 +1370,8 @@
 		}
 
 		texture = "gfx/interface/illustrations/activity_splash_screens/tour_arrival_indian_neutral.dds"
-		environment = "environment_ep2_tour_arrival_indian_neutral" 
-		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day" 
+		environment = "environment_ep2_tour_arrival_indian_neutral"
+		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day"
 	}
 	# Western
 	background = {
@@ -1382,15 +1380,15 @@
 		}
 
 		texture = "gfx/interface/illustrations/activity_splash_screens/tour_arrival_western_neutral.dds"
-		environment = "environment_ep2_tour_arrival_western_neutral" 
-		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day" 
+		environment = "environment_ep2_tour_arrival_western_neutral"
+		ambience = "event:/SFX/Events/Backgrounds/camp_generic_day"
 	}
 
 	window_characters = {
-	
+
 		guest = {
 			camera = camera_body_left
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1465,12 +1463,12 @@
 				}
 			}
 		}
-		
-		
+
+
 
 		guest = {
 			camera = camera_body_left_slight
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1514,10 +1512,10 @@
 				}
 			}
 		}
-		
+
 		host = {
 			camera = camera_body
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1538,10 +1536,10 @@
 				}
 			}
 		}
-		
+
 		travel_host = {
 			camera = camera_event_horse_left
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1553,26 +1551,14 @@
 				}
 			}
 
-			scripted_animation = {
-				triggered_animation = {
-					trigger = {
-						scope:character.location = { is_sea_province = yes }
-					}
-					animation = { idle }
-				}
-				triggered_animation = {
-					trigger = { scope:character = { has_trait = impatient } }
-					animation = { jockey_gallop }
-				}
-				animation = jockey_walk
-			}
+			scripted_animation = horse_camel_activity_travel_animation
 		}
-		
-		
+
+
 
 		guest = {
 			camera = camera_body
-			
+
 			effect = {
 				if = {
 					limit = {
@@ -1641,12 +1627,12 @@
 				}
 			}
 		}
-		
-		
+
+
 
 		guest = {
 			camera = camera_body_right
-			
+
 			effect = {
 				if = {
 					limit = {

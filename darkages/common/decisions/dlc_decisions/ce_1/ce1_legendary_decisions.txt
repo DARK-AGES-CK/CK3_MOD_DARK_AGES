@@ -62,7 +62,7 @@ legend_demand_fealty = {
 			years = 15
 		}
 	}
-	
+
 
 	ai_potential = {
 		always = yes
@@ -127,7 +127,7 @@ launch_a_legendary_adventure = {
 			years = 5
 		}
 	}
-	
+
 
 	ai_potential = {
 		always = no # I don't know that we want to see AI kings hopping around the world all the time
@@ -192,7 +192,7 @@ legendary_integration_e = {
 			trigger_event = ce1_decision_events.1015
 		}
 	}
-	
+
 
 	ai_potential = {
 		always = yes
@@ -249,7 +249,7 @@ legendary_integration_k = {
 			trigger_event = ce1_decision_events.1000
 		}
 	}
-	
+
 
 	ai_potential = {
 		always = yes
@@ -298,7 +298,7 @@ legendary_integration_d = {
 			trigger_event = ce1_decision_events.1010
 		}
 	}
-	
+
 
 	ai_potential = {
 		always = yes
@@ -348,7 +348,7 @@ legendary_holy_war = {
 			remove_character_flag = legendary_holy_war
 		}
 	}
-	
+
 
 	ai_potential = {
 		always = yes
@@ -430,7 +430,7 @@ legendary_pacifism_spread = {
 			}
 		}
 	}
-	
+
 
 	ai_potential = {
 		always = yes
@@ -495,7 +495,7 @@ legendary_conversion = {
 			}
 		}
 	}
-	
+
 
 	ai_potential = {
 		always = yes

@@ -21,7 +21,7 @@ cupbearer_court_position_task_flatter_dignitaries = {
 
 	base_employer_modifier = {
 	}
-	
+
 	scaling_employer_modifiers = {
 		terrible = {
 		 	owned_personal_scheme_success_chance_max_add = 1
@@ -54,7 +54,7 @@ cupbearer_court_position_task_flatter_dignitaries = {
 			courting_scheme_phase_duration_add = -25
 		}
 	}
-	
+
 	on_start = {
 	}
 	on_end = { }
@@ -97,7 +97,7 @@ cupbearer_court_position_task_collect_tallage = {
 	base_employer_modifier = {
 		courtly_opinion = -30
 	}
-	
+
 	scaling_employer_modifiers = {
 		terrible = {
 		 	courtly_tax_contribution_mult = 0.01
@@ -115,7 +115,7 @@ cupbearer_court_position_task_collect_tallage = {
 		 	courtly_tax_contribution_mult = 0.18
 		}
 	}
-	
+
 	on_start = {
 	}
 	on_end = { }

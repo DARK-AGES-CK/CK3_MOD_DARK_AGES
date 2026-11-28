@@ -425,7 +425,7 @@ darkages_minor_nobles.11 = {
 		name = darkages_minor_nobles.10.optb
 		custom_tooltip = darkages_minor_nobles.10.tt1
 		
-		add_legitimacy = { 25 125 }
+		if = { limit = { has_legitimacy = yes } add_legitimacy = { 25 125 } }
 		
 		add_opinion = {
 			modifier = darkages_opinion_grateful
@@ -660,7 +660,7 @@ darkages_minor_nobles.15 = {
 		name = darkages_minor_nobles.14.optb
 		custom_tooltip = darkages_minor_nobles.14.tt1
 		
-		add_legitimacy = { -25 -125 }
+		if = { limit = { has_legitimacy = yes } add_legitimacy = { -25 -125 } }
 		
 		add_opinion = {
 			modifier = darkages_opinion_livid
@@ -745,7 +745,7 @@ darkages_minor_nobles.16 = {
 			limit = { has_character_flag = darkages_flg_a }
 		
 			every_held_county = {
-				change_county_control = -10
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -10 } # DA_121 2.1: DA loss -10 scaled by county control baseline (x0.5 at default 35)
 			}
 		}
 		
@@ -753,7 +753,7 @@ darkages_minor_nobles.16 = {
 			limit = { has_character_flag = darkages_flg_b }
 			
 			every_held_county = {
-				change_county_control = -13
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -13 } # DA_121 2.1: DA loss -13 scaled by county control baseline (x0.5 at default 35)
 			}
 		}
 
@@ -761,7 +761,7 @@ darkages_minor_nobles.16 = {
 			limit = { has_character_flag = darkages_flg_c }
 			
 			every_held_county = {
-				change_county_control = -14
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -14 } # DA_121 2.1: DA loss -14 scaled by county control baseline (x0.5 at default 35)
 			}
 		}
 
@@ -769,7 +769,7 @@ darkages_minor_nobles.16 = {
 			limit = { has_character_flag = darkages_flg_d }
 			
 			every_held_county = {
-				change_county_control = -17
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -17 } # DA_121 2.1: DA loss -17 scaled by county control baseline (x0.5 at default 35)
 			}
 		}
 		
@@ -777,7 +777,7 @@ darkages_minor_nobles.16 = {
 			limit = { has_character_flag = darkages_flg_e }
 			
 			every_held_county = {
-				change_county_control = -19
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -19 } # DA_121 2.1: DA loss -19 scaled by county control baseline (x0.5 at default 35)
 			}
 		}
 
@@ -785,7 +785,7 @@ darkages_minor_nobles.16 = {
 			limit = { has_character_flag = darkages_flg_f }
 			
 			every_held_county = {
-				change_county_control = -20
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -20 } # DA_121 2.1: DA loss -20 scaled by county control baseline (x0.5 at default 35)
 			}
 		}
 
@@ -793,7 +793,7 @@ darkages_minor_nobles.16 = {
 			limit = { has_character_flag = darkages_flg_g }
 			
 			every_held_county = {
-				change_county_control = -25
+				change_county_control = { value = darkages_121_control_loss_factor multiply = -25 } # DA_121 2.1: DA loss -25 scaled by county control baseline (x0.5 at default 35)
 			}
 		}		
 		

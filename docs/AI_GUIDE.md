@@ -23,7 +23,8 @@ Never scan all `105` event files or `156` vanilla overrides blindly:
 1. Read [`docs/INDEX.md`](INDEX.md) to map the topic to the right doc (`01`–`12`).
 2. Check `docs/features/` to see if a recent branch overrides or extends that subsystem.
 3. Read only the relevant baseline doc (`01`–`12`) to get exact file paths, namespaces, and line ranges.
-4. Open files inside `darkages/` strictly with targeted searches or bounded line reads.
+4. When checking vanilla syntax, defines, DLC mechanics, or overrides, follow [`BASE_GAME_ACCESS.md`](BASE_GAME_ACCESS.md) to locate `<CK3_ROOT>` dynamically on the user's machine (or guide the user if unavailable).
+5. Open files inside `darkages/` strictly with targeted searches or bounded line reads.
 
 ---
 
@@ -61,7 +62,7 @@ Every unit of work created on a branch **after `update-1.21`** MUST live cleanly
 ### 3.2 Patch Merge & Vanilla Override Discipline
 Dark Ages currently maintains **`156` same-path vanilla overrides** plus **`6` 1-byte UTF-8 BOM empty stubs** in `darkages/common/buildings/`.
 - **Never delete the 6 BOM stubs** (`00_admin_buildings.txt`, `00_legendary_buildings.txt`, `00_special_buildings.txt`, `00_standard_economy_buildings.txt`, `00_tribal_buildings.txt`, `ccp3_special_buildings.txt`): they block obsolete `1.20` vanilla paths from double-loading while `holding_buildings/` and `special_buildings/` load `1.21` definitions.
-- **3-Way Merge Method (established in `update-1.21`):** Whenever CK3 updates, compare `vanilla(old)` -> `Dark Ages(current)` -> `vanilla(new)`. Take clean vanilla new content, reapply DA hunks, and rescale numeric deltas proportionally using `new_value = vanilla_new * (DA_old / vanilla_old)` unless Paradox already adopted DA's value.
+- **3-Way Merge Method (established in `update-1.21`):** Follow [`BASE_GAME_ACCESS.md`](BASE_GAME_ACCESS.md) to locate the user's `<CK3_ROOT>/game/` cleanly, compare `vanilla(old)` -> `Dark Ages(current)` -> `vanilla(new)`, take clean vanilla new content, reapply DA hunks, and rescale numeric deltas proportionally using `new_value = vanilla_new * (DA_old / vanilla_old)` unless Paradox already adopted DA's value.
 - **High-alert files after every CK3 patch:** `common/on_action/army_on_actions.txt` (full vanilla copy with 3 `DA_121` lines), `common/governments/00_government_types.txt`, `common/laws/00_realm_laws.txt`, `common/modifiers/00_basic_modifiers.txt`, `common/script_values/00_basic_values.txt`, `common/game_rules/00_game_rules.txt` (must keep `advantage_damage_effect` omitted since it lives in `darkages_game_rules.txt`), and all `8` income `script_values/` files added in `v2.1`.
 
 ### 3.3 `1.21` Engine Mechanics Never to Re-Break

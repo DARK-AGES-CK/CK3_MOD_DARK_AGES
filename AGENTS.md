@@ -20,8 +20,9 @@ These rules apply unconditionally to **every AI assistant and contributor** work
 
 1. **Start at [`docs/INDEX.md`](docs/INDEX.md)** — use the Quick Routing Table and Catalog instead of scanning `darkages/` broadly.
 2. **Read [`docs/AI_GUIDE.md`](docs/AI_GUIDE.md)** if modifying systems, branching, or rebasing after a CK3 patch.
-3. **Check `docs/features/`** for recent or active feature-branch documentation (`AI_GUIDE.md` + `HUMAN_OVERVIEW.md`).
-4. **Open targeted baseline docs (`docs/01`–`12`)**, then inspect raw `darkages/` scripts only at the documented file path and line range.
+3. **Read [`docs/BASE_GAME_ACCESS.md`](docs/BASE_GAME_ACCESS.md)** whenever inspecting or comparing vanilla CK3 files — never hardcode host-specific `<CK3_ROOT>` paths; use `CK3_GAME_DIR`, user-supplied paths, or OS/Steam discovery and guide the user clearly if inaccessible.
+4. **Check `docs/features/`** for recent or active feature-branch documentation (`AI_GUIDE.md` + `HUMAN_OVERVIEW.md`).
+5. **Open targeted baseline docs (`docs/01`–`12`)**, then inspect raw `darkages/` scripts only at the documented file path and line range.
 
 ---
 

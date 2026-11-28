@@ -4,7 +4,7 @@ Technical repository documentation for the **Dark Ages** Crusader Kings III mod 
 
 > **Primary Entry Points:**
 > - **Master Index:** [`docs/INDEX.md`](docs/INDEX.md) — start here for architecture, routing, and low-token file lookup.
-> - **AI Rules & Handbook:** [`AGENTS.md`](AGENTS.md) · [`GEMINI.md`](GEMINI.md) · [`docs/AI_GUIDE.md`](docs/AI_GUIDE.md)
+> - **AI Rules & Handbook:** [`AGENTS.md`](AGENTS.md) · [`GEMINI.md`](GEMINI.md) · [`docs/AI_GUIDE.md`](docs/AI_GUIDE.md) · [`docs/BASE_GAME_ACCESS.md`](docs/BASE_GAME_ACCESS.md)
 > - **Latest Feature Update (`1.21 v2.1`):** [Human Overview](docs/features/update-1.21/HUMAN_OVERVIEW.md) · [AI Guide](docs/features/update-1.21/AI_GUIDE.md) · [Upstream Changelog](docs/CHANGES_1.21_EN.md)
 
 ---
@@ -31,6 +31,7 @@ Technical repository documentation for the **Dark Ages** Crusader Kings III mod 
 | :--- | :--- |
 | **[`docs/INDEX.md`](docs/INDEX.md)** | Master index, architecture diagram, quick routing table, and open alerts |
 | [`docs/AI_GUIDE.md`](docs/AI_GUIDE.md) | Mandatory AI rules, token-saving protocol, feature-branch dual-doc standard, `1.21` guardrails |
+| [`docs/BASE_GAME_ACCESS.md`](docs/BASE_GAME_ACCESS.md) | Cross-machine base CK3 game discovery (`CK3_GAME_DIR`, Steam `libraryfolders.vdf`, sandbox onboarding) & audit map |
 | [`docs/features/update-1.21/`](docs/features/update-1.21/HUMAN_OVERVIEW.md) | Dual-doc package for PR `#1` (`update-1.21 v2.1`): [Human Overview](docs/features/update-1.21/HUMAN_OVERVIEW.md) · [AI Guide](docs/features/update-1.21/AI_GUIDE.md) |
 | [`docs/CHANGES_1.21_EN.md`](docs/CHANGES_1.21_EN.md) | Original `update-1.21 (v2.1)` changelog authored by Mizyks |
 | [01 — Architecture & Pulses](docs/01-architecture-and-pulses.md) | Load order, `on_game_start_after_lobby`, temporal pulses, `army_on_actions` & conquest control hooks |

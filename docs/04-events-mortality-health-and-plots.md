@@ -1,69 +1,69 @@
-[← Voltar ao Índice](INDEX.md)
+[← Back to Index](INDEX.md)
 
-# 04 — Eventos Customizados: Mortalidade, Saúde, Stress, Dread e Tramas
+# 04 — Custom Events: Mortality, Health, Stress, Dread & Plots
 
-> **Escopo:** `31` dos `105` arquivos em `darkages/events/darkages_*.txt` cobrindo o sistema de assassinatos (`Murder System`), doenças e ferimentos, infertilidade, stress/loucura, *Complex Dread*, espionagem e inimigos.
-> **Alvo do mod:** Dark Ages `3.62 (13/11/2026)` para CK3 `1.20.1.2`.
-
----
-
-## 1. Sistema de Assassinatos & Avisos do Spymaster (13 arquivos)
-
-Disparados pelo grupo `da_death_events` (`random_yearly_playable_pulse`, `events_compact` / [01 - Arquitetura e Pulsos](01-architecture-and-pulses.md)) e `darkages_landless_death`, com prevenção ou mitigação por bom Spymaster (`da_spymaster_warnings`), até 2 Guarda-Costas (`bodyguard_court_position`), *Grace Period*, *Purge* e pelas regras `darkages_murders_rule` e `darkages_murder_warnings_rule`.
-
-| Arquivo | Namespace (`Linhas` / `#Ev`) | Ganchos / Disparadores | Eventos & Mecânica Principal |
-| :--- | :--- | :--- | :--- |
-| `darkages_bad_traits_courtier.txt` | `darkages_bad_traits_courtier` (`L658` / `2`) | `da_death_events`, `da_spymaster_warnings` | `.01` (4 opt, `death_murder` por cortesão com maus traços); `.02` aviso do Spymaster |
-| `darkages_control_brings_death.txt` | `darkages_control_brings_death` (`L1718` / `4`) | `da_death_events`, `da_spymaster_warnings` | `.01/.02` (5 opt, `death_attacked` em condados de baixo controle/opinião); `.03/.04` avisos sutis |
-| `darkages_culture_change_brings_death.txt` | `darkages_culture_change_brings_death` (`L374` / `1`) | `da_death_events` | `.01` (4 opt): fanático cultural reage à tarefa de conversão cultural |
-| `darkages_depression_brings_death.txt` | `darkages_depression_brings_death` (`L177` / `1`) | `da_death_events`, `darkages_landless_death` | `.01` (`death_suicide` / `+infirm` por depressão severa) |
-| `darkages_dread_brings_death.txt` | `darkages_dread_brings_death` (`L879` / `4`) | `da_death_events`, `da_spymaster_warnings` | `.01` (*Dread Brings Death*), `.02` (*Tyranny Brings Death*), `.03/.04` avisos |
-| `darkages_fabricate_claim_brings_death.txt` | `darkages_fabricate_claim_brings_death` (`L1758` / `1`) | `da_death_events` | `.01` (13 opt, `death_murder`) ao fabricar reivindicações contra alvos |
-| `darkages_landless_murders.txt` | `darkages_landless_murders` (`L2619` / `5`) | `darkages_landless_death` | `.01` geral; `.02` *Rival's Revenge*; `.03` *Nemesis' Revenge*; `.04` Dread; `.05` Tainted Personality |
-| `darkages_lunacy_possessed_brings_death.txt` | `darkages_lunacy_brings_death` (`L967` / `2`) | `da_death_events`, `darkages_landless_death` | `.01` (`death_suicide` / ferimentos); `.02` ataque por cortesão lunático/possuído (`death_murder_known`) |
-| `darkages_prison_bring_death.txt` | `darkages_prison_brings_death` (`L213` / `1`) | `da_death_events` | `.01`: morte em prisão (`darkages_death_prison`) |
-| `darkages_relation_brings_death.txt` | `darkages_relation_brings_death` (`L1087` / `2`) | `da_death_events`, `da_spymaster_warnings` | `.01` ameaça estrangeira (`death_murder_known`, `death_attacked`); `.02` aviso |
-| `darkages_religious_change_brings_death.txt` | `darkages_religious_change_brings_death` (`L1753` / `1`) | `da_death_events` | `.01` (13 opt, `death_murder`): fanático religioso reage à conversão de condado |
-| `darkages_rival_brings_death.txt` | `darkages_rivals_bring_death` (`L1691` / `3`) | `da_death_events`, `da_spymaster_warnings` | `.01` *Rival's Revenge*; `.03` *Nemesis' Revenge*; `.02` aviso do Spymaster |
-| `darkages_traits_bring_death.txt` | `darkages_traits_bring_death` (`L772` / `2`) | `da_death_events`, `da_spymaster_warnings` | `.01` *Popular Revenge* (6 opt, `death_attacked`); `.02` aviso |
-
-> **Nota cruzada:** `events/darkages_ruthless_taxation.txt` (`.08`, documentado em [05 - Reino e Economia](05-events-realm-council-and-economy.md)) também dispara via `da_death_events` com causa `darkages_death_trampled`.
+> **Scope:** `31` of the `105` `darkages/events/darkages_*.txt` files covering the Murder System, Spymaster warnings, diseases/wounds, infertility, stress/lunacy, Complex Dread, Harsh Rule, purges, enemies, and hooks.
+> **Baseline:** Dark Ages `3.62 + CK3 1.21 update v2.1` targeting **CK3 `1.21.0.3 (Florin)`**.
 
 ---
 
-## 2. Saúde, Doenças, Ferimentos e Infertilidade (5 arquivos)
+## 1. Murder System & Spymaster Warnings (`13` files)
 
-| Arquivo | Namespace (`Linhas` / `#Ev`) | Ganchos | Eventos & Detalhes |
+Driven by `da_death_events` (`random_yearly_playable_pulse`) and `darkages_landless_death`, mitigated by a capable Spymaster (`da_spymaster_warnings`), up to 2 Bodyguards, *Grace Period*, *Purge*, `darkages_murders_rule`, and `darkages_murder_warnings_rule`:
+
+| File | Namespace (`Lines` / `#Ev`) | Triggers / Pulses | Events & `v2.1` Notes |
 | :--- | :--- | :--- | :--- |
-| `darkages_diseases_bring_death.txt` | `darkages_diseases_bring_death` (`L838` / `10`) | `da_diseases_1` (yearly everyone) & `da_diseases_2` (quarterly playable) | Morte súbita por peste bubônica (`.01`), varíola (`.02`), tifo (`.03`), câncer (`.04`), pneumonia (`.05`), tuberculose (`.06`), lepra (`.07`), gota (`.08`), grande varíola (`.09`), doença estranha (`.10`) |
-| `darkages_more_illnesses.txt` | `darkages_more_illnesses` (`L518` / `5`) | `darkages_more_illnesses_on_action` | `.01` (`+ill`) -> `.02` cura / `.03` agrava (`pneumonic/leper/consumption/cancer`) -> `.04` melhora / `.5` morte. **BUG**: `.03` (`L354`) chama `darkages_more_illnesses.05`, mas o evento em `L480` chama-se `darkages_more_illnesses.5` |
-| `darkages_sickly_child_dies.txt` | `darkages_sickly_child_dies` (`L112` / `2`) | `da_diseases_1` | `.02` (`death_sickly`, reduzido por `darkages_children_mortality_reduced`) -> `.01` notificação ao pai |
-| `darkages_wound_recovery.txt` | `darkages_wound_recovery` (`L348` / `1`) | `darkages_wound_consequences` (quarterly + yearly) | `.01`: recuperação arriscada podendo gerar `scarred`, `maimed` ou `death_wounds` |
-| `darkages_infertility.txt` | `darkages_infertility` (`L274` / `5`) | `darkages_fertility_chance`, `darkages_apply_infertile`, `on_marriage`/`on_concubinage`, `on_birth_child` | `.01` aplica marcador `darkages_barren2`; `.02` aplica `darkages_barren1` (`-10` fertilidade em ~5%); `.03` revela `infertile`; `.04` -> `.05` `impotent` pós-parto |
+| `darkages_bad_traits_courtier.txt` | `darkages_bad_traits_courtier` (`2`) | `da_death_events`, `da_spymaster_warnings` | `.01` (4 opt, `death_murder` by ill-traited courtier); `.02` Spymaster warning |
+| `darkages_control_brings_death.txt` | `darkages_control_brings_death` (`4`) | `da_death_events`, `da_spymaster_warnings` | **Updated in `v2.1`:** `county_opinion -> popular_opinion` (`16x`) and thresholds migrated to `darkages_121_control_90 / 75 / 50` (plus updated tooltips across 9 languages); `.01/.02` `death_attacked`, `.03/.04` warnings |
+| `darkages_culture_change_brings_death.txt` | `darkages_culture_change_brings_death` (`1`) | `da_death_events` | `.01` (4 opt): cultural fanatic reacts to county culture conversion |
+| `darkages_depression_brings_death.txt` | `darkages_depression_brings_death` (`1`) | `da_death_events`, `darkages_landless_death` | `.01` (`death_suicide` / `+infirm` from severe depression) |
+| `darkages_dread_brings_death.txt` | `darkages_dread_brings_death` (`4`) | `da_death_events`, `da_spymaster_warnings` | `.01` *Dread Brings Death*, `.02` *Tyranny Brings Death*, `.03/.04` warnings |
+| `darkages_fabricate_claim_brings_death.txt` | `darkages_fabricate_claim_brings_death` (`1`) | `da_death_events` | `.01` (13 opt, `death_murder`) when fabricating claims on targets |
+| `darkages_landless_murders.txt` | `darkages_landless_murders` (`5`) | `darkages_landless_death` | `.01` general; `.02` *Rival's Revenge*; `.03` *Nemesis' Revenge*; `.04` Dread; `.05` Tainted Personality |
+| `darkages_lunacy_possessed_brings_death.txt` | `darkages_lunacy_possessed_brings_death` (`2`) | `da_death_events`, `darkages_landless_death` | `.01` (`death_suicide` / injury); `.02` attack by lunatic/possessed courtier (`death_murder_known`) |
+| `darkages_prison_bring_death.txt` | `darkages_prison_bring_death` (`1`) | `da_death_events` | `.01`: prison death (`darkages_death_prison`) |
+| `darkages_relation_brings_death.txt` | `darkages_relation_brings_death` (`2`) | `da_death_events`, `da_spymaster_warnings` | `.01` external threat (`death_murder_known` / `death_attacked`); `.02` warning |
+| `darkages_religious_change_brings_death.txt` | `darkages_religious_change_brings_death` (`1`) | `da_death_events` | `.01` (13 opt, `death_murder`): zealot reacts to county religious conversion |
+| `darkages_rival_brings_death.txt` | `darkages_rivals_bring_death` (`3`) | `da_death_events`, `da_spymaster_warnings` | `.01` *Rival's Revenge*; `.03` *Nemesis' Revenge*; `.02` Spymaster warning |
+| `darkages_traits_bring_death.txt` | `darkages_traits_bring_death` (`2`) | `da_death_events`, `da_spymaster_warnings` | `.01` *Popular Revenge* (6 opt, `death_attacked`); `.02` warning |
+
+> **Cross-reference:** `events/darkages_ruthless_taxation.txt` (`.08`, documented in [05 — Realm & Economy](05-events-realm-council-and-economy.md)) also fires inside `da_death_events` with death reason `darkages_death_trampled`.
 
 ---
 
-## 3. Stress, Loucura e Manutenção Psicológica (5 arquivos)
+## 2. Health, Illnesses, Wounds & Infertility (`5` files)
 
-| Arquivo | Namespace (`Linhas` / `#Ev`) | Ganchos | Eventos & Detalhes |
+| File | Namespace (`#Ev`) | Hooks | Events & Notes |
 | :--- | :--- | :--- | :--- |
-| `darkages_ai_stress_fix.txt` | `darkages_ai_stress_fix` (`L140` / `2`) | `darkages_ai_stress_fix`, `_traits` (ocultos) | Regula acúmulo de stress e coping traits na IA |
-| `darkages_genius_lunacy_fix.txt` | `darkages_genius_lunacy_fix` (`L52` / `1`) | `darkages_genius_lunatic_fix_on_action` (oculto) | Previne/corrige inconsistências de `lunatic` com gênio |
-| `darkages_lunacy_effects.txt` | `darkages_lunacy_effects` (`L504` / `6`) | `da_lunacy_effects_on_action`, `da_malnourishment_on_action` | `.01` doar posses; `.02` apreender caravana; `.03` `+celibate`; `.04` perda opinião; `.05` `+weak`; `.06` `extreme_malnourishment` (`-2.75 health`) |
-| `darkages_stress_lunatic.txt` | `darkages_stress_lunacy` (`L262` / `2`) | `on_stress_level_1..3` (`stress_on_actions.txt`), `darkages_high_stress` | `.01`: 5% chance de AVC/morte (`death_stress` / `+infirm`) com regra `darkages_dangerous_stress_thresholds_yes`; `.02` (`>99 stress`): risco de `lunatic_1`, `depressed_1`, `infirm` |
-| `darkages_stress_reduction_player.txt` | `darkages_stress_reduction_player` (`L129` / `2`) | `darkages_stress_reduction_player_character`, `darkages_startup.01` | `.01` (oculto): alívio passivo trimestral de stress em paz para jogador; `.02` explicação no tutorial |
+| `darkages_diseases_bring_death.txt` | `darkages_diseases_bring_death` (`10`) | `da_diseases_1` (yearly everyone) & `da_diseases_2` (quarterly playable) | Sudden death checks for bubonic plague (`.01`), smallpox (`.02`), typhus (`.03`), cancer (`.04`), pneumonia (`.05`), consumption (`.06`), leprosy (`.07`), gout (`.08`), lovers pox / great pox (`.09`), ill/sickly (`.10`) |
+| `darkages_more_illnesses.txt` | `darkages_more_illnesses` (`5`) | `darkages_more_illnesses_on_action` | `.01` (`+ill`) -> `.02` recovery / `.03` progression -> `.04` improvement / `.5` fatal outcome. **Open BUG**: `.03` (`L354`) calls `darkages_more_illnesses.05`, while the block at `L480` is named `darkages_more_illnesses.5` |
+| `darkages_sickly_child_dies.txt` | `darkages_sickly_child_dies` (`2`) | `da_diseases_1` | `.02` (`death_sickly`, lowered under `darkages_children_mortality_reduced`) -> `.01` parent notification |
+| `darkages_wound_recovery.txt` | `darkages_wound_recovery` (`1`) | `darkages_wound_consequences` | `.01`: risky recovery (`scarred`, `maimed`, or `death_wounds`) |
+| `darkages_infertility.txt` | `darkages_infertility` (`5`) | `darkages_fertility_chance`, `darkages_apply_infertile`, `on_marriage`/`on_concubinage`, `on_birth_child` | `.01` roll flag `darkages_barren2`; `.02` applies `darkages_barren1` (~5% infertile); `.03` reveals `infertile`; `.04 -> .05` postpartum `impotent` |
 
 ---
 
-## 4. Complex Dread, Harsh Rule, Purge, Inimigos, Spymaster e Hooks (8 arquivos)
+## 3. Stress, Lunacy & Psychological Maintenance (`5` files)
 
-| Arquivo | Namespace (`Linhas` / `#Ev`) | Ganchos | Eventos & Detalhes |
+| File | Namespace (`#Ev`) | Hooks | Events & Notes |
 | :--- | :--- | :--- | :--- |
-| `darkages_dread.txt` | `darkages_dread` (`L3637` / `8`) | `darkages_onaction_medley_2` | `.01` mercados; `.02` briga no conselho (`darkages_dilettante`); `.03->.04/.05` assassinato por respeito (`death_murder`); `.06` justiça local; `.07->.08` execução (`death_execution`) e vingança (`death_murder`) |
-| `darkages_dread_opinion.txt` | `darkages_dread_opinion` (`L189` / `1`) | `quarterly_playable_pulse`, `random_yearly_playable_pulse` | `.01` (oculto, regra `darkages_complex_dread_active`): sincroniza desgaste de opinião por Dread |
-| `darkages_dread_positive_character_interaction.txt` | `darkages_dread_positive_character_interaction` (`L1417` / `12`) | `enforce_interaction_darkages` ("Intimidate") | `.01` disputa de vontade; ramifica em sucessos/falhas `.02..12` (ouro, prestígio, influência, piedade, renome, opinião) |
-| `darkages_harsh_rule.txt` | `darkages_harsh_rule` (`L185` / `4`) | Pulsos trimestral/anual, `on_death` | `.01/.03/.04/.05` (ocultos): mantêm Dread >= 20, controle/opinião `darkages_opinion_county_harsh_rule`, stress anual e limpeza pós-morte |
-| `darkages_purge.txt` | `darkages_purge` (`L617` / `2`) | `darkages_enforce_a_purge_decision` | `.01` execuções da purga (`kinslayer_2/3`, `darkages_death_purge`); `.02` tentativa de vingança (`death_attacked`) |
-| `darkages_spymaster.txt` | `darkages_spymaster` (`L5026` / `22`) | `medley_1`, `darkages_framed_player` | `.01->.02..04` agente queimado; `.05->.06/.07` prisão e confissão (`darkages_powerful_spy_network_defeated` / `failed_interrogation`); `.13->.08->.09..12` resgate de parente (`darkages_hero`); `.14` segurança interna; `.15->.16/.17` & `.18->.19..21` armação (`darkages_framed`); `.22` recrutamento |
-| `darkages_enemies.txt` | `darkages_enemies` (`L1779` / `5`) | `darkages_onaction_medley_3` | `.01` boatos; `.02` assalto; `.03` calúnia provincial (`darkages_opinion_county_enemy`); `.04` intriga religiosa; `.05` difamação cara |
-| `darkages_hooks.txt` | `darkages_hooks` (`L770` / `4`) | `darkages_onaction_hooks` | `.01..03` cobrança de favores políticos/públicos/religiosos (`+disloyal`, renome/prestígio/piedade); `.04` perdão magnânimo |
+| `darkages_ai_stress_fix.txt` | `darkages_ai_stress_fix` (`2`) | `darkages_ai_stress_fix`, `_traits` (hidden) | Moderates AI stress accumulation and coping traits |
+| `darkages_genius_lunacy_fix.txt` | `darkages_genius_lunacy_fix` (`1`) | `darkages_genius_lunatic_fix_on_action` (hidden) | Cleans up conflicting lunatic/genius trait interactions |
+| `darkages_lunacy_effects.txt` | `darkages_lunacy_effects` (`6`) | `da_lunacy_effects_on_action`, `da_malnourishment_on_action` | `.01` give away gold; `.02` seize caravan; `.03` `+celibate`; `.04` opinion loss; `.05` `+weak`; `.06` `extreme_malnourishment` (`-2.75 health`) |
+| `darkages_stress_lunatic.txt` | `darkages_stress_lunacy` (`2`) | `on_stress_level_1..3` (`stress_on_actions.txt`), `darkages_high_stress` | `.01`: 5% stroke/death chance (`death_stress` / `+infirm`) under `darkages_dangerous_stress_thresholds_yes`; `.02` (`stress > 99`): risk of `lunatic_1`, `depressed_1`, `infirm` |
+| `darkages_stress_reduction_player.txt` | `darkages_stress_reduction_player` (`2`) | `darkages_stress_reduction_player_character`, `darkages_startup.01` | `.01` (hidden): passive quarterly stress relief at peace for players; `.02` tutorial popup |
+
+---
+
+## 4. Complex Dread, Harsh Rule, Purge, Spymaster, Enemies & Hooks (`8` files)
+
+| File | Namespace (`#Ev`) | Hooks | Events & `v2.1` Notes |
+| :--- | :--- | :--- | :--- |
+| `darkages_dread.txt` | `darkages_dread` (`8`) | `darkages_onaction_medley_2` | `.01` markets; `.02` council quarrel (`darkages_dilettante`); `.03->.04/.05` fear murder; `.06` harsh justice; `.07->.08` execution/retaliation (`v2.1`: county control losses scaled via `darkages_121_control_loss_factor`) |
+| `darkages_dread_opinion.txt` | `darkages_dread_opinion` (`1`) | `quarterly_playable_pulse`, `random_yearly_playable_pulse` | `.01` (hidden, `darkages_complex_dread_active`): syncs dread opinion penalty modifiers |
+| `darkages_dread_positive_character_interaction.txt` | `darkages_dread_positive_character_interaction` (`12`) | `enforce_interaction_darkages` ("Intimidate") | `.01` contest of wills branching into `.02..12` (gold, prestige, influence, piety, renown, opinion) |
+| `darkages_harsh_rule.txt` | `darkages_harsh_rule` (`4`) | Quarterly/yearly pulses, `on_death` | `.01/.03/.04/.05` (hidden): sustain `dread >= 20`, `darkages_opinion_county_harsh_rule`, yearly stress, death cleanup (`v2.1`: control drops scaled via `darkages_121_control_loss_factor`) |
+| `darkages_purge.txt` | `darkages_purge` (`2`) | `darkages_enforce_a_purge_decision` | `.01` purge executions (`kinslayer_2/3`, `darkages_death_purge`); `.02` assassination attempt (`death_attacked`) |
+| `darkages_spymaster.txt` | `darkages_spymaster` (`22`) | `medley_1`, `darkages_framed_player` | `.01->.02..04` burned agent; `.05->.06/.07` imprisonment & interrogation; `.13->.08->.09..12` kin rescue (`darkages_hero`); `.14` internal security; `.15..21` framing player (`darkages_framed`); `.22` recruitment |
+| `darkages_enemies.txt` | `darkages_enemies` (`5`) | `darkages_onaction_medley_3` | `.01` rumors; `.02` highway ambush; `.03` county slander (`darkages_opinion_county_enemy`); `.04` religious intrigue; `.05` costly defamation |
+| `darkages_hooks.txt` | `darkages_hooks` (`4`) | `darkages_onaction_hooks` | `.01..03` political/public/religious hook leverage (`+disloyal`, renown/prestige/piety); `.04` magnanimous pardon |

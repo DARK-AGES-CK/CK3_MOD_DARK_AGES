@@ -1,78 +1,76 @@
-[← Voltar ao Índice](INDEX.md)
+[← Back to Index](INDEX.md)
 
-# 05 — Eventos Customizados: Reino, Conselho, Guerra e Economia
+# 05 — Custom Events: Realm, Council, War & Economy
 
-> **Escopo:** `42` dos `105` arquivos em `darkages/events/darkages_*.txt` cobrindo conselheiros, relação com vassalos, impostos burocráticos, legitimidade/tirania, finanças/comércio/pirataria/urbanização e guerra/treino.
-> **Alvo do mod:** Dark Ages `3.62 (13/11/2026)` para CK3 `1.20.1.2`.
-
----
-
-## 1. Conselho & Dinâmica Interna (6 arquivos)
-
-Os cinco pacotes temáticos do conselho disparam principalmente via `darkages_onaction_medley_1`; problemas internos de conselheiros via `darkages_councillors_negative_opinion` e `medley_3`:
-
-| Arquivo | Namespace (`Linhas` / `#Ev`) | Ganchos | Eventos & Detalhes |
-| :--- | :--- | :--- | :--- |
-| `darkages_chancellor.txt` | `darkages_chancellor` (`L2652` / `18`) | `medley_1` | `.01` propaganda (`darkages_opinion_county_propaganda`); `.02->.03..05` fome (`bad_harvest`, `death_attacked`); `.06->.07..09` gafe diplomática; `.10->.11..14` reunião regional (`darkages_regional_meeting`); `.15->.16/.17` esquemas internos; `.18` recrutamento de estudioso |
-| `darkages_steward.txt` | `darkages_steward` (`L2675` / `12`) | `medley_1`, `steward_warning3` | `.01->.02..05` plano de construção (`building_investments`); `.06` planos tributários (`darkages_tax_plan1..5`); `.07->.08` imposto especial (`special_tax_1/2`); `.09` enchente (`major_relief_efforts`); `.10` infraestrutura (`major_development`); `.11` talento; `.12` aviso *Deep Pockets* |
-| `darkages_marshal.txt` | `darkages_marshal` (`L1496` / `11`) | `medley_1` | `.01->.02/.03` guerrilha (`darkages_marshal_guerrilla`); `.04->.05/.06` recrutamento (`darkages_marshal_levies`); `.07` foco marcial (`darkages_marshal_martial_focus`); `.08->.09` treino de tropas; `.10` coesão (`lack_of_cohesive_strength`); `.11` talento |
-| `darkages_court_chaplain.txt` | `darkages_court_chaplain` (`L1641` / `8`) | `medley_1` | `.01` tutor; `.02` milícia religiosa (`religious_militia`); `.03->.04/.05` retiro espiritual (`spiritual_retreat_positive/negative`); `.06` esmolas (`welfare_network`); `.07` ouro por piedade; `.08` talento |
-| `darkages_council.txt` | `darkages_council` (`L2026` / `5`) | `medley_3` | `.01` respeito; `.02` conselheiro talentoso (`+darkages_experienced_politician`); `.03` sinergia (`darkages_council_*`); `.04` debate (`darkages_dilettante`); `.05` lenda |
-| `darkages_councillors_negative_opinion.txt` | `darkages_councillors_negative_opinion` (`L1922` / `8`) | `darkages_councillors_negative_op`, `da_spymaster_warnings` | `.01->.02/.03` boatos; `.04` desvio de verba; `.05` reputação; `.06` atrito religioso; `.07` aposta dinástica; `.08` aviso do Spymaster |
+> **Scope:** `42` of the `105` `darkages/events/darkages_*.txt` files covering councilors, vassal relations, bureaucratic vassal taxes, legitimacy/tyranny, bankruptcy, trade, piracy, urbanization, and warfare/training.
+> **Baseline:** Dark Ages `3.62 + CK3 1.21 update v2.1` targeting **CK3 `1.21.0.3 (Florin)`**.
 
 ---
 
-## 2. Reino, Vassalos, Influência, Tirania & Legitimidade (13 arquivos)
+## 1. Council & Internal Court Politics (`6` files)
 
-| Arquivo | Namespace (`Linhas` / `#Ev`) | Ganchos | Eventos & Detalhes |
+| File | Namespace (`#Ev`) | Hooks | Events & `v2.1` Updates |
 | :--- | :--- | :--- | :--- |
-| `darkages_vassal_taxes.txt` | `darkages_vassal_bureaucracy` (`L1524` / `1`) | `darkages_vassal_taxes` (`quarterly_playable_pulse`, regra `darkages_vassal_taxes_rule`) | `.01` (oculto): limpa e reaplica `darkages_vassals_bureaucracy_1..19` (`>=10` até `>=105` vassalos, `-5%` a `-95%`), `_1_adm.._24_adm` (`>=10` a `>=135`, `-2%` a `-50%`) ou `_1_celestial.._24_celestial` (`>=15` a `>=185`, `-2%` a `-50%`) |
-| `darkages_distance_effects.txt` | `darkages_distance_effects` (`L625` / `1`) | `darkages_vassal_range` (`darkages_vassal_distance_on`) | `.01` (oculto): aplica `darkages_opinion_range_1..5` (`-10` a `-75` opinião) em vassalos distantes da capital |
-| `darkages_estates_realm.txt` | `darkages_estates_of_the_realm` (`L780` / `5`) | `estates_of_the_realm_request`, `spymaster_warnings`, decisão `darkages_assemble_estates` | `.01` demanda espontânea (`darkages_county_despondent`); `.02/.03/.04` desfechos dos Estados (`darkages_estates_realm_lost`); `.05` aviso de conspiração |
-| `darkages_vassals.txt` | `darkages_vassals` (`L1705` / `7`) | `medley_1`, `medley_2`, `medley_3` | `.01->.02` ganância; `.03` câmara dos vassalos (`darkages_vassal_chamber1/2`); `.04` equilíbrio; `.05->.06` levies (`levy_improvements1/2`, ferimento); `.07` plano econômico (`darkages_vassal_economic_plan`) |
-| `darkages_vassals_turn_rivals.txt` | `darkages_vassals_turn_rivals` (`L187` / `1`) | `darkages_vassal_rival` | `.01`: vassalo descontente vira rival |
-| `darkages_influence.txt` | `darkages_influence` (`L3870` / `6`) | `darkages_influence_medley`, `_bonus` | `.01..05` disputas de influência política/militar/religiosa em reinos admin/burocráticos; `.99` (oculto) bônus mensal de IA conforme `darkages_influence` |
-| `darkages_legitimacy.txt` | `darkages_legitimacy` (`L4759` / `13`) | `darkages_legitimacy_maintenance_player`, `medley_1/2/3` | **BUG sintático**: `.01` em `L9` está escrito `darkages_legitimacy.01 = = {` (deveria ajustar legitimidade anual por traços via `darkages_legitimacy_maintenance_player`). `.02..04` ordenanças/cônjuge/púlpito; `.05..08` validação/desgaste; `.09->.10..13` crônicas históricas |
-| `darkages_minor_nobles.txt` | `darkages_minor_nobles` (`L1031` / `11`) | `darkages_minor_nobles` (`3y`) | `.01->.10..17` sorte/azar com nobres menores; `.18/.19` eventos diretos |
-| `darkages_tyranny.txt` | `darkages_tyranny` (`L3181` / `5`) | `medley_2` | `.01` imposto solidário; `.02` ordenanças (`darkages_county_ordinances`); `.03` barganha (`poor_bargain`/`political_maneuvering`); `.04` (`levies_curtailed`); `.05` jogo sujo |
-| `darkages_alliances.txt` | `darkages_alliances` (`L219` / `2`) | `negotiate_alliance_darkages` | `.02` aliança selada; `.03` fracasso diplomático |
-| `darkages_create_alliance_ai.txt` | `darkages_create_alliance` (`L123` / `1`) | `darkages_ai_alliances` (`3y`) | `.01` (oculto): cria alianças estratégicas para IA |
-| `darkages_byz_nerf.txt` | `darkages_byz_nerf` (`L193` / `1`) | `darkages_byzantium_nerf` (`5y`, `darkages_AI_Byz_nerf_enabled`) | `.01` (oculto): aplica contrapesos periódicos em `title:e_byzantium` controlado pela IA |
-| `darkages_benefits.txt` | `darkages_benefits` (`L83` / `1`) | `five_year_playable_pulse` | `.01` (*The Fruits of Abundance*): distribuição quinquenal de ouro por suserano a vassalos Administrative/Celestial/Mandala/Meritocratic |
+| `darkages_chancellor.txt` | `darkages_chancellor` (`18`) | `medley_1` | `.01` propaganda; `.02->.03..05` bad harvest; `.06->.07..09` diplomatic blunder; `.10->.11..14` regional meeting; `.15->.16/.17` intrigue; `.18` scholar (`v2.1`: uses `darkages_121_control_*` thresholds and `darkages_121_control_loss_factor`) |
+| `darkages_steward.txt` | `darkages_steward` (`12`) | `medley_1`, `steward_warning3` | `.01->.02..05` building investments; `.06` tax plans (`darkages_tax_plan1..5`); `.07->.08` special tax; `.09` flood relief; `.10` major infrastructure; `.11` talent; `.12` warning (`v2.1`: `darkages_121_control_loss_factor` applied to 10 control drops) |
+| `darkages_marshal.txt` | `darkages_marshal` (`11`) | `medley_1` | `.01->.02/.03` guerrilla war; `.04->.05/.06` levy drive; `.07` martial focus; `.08->.09` drill; `.10` lack of cohesion; `.11` talent |
+| `darkages_court_chaplain.txt` | `darkages_court_chaplain` (`8`) | `medley_1` | `.01` tutor; `.02` religious militia; `.03->.04/.05` spiritual retreat; `.06` welfare alms; `.07` gold for piety; `.08` talent |
+| `darkages_council.txt` | `darkages_council` (`5`) | `medley_3` | `.01` respect; `.02` talented councilor; `.03` council synergy; `.04` debate (`darkages_dilettante`); `.05` legend (`v2.1`: scaled control loss via `darkages_121_control_loss_factor`) |
+| `darkages_councillors_negative_opinion.txt` | `darkages_councillors_negative_opinion` (`8`) | `darkages_councillors_negative_op`, `da_spymaster_warnings` | `.01->.02/.03` gossip; `.04` embezzlement; `.05` reputation smear; `.06` religious friction; `.07` dynastic gamble; `.08` warning |
 
 ---
 
-## 3. Economia, Urbanização, Comércio, Pirataria & Finanças (16 arquivos)
+## 2. Realm, Vassals, Influence, Tyranny & Legitimacy (`13` files)
 
-| Arquivo | Namespace (`Linhas` / `#Ev`) | Ganchos | Eventos & Detalhes |
+| File | Namespace (`#Ev`) | Hooks | Events & `v2.1` Updates |
 | :--- | :--- | :--- | :--- |
-| `darkages_check_development.txt` | `darkages_check_development` (`L708` / `3`) | `darkages_infrastructure_uplift_normal`, `_penalty`, `steward_warning1`, `startup.01` | `.01`: cobra taxa de infraestrutura em degraus `10..90` de `development_level` (`darkages_development_10..90`) ou pune (`darkages_development_penalty`). **Bug leve**: faixa inicial `10` checa `development_level < 19` (`L30/L90`) em vez de `<= 19`, criando gap no nível `19`. `.04` (`-1` dev por falta de infra); `.05` tutorial |
-| `darkages_bankrupt.txt` | `darkages_bankrupt` (`L988` / `5`) | `darkages_onaction_bankrupt` (`quarterly`) | `.01..05`: penalidades severas por tesouro negativo (prestígio, renome, `darkages_opinion_county_bankrupt1..5`, controle/opinião) |
-| `darkages_corruption.txt` | `darkages_corruption` (`L1148` / `11`) | `darkages_corruption_decision`, `darkages_corruption` | `.01->.02..06` escolha de ganho corrupto (ouro/prestígio/piedade/legitimidade/influência); `.07..11` consequências negativas anuais (`hooks`, prestígio, piedade, legitimidade) |
-| `darkages_establish_trade_route.txt` | `darkages_establish_trade_route` (`L256` / `6`) | `darkages_establish_trade_route_decision` | `.01` falha; `.02..06` concede `darkages_modifier_trade_route_1..5` (`+7.5%..+25%` renda) |
-| `darkages_focus.txt` | `darkages_focus` (`L768` / `2`) | `darkages_onaction_long_term_focus`, `on_death` | `.01` (5 opt): escolhe foco estratégico (`prestige1..3`, `piety1..3`, `lifestyle1..4`, `focus_people`, `opinion_focus_people1..3`); `.02` limpa foco provincial pós-morte |
-| `darkages_loans.txt` | `darkages_loans` (`L838` / `7`) | `darkages_loan_dec`, `on_death`, `steward_warning2` | `.01..04` ofertas por tier (Conde `100`, Duque `250`, Rei `500`, Imperador `1000`); `.05` herança da dívida; `.06` cobrança forçada; `.07` lembrete |
-| `darkages_piety.txt` | `darkages_piety` (`L4683` / `16`) | `medley_2` | `.01`, `.02->.03..05`, `.07->.08..12`, `.13..16`. **BUG**: `.02` (`L476`) dispara `id = darkages_piety.6`, mas o evento em `L1486` é `darkages_piety.06` (`<-NONE`) |
-| `darkages_piracy.txt` | `darkages_piracy` (`L4756` / `31`) | `da_piracy_events`, `quarterly`/`yearly` | Campanha pirata completa (`.01..31`, inclui `+darkages_pirate`, `fleet_involved/convert`, `darkages_raided`, `pressed`). **BUG**: `.06` (`L966/L978`) chama `.7`/`.8`, mas os eventos em `L1028/L1072` são `darkages_piracy.07` e `.08` |
-| `darkages_prestige.txt` | `darkages_prestige` (`L2679` / `19`) | `medley_2` | `.01` (4 opt), `.02->.03/.04`, `.05->.06..10->.11` torneio, `.12->.13..15`, `.16->.17..19` exposição (`.18/.19` com `death_execution`) |
-| `darkages_prestige_fix.txt` | `darkages_prestige_fix` (`L118` / `1`) | `darkages_prestige_fix_ai` | `.01` (oculto): evita/corrige falência de prestígio da IA |
-| `darkages_province_penalties.txt` | `darkages_county_penalty_control` (`L2896` / `2`) | `medley_3` | `.01/.02` (10 opt cada): crises severas de opinião e controle em condados (`darkages_opinion_county_penalty1..4`) |
-| `darkages_provinces.txt` | `darkages_provinces` (`L2433` / `7`) | `medley_3` | `.01/.04/.05 -> .02/.03` oportunidades diplomáticas/militares/gestão (`darkages_county_mde/ms/ms2`); `.06` segurança (`local_militia/envy/abandoned`); `.07` defesa (`layered_defence`) |
-| `darkages_ruthless_taxation.txt` | `darkages_ruthless_taxation` (`L2085` / `10`) | `darkages_ruthless_taxes`, `_maintenance`, `da_death_events`, `steward_warning4` | `.01..07` efeitos colaterais de impostos extorsivos (`darkages_ruthless_taxes`, `neg_op_ruth_tax`, `rt_investment`); `.08` linchamento (`darkages_death_trampled`); `.09` manutenção; `.10` aviso |
-| `darkages_special_contribution.txt` | `darkages_special_contribution` (`L104` / `1`) | `darkages_special_contribution_decision` | `.01`: coleta ouro dos vassalos em troca de tirania/opinião |
-| `darkages_trade.txt` | `darkages_trade` (`L3245` / `11`) | `medley_3` | `.01->.02->.03` ou `.04` emboscada (`death_murder`); `.05` conselho local (`trade_local_council_1..6`); `.06->.07..09` viagem longa (`darkages_death_bandits`); `.10` escravidão/ajuda; `.11` feiras (`merc_traders`, `above_traders`, `cruel_traders`) |
-| `darkages_treasury_fix.txt` | `darkages_celestial_fix` (`L211` / `4`) | `quarterly_playable_pulse`, `random_yearly_playable_pulse` | `.01..04` (ocultos): controlam acúmulo excessivo de ouro/tesouro em sistemas Celestial/administrativos |
+| `darkages_vassal_taxes.txt` | `darkages_vassal_bureaucracy` (`1`) | `darkages_vassal_taxes` (`quarterly_playable_pulse`, `darkages_vassal_taxes_rule`) | `.01` (hidden): applies `darkages_vassals_bureaucracy_1..19` (`>=10` to `>=105`, `-5%..-95%`), `_1_adm.._24_adm`, or `_1_celestial.._24_celestial`. **`v2.1` FIX:** restored missing `70–74` step (`count >= 75` -> `count >= 70`) |
+| `darkages_distance_effects.txt` | `darkages_distance_effects` (`1`) | `darkages_vassal_range` (`darkages_vassal_distance_on`) | `.01` (hidden): applies `darkages_opinion_range_1..5` (`-10..-75` opinion) on distant vassals |
+| `darkages_estates_realm.txt` | `darkages_estates_of_the_realm` (`5`) | `estates_of_the_realm_request`, `spymaster_warnings`, `darkages_assemble_estates` | `.01` spontaneous demand; `.02/.03/.04` Estates outcomes; `.05` plot warning |
+| `darkages_vassals.txt` | `darkages_vassals` (`7`) | `medley_1`, `medley_2`, `medley_3` | `.01->.02` greed; `.03` vassals' chamber (`1/2`); `.04` balance; `.05->.06` levy improvements; `.07` economic plan |
+| `darkages_vassals_turn_rivals.txt` | `darkages_vassals_turn_rivals` (`1`) | `darkages_vassal_rival` | `.01`: disgruntled vassal becomes rival |
+| `darkages_influence.txt` | `darkages_influence` (`6`) | `darkages_influence_medley`, `_bonus` | `.01..05` administrative influence struggles; `.99` (hidden) AI monthly influence rule modifier |
+| `darkages_legitimacy.txt` | `darkages_legitimacy` (`13`) | `darkages_legitimacy_maintenance_player`, `medley_1/2/3` | **`v2.1` FIXES:** fixed `.01 = = {` syntax error at `L9` and restricted `.05` seneschal appointment to vacant & allowed positions. `.02..13` cover ordinances, pulpit, erosion, and chronicles |
+| `darkages_minor_nobles.txt` | `darkages_minor_nobles` (`11`) | `darkages_minor_nobles` (`3y`) | `.01->.10..17`, `.18/.19` (`v2.1`: 7 county control losses scaled with `darkages_121_control_loss_factor`) |
+| `darkages_tyranny.txt` | `darkages_tyranny` (`5`) | `medley_2` | `.01` solidarity levy; `.02` county ordinances; `.03` political maneuver; `.04` levies curtailed; `.05` foul play (`v2.1`: `change_development_progress -> change_prosperity_progress`) |
+| `darkages_alliances.txt` | `darkages_alliances` (`2`) | `negotiate_alliance_darkages` | `.02` alliance forged; `.03` talks fail |
+| `darkages_create_alliance_ai.txt` | `darkages_create_alliance` (`1`) | `darkages_ai_alliances` (`3y`) | `.01` (hidden): AI alliance builder (`v2.1`: added `NOT = { this = root }` and `scope:darkages_target_ally ?=`) |
+| `darkages_byz_nerf.txt` | `darkages_byz_nerf` (`1`) | `darkages_byzantium_nerf` (`5y`) | `.01` (hidden): periodic nerfs on AI `title:e_byzantium` |
+| `darkages_benefits.txt` | `darkages_benefits` (`1`) | `five_year_playable_pulse` | `.01` (*The Fruits of Abundance*): 5-year gold distribution to Administrative/Celestial/Mandala/Meritocratic vassals |
 
 ---
 
-## 4. Guerra, Tropas Admin & Treino (7 arquivos)
+## 3. Economy, Urbanization, Trade, Piracy & Finance (`16` files)
 
-| Arquivo | Namespace (`Linhas` / `#Ev`) | Ganchos | Eventos & Detalhes |
+| File | Namespace (`#Ev`) | Hooks | Events & `v2.1` Notes |
 | :--- | :--- | :--- | :--- |
-| `darkages_adm_maa_fixes.txt` | `darkages_adm_maa_fixes` (`L392` / `1`) | `darkages_adm_maa` (`on_game_start_after_lobby`) | `.01` (oculto): gera regimentos MaA iniciais (`skoutatoi`, `ayrudzi`, `conrois`, `akritai`, `ballistrai`) se `title:e_byzantium` tiver `< 2` regimentos |
-| `darkages_battlefield_mastery.txt` | `darkages_battlefield_mastery` (`L110` / `3`) | `darkages_remove_battlefield_mastery` (`.03` apenas) | `.03` (oculto) remove `darkages_battle_mastery`. **Dead code**: `.01` (concede `darkages_battle_mastery` se `martial >= 21`) e `.02` (remove) têm `<-NONE` — sem gancho que os dispare |
-| `darkages_border_raids.txt` | `darkages_border_raids` (`L327` / `5`) | `darkages_plan_border_raid`, `marshal_warning1` | `.01->.03` falha; `.02->.04` sucesso de saque; `.05` aviso do Marechal |
-| `darkages_commander_traits_xp.txt` | `darkages_commander_traits_xp` (`L301` / `2`) | `darkages_improve_commander_traits_decision` | `.01` sucesso no aperfeiçoamento tático; `.02` falha |
-| `darkages_train_combat.txt` | `darkages_train_combat` (`L585` / `2`) | `darkages_train_combat_decision` | `.01` treino com Blademaster (`lifestyle_blademaster`); `.03` revés (`wounded_1/2`) |
-| `darkages_train_knights.txt` | `darkages_train_knights` (`L130` / `1`) | `darkages_train_knights_decision` | `.01`: melhora cavaleiros com `< 21` Prowess com risco de ferimento e `death_training_accident` |
-| `darkages_war.txt` | `darkages_war` (`L3487` / `16`) | `da_war_events1/2`, `quarterly`/`yearly`, `increased_stress_aggressive_warfare` | `.01->.02..05` envolvimento marcial; `.06..10` eventos de campanha (`indepth_leadership`, `attacker/defender_advantage`); `.11/.12` exaustão de guerra nos condados (`war_exhaustion1..4`); `.13/.14` lealdade; `.15` traição (`+disloyal`); `.16` stress por guerra ofensiva |
+| `darkages_check_development.txt` | `darkages_check_development` (`3`) | `darkages_infrastructure_uplift_normal`, `_penalty`, `steward_warning1`, `startup.01` | **Updated in `v2.1`:** `development_level -> prosperity_level` (`72x`), `change_development_level -> change_prosperity_level` (`1x`), plus `[prosperity|E]` localization in `replace/darkages_121_prosperity_*`. **Still-open BUG:** tier `10` checks `prosperity_level < 19` (`L30/L90`) while tier `20` starts at `> 19`, skipping level `19` |
+| `darkages_bankrupt.txt` | `darkages_bankrupt` (`5`) | `darkages_onaction_bankrupt` (`quarterly`) | **Updated in `v2.1`:** `change_development_level -> change_prosperity_level`, `decrease_tribal/crown_authority_effect -> change_authority_effect = { CHANGE = -1 }`, and county control losses scaled via `darkages_121_control_loss_factor` |
+| `darkages_corruption.txt` | `darkages_corruption` (`11`) | `darkages_corruption_decision`, `darkages_corruption` | `.01->.02..06` corrupt windfalls; `.07..11` yearly negative consequences |
+| `darkages_establish_trade_route.txt` | `darkages_establish_trade_route` (`6`) | `darkages_establish_trade_route_decision` | `.01` failure; `.02..06` grants `darkages_modifier_trade_route_1..5` (`+7.5%..+25%` income) |
+| `darkages_focus.txt` | `darkages_focus` (`2`) | `darkages_onaction_long_term_focus`, `on_death` | `.01` strategic long-term focus (`prestige`, `piety`, `lifestyle`, `focus_people`); `.02` clears provincial focus on death |
+| `darkages_loans.txt` | `darkages_loans` (`7`) | `darkages_loan_dec`, `on_death`, `steward_warning2` | `.01..04` tier loans (`100/250/500/1000`); `.05` inheritance; `.06` forced collection; `.07` reminder |
+| `darkages_piety.txt` | `darkages_piety` (`16`) | `medley_2` | `v2.1`: `darkages_121_control_loss_factor` applied (`2x`). **Still-open BUG:** `.02` (`L476`) calls `darkages_piety.6`, but `L1486` defines `darkages_piety.06` |
+| `darkages_piracy.txt` | `darkages_piracy` (`31`) | `da_piracy_events` | **Updated in `v2.1`:** `common_tradeport_01 -> is_coastal = yes` (`9x`) and `darkages_121_control_loss_factor` applied. **Still-open BUG:** `.06` calls `.7`/`.8` (`L966/L978`), whereas `L1028/L1072` define `.07` and `.08` |
+| `darkages_prestige.txt` | `darkages_prestige` (`19`) | `medley_2` | `.01..19` prestige disputes, tournaments, and exposure (`death_execution`) |
+| `darkages_prestige_fix.txt` | `darkages_prestige_fix` (`1`) | `darkages_prestige_fix_ai` | `.01` (hidden): prevents/corrects AI prestige bankruptcy |
+| `darkages_province_penalties.txt` | `darkages_county_penalty_control` (`2`) | `medley_3` | `.01/.02` severe popular-opinion and control crises (`v2.1`: `29` losses scaled via `darkages_121_control_loss_factor`) |
+| `darkages_provinces.txt` | `darkages_provinces` (`7`) | `medley_3` | `.01..07` diplomatic/martial/stewardship county events (`v2.1`: scaled control loss) |
+| `darkages_ruthless_taxation.txt` | `darkages_ruthless_taxation` (`10`) | `darkages_ruthless_taxes`, `_maintenance`, `da_death_events`, `steward_warning4` | `.01..07` harsh tax fallout (`v2.1`: `24` control drops scaled via `darkages_121_control_loss_factor`); `.08` lynching (`darkages_death_trampled`); `.09` upkeep; `.10` warning |
+| `darkages_special_contribution.txt` | `darkages_special_contribution` (`1`) | `darkages_special_contribution_decision` | `.01`: extracts gold from vassals for tyranny/opinion penalty |
+| `darkages_trade.txt` | `darkages_trade` (`11`) | `medley_3` | **Updated in `v2.1`:** `change_development_level -> change_prosperity_level` (`5x`) and `darkages_121_control_loss_factor` applied |
+| `darkages_treasury_fix.txt` | `darkages_celestial_fix` (`4`) | `quarterly_playable_pulse`, `random_yearly_playable_pulse` | `.01..04` (hidden): throttles treasury accumulation in Celestial/administrative realms |
+
+---
+
+## 4. Warfare, Admin Regiments & Training (`7` files)
+
+| File | Namespace (`#Ev`) | Hooks | Events & `v2.1` Notes |
+| :--- | :--- | :--- | :--- |
+| `darkages_adm_maa_fixes.txt` | `darkages_adm_maa_fixes` (`1`) | `darkages_adm_maa` (`on_game_start_after_lobby`) | `.01` (hidden): spawns initial MaA for `title:e_byzantium` if `< 2` regiments |
+| `darkages_battlefield_mastery.txt` | `darkages_battlefield_mastery` (`3`) | `darkages_remove_battlefield_mastery` (`.03` only) | `.03` clears `darkages_battle_mastery`. **Open dead code:** `.01` and `.02` still have no callers |
+| `darkages_border_raids.txt` | `darkages_border_raids` (`5`) | `darkages_plan_border_raid`, `marshal_warning1` | `.01->.03` fail; `.02->.04` raid success; `.05` Marshal warning |
+| `darkages_commander_traits_xp.txt` | `darkages_commander_traits_xp` (`2`) | `darkages_improve_commander_traits_decision` | `.01` tactical success; `.02` failure |
+| `darkages_train_combat.txt` | `darkages_train_combat` (`2`) | `darkages_train_combat_decision` | `.01` sparring (`lifestyle_blademaster`); `.03` setback (`wounded_1/2`) |
+| `darkages_train_knights.txt` | `darkages_train_knights` (`1`) | `darkages_train_knights_decision` | `.01`: trains knights `< 21` Prowess (`death_training_accident` risk) |
+| `darkages_war.txt` | `darkages_war` (`16`) | `da_war_events1/2`, pulses, `increased_stress_aggressive_warfare` | `.01..16`: war involvement, campaign advantages, war exhaustion (`v2.1`: `16` control losses scaled via `darkages_121_control_loss_factor`), betrayal (`+disloyal`), offensive warfare stress |

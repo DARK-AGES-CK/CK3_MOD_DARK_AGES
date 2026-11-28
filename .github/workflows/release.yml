@@ -1,0 +1,101 @@
+name: Release
+
+# Roda a cada merge na main (HML -> main) e publica um zip em Releases
+# com a versão incrementada a partir dos commits (Conventional Commits).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Calcular versão
+        id: versao
+        run: |
+          VERSAO_INICIAL="2.1.0"
+          ULTIMA=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)
+
+          if [ -z "$ULTIMA" ]; then
+            echo "Nenhuma tag ainda: primeira release v$VERSAO_INICIAL"
+            echo "versao=$VERSAO_INICIAL" >> "$GITHUB_OUTPUT"
+            echo "faixa=" >> "$GITHUB_OUTPUT"
+            echo "publicar=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Só publica se algo do mod mudou (docs/, .github etc. não contam)
+          if git diff --quiet "$ULTIMA" HEAD -- darkages darkages.mod; then
+            echo "Nada mudou em darkages/ desde $ULTIMA: sem release."
+            echo "publicar=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          MSGS=$(git log "$ULTIMA"..HEAD --format='%s%n%b')
+          IFS=. read -r MAJ MIN PAT <<< "${ULTIMA#v}"
+          if echo "$MSGS" | grep -Eq '^[a-z]+(\([^)]*\))?!:|BREAKING CHANGE'; then
+            MAJ=$((MAJ+1)); MIN=0; PAT=0; NIVEL=major
+          elif echo "$MSGS" | grep -Eq '^feat(\([^)]*\))?:'; then
+            MIN=$((MIN+1)); PAT=0; NIVEL=minor
+          else
+            PAT=$((PAT+1)); NIVEL=patch
+          fi
+          echo "$ULTIMA -> v$MAJ.$MIN.$PAT ($NIVEL)"
+          echo "versao=$MAJ.$MIN.$PAT" >> "$GITHUB_OUTPUT"
+          echo "faixa=$ULTIMA..HEAD" >> "$GITHUB_OUTPUT"
+          echo "publicar=true" >> "$GITHUB_OUTPUT"
+
+      - name: Empacotar mod
+        if: steps.versao.outputs.publicar == 'true'
+        id: zip
+        run: |
+          ZIP=$(bash .github/scripts/empacotar.sh "${{ steps.versao.outputs.versao }}" dist)
+          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
+          unzip -l "$ZIP" | tail -1
+
+      - name: Notas da release
+        if: steps.versao.outputs.publicar == 'true'
+        env:
+          FAIXA: ${{ steps.versao.outputs.faixa }}
+          VER: ${{ steps.versao.outputs.versao }}
+        run: |
+          {
+            echo "## O que mudou"
+            echo
+            if [ -n "$FAIXA" ]; then
+              git log "$FAIXA" --no-merges --format='- %s' | grep -Ev '^- (docs|ci|test)(\(|:)' || echo "- Ajustes internos"
+            else
+              echo "- Primeira release automática"
+            fi
+            echo
+            echo "## Como atualizar na Steam"
+            echo
+            echo "1. Baixe **DarkAges-v$VER.zip** abaixo."
+            echo "2. Extraia em \`Documents/Paradox Interactive/Crusader Kings III/mod/\` (substitua os arquivos antigos)."
+            echo "3. Abra o Paradox Launcher → **All installed mods** → **Upload Mod** → escolha *Dark Ages*."
+          } > notas.md
+          cat notas.md
+
+      - name: Publicar release
+        if: steps.versao.outputs.publicar == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ steps.versao.outputs.versao }}
+        run: |
+          gh release create "v$VER" "${{ steps.zip.outputs.zip }}" \
+            --target "$GITHUB_SHA" \
+            --title "Dark Ages v$VER" \
+            --notes-file notas.md \
+            --latest

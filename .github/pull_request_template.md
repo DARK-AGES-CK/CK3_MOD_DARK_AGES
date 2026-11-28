@@ -1,19 +1,19 @@
-## O que muda
+## What changes
 
-<!-- Descreva em poucas linhas o que esta PR faz. -->
+<!-- Briefly describe what this PR does. -->
 
-## Tipo
+## Type
 
-- [ ] FEATURE (nova funcionalidade)
-- [ ] FIX (correção de bug)
+- [ ] FEATURE (new feature)
+- [ ] FIX (bug fix)
 - [ ] Release (HML → main)
 
-## Como testar no jogo
+## How to test in game
 
-<!-- Passos para conferir no CK3: game rule, save, evento, decisão... -->
+<!-- Steps to check it in CK3: game rule, save, event, decision... -->
 
 ## Checklist
 
-- [ ] Título no padrão `tipo(escopo): descrição`
-- [ ] Testado em jogo, sem erros novos no `error.log`
-- [ ] Localização atualizada (se adicionou textos)
+- [ ] Title follows `type(scope): description`, in English
+- [ ] Tested in game, with no new errors in `error.log`
+- [ ] Localization updated (if text was added)

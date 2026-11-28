@@ -75,14 +75,14 @@ Before running diffs or analyzing vanilla compatibility, validate `<CK3_ROOT>`:
 | Governments, Laws & Expansion Systems | `common/governments/`, `common/laws/`, `common/house_unities/`, `common/trade/`, `common/trade_tasks/`, `common/puppets/`, `common/situation/situations/` | `merchant_government`, playable `republic_government`, `ecclesiastical_government`, trade goods/routes, puppets, situations |
 | Vanilla gameplay overrides | Targeted path mirroring `darkages/<subpath>` | Exact vanilla baseline for any of Dark Ages' `156` overridden `.txt` files |
 
-### 5.2 Runtime Debug Logs (Separate User Data Path, Not `<CK3_ROOT>`)
+### 5.2 Runtime Debug Logs & Engine `script_docs` Export (User Data Path, Not `<CK3_ROOT>`)
 
-Runtime errors appear only when CK3 launches with `-debug_mode`:
+CK3 runs on Paradox's **Clausewitz/Jomini C++ engine** with plaintext game scripts — **no binary decompilation or Unity tooling is needed**. Runtime errors and official engine script dumps appear when CK3 launches with `-debug_mode` under the user's Paradox Interactive logs directory:
 - **Windows:** `%USERPROFILE%\Documents\Paradox Interactive\Crusader Kings III\logs\error.log`
 - **Linux / SteamOS:** `~/.local/share/Paradox Interactive/Crusader Kings III/logs/error.log`
 - **macOS:** `~/Documents/Paradox Interactive/Crusader Kings III/logs/error.log`
 
-Guide the user to launch CK3 in Debug Mode (`Steam Launch Options: -debug_mode`, or via Paradox Launcher settings) and share `error.log` whenever testing script changes.
+Guide the user to launch CK3 in Debug Mode (`Steam Launch Options: -debug_mode`, or via Paradox Launcher settings) and share `error.log` whenever testing script changes. When an AI or modder needs the authoritative engine-supported list of **triggers, effects, modifiers, scopes, and event targets** for a new CK3 patch, ask the user to open the in-game console (`~` / `` ` ``) in `-debug_mode` and run `script_docs`, which writes the official engine reference `.log` files directly into that same `logs/` folder.
 
 ---
 

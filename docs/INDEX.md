@@ -80,7 +80,7 @@ Every branch after `update-1.21` maintains an `AI_GUIDE.md` + `HUMAN_OVERVIEW.md
 | Doc | File | Lines | Size | Verified Coverage |
 | :---: | :--- | :---: | :---: | :--- |
 | `AI` | [AI_GUIDE.md](AI_GUIDE.md) | `80` | `7.6 KB` | Mandatory English-only & dual-doc rules, research workflow, `1.21` modding guardrails, verification |
-| `Base` | [BASE_GAME_ACCESS.md](BASE_GAME_ACCESS.md) | `106` | `10.4 KB` | Environment-agnostic `<CK3_ROOT>` discovery (`CK3_GAME_DIR`, `libraryfolders.vdf`, UNC/WSL), AI-to-user onboarding, audit workflows |
+| `Base` | [BASE_GAME_ACCESS.md](BASE_GAME_ACCESS.md) | `106` | `11.0 KB` | Environment-agnostic `<CK3_ROOT>` discovery (`CK3_GAME_DIR`, `libraryfolders.vdf`, UNC/WSL), AI-to-user onboarding, `script_docs`, audit workflows |
 | `01` | [01-architecture-and-pulses.md](01-architecture-and-pulses.md) | `80` | `10.3 KB` | Mod anatomy (`537` files), boot flow, `6` pulses, `conquest` & `army` hooks, custom `on_actions` |
 | `02` | [02-game-rules-and-defines.md](02-game-rules-and-defines.md) | `132` | `16.3 KB` | `33` game rules, `darkages_defines.txt`, `zz_darkages_121_economy_defines.txt`, `zzzz_darkages_ai.txt` |
 | `03` | [03-decisions-and-interactions.md](03-decisions-and-interactions.md) | `79` | `10.8 KB` | `27` custom decisions, `4` custom interactions, `7` trigger loc keys, vanilla index |

@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import heroCitadel from '../assets/hero-citadel.png';
+import emblemCrest from '../assets/emblem-crest.png';
+import { withBase } from '../utils/url';
+
+interface Props {
+  badge: string;
+  title: string;
+  subtitle: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+}
+
+const { badge, title, subtitle, primaryCta, secondaryCta } = Astro.props;
+---
+
+<section class="da-hero not-content">
+  <Image
+    src={heroCitadel}
+    alt=""
+    class="da-hero__media"
+    loading="eager"
+    fetchpriority="high"
+    widths={[960, 1440, 1920]}
+    sizes="100vw"
+  />
+  <div class="da-hero__scrim" aria-hidden="true"></div>
+  <div class="da-hero__inner">
+    <div class="da-hero__brand">
+      <Image
+        src={emblemCrest}
+        alt=""
+        class="da-hero__crest"
+        width={144}
+        height={144}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <span class="da-kicker">{badge}</span>
+    </div>
+    <h1 class="da-hero__title">{title}</h1>
+    <p class="da-hero__subtitle">{subtitle}</p>
+    <div class="da-hero__actions">
+      <a class="da-btn da-btn--primary" href={withBase(primaryCta.href)}>
+        {primaryCta.label}
+      </a>
+      <a class="da-btn da-btn--secondary" href={withBase(secondaryCta.href)}>
+        {secondaryCta.label}
+      </a>
+    </div>
+  </div>
+</section>

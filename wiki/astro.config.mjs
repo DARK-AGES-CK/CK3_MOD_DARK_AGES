@@ -3,7 +3,7 @@ import starlight from '@astrojs/starlight';
 import { rehypeResponsiveTables } from './src/utils/rehype-responsive-tables.mjs';
 
 export default defineConfig({
-  site: 'https://pch91.github.io',
+  site: 'https://dark-ages-ck.github.io',
   base: '/CK3_MOD_DARK_AGES',
   markdown: {
     rehypePlugins: [rehypeResponsiveTables],
@@ -63,7 +63,7 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/pch91/CK3_MOD_DARK_AGES',
+          href: 'https://github.com/DARK-AGES-CK/CK3_MOD_DARK_AGES',
         },
       ],
       sidebar: [

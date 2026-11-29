@@ -1,0 +1,321 @@
+---
+import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
+import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
+import { withBase } from '../utils/url';
+
+const { toc, locale, pagination } = Astro.locals.starlightRoute;
+const homeHref = withBase(locale ? `/${locale}/` : '/');
+
+const LABELS = {
+	en: {
+		collapse: 'Collapse',
+		collapseAria: 'Collapse right outline panel',
+		expandAria: 'Expand right outline panel',
+		quickHeading: 'Quick Jump',
+		top: 'Back to top',
+		prev: 'Previous guide',
+		next: 'Next guide',
+		home: 'Wiki home',
+	},
+	'pt-br': {
+		collapse: 'Recolher',
+		collapseAria: 'Recolher painel direito',
+		expandAria: 'Expandir painel direito',
+		quickHeading: 'Atalhos Rápidos',
+		top: 'Voltar ao topo',
+		prev: 'Guia anterior',
+		next: 'Próximo guia',
+		home: 'Início da Wiki',
+	},
+	pl: {
+		collapse: 'Zwiń',
+		collapseAria: 'Zwiń prawy panel spisu treści',
+		expandAria: 'Rozwiń prawy panel spisu treści',
+		quickHeading: 'Szybkie skróty',
+		top: 'Na górę strony',
+		prev: 'Poprzedni poradnik',
+		next: 'Następny poradnik',
+		home: 'Strona główna Wiki',
+	},
+} as const;
+
+const ui = locale === 'pt-br' ? LABELS['pt-br'] : locale === 'pl' ? LABELS.pl : LABELS.en;
+---
+
+{
+	toc && (
+		<>
+			<div class="lg:sl-hidden">
+				<MobileTableOfContents />
+			</div>
+			<div
+				class="right-sidebar-panel sl-hidden lg:sl-block"
+				data-da-sidebar-panel
+				data-label-collapse={ui.collapseAria}
+				data-label-expand={ui.expandAria}
+			>
+				<div class="da-right-toolbar">
+					<button
+						type="button"
+						class="da-right-toggle"
+						aria-expanded="true"
+						aria-label={ui.collapseAria}
+						title={ui.collapseAria}
+						data-da-toc-toggle
+					>
+						<svg
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							class="da-right-toggle__icon"
+						>
+							<path d="M9 18l6-6-6-6" />
+						</svg>
+						<span class="da-right-toggle__text">{ui.collapse}</span>
+					</button>
+				</div>
+
+				<div class="da-right-body">
+					<div class="sl-container">
+						<TableOfContents />
+					</div>
+
+					<nav class="da-toc-quicknav" aria-label={ui.quickHeading}>
+						<p class="da-toc-quicknav__title">{ui.quickHeading}</p>
+						<ul class="da-toc-quicknav__list">
+							<li>
+								<a href="#_top" class="da-toc-quicknav__link">
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="da-toc-quicknav__icon">
+										<path d="M12 19V5" />
+										<path d="M5 12l7-7 7 7" />
+									</svg>
+									<span>{ui.top}</span>
+								</a>
+							</li>
+							{
+								pagination.prev && (
+									<li>
+										<a href={pagination.prev.href} class="da-toc-quicknav__link" rel="prev">
+											<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="da-toc-quicknav__icon">
+												<path d="M19 12H5" />
+												<path d="M12 19l-7-7 7-7" />
+											</svg>
+											<span>{ui.prev}: {pagination.prev.label}</span>
+										</a>
+									</li>
+								)
+							}
+							{
+								pagination.next && (
+									<li>
+										<a href={pagination.next.href} class="da-toc-quicknav__link" rel="next">
+											<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="da-toc-quicknav__icon">
+												<path d="M5 12h14" />
+												<path d="M12 5l7 7-7 7" />
+											</svg>
+											<span>{ui.next}: {pagination.next.label}</span>
+										</a>
+									</li>
+								)
+							}
+							<li>
+								<a href={homeHref} class="da-toc-quicknav__link">
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="da-toc-quicknav__icon">
+										<path d="M3 10.5L12 3l9 7.5" />
+										<path d="M5 9.5V20h14V9.5" />
+									</svg>
+									<span>{ui.home}</span>
+								</a>
+							</li>
+						</ul>
+					</nav>
+				</div>
+			</div>
+		</>
+	)
+}
+
+<style>
+	@layer starlight.core {
+		.right-sidebar-panel {
+			padding: 0.9rem 0.9rem 1.5rem 1rem;
+		}
+
+		.sl-container {
+			inline-size: 100%;
+			max-inline-size: 100%;
+		}
+
+		.da-right-toolbar {
+			display: flex;
+			justify-content: flex-end;
+			margin-block-end: 0.65rem;
+		}
+
+		.da-right-toggle {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.35rem;
+			min-block-size: 34px;
+			min-inline-size: 34px;
+			padding-block: 0.3rem;
+			padding-inline: 0.6rem;
+			border-radius: 6px;
+			border: 1px solid var(--da-border, var(--sl-color-hairline));
+			background-color: var(--da-surface, var(--sl-color-gray-6));
+			color: var(--da-text-muted, var(--sl-color-gray-3));
+			font-size: 0.78rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+		}
+
+		.da-right-toggle:hover {
+			border-color: var(--da-gold, var(--sl-color-accent));
+			color: var(--da-gold-bright, var(--sl-color-white));
+			background-color: var(--da-surface-elevated, var(--sl-color-gray-5));
+		}
+
+		.da-right-toggle__icon {
+			flex-shrink: 0;
+			transition: transform 160ms ease;
+		}
+
+		.right-sidebar-panel :global(h2) {
+			font-family: var(--da-font-display, Georgia, serif);
+			color: var(--da-gold-bright, var(--sl-color-white));
+			font-size: 0.82rem;
+			font-weight: 700;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			line-height: 1.3;
+			margin-block: 0 0.6rem;
+		}
+
+		.right-sidebar-panel :global(starlight-toc nav > ul) {
+			border-inline-start: 1px solid var(--da-border, var(--sl-color-hairline));
+			padding-inline-start: 0.25rem;
+		}
+
+		.right-sidebar-panel :global(starlight-toc :where(a)) {
+			display: block;
+			font-size: 0.8125rem;
+			line-height: 1.42;
+			padding-block: 0.34rem;
+			padding-inline: 0.6rem;
+			border-radius: 0 5px 5px 0;
+			border-inline-start: 2px solid transparent;
+			margin-inline-start: -1px;
+			text-decoration: none;
+			color: var(--da-text-muted, var(--sl-color-gray-3));
+			overflow-wrap: break-word;
+			transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+		}
+
+		.right-sidebar-panel :global(starlight-toc :where(a):hover) {
+			color: var(--da-heading, var(--sl-color-white));
+			background-color: color-mix(in oklab, var(--da-gold, #c69b4b) 8%, transparent);
+		}
+
+		.right-sidebar-panel :global(starlight-toc :where(a[aria-current='true'])) {
+			color: var(--da-gold-bright, var(--sl-color-text-accent));
+			font-weight: 700;
+			border-inline-start-color: var(--da-gold-bright, var(--sl-color-accent));
+			background-color: color-mix(in oklab, var(--da-gold, #c69b4b) 14%, transparent);
+		}
+
+		.da-toc-quicknav {
+			margin-block-start: 1.35rem;
+			padding-block-start: 1rem;
+			border-block-start: 1px solid var(--da-border, var(--sl-color-hairline));
+		}
+
+		.da-toc-quicknav__title {
+			margin-block: 0 0.55rem;
+			font-family: var(--da-font-display, Georgia, serif);
+			font-size: 0.76rem;
+			font-weight: 700;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--da-gold-bright, var(--sl-color-text-accent));
+		}
+
+		.da-toc-quicknav__list {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			display: grid;
+			gap: 0.35rem;
+		}
+
+		.da-toc-quicknav__link {
+			display: flex;
+			align-items: flex-start;
+			gap: 0.5rem;
+			padding: 0.38rem 0.55rem;
+			border-radius: 5px;
+			border: 1px solid transparent;
+			font-size: 0.8rem;
+			line-height: 1.38;
+			text-decoration: none;
+			color: var(--da-text-muted, var(--sl-color-gray-3));
+			transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+		}
+
+		.da-toc-quicknav__icon {
+			flex-shrink: 0;
+			margin-block-start: 0.12rem;
+			color: var(--da-gold, var(--sl-color-accent));
+		}
+
+		.da-toc-quicknav__link:hover {
+			color: var(--da-gold-bright, var(--sl-color-white));
+			border-color: var(--da-border-gold, var(--sl-color-hairline));
+			background-color: var(--da-surface, var(--sl-color-gray-6));
+		}
+	}
+</style>
+
+<script>
+	(() => {
+		const panel = document.querySelector<HTMLElement>('[data-da-sidebar-panel]');
+		const toggleBtn = document.querySelector<HTMLButtonElement>('[data-da-toc-toggle]');
+		if (!panel || !toggleBtn) return;
+
+		const root = document.documentElement;
+		const collapseLabel = panel.dataset.labelCollapse || 'Collapse panel';
+		const expandLabel = panel.dataset.labelExpand || 'Expand panel';
+
+		const syncButtonState = () => {
+			const isCollapsed = root.dataset.daTocCollapsed === 'true';
+			toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+			const activeLabel = isCollapsed ? expandLabel : collapseLabel;
+			toggleBtn.setAttribute('aria-label', activeLabel);
+			toggleBtn.setAttribute('title', activeLabel);
+		};
+
+		syncButtonState();
+
+		toggleBtn.addEventListener('click', () => {
+			const nextCollapsed = root.dataset.daTocCollapsed !== 'true';
+			if (nextCollapsed) {
+				root.dataset.daTocCollapsed = 'true';
+			} else {
+				delete root.dataset.daTocCollapsed;
+			}
+			try {
+				localStorage.setItem('da-toc-collapsed', String(nextCollapsed));
+			} catch {}
+			syncButtonState();
+		});
+
+		window.addEventListener('da-toc-state-change', syncButtonState);
+	})();
+</script>

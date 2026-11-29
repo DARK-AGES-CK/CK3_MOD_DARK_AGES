@@ -1,0 +1,36 @@
+---
+interface Profile {
+  name: string;
+  tone: 'safe' | 'gold' | 'danger';
+  badge: string;
+  summary: string;
+  bullets: string[];
+}
+
+interface Props {
+  profiles: Profile[];
+}
+
+const { profiles } = Astro.props;
+
+const BADGE_CLASS: Record<Profile['tone'], string> = {
+  safe: 'da-badge da-badge--safe',
+  gold: 'da-badge',
+  danger: 'da-badge da-badge--danger',
+};
+---
+
+<div class="da-grid da-grid--profiles not-content">
+  {profiles.map((profile) => (
+    <article class="da-card">
+      <span class={BADGE_CLASS[profile.tone]}>{profile.badge}</span>
+      <h3 class="da-card__title">{profile.name}</h3>
+      <p class="da-card__text">{profile.summary}</p>
+      <ul>
+        {profile.bullets.map((b) => (
+          <li>{b}</li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</div>

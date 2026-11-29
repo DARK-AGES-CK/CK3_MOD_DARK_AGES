@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import bannerIntrigue from '../assets/banner-intrigue.png';
+import bannerRealm from '../assets/banner-realm.png';
+import bannerWarfare from '../assets/banner-warfare.png';
+import bannerTrade from '../assets/banner-trade.png';
+
+type ArtKey = 'intrigue' | 'realm' | 'warfare' | 'trade';
+
+interface Props {
+  art: ArtKey;
+  eyebrow: string;
+  title: string;
+  lead: string;
+}
+
+const ART_MAP = {
+  intrigue: bannerIntrigue,
+  realm: bannerRealm,
+  warfare: bannerWarfare,
+  trade: bannerTrade,
+} as const;
+
+const { art, eyebrow, title, lead } = Astro.props;
+const imageAsset = ART_MAP[art];
+---
+
+<aside class="da-banner not-content" aria-label={title}>
+  <Image
+    src={imageAsset}
+    alt=""
+    class="da-banner__media"
+    loading="eager"
+    fetchpriority="high"
+    widths={[720, 1100]}
+    sizes="(max-width: 72rem) 100vw, 72rem"
+  />
+  <div class="da-banner__scrim" aria-hidden="true"></div>
+  <div class="da-banner__body">
+    <span class="da-kicker">{eyebrow}</span>
+    <p class="da-banner__title">{title}</p>
+    <p class="da-banner__lead">{lead}</p>
+  </div>
+</aside>

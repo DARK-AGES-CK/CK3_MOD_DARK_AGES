@@ -71,6 +71,7 @@ Every branch after `update-1.21` maintains an `AI_GUIDE.md` + `HUMAN_OVERVIEW.md
 | Branch Folder | Status | Author / Ref | AI Guide | Human Overview |
 | :--- | :---: | :--- | :--- | :--- |
 | **`update-1.21`** | Merged (`fb4e066`) | Mizyks (`26b6a80`, PR `#1`) | [update-1.21 AI Guide](features/update-1.21/AI_GUIDE.md) (`79L`, `9.1 KB`) | [update-1.21 Human Overview](features/update-1.21/HUMAN_OVERVIEW.md) (`49L`, `4.2 KB`) |
+| **`FIX_polish-count-titles`** | In Progress | Mizyks | [FIX_polish-count-titles AI Guide](features/FIX_polish-count-titles/AI_GUIDE.md) (`49L`, `2.2 KB`) | [FIX_polish-count-titles Human Overview](features/FIX_polish-count-titles/HUMAN_OVERVIEW.md) (`39L`, `1.5 KB`) |
 | **`_template`** | Starter Template | Repo Standard | [`_template/AI_GUIDE.md`](features/_template/AI_GUIDE.md) (`49L`, `1.5 KB`) | [`_template/HUMAN_OVERVIEW.md`](features/_template/HUMAN_OVERVIEW.md) (`39L`, `1.1 KB`) |
 
 ---

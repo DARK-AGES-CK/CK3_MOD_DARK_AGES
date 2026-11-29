@@ -8,7 +8,7 @@
 
 ## 1. What This Branch Is
 
-This branch adds a **standalone, player-focused Dark Ages Wiki** built with Astro and Starlight under `wiki/`, ready to publish on **GitHub Pages** (`https://pch91.github.io/CK3_MOD_DARK_AGES/`) with **English**, **Português (BR)**, and **Polski** editions — completely separated from the playable Crusader Kings III mod files (`darkages/`) and developer documentation (`docs/`).
+This branch adds a **standalone, player-focused Dark Ages Wiki** built with Astro and Starlight under `wiki/`, ready to publish on **GitHub Pages** (`https://dark-ages-ck.github.io/CK3_MOD_DARK_AGES/`) with **English**, **Português (BR)**, and **Polski** editions — completely separated from the playable Crusader Kings III mod files (`darkages/`) and developer documentation (`docs/`).
 
 ---
 

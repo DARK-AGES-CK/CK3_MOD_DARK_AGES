@@ -34,6 +34,8 @@ darkages_spymaster.01 = {
 		NOT = { has_character_flag = darkages_intrigue_01 }
 		
 		any_ruler = {
+			NOT = { this = root } #DA_FIX8: Exclude self and own top liege
+			NOT = { this = root.top_liege } #DA_FIX8
 			in_diplomatic_range = root
 			is_independent_ruler = yes
 			is_landed_or_landless_administrative = yes
@@ -54,6 +56,8 @@ darkages_spymaster.01 = {
 	
 		random_ruler = {
 			limit = {
+				NOT = { this = root } #DA_FIX8: Exclude self and own top liege
+				NOT = { this = root.top_liege } #DA_FIX8
 				in_diplomatic_range = root
 				is_independent_ruler = yes
 				is_landed_or_landless_administrative = yes
@@ -1011,6 +1015,8 @@ darkages_spymaster.05 = {
 		NOT = { has_character_flag = darkages_intrigue_02 }
 		
 		any_ruler = {
+			NOT = { this = root } #DA_FIX8: Exclude self and own top liege
+			NOT = { this = root.top_liege } #DA_FIX8
 			in_diplomatic_range = root
 			is_independent_ruler = yes
 			is_landed_or_landless_administrative = yes	
@@ -1034,6 +1040,8 @@ darkages_spymaster.05 = {
 		
 		random_ruler = {
 			limit = {
+				NOT = { this = root } #DA_FIX8: Exclude self and own top liege
+				NOT = { this = root.top_liege } #DA_FIX8
 				in_diplomatic_range = root
 				is_independent_ruler = yes
 				is_landed_or_landless_administrative = yes
@@ -2067,6 +2075,8 @@ darkages_spymaster.13 = {
 		NOT = { has_character_flag = darkages_intrigue_03 }
 		
 		any_ruler = {
+			NOT = { this = root } #DA_FIX8: Exclude self and own top liege
+			NOT = { this = root.top_liege } #DA_FIX8
 			in_diplomatic_range = root
 			is_independent_ruler = yes
 			is_landed_or_landless_administrative = yes
@@ -2095,6 +2105,8 @@ darkages_spymaster.13 = {
 
 		random_ruler = {
 			limit = {
+				NOT = { this = root } #DA_FIX8: Exclude self and own top liege
+				NOT = { this = root.top_liege } #DA_FIX8
 				in_diplomatic_range = root
 				is_independent_ruler = yes
 				is_landed_or_landless_administrative = yes

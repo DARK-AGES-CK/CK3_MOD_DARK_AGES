@@ -1,4 +1,4 @@
-darkages_manipulated_by_clerics = {
+﻿darkages_manipulated_by_clerics = {
 	icon = compass_mixed
 	
 	diplomacy = -5

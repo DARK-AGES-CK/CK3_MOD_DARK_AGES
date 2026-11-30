@@ -1,4 +1,4 @@
-on_game_start_after_lobby = {
+﻿on_game_start_after_lobby = {
 	on_actions = {
 		darkages_adm_maa
         darkages_startup
@@ -1617,9 +1617,10 @@ darkages_influence_medley = {
 darkages_vassal_taxes = {
 	trigger = {
 	
-		OR = { #DA_FIX8: Clear bureaucracy modifier whenever vassal count drops below 10
+		OR = { #DA_FIX8: Clear bureaucracy modifier whenever counted Count+ vassals drop below 10
 			any_vassal = {
-				count > 9
+				count >= 10
+				darkages_bureaucracy_counted_vassal_trigger = yes
 			}
 			has_character_modifier = darkages_vassals_bureaucracy_1
 			has_character_modifier = darkages_vassals_bureaucracy_2

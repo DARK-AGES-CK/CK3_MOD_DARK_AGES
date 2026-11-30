@@ -1,4 +1,4 @@
-darkages_opinion_county_penalty1 = {
+﻿darkages_opinion_county_penalty1 = {
 	icon = county_modifier_opinion_negative
 	popular_opinion_add = -25
 }

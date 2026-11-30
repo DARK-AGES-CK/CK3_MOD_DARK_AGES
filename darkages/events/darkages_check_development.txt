@@ -1,4 +1,4 @@
-namespace = darkages_check_development
+﻿namespace = darkages_check_development
 
 #######################################
 #

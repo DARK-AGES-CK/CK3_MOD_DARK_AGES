@@ -1,4 +1,4 @@
-namespace = darkages_guardian_changes_culture_religion
+﻿namespace = darkages_guardian_changes_culture_religion
 
 darkages_guardian_changes_culture_religion.01 = {
 

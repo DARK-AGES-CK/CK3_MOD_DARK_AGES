@@ -1,4 +1,4 @@
-namespace = darkages_more_illnesses
+﻿namespace = darkages_more_illnesses
 
 darkages_more_illnesses.01 = {
 	type = character_event

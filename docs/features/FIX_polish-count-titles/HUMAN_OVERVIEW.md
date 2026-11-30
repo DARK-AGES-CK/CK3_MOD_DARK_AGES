@@ -8,32 +8,34 @@
 
 ## 1. What This Branch Is
 
-A small fix for the Polish translation: two count titles were mistranslated, so Polish players saw wrong words in front of every feudal count's name.
+A cleanup of the Polish culture title files. Many Polish titles were machine-translated word by word, so players saw wrong words in front of character names. The titles now use the official Polish translation of CK3, with the Dark Ages colours kept.
 
 ---
 
 ## 2. Why It Was Needed
 
-While testing the `FIX_8` branch, the county tooltip showed "Liczba Mieszko (Cieszyn)". "Liczba" means "number" in Polish: the English word "Count" was translated as the verb "to count" instead of the noble title. The Roman title "Comes" was translated the same way as the English verb "comes" ("Nadchodzi").
+During testing the county tooltip showed "Liczba Mieszko" ("Liczba" means "number": "Count" was translated as the verb "to count"). A full comparison found about 470 of 1,139 Polish titles that differed from the official Polish CK3 translation, many of them clear mistakes, for example "Pies" (dog) for Doge, "Babcia" (granny) for Grandmistress, "Zamówienie" (purchase order) for Order, "Ogólne" ("general" as an adjective) for General, "Marsz Turystyczny" ("tourist march") for Tourmarchēs.
 
 ---
 
 ## 3. What Changes in Your Game
 
-- **Feudal count title (Polish):** "Liczba" → "Hrabia".
-- **Roman count title (Polish):** "Nadchodzi" → "Komes".
-- **Compatibility / Languages:** Text-only change in the Polish localization. No gameplay or save-game impact. Other languages are untouched.
+- **Polish titles match the base game:** every title that Dark Ages only recolours now uses the official Polish CK3 1.21 text (for example "Hrabia", "Doża", "Wielka Mistrzyni", "Zakon", "Generał", "Tourmarchēs", "Strategos").
+- **Dark Ages' own titles** (titles that differ from the base game, such as "Serene Doge" or "Prince-Bishop") were translated by hand in the same style: "Najjaśniejszy Doża", "Książę-Biskup", "Wysoki Książę" and so on.
+- **Style:** every word of a title is capitalised ("Wielki Król", "Najwyższe Wodzostwo"), as chosen by the Polish translator (Mizyks). Articles in foreign names stay lowercase ("Malik al-Muazzam").
+- **Colours (`#tier0`–`#tier4`) are unchanged.**
+- **Compatibility / Languages:** text-only change in two Polish files. No gameplay or save-game impact. Other languages are untouched.
 
 ---
 
 ## 4. How to Test It
 
-- Play in Polish and hover over a feudal count (for example a county holder in Poland). The title should read "Hrabia".
-- Hover over a count with Roman-style titles (Byzantine/Roman cultures). The title should read "Komes".
+- Play in Polish and hover over rulers of different government types: feudal counts ("Hrabia"), Venetian/Genoese republics ("Doża", "Najjaśniejszy Doża"), Byzantine governors ("Strategos", "Tourmarchēs"), holy orders ("Wielki Mistrz", "Komandor"), mercenaries ("Kondotier", "Generał").
+- Check that the title colours still show.
 
 ---
 
 ## 5. Technical Reference & Next Steps
 
 - **For AI agents / maintainers:** [AI_GUIDE.md](AI_GUIDE.md)
-- **Open items / follow-ups:** The same two lines also exist in the separate Polish translation mod on the Steam Workshop (ID `3821407408`) and should be fixed there by its author (Mizyks).
+- **Open items / follow-ups:** the same fixes should be copied to the separate Polish translation mod on the Steam Workshop (ID `3821407408`), which is maintained by Mizyks.

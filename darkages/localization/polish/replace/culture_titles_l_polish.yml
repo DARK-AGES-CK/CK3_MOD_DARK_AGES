@@ -3,7 +3,7 @@
  #############################################
 #General names:
  baron:0 "#tier0 Baron#!"
- baron_female:0 "#tier0 Baronessa#!"
+ baron_female:0 "#tier0 Baron#!"
  barony:0 "Baronia"
  count:0 "#tier1 Hrabia#!"
  count_female:0 "#tier1 Hrabina#!"
@@ -41,7 +41,7 @@
 
  #Default Feudal tiers 
  baron_feudal_male:0 "#tier0 Baron#!"
- baron_feudal_female:0 "#tier0 Baronessa#!"
+ baron_feudal_female:0 "#tier0 Baron#!"
  barony_feudal:0 "Baronia"
  # DA_FIX_POLISH_TITLES: was "Liczba" (mistranslation of "Count")
  count_feudal_male:0 "#tier1 Hrabia#!"
@@ -62,13 +62,13 @@
 
  #Default Republic tiers
  baron_republic_male:0 "#tier0 Burmistrz#!"
- baron_republic_female:0 "#tier0 Burmistrzyni#!"
+ baron_republic_female:0 "#tier0 Burmistrz#!"
  barony_republic:0 "Miasto"
  count_republic_male:0 "#tier1 Nadburmistrz#!"
- count_republic_female:0 "#tier1 Nadburmistrzyni#!"
+ count_republic_female:0 "#tier1 Nadburmistrz#!"
  county_republic:0 "Wielkie Miasto"
  duke_republic_male:0 "#tier2 Wielki Burmistrz#!"
- duke_republic_female:0 "#tier2 Wielka Burmistrzyni#!"
+ duke_republic_female:0 "#tier2 Wielki Burmistrz#!"
  duchy_republic:0 "Republika"
  king_republic_male:0 "#tier3 Wysoki Książę#!"
  king_republic_female:0 "#tier3 Wysoka Księżna#!"
@@ -96,13 +96,13 @@
 
  #Default Clan tiers
  baron_clan_male:0 "#tier0 Naczelnik#!"
- baron_clan_female:0 "#tier0 Naczelniczka#!"
+ baron_clan_female:0 "#tier0 Naczelnik#!"
  barony_clan:0 "Plemię"
  count_clan_male:0 "#tier1 Wódz#!"
- count_clan_female:0 "#tier1 Przywódczyni#!"
+ count_clan_female:0 "#tier1 Wódz#!"
  county_clan:0 "Wodzostwo"
  duke_clan_male:0 "#tier2 Najwyższy Wódz#!"
- duke_clan_female:0 "#tier2 Najwyższa Przywódczyni#!"
+ duke_clan_female:0 "#tier2 Najwyższy Wódz#!"
  duchy_clan:0 "Najwyższe Wodzostwo"
  king_clan_male:0 "#tier3 Patriarcha#!"
  king_clan_female:0 "#tier3 Matrona#!"
@@ -113,15 +113,15 @@
 
  #Default Tribal tiers
  baron_tribal_male:0 "#tier0 Naczelnik#!"
- baron_tribal_female:0 "#tier0 Naczelniczka#!"
+ baron_tribal_female:0 "#tier0 Naczelnik#!"
  barony_tribal:0 "Plemię"
  barony_nomadic: "Osada"
  barony_herder: "Wioski"
  count_tribal_male:0 "#tier1 Wódz#!"
- count_tribal_female:0 "#tier1 Przywódczyni#!"
+ count_tribal_female:0 "#tier1 Wódz#!"
  county_tribal:0 "Wodzostwo"
  duke_tribal_male:0 "#tier2 Najwyższy Wódz#!"
- duke_tribal_female:0 "#tier2 Najwyższa Przywódczyni#!"
+ duke_tribal_female:0 "#tier2 Najwyższy Wódz#!"
  duchy_tribal:0 "Najwyższe Wodzostwo"
  king_tribal_male:0 "#tier3 Król#!"
  king_tribal_female:0 "#tier3 Królowa#!"
@@ -133,19 +133,19 @@
 
  #Default Mercenary tiers
  baron_mercenary_male:0 "#tier0 Kapitan#!"
- baron_mercenary_female:0 "#tier0 Kapitanka#!"
+ baron_mercenary_female:0 "#tier0 Kapitan#!"
  barony_mercenary:0 "Banda"
  count_mercenary_male:0 "#tier1 Porucznik#!"
- count_mercenary_female:0 "#tier1 Poruczniczka#!"
+ count_mercenary_female:0 "#tier1 Porucznik#!"
  county_mercenary:0 "Regiment"
  duke_mercenary_male:0 "#tier2 Kondotier#!"
- duke_mercenary_female:0 "#tier2 Kondotierka#!"
+ duke_mercenary_female:0 "#tier2 Kondotier#!"
  duchy_mercenary:0 "Kompania"
  king_mercenary_male:0 "#tier3 Generał#!"
- king_mercenary_female:0 "#tier3 Generałka#!"
+ king_mercenary_female:0 "#tier3 Generał#!"
  kingdom_mercenary:0 "Armia"
  emperor_mercenary_male:0 "#tier4 Generalissimus#!"
- emperor_mercenary_female:0 "#tier4 Generalissima#!"
+ emperor_mercenary_female:0 "#tier4 Generalissimus#!"
  empire_mercenary:0 "Wielka Armada"
 
  #Default Holy Order tiers
@@ -153,18 +153,18 @@
  baron_holy_order_female:0 "#tier0 Prepozyt#!"
  barony_holy_order:0 "Kapituła"
  count_holy_order_male:0 "#tier1 Komandor#!"
- count_holy_order_female:0 "#tier1 Komandorka#!"
+ count_holy_order_female:0 "#tier1 Komandor#!"
  county_holy_order:0 "Komandoria"
  duke_holy_order_monastic_male: "#tier2 Główny Opat#!"
  duke_holy_order_monastic_female: "#tier2 Główna Matka Przełożona#!"
  duke_holy_order_male:0 "#tier2 Wielki Mistrz#!"
- duke_holy_order_female:0 "#tier2 Wielka Mistrzyni#!"
+ duke_holy_order_female:0 "#tier2 Wielki Mistrz#!"
  duchy_holy_order:0 "Zakon"
  king_holy_order_male:0 "#tier3 Wielki Mistrz#!"
- king_holy_order_female:0 "#tier3 Wielka Mistrzyni#!"
+ king_holy_order_female:0 "#tier3 Wielki Mistrz#!"
  kingdom_holy_order:0 "Święty Zakon"
  emperor_holy_order_male:0 "#tier4 Wielki Mistrz#!"
- emperor_holy_order_female:0 "#tier4 Wielka Mistrzyni#!"
+ emperor_holy_order_female:0 "#tier4 Wielki Mistrz#!"
  empire_holy_order:0 "Najświętszy Zakon"
 
  muslim_holy_order_male: "Ghazi"
@@ -192,19 +192,19 @@
 
  # default monastic order tiers
  baron_monastic_order_male: "#tier0 Mistrz#!"
- baron_monastic_order_female: "#tier0 Mistrzyni#!"
+ baron_monastic_order_female: "#tier0 Mistrz#!"
  count_monastic_order_male: "#tier1 Mistrz#!"
- count_monastic_order_female: "#tier1 Mistrzyni#!"
+ count_monastic_order_female: "#tier1 Mistrz#!"
  duke_monastic_order_male: "#tier2 Mędrzec#!"
- duke_monastic_order_female: "#tier2 Mędrczyni#!"
+ duke_monastic_order_female: "#tier2 Mędrzec#!"
  king_monastic_order_male: "#tier3 Mędrzec#!"
- king_monastic_order_female: "#tier3 Mędrczyni#!"
+ king_monastic_order_female: "#tier3 Mędrzec#!"
  emperor_monastic_order_male: "#tier4 Wielki Mędrzec#!"
- emperor_monastic_order_female: "#tier4 Wielka Mędrczyni#!"
+ emperor_monastic_order_female: "#tier4 Wielki Mędrzec#!"
 
 # Default Faction Leader
  faction_leader_male:0 "Przywódca"
- faction_leader_female:0 "Przywódczyni"
+ faction_leader_female:0 "Przywódca"
  
 ##############################################
 #Theocracy titles, religious (group) localization.
@@ -260,7 +260,7 @@ barony_theocracy_buddhism_religion: "Wihara"
 
 # Christianity
  baron_theocracy_male_christianity_religion:0 "#tier0 Biskup#!"
- baron_theocracy_female_christianity_religion:0 "#tier0 Biskupka#!"
+ baron_theocracy_female_christianity_religion:0 "#tier0 Biskup#!"
  barony_theocracy_christianity_religion:0 "Biskupstwo"
  count_theocracy_male_christianity_religion:0 "#tier1 Książę-Biskup#!"
  count_theocracy_female_christianity_religion:0 "#tier1 Księżna-Biskupka#!"
@@ -330,7 +330,7 @@ barony_theocracy_buddhism_religion: "Wihara"
  count_theocracy_female_islam_religion:0 "#tier1 Szejkini#!"
  county_theocracy_islam_religion:0 "Szejkanat"
  duke_theocracy_male_islam_religion:0 "#tier2 Wielki Mufti#!"
- duke_theocracy_female_islam_religion:0 "#tier2 Wielka Mufti#!"
+ duke_theocracy_female_islam_religion:0 "#tier2 Wielki Mufti#!"
  duchy_theocracy_islam_religion:0 "Wielki Meczet"
  king_theocracy_male_islam_religion:0 "#tier3 Kalif#!"
  king_theocracy_female_islam_religion:0 "#tier3 Kalifa#!"
@@ -370,10 +370,10 @@ barony_theocracy_buddhism_religion: "Wihara"
 
 # Judaism
  baron_theocracy_male_judaism_religion:0 "#tier0 Rabin#!"
- baron_theocracy_female_judaism_religion:0 "#tier0 Rabinka#!"
+ baron_theocracy_female_judaism_religion:0 "#tier0 Rabin#!"
  barony_theocracy_judaism_religion:0 "Świątynia"
  count_theocracy_male_judaism_religion:0 "#tier1 Kohen#!"
- count_theocracy_female_judaism_religion:0 "#tier1 Kohenka#!"
+ count_theocracy_female_judaism_religion:0 "#tier1 Kohen#!"
  county_theocracy_judaism_religion:0 "Wielka świątynia"
  duke_theocracy_male_judaism_religion:0 "#tier2 Raban#!"
  duke_theocracy_female_judaism_religion:0 "#tier2 Raban#!"
@@ -382,25 +382,25 @@ barony_theocracy_buddhism_religion: "Wihara"
  king_theocracy_female_judaism_religion:0 "#tier3 Nasi#!"
  kingdom_theocracy_judaism_religion:0 "Wielka Teokracja"
  emperor_theocracy_male_judaism_religion:0 "#tier4 Wielki Sędzia#!"
- emperor_theocracy_female_judaism_religion:0 "#tier4 Wielka Sędzina#!"
+ emperor_theocracy_female_judaism_religion:0 "#tier4 Wielki Sędzia#!"
  empire_theocracy_judaism_religion:0 "Święte Cesarstwo"
 
 # Magyarism
  count_theocracy_male_magyarism_religion:0 "#tier1 Táltos#!"
  count_theocracy_female_magyarism_religion:0 "#tier1 Táltos#!"
  duke_theocracy_male_magyarism_religion:0 "#tier2 Najwyższy Táltos#!"
- duke_theocracy_female_magyarism_religion:0 "#tier2 Najwyższa Táltos#!"
+ duke_theocracy_female_magyarism_religion:0 "#tier2 Najwyższy Táltos#!"
  king_theocracy_male_magyarism_religion:0 "#tier3 Wielki Táltos#!"
- king_theocracy_female_magyarism_religion:0 "#tier3 Wielka Táltos#!"
+ king_theocracy_female_magyarism_religion:0 "#tier3 Wielki Táltos#!"
  emperor_theocracy_male_magyarism_religion:0 "#tier4 Boski Cesarz#!"
  emperor_theocracy_female_magyarism_religion:0 "#tier4 Boska Cesarzowa#!"
 
 # Paganism
  baron_theocracy_male_paganism_religion:0 "#tier0 Szaman#!"
- baron_theocracy_female_paganism_religion:0 "#tier0 Szamanka#!"
+ baron_theocracy_female_paganism_religion:0 "#tier0 Szaman#!"
  barony_theocracy_paganism_religion:0 "Świątynia"
  count_theocracy_male_paganism_religion:0 "#tier1 Najwyższy Szaman#!"
- count_theocracy_female_paganism_religion:0 "#tier1 Najwyższa Szamanka#!"
+ count_theocracy_female_paganism_religion:0 "#tier1 Najwyższy Szaman#!"
  county_theocracy_paganism_religion:0 "Wielka Kaplica"
  duke_theocracy_male_paganism_religion:0 "#tier2 Arcykapłan#!"
  duke_theocracy_female_paganism_religion:0 "#tier2 Arcykapłanka#!"
@@ -414,15 +414,15 @@ barony_theocracy_buddhism_religion: "Wihara"
 
 # Baltic
  count_theocracy_male_baltic_religion:0 "#tier1 Wajdelota#!"
- count_theocracy_female_baltic_religion:0 "#tier1 Wajdelotka#!"
+ count_theocracy_female_baltic_religion:0 "#tier1 Wajdelota#!"
  duke_theocracy_male_baltic_religion:0 "#tier2 Najwyższy Wajdelota#!"
- duke_theocracy_female_baltic_religion:0 "#tier2 Najwyższa Wajdelotka#!"
+ duke_theocracy_female_baltic_religion:0 "#tier2 Najwyższy Wajdelota#!"
  king_theocracy_male_baltic_religion:0 "#tier3 Król-Czarownik#!"
  king_theocracy_female_baltic_religion:0 "#tier3 Królowa-Czarownica#!"
 
 # Slavic 
  count_theocracy_male_slavic_religion:0 "#tier1 Żerca#!"
- count_theocracy_female_slavic_religion:0 "#tier1 Żerczyni#!"
+ count_theocracy_female_slavic_religion:0 "#tier1 Żerca#!"
  duke_theocracy_male_slavic_religion:0 "#tier2 Wołhw#!"
  duke_theocracy_female_slavic_religion:0 "#tier2 Wiedunia#!"
 
@@ -430,7 +430,7 @@ barony_theocracy_buddhism_religion: "Wihara"
  count_theocracy_male_finno_ugric_religion:0 "#tier1 Noaidi#!"
  count_theocracy_female_finno_ugric_religion:0 "#tier1 Noaidi#!"
  duke_theocracy_male_finno_ugric_religion:0 "#tier2 Najwyższy Noaidi#!"
- duke_theocracy_female_finno_ugric_religion:0 "#tier2 Najwyższa Noaidi#!"
+ duke_theocracy_female_finno_ugric_religion:0 "#tier2 Najwyższy Noaidi#!"
 
 # Taoism (same as Pagan/Bon)
 
@@ -438,11 +438,11 @@ barony_theocracy_buddhism_religion: "Wihara"
 
 # West African 
  baron_theocracy_male_west_african_religion:0 "#tier0 Hogon#!"
- baron_theocracy_female_west_african_religion:0 "#tier0 Hogonka#!"
+ baron_theocracy_female_west_african_religion:0 "#tier0 Hogon#!"
  count_theocracy_male_west_african_religion:0 "#tier1 Najwyższy Hogon#!"
- count_theocracy_female_west_african_religion:0 "#tier1 Najwyższa Hogonka#!"
+ count_theocracy_female_west_african_religion:0 "#tier1 Najwyższy Hogon#!"
  king_theocracy_male_west_african_religion:0 "#tier3 Wielki Hogon#!"
- king_theocracy_female_west_african_religion:0 "#tier3 Wielka Hogonka#!"
+ king_theocracy_female_west_african_religion:0 "#tier3 Wielki Hogon#!"
 
 # West African Bori
  baron_theocracy_male_west_african_bori_religion:0 "#tier0 Adżingi#!"
@@ -456,13 +456,13 @@ barony_theocracy_buddhism_religion: "Wihara"
  baron_theocracy_male_west_african_roog_religion:0 "#tier0 Saltigue#!"
  baron_theocracy_female_west_african_roog_religion:0 "#tier0 Saltigue#!"
  count_theocracy_male_west_african_roog_religion:0 "#tier1 Najwyższy Saltigue#!"
- count_theocracy_female_west_african_roog_religion:0 "#tier1 Najwyższa Saltigue#!"
+ count_theocracy_female_west_african_roog_religion:0 "#tier1 Najwyższy Saltigue#!"
  king_theocracy_male_west_african_roog_religion:0 "#tier3 Wielki Saltigue#!"
- king_theocracy_female_west_african_roog_religion:0 "#tier3 Wielka Saltigue#!"
+ king_theocracy_female_west_african_roog_religion:0 "#tier3 Wielki Saltigue#!"
 
 # Zoroastrianism
  baron_theocracy_male_zoroastrianism_religion:0 "#tier0 Herbad#!"
- baron_theocracy_female_zoroastrianism_religion:0 "#tier0 Herbadka#!"
+ baron_theocracy_female_zoroastrianism_religion:0 "#tier0 Herbad#!"
  barony_theocracy_zoroastrianism_religion:0 "Wahram"
  count_theocracy_male_zoroastrianism_religion:0 "#tier1 Mobed#!"
  count_theocracy_female_zoroastrianism_religion:0 "#tier1 Mobediara#!"
@@ -471,7 +471,7 @@ barony_theocracy_buddhism_religion: "Wihara"
 
 # Zunism
  baron_theocracy_male_zunism_religion:0 "#tier0 Strażnik Słońca#!"
- baron_theocracy_female_zunism_religion:0 "#tier0 Strażniczka Słońca#!"
+ baron_theocracy_female_zunism_religion:0 "#tier0 Strażnik Słońca#!"
  emperor_theocracy_male_zunism_religion:0 "#tier4 Cesarz Słońca#!"
  emperor_theocracy_female_zunism_religion:0 "#tier4 Cesarzowa Słońca#!"
 
@@ -485,11 +485,11 @@ barony_theocracy_buddhism_religion: "Wihara"
  count_theocracy_male_ismaili:0 "#tier1 Ajatollah#!"
  count_theocracy_female_ismaili:0 "#tier1 Ajatollah#!"
  duke_theocracy_male_ismaili:0 "#tier2 Wielki Ajatollah#!"
- duke_theocracy_female_ismaili:0 "#tier2 Wielka Ajatollah#!"
+ duke_theocracy_female_ismaili:0 "#tier2 Wielki Ajatollah#!"
 
 # Orthodox 
  count_theocracy_male_orthodox:0 "#tier1 Metropolita#!"
- count_theocracy_female_orthodox:0 "#tier1 Metropolitka#!"
+ count_theocracy_female_orthodox:0 "#tier1 Metropolita#!"
 
 ##############################################
 # Special cultural titles (sorted by culture, then government type). 
@@ -504,7 +504,7 @@ barony_theocracy_buddhism_religion: "Wihara"
 ### Roman ###
 # Feudal 
  baron_feudal_male_roman:1 "#tier0 Baro#!"
- baron_feudal_female_roman:1 "#tier0 Baronessa#!"
+ baron_feudal_female_roman:1 "#tier0 Baron#!"
  barony_feudal_roman:1 "Castrum"
  # DA_FIX_POLISH_TITLES: was "Nadchodzi" (mistranslation of the Latin title "Comes")
  count_feudal_male_roman:0 "#tier1 Comes#!"
@@ -526,10 +526,10 @@ barony_theocracy_buddhism_religion: "Wihara"
  count_republic_male_roman:0 "#tier1 Prefekt#!"
  count_republic_female_roman:0 "#tier1 Prefekt#!"
  duke_republic_male_roman:0 "#tier2 Trybun#!"
- duke_republic_female_roman:0 "#tier2 Trybunka#!"
+ duke_republic_female_roman:0 "#tier2 Trybun#!"
  duchy_republic_roman:0 "Księstwo"
  king_republic_male_roman:0 "#tier3 Konsul#!"
- king_republic_female_roman:0 "#tier3 Konsulka#!"
+ king_republic_female_roman:0 "#tier3 Konsul#!"
  kingdom_republic_roman:0 "Liga"
  emperor_republic_male_roman:0 "#tier4 Princeps#!"
  emperor_republic_female_roman:0 "#tier4 Księżna#!"
@@ -537,16 +537,16 @@ barony_theocracy_buddhism_religion: "Wihara"
 
 # Viceroyalty 
  baron_viceroyalty_male_roman:0 "#tier0 Gubernator#!"
- baron_viceroyalty_female_roman:0 "#tier0 Gubernatorka#!"
+ baron_viceroyalty_female_roman:0 "#tier0 Gubernator#!"
  barony_viceroyalty_roman:0 "Prowincja"
  count_viceroyalty_male_roman:0 "#tier1 Gubernator#!"
- count_viceroyalty_female_roman:0 "#tier1 Gubernatorka#!"
+ count_viceroyalty_female_roman:0 "#tier1 Gubernator#!"
  county_viceroyalty_roman:0 "Prowincja"
  duke_viceroyalty_male_roman:0 "#tier2 Gubernator#!"
- duke_viceroyalty_female_roman:0 "#tier2 Gubernatorka#!"
+ duke_viceroyalty_female_roman:0 "#tier2 Gubernator#!"
  duchy_viceroyalty_roman:0 "Prowincja"
  king_viceroyalty_male_roman:1 "#tier3 Wikariusz#!"
- king_viceroyalty_female_roman:1 "#tier3 Wikariuszka#!"
+ king_viceroyalty_female_roman:1 "#tier3 Wikariusz#!"
  kingdom_viceroyalty_roman:1 "Diecezja"
  emperor_viceroyalty_male_roman:0 "#tier4 Princeps#!"
  emperor_viceroyalty_female_roman:1 "#tier4 Principessa#!"
@@ -567,19 +567,19 @@ barony_theocracy_buddhism_religion: "Wihara"
 ### Byzantine ###
 # Republic 
  duke_republic_male_byzantine_group:1 "#tier2 Eparcha#!"
- duke_republic_female_byzantine_group:1 "#tier2 Eparchini#!"
+ duke_republic_female_byzantine_group:1 "#tier2 Eparcha#!"
  king_republic_male_byzantine_group:0 "#tier3 Najjaśniejszy Doża#!"
  king_republic_female_byzantine_group:0 "#tier3 Najjaśniejsza Dogaressa#!"
 
 # Viceroyalty 
  duke_viceroyalty_male_byzantine_group:0 "#tier2 Strategos#!"
- duke_viceroyalty_female_byzantine_group:0 "#tier2 Strategosa#!"
+ duke_viceroyalty_female_byzantine_group:0 "#tier2 Strategos#!"
  duchy_viceroyalty_byzantine_group:0 "Tema"
  king_viceroyalty_male_byzantine_group:0 "#tier3 Egzarcha#!"
- king_viceroyalty_female_byzantine_group:0 "#tier3 Egzarchka#!"
+ king_viceroyalty_female_byzantine_group:0 "#tier3 Egzarcha#!"
  king_viceroyalty_byzantine_group:0 "#tier3 Egzarchat#!"
  emperor_viceroyalty_male_byzantine_group:0 "#tier4 Wielki Egzarcha#!"
- emperor_viceroyalty_female_byzantine_group:0 "#tier4 Wielka Egzarchka#!"
+ emperor_viceroyalty_female_byzantine_group:0 "#tier4 Wielki Egzarcha#!"
  empire_viceroyalty_byzantine_group:0 "Wielki Egzarchat"
 
 ### German ###
@@ -607,7 +607,7 @@ barony_theocracy_buddhism_religion: "Wihara"
  baron_feudal_female_anglo_saxon:0 "#tier0 Tan#!"
  
  baron_republic_male_anglo_saxon:0 "#tier0 Zarządca#!"
- baron_republic_female_anglo_saxon:0 "#tier0 Zarządczyni#!"
+ baron_republic_female_anglo_saxon:0 "#tier0 Zarządca#!"
  barony_republic_anglo_saxon:0 "Borough"
  
  count_republic_male_anglo_saxon:0 "#tier1 Szeryf#!"
@@ -623,7 +623,7 @@ barony_theocracy_buddhism_religion: "Wihara"
 
 ### Scottish ###
  baron_republic_male_scottish:0 "#tier0 Prowost#!"
- baron_republic_female_scottish:0 "#tier0 Prowostka#!"
+ baron_republic_female_scottish:0 "#tier0 Prowost#!"
  barony_republic_scottish:0 "Burg"
  
  count_republic_male_scottish:0 "#tier1 Lord Prowost#!"
@@ -1254,7 +1254,7 @@ barony_theocracy_buddhism_religion: "Wihara"
 ### Italic 
 # Feudal
  count_republic_latin_male:0 "#tier1 Podesta#!"
- count_republic_latin_female:0 "#tier1 Podestaressa#!"
+ count_republic_latin_female:0 "#tier1 Podesta#!"
 
 ### Swahili ###
 # Feudal / Clan / Tribal / Admin
@@ -1262,7 +1262,7 @@ barony_theocracy_buddhism_religion: "Wihara"
  duke_feudal_female_swahili_sultan_independent: "#tier2 Sułtanka#!"
  duchy_feudal_swahili_sultan_independent: "Sułtanat"
  baron_republic_swahili_male: "#tier0 Tamim#!"
- baron_republic_swahili_female: "#tier0 Tamimka#!"
+ baron_republic_swahili_female: "#tier0 Tamim#!"
  
  ### Administrative
 
@@ -1283,10 +1283,10 @@ barony_theocracy_buddhism_religion: "Wihara"
  count_administrative_female: "#tier1 Sędzia#!"
  county_administrative: "Magistrat"
  duke_administrative_male: "#tier2 Gubernator#!"
- duke_administrative_female: "#tier2 Gubernatorka#!"
+ duke_administrative_female: "#tier2 Gubernator#!"
  duchy_administrative: "Prowincja"
  duke_administrative_male_byzantine_group: "#tier2 Strategos#!"
- duke_administrative_female_byzantine_group: "#tier2 Strategoska#!"
+ duke_administrative_female_byzantine_group: "#tier2 Strategos#!"
  duchy_administrative_byzantine_group: "Tema"
 
  king_administrative_male: "#tier3 Wicekról#!"
@@ -1307,7 +1307,7 @@ barony_theocracy_buddhism_religion: "Wihara"
  emperor_of_hindustan_female_admin: "#tier4 Sułtanka al-Salațin#!"
 
  king_administrative_male_roman: "#tier3 Prefekt#!"
- king_administrative_female_roman: "#tier3 Prefektka#!"
+ king_administrative_female_roman: "#tier3 Prefekt#!"
  king_administrative_independent_male_roman: "#tier3 Rex#!"
  king_administrative_independent_female_roman: "#tier3 Regina#!"
  kingdom_administrative_roman: "Praefectura"
@@ -1320,11 +1320,11 @@ barony_theocracy_buddhism_religion: "Wihara"
  
  emperor_administrative_vassal_byzantine_group: "Egzarchat"
  emperor_administrative_vassal_male_byzantine_group: "Egzarcha"
- emperor_administrative_vassal_female_byzantine_group: "Egzarchka"
+ emperor_administrative_vassal_female_byzantine_group: "Egzarcha"
 
  emperor_administrative_vassal_roman: "Diecezja"
  emperor_administrative_vassal_male_roman: "Wikariusz"
- emperor_administrative_vassal_female_roman: "Wikariuszka"
+ emperor_administrative_vassal_female_roman: "Wikariusz"
 
  co_ruler_male: "Współ[SelectLocalization( Character.GetLiege.IsFemale, 'co_ruler_male_gender_fallback', 'co_ruler_actual')|l]"
  co_ruler_female: "Współ[SelectLocalization( Character.GetLiege.IsFemale, 'co_ruler_actual', 'co_ruler_female_gender_fallback')|l]"
@@ -1337,7 +1337,7 @@ barony_theocracy_buddhism_religion: "Wihara"
 
  ### Landless Adventurer Camps 
  duke_landless_adventurer_male_camp: "#tier2 Kapitan#!"
- duke_landless_adventurer_female_camp: "#tier2 Kapitanka#!"
+ duke_landless_adventurer_female_camp: "#tier2 Kapitan#!"
  duchy_landless_adventurer_camp: "Obóz"
  spouse_landless_adventurer_male: "Mistrz"
  spouse_landless_adventurer_holder_female: "Mistrzyni"
@@ -1349,11 +1349,11 @@ barony_theocracy_buddhism_religion: "Wihara"
  duke_landless_adventurer_camp_brigands: "#tier2 Szef#!"
  duke_landless_adventurer_camp_legitimists: "[Character.GetLadyLord]"
 
- duchess_landless_adventurer_camp_mercenaries: "#tier2 Kapitanka#!"
+ duchess_landless_adventurer_camp_mercenaries: "#tier2 Kapitan#!"
  duchess_landless_adventurer_camp_wanderers: "[Character.Custom('MistressMaster')|U]"
  duchess_landless_adventurer_camp_scholars: "[Character.Custom('MistressMaster')|U]"
- duchess_landless_adventurer_camp_explorers: "#tier2 Przywódczyni#!"
- duchess_landless_adventurer_camp_brigands: "#tier2 Szefowa#!"
+ duchess_landless_adventurer_camp_explorers: "#tier2 Przywódca#!"
+ duchess_landless_adventurer_camp_brigands: "#tier2 Szef#!"
  duchess_landless_adventurer_camp_legitimists: "[Character.GetLadyLord|U]"
 
  ### Estates
@@ -1382,19 +1382,19 @@ barony_theocracy_buddhism_religion: "Wihara"
  feudal_palatinate_county_female: "#tier1 Hrabina Palatynka#!"
  feudal_palatinate_county_title: "Hrabstwo Palatyńskie"
  feudal_palatinate_duchy_male: "#tier2 Palatyn#!"
- feudal_palatinate_duchy_female: "#tier2 Palatynka#!"
+ feudal_palatinate_duchy_female: "#tier2 Palatyn#!"
  feudal_palatinate_duchy_title: "Palatynat"
  # Burgraves
  feudal_castellan_male: "#tier1 Kasztelan#!"
  feudal_castellan_male_german_group: "#tier1 Burgrabia#!"
- feudal_castellan_female: "#tier1 Kasztelanka#!"
+ feudal_castellan_female: "#tier1 Kasztelan#!"
  feudal_castellan_female_german_group: "#tier1 Burgrabia#!"
  feudal_castellan_title: "Kasztelania"
  feudal_castellan_title_german_group: "Burgrabiowie"
  
  ### Herders
  count_herder_male: "#tier1 Pasterz#!"
- count_herder_female: "#tier1 Pasterka#!"
+ count_herder_female: "#tier1 Pasterz#!"
  
   # Celestial Admin
  hegemon_celestial_male_chinese: "#tier5 Huángdì#!"
@@ -1466,11 +1466,11 @@ barony_theocracy_buddhism_religion: "Wihara"
  
  # Ministers
  minister_chancellor_male: "Wielki Kanclerz"
- minister_chancellor_female: "Wielka Kanclerz"
+ minister_chancellor_female: "Wielki Kanclerz"
  minister_censor_male: "Cenzor Cesarski"
- minister_censor_female: "Cenzorka Cesarska"
+ minister_censor_female: "Cenzor Cesarski"
  minister_grand_marshal_male: "Marszałek Wielki"
- minister_grand_marshal_female: "Marszałkini Wielka"
+ minister_grand_marshal_female: "Marszałek Wielki"
  minister_any_male: "Minister"
  minister_any_female: "Minister"
 
@@ -1501,4 +1501,4 @@ barony_theocracy_buddhism_religion: "Wihara"
  jewish_female_saint: "Cadeket"
  venerated_ancestor: "Czczony Przodek"
  cardinal_male: "Kardynał"
- cardinal_female: "Kardynałka"
+ cardinal_female: "Kardynał"

@@ -22,7 +22,7 @@ During testing the county tooltip showed "Liczba Mieszko" ("Liczba" means "numbe
 
 - **Polish titles match the base game:** every title that Dark Ages only recolours now uses the official Polish CK3 1.21 text (for example "Hrabia", "Doża", "Wielka Mistrzyni", "Zakon", "Generał", "Tourmarchēs", "Strategos").
 - **Dark Ages' own titles** (titles that differ from the base game, such as "Serene Doge" or "Prince-Bishop") were translated by hand in the same style: "Najjaśniejszy Doża", "Książę-Biskup", "Wysoki Książę" and so on.
-- **Style:** every word of a title is capitalised ("Wielki Król", "Najwyższe Wodzostwo"), as chosen by the Polish translator (Mizyks). Articles in foreign names stay lowercase ("Malik al-Muazzam").
+- **Style:** every word of a title is capitalised ("Wielki Król", "Najwyższe Wodzostwo"), and female holders of offices use the masculine form ("Burmistrz", "Baron", "Generał", "Wielki Mistrz"), both as chosen by the Polish translator (Mizyks). Royal and noble female titles stay feminine ("Królowa", "Księżna", "Hrabina", "Cesarzowa"). Articles in foreign names stay lowercase ("Malik al-Muazzam").
 - **Colours (`#tier0`–`#tier4`) are unchanged.**
 - **Compatibility / Languages:** text-only change in two Polish files. No gameplay or save-game impact. Other languages are untouched.
 

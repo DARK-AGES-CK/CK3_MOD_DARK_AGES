@@ -69,7 +69,7 @@
  count_male_japanese: "#tier1 Daimyō#!" # 大名
  count_female_japanese: "#tier1 $count_male_japanese$#!"
  duke_male_japanese: "#tier2 Wielki Daimyō#!" # 大大名
- duke_female_japanese: "#tier2 Wielka Daimyō#!"
+ duke_female_japanese: "#tier2 Wielki Daimyō#!"
  king_male_japanese: "#tier3 Tandai#!" # 探題
  king_female_japanese: "#tier3 $king_male_japanese$#!"
 

@@ -281,7 +281,7 @@ Every pull request runs the check **validar**.
 
 ![Checks tab](images/11-pr-checks.png)
 
-1. A green mark means it passed. A red cross means something is wrong. Its error messages are currently in Portuguese; it verifies only these rules:
+1. A green mark means it passed. A red cross means something is wrong. The error message says what failed. The rules are:
 
 | Rule | How to fix |
 | :--- | :--- |

@@ -1,6 +1,8 @@
 name: Beta release
 
 # Every push to HML that changes the mod publishes a pre-release for testers.
+# Nothing is published (not even by a manual run) unless the mod content differs
+# from both the latest stable release and the latest beta.
 # Only the newest KEEP betas are kept: older ones are deleted together with their tags.
 # Beta tags start with "beta-" so release.yml (which reads "v*" tags) ignores them.
 on:
@@ -9,6 +11,8 @@ on:
     paths:
       - 'darkages/**'
       - 'darkages.mod'
+      - '!darkages/**/*.md'
+      - '!darkages/**/*.info'
   workflow_dispatch:
 
 permissions:
@@ -30,7 +34,23 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check for mod changes
+        id: check
+        run: |
+          source .github/scripts/mod-paths.sh
+          STABLE=$(git tag --list 'v[0-9]*' --sort=-v:refname | head -n 1)
+          BETA=$(git tag --list 'beta-v*' --sort=-v:refname | head -n 1)
+          PUBLISH=true
+          for BASE in $STABLE $BETA; do
+            if git diff --quiet "$BASE" HEAD -- "${MOD_PATHS[@]}"; then
+              echo "No mod changes since $BASE: no beta."
+              PUBLISH=false
+            fi
+          done
+          echo "publish=$PUBLISH" | tee -a "$GITHUB_OUTPUT"
+
       - name: Compute beta version
+        if: steps.check.outputs.publish == 'true'
         id: version
         run: |
           # Next stable version (same rules as release.yml) plus a beta number
@@ -38,7 +58,8 @@ jobs:
           if [ -z "$STABLE" ]; then
             NEXT="2.1.0"
           else
-            MSGS=$(git log origin/main..HEAD --format='%s%n%b')
+            source .github/scripts/mod-paths.sh
+            MSGS=$(git log origin/main..HEAD --format='%s%n%b' -- "${MOD_PATHS[@]}")
             IFS=. read -r MAJ MIN PAT <<< "${STABLE#v}"
             if echo "$MSGS" | grep -Eq '^[a-z]+(\([^)]*\))?!:|BREAKING CHANGE'; then
               MAJ=$((MAJ+1)); MIN=0; PAT=0
@@ -52,6 +73,7 @@ jobs:
           echo "version=$NEXT-beta.$GITHUB_RUN_NUMBER" | tee -a "$GITHUB_OUTPUT"
 
       - name: Package mod
+        if: steps.check.outputs.publish == 'true'
         id: zip
         env:
           VER: ${{ steps.version.outputs.version }}
@@ -61,16 +83,18 @@ jobs:
           unzip -l "$ZIP" | tail -1
 
       - name: Release notes
+        if: steps.check.outputs.publish == 'true'
         env:
           VER: ${{ steps.version.outputs.version }}
         run: |
+          source .github/scripts/mod-paths.sh
           {
             echo "**Test build from the \`HML\` branch (commit ${GITHUB_SHA::7}).** It may contain bugs. Do not upload it to Steam."
             echo
             echo "## What to Test"
             echo
-            git log origin/main..HEAD --no-merges --format='- %s' -- darkages darkages.mod \
-              | grep -Ev '^- (docs|ci|test)(\(|:)' || echo "- No mod changes since the last stable release"
+            git log origin/main..HEAD --no-merges --format='- %s' -- "${MOD_PATHS[@]}" \
+              | grep -Ev '^- (docs|ci|test)(\(|:)' || echo "- Internal changes"
             echo
             echo "## How to Install"
             echo
@@ -88,6 +112,7 @@ jobs:
           cat notes.md
 
       - name: Publish pre-release
+        if: steps.check.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           VER: ${{ steps.version.outputs.version }}
@@ -101,6 +126,7 @@ jobs:
             --latest=false
 
       - name: Delete old betas
+        if: steps.check.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash

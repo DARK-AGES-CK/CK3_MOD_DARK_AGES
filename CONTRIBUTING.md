@@ -1,5 +1,7 @@
 # Workflow
 
+New to GitHub? Start with the [GitHub guide for testers and new developers](docs/guides/github-guide.md).
+
 ## Branches
 
 | Branch | Role |

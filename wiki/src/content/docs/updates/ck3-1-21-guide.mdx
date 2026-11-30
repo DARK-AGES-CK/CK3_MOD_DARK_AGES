@@ -1,0 +1,45 @@
+---
+title: CK3 1.21 Florin, Silk & Silver & By God Alone
+description: Everything players need to know about how Dark Ages integrates with Crusader Kings III 1.21 Florin, Silk and Silver trade, and By God Alone.
+---
+
+import SectionBanner from '../../../components/SectionBanner.astro';
+import InsightBox from '../../../components/InsightBox.astro';
+
+<SectionBanner
+  art="trade"
+  eyebrow="Version 1.21 Compatibility & Balance"
+  title="Built for Crusader Kings III 1.21 (Florin)"
+  lead="Dark Ages brings its harsh medieval balance to Districts, Prosperity, Popular Opinion, Control Baselines, Merchant trade, and Ecclesiastical realms."
+/>
+
+Crusader Kings III **`1.21` (Florin)** — together with *Silk and Silver* and *By God Alone* — transformed counties, trade, buildings, and control across the map. Here is how **Dark Ages** works inside this modern generation of CK3.
+
+## How `1.21` Systems Work Under Dark Ages
+
+### 1. Control Baseline & Proportional War Losses
+- Instead of drifting toward `100`, every province settles toward its **Control Baseline** (`35` by default, rising with order buildings or dropping in huge crowded cities).
+- All Dark Ages alerts, unrest checks, and assassination triggers tied to lawlessness now scale cleanly around that `35`-based threshold — ensuring bustling metropolises are judged fairly against their real baseline rather than falsely treated as anarchy.
+- Siege occupations, looting, raiding, and hostile conquests damage control proportionally to a county's actual baseline, while bankruptcy penalties scale identically.
+
+### 2. Prosperity, Popular Opinion & Districts
+- Old Development and County Opinion mechanics are fully migrated to **Prosperity** and **Popular Opinion** throughout events, urban administration checks, and tooltips.
+- New urban district tiers, resource buildings, trade posts, East Asian manors, and estates have been carefully scaled down to fit Dark Ages' slower, leaner economic pacing without losing any vanilla features or special buildings.
+- Signature Dark Ages landmarks and buildings — including *Military Academies*, *Marches*, *Royal Armories*, *Charnel Grounds II*, *Royal Mausoleums*, *Cluny Abbey II*, *Great Mosque of Damascus*, *Palace of Ghana*, *Great Barracks*, and estate *Watchtowers* — preserve their tailored balance.
+
+### 3. *Silk and Silver* Trade & Ecclesiastical Realms
+- **Global Trade Tuning:** Trade route and toll sale prices are reduced by **`20%`** relative to vanilla `1.21` while purchase prices stay true to base values — keeping Merchant Companies and Republics engaging without turning trade into infinite gold printing.
+- **By God Alone Preservation:** New ecclesiastical buildings, religious holdings, and expansion content remain intact alongside Dark Ages' core mechanics.
+
+## Recent Quality-of-Life & Stability Fixes
+
+Recent updates targeting CK3 `1.21.0.3` also tightened key player-facing systems:
+- **Steward Tax Plans:** Steward-granted domain tax bonuses are updated to use `1.21`'s canonical character Domain Taxes scaling (`+10%` to `+25%`).
+- **Clean Bureaucracy Relief:** When an oversized feudal, administrative, or Celestial realm drops below `10` direct vassals, bureaucratic tax penalties now clear across every tier cleanly.
+- **Working Follow-Up Outcomes & UI:** Repaired mismatched follow-up triggers in piety, piracy, guardianship conversion, and severe illness chains, closed a Prosperity `19` gap in urbanization checks, fixed green **Count** title color formatting, and updated *Prosperity* / *Popular Opinion* tooltips and `1.21` title colors across all supported languages (preserving full Polish community localization).
+
+<InsightBox variant="campaign" title="Staying Ahead of Patches">
+  <p>
+    Keep an eye on <strong>merchant company debt</strong> and <strong>large coastal ports</strong> while playing in `1.21`: combine Dark Ages loans carefully with merchant credit, and garrison newly conquered cities so low initial control does not trigger court danger.
+  </p>
+</InsightBox>

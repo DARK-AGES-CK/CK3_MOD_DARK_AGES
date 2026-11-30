@@ -1,0 +1,81 @@
+---
+title: Installation, Compatibility & Game Rules
+description: How to install Dark Ages cleanly, set up your playset order, and pick the right Game Rules difficulty profile.
+---
+
+import ProfileGrid from '../../../components/ProfileGrid.astro';
+import InsightBox from '../../../components/InsightBox.astro';
+
+Dark Ages touches a broad slice of Crusader Kings III — mortality, economy, warfare, vassal politics, lifestyles, and AI pacing. Setting up a clean playset and choosing sensible **Game Rules** before starting your first campaign makes all the difference.
+
+## Installation & Load Order
+
+1. **Match the game version:** Dark Ages is built for **Crusader Kings III `1.21` (Florin)**, supporting *Silk and Silver* and *By God Alone* cleanly alongside the base game.
+2. **Playset placement:** Place **Dark Ages near the bottom of your load order**, after cosmetic packs, map expansions, or flavor mods, unless you are deliberately loading a dedicated Dark Ages compatibility patch after it.
+3. **Avoid duplicate overhauls:** Large mods that simultaneously rewrite all building incomes, Men-at-Arms stats, mortality rates, or battle defines will clash unless explicitly patched together.
+4. **Never add mid-campaign blindly:** Dark Ages relies on campaign-start setup and persistent tracking; always begin a fresh save when activating it.
+
+<InsightBox variant="campaign" title="Third-Party Mod Awareness">
+  Dark Ages includes explicit safeguards against common vassal-interaction mods overriding warscore and title-creation economics, while its economic pacing keeps late-game inflation in check. Whenever a major new Crusader Kings III patch arrives, wait for the matching compatibility update before loading ongoing saves.
+</InsightBox>
+
+## Recommended Rule Profiles
+
+Dark Ages includes **33 dedicated Game Rules** covering lethality, grace periods, stress danger, marriages, provisions upkeep, and AI behavior. Choose the profile that fits how harsh you want your medieval world to feel:
+
+<ProfileGrid
+  profiles={[
+    {
+      name: 'First-Time Initiate',
+      tone: 'safe',
+      badge: 'Recommended First Run',
+      summary: 'Learn Dark Ages mechanics without losing your first dynasty in year two.',
+      bullets: [
+        'Difficulty: Normal (standard balance)',
+        'Grace Period: 10 or 15 Years',
+        'Murder System: Rarer (Halved)',
+        'Dangerous Stress Thresholds: Active',
+        'Court Positions Cost: Decreased (75%)',
+      ],
+    },
+    {
+      name: 'Classic Dark Ages',
+      tone: 'gold',
+      badge: 'Signature Experience',
+      summary: 'The intended balance of genuine fear, scarce wealth, and real dynastic peril.',
+      bullets: [
+        'Difficulty: Normal (standard balance)',
+        'Grace Period: 10 Years',
+        'Murder System: Active (Full)',
+        'Delayed Genetics & 3-Trait Limit: Active',
+        'Vassal Bureaucracy Taxes: Everyone',
+      ],
+    },
+    {
+      name: 'Apocalyptic Chronicler',
+      tone: 'danger',
+      badge: 'Veteran Challenge',
+      summary: 'Brutal mortality, punishing pregnancies, steep taxes, and zero safety nets.',
+      bullets: [
+        'Difficulty: Apocalyptic',
+        'Grace Period: Off or 5 Years',
+        'Murder Warnings: Disabled',
+        'Infertility & High-Risk Pregnancies: Active',
+        'Vassal Taxes & Political Cohesion: Active',
+      ],
+    },
+  ]}
+/>
+
+## Key Game Rules Explained Simply
+
+| Game Rule | What It Actually Does for Your Campaign | Practical Tip |
+| :--- | :--- | :--- |
+| **Grace Period** | Protects your starting ruler (and optionally early reigns) from sudden assassination checks during the opening years. | Keep at **10 years** for most runs; only set to *Off* if you want danger from day one. |
+| **Murder System & Warnings** | Enables reactive assassination attempts tied to low control, tyranny, rivals, fanaticism, and bad traits, plus Spymaster alerts. | Even when learning, keep **Warnings** enabled so assassination risks feel interactive rather than sudden. |
+| **Difficulty** | *Easy* cushions player finances and setbacks; *Normal* preserves tight economy; *Apocalyptic* punishes every slip. | Start on *Normal* — it already transforms the challenge compared to base CK3. |
+| **Vassal Taxes** | Penalizes rulers (player or everyone) who hold more than nine direct vassals, encouraging regional dukes and kings. | Keeping this on **Everyone** stops huge AI blobs from printing free gold too easily. |
+| **Delayed Genetics & Trait Limit** | Hides congenital traits at birth until childhood growth, and caps personality traits at three instead of four+. | Makes heir selection genuinely uncertain and curbs repetitive "perfect super-heir" breeding loops. |
+| **Complex Dread** | Lets rulers extract gold, influence, or leverage through intimidation while carrying dread penalties with fearful subjects. | Enables the *Intimidate* diplomacy tool and turns Dread into a double-edged sword. |
+| **Provisions Upkeep** | Charges quarterly provisions maintenance for landless adventurers based on camp size and Men-at-Arms regiments. | Keep at *Low* for balanced wandering play; turn higher only for hardcore nomad-band survival. |
+| **Court Positions Cost** | Scales hiring and salary expenses for court offices (`50%` to `150%`), preserving affordability under Dark Ages' tighter treasury. | Keep at *Decreased* (`75%`) so essential offices like Court Physician stay attainable for counts and dukes. |

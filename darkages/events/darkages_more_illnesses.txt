@@ -477,7 +477,7 @@ darkages_more_illnesses.04 = {
 	
 }
 
-darkages_more_illnesses.5 = {
+darkages_more_illnesses.05 = { #DA_FIX8
 	type = character_event
 	title = darkages_more_illnesses.01.5
 	desc = darkages_more_illnesses.05.desc

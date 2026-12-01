@@ -2,13 +2,15 @@
 
 How to work on the **Dark Ages** mod on GitHub, step by step. No previous GitHub experience is needed.
 
-> **About the screenshots:** they were taken while signed out, in November 2026. When you are signed in you will see extra buttons (and your avatar instead of *Sign in*). Numbers in red mark where to click or look.
+> **About the screenshots:** they were taken while signed out, in November and December 2026. When you are signed in you will see extra buttons (and your avatar instead of *Sign in*). Numbers in red mark where to click or look.
 
 - [1. The basics](#1-the-basics)
 - [2. Getting started](#2-getting-started)
-- [3. Guide for testers](#3-guide-for-testers)
-- [4. Guide for developers](#4-guide-for-developers)
-- [5. Common problems](#5-common-problems)
+- [3. The project board](#3-the-project-board)
+- [4. Opening an issue](#4-opening-an-issue)
+- [5. Guide for testers](#5-guide-for-testers)
+- [6. Guide for developers](#6-guide-for-developers)
+- [7. Common problems](#7-common-problems)
 
 ---
 
@@ -21,7 +23,9 @@ How to work on the **Dark Ages** mod on GitHub, step by step. No previous GitHub
 | **Commit** | A saved change, with a short message. |
 | **Pull request** (PR) | A request to bring the changes of one branch into another. Others can read and review it. |
 | **Merge** | Accepting a pull request. |
-| **Issue** | A bug report or task. |
+| **Issue** | A bug report, feature request, suggestion or task. |
+| **Project board** | A page with columns that shows the state of each issue. |
+| **Card** | An issue as it appears on the board. |
 | **Release** | A downloadable version of the mod. |
 
 ### How changes reach players
@@ -44,7 +48,7 @@ A version is created **only when mod content changes** (`darkages.mod` or files 
 ![Repository home page](images/01-repository-home.png)
 
 1. **Code**: the files of the project.
-2. **Issues**: bug reports and tasks.
+2. **Issues**: bug reports, requests and tasks.
 3. **Pull requests**: changes waiting to be reviewed, and the ones already merged.
 4. **Releases**: downloads of the mod.
 
@@ -62,20 +66,93 @@ Players can also read the [Dark Ages Wiki](https://dark-ages-ck.github.io/CK3_MO
 2. Send your **GitHub username** to a maintainer.
 3. Accept the invitation: open the e-mail from GitHub, or go to <https://github.com/orgs/DARK-AGES-CK/invitation> while signed in.
 
-| Team | Access | You can |
-| :--- | :--- | :--- |
-| **Testers** | Triage | Report bugs, comment, add labels, assign, close and reopen issues. You cannot change files. |
-| **Developers** | Write | Everything above, plus create branches, push changes, review and merge pull requests. |
+### Who can do what
 
-Anyone can download releases and report bugs, even without joining a team.
+| Who | Repository access | Project board | Can do |
+| :--- | :--- | :--- | :--- |
+| **Visitor** (not in a team) | Public, read only | View | Download releases, read issues and the board |
+| **Testers** | Triage | View | Everything above, plus open issues, comment, label and assign issues, and test betas. No file changes. |
+| **Developers** | Write | Edit | Everything above, plus move cards, create branches, push changes, review and merge pull requests |
 
-### Project board
-
-The team plans its work on the [DARK AGES DEV BOARD](https://github.com/orgs/DARK-AGES-CK/projects/3) (members only). Each card is an issue or task and moves through these columns: **Backlog → In improvement → Ready → In progress → In review → Done**. Drag a card to another column to update its status.
+Only project collaborators (testers and developers) can **open** issues and pull requests.
 
 ---
 
-## 3. Guide for testers
+## 3. The project board
+
+The team plans its work on the [DARK AGES DEV BOARD](https://github.com/orgs/DARK-AGES-CK/projects/3). Anyone can see it. **Only developers move cards.**
+
+Each card is an issue. It travels from left to right:
+
+![Board columns Backlog, In analysis and Ready](images/14-board-columns-1.png)
+
+![Board columns In progress, In review and Done](images/15-board-columns-2.png)
+
+| # | Column | What it means | A card enters when |
+| :---: | :--- | :--- | :--- |
+| 1 | **Backlog** | New, nobody looked at it yet | An issue is opened (automatic) |
+| 2 | **In analysis** | The request is being validated | A developer starts to check it |
+| 3 | **Ready** | Approved, waiting for someone to take it | It has [two approvals](#how-a-card-gets-to-ready) |
+| 4 | **In progress** | Someone is working on it | A developer takes it and assigns themselves |
+| 5 | **In review** | Waiting for code review or in-game testing | The pull request is opened |
+| 6 | **Done** | Finished and tested | The fix or feature was confirmed in a beta |
+
+The small numbers next to some column names (such as `0 / 3`) show how many cards are there and the recommended maximum.
+
+### How a card gets to Ready
+
+1. The card must pass through **In analysis**. Never drag it from Backlog straight to Ready.
+2. A developer writes in an issue comment what was checked and what will be done.
+3. **Two developers**, other than the person who opened the issue, each add a comment with `/approve`.
+4. After the second approval, a developer moves the card to **Ready**.
+
+> **This is a team rule.** GitHub does not enforce it: anyone with edit access to the board can drag a card to any column, and `/approve` is an ordinary comment. Check the two approvals before you move a card.
+
+### What happens automatically
+
+- A new issue is added to the board in **Backlog**.
+- **Closing an issue**, for any reason, moves its card to **Done**.
+- Moving a card to **Done** closes its issue.
+
+So do not close an issue until it has been tested, unless it is a duplicate or will not be done.
+
+### Reading a card
+
+Click a card to open it.
+
+![A card opened from the board](images/16-board-card.png)
+
+1. **Status**: the column where the card is.
+2. **How is tested**: the developer writes here what testers must check.
+
+The tabs at the top of the board show the same cards in other ways (**Priority board**, **Team items**, **Roadmap** and **My items**). This is **Team items**:
+
+![Team items view](images/17-board-table.png)
+
+---
+
+## 4. Opening an issue
+
+Testers and developers can open issues. Write in **English**.
+
+First search the [existing issues](https://github.com/DARK-AGES-CK/CK3_MOD_DARK_AGES/issues). If yours is already there, add a comment instead. If not, click **New issue**.
+
+![Issues page](images/03-issues.png)
+
+1. Click **New issue**, then choose a form ([direct link](https://github.com/DARK-AGES-CK/CK3_MOD_DARK_AGES/issues/new/choose)).
+
+| Form | Use it for | Title format |
+| :--- | :--- | :--- |
+| **Bug report** | Something is broken: error, crash, wrong behavior | `[BUG] Area: short description` |
+| **Feature request** | New content or a new mechanic | `[FEATURE] Area: short description` |
+| **Suggestion** | An improvement to something that already exists, such as balance or text | `[SUGGESTION] Area: short description` |
+| **Task** | Other work: cleanup, translation, documentation, CK3 update | `[TASK] Area: short description` |
+
+Fields marked with `*` are required. Click **Create** when you finish. The card appears in **Backlog** by itself; you do not need to add it to the board.
+
+---
+
+## 5. Guide for testers
 
 ### Step 1: Download the latest beta
 
@@ -105,6 +182,7 @@ Only the **3 newest betas** are kept. Older ones are deleted automatically.
 ### Step 3: Play and test
 
 - Follow the **What to Test** list of the release.
+- Open the [board](https://github.com/orgs/DARK-AGES-CK/projects/3) and look at the cards in **In review**. Read **How is tested** and the latest comments.
 - Start a **new game** unless you are testing an old save on purpose.
 - Test with **only Dark Ages** enabled when possible.
 - Optional: add `-debug_mode` to the game's launch options to see event IDs.
@@ -120,19 +198,11 @@ The game **overwrites its logs every time it starts**. As soon as a bug happens,
 | newest folder in `crashes/` (zipped) | If the game crashed |
 | your save from `save games/` (zipped) | If the bug needs a save to reproduce |
 
-### Step 5: Report the bug
+### Step 5: Report a bug
 
-First search the [existing issues](https://github.com/DARK-AGES-CK/CK3_MOD_DARK_AGES/issues). If your bug is already there, add a comment with your details. If not, click **New issue**.
-
-![Issues page](images/03-issues.png)
-
-1. Click **New issue**, then choose **Bug report**.
-
-The form looks like this (preview):
+[Open an issue](#4-opening-an-issue) with the **Bug report** form. It looks like this (preview):
 
 ![Bug report form](images/04-bug-form.png)
-
-Fill it in **English**:
 
 | Field | What to write |
 | :--- | :--- |
@@ -150,11 +220,20 @@ Fill it in **English**:
 | Other mods, DLCs, game rules | Write `Dark Ages only` if nothing else is active |
 | Game log | Drag and drop `error.log` (zip it if it is too big) |
 
-Click **Create**. Answer questions in the comments, and test again when a new beta says your bug was fixed. If it is fixed, say so and close the issue.
+Answer questions in the comments.
+
+### Step 6: Report the test result
+
+When a developer says a fix or feature is in a beta, test that beta and comment on the issue:
+
+- It works: `Tested in 2.2.0-beta.3: works.`
+- It does not work: say what still fails, and attach the new `error.log`.
+
+Leave the issue open. A developer moves the card.
 
 ---
 
-## 4. Guide for developers
+## 6. Guide for developers
 
 ### Step 1: Install the tools
 
@@ -186,7 +265,14 @@ git config core.hooksPath .githooks
 
 The project is large, so the first download takes a while.
 
-### Step 3: Create your branch from `HML`
+### Step 3: Analyze and pick a card
+
+On the [board](https://github.com/orgs/DARK-AGES-CK/projects/3), drag a card to change its column.
+
+- **To analyze a request:** move it from **Backlog** to **In analysis**, check it, and follow [How a card gets to Ready](#how-a-card-gets-to-ready).
+- **To start work:** pick a card in **Ready**, open it, add yourself under **Assignees** and move it to **In progress**.
+
+### Step 4: Create your branch from `HML`
 
 ![Branch selector](images/07-branch-selector.png)
 
@@ -202,7 +288,7 @@ git checkout -b FIX_plague-event
 
 In GitHub Desktop: **Current branch → HML**, **Fetch/Pull origin**, then **Current branch → New branch**, based on `HML`.
 
-### Step 4: Test your changes in the game
+### Step 5: Test your changes in the game
 
 Create the file `Documents/Paradox Interactive/Crusader Kings III/mod/darkages-dev.mod` pointing to your clone (change the path to yours, using `/`):
 
@@ -215,11 +301,11 @@ path="C:/Users/YourName/CK3_MOD_DARK_AGES/darkages"
 
 Enable **Dark Ages [DEV]** in your playset and disable the other Dark Ages entries. Check `logs/error.log` for new errors.
 
-### Step 5: Write the branch documentation
+### Step 6: Write the branch documentation
 
 The project rules ([`AGENTS.md`](../../AGENTS.md)) ask every feature or fix branch to add a folder `docs/features/<branch-name>/` with `AI_GUIDE.md` and `HUMAN_OVERVIEW.md`. Start from the [templates](../features/_template/HUMAN_OVERVIEW.md). Write documentation and code comments in English.
 
-### Step 6: Commit and push
+### Step 7: Commit and push
 
 Message format: `type(optional scope): short description`, in **English**.
 
@@ -249,7 +335,7 @@ More details are in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 </details>
 
-### Step 7: Open a pull request into `HML`
+### Step 8: Open a pull request into `HML`
 
 Go to **Pull requests** and click **New pull request** (after a push, GitHub also shows a **Compare & pull request** button).
 
@@ -262,10 +348,11 @@ Go to **Pull requests** and click **New pull request** (after a push, GitHub als
 1. **base** must be `HML` (where the change goes).
 2. **compare** is your branch (where the change comes from).
 
-Click **Create pull request**. Use the same format as commits for the **title** (it appears in the release notes) and fill in the template. To link an issue:
+Click **Create pull request**. Use the same format as commits for the **title** (it appears in the release notes) and fill in the template.
 
-- `Closes #123` closes the issue as soon as the PR is merged into `HML`.
-- `Refs #123` only links it, so testers can confirm the fix before it is closed.
+**Link the issue with `Refs #123`.** Do not use `Closes`, `Fixes` or `Resolves`: they close the issue as soon as the pull request is merged into `HML`, so the card goes to **Done** before anyone tests it.
+
+Then move the card to **In review** and fill in **How is tested**.
 
 ![A pull request](images/10-pull-request.png)
 
@@ -275,7 +362,7 @@ Click **Create pull request**. Use the same format as commits for the **title** 
 
 ![Files changed](images/12-files-changed.png)
 
-### Step 8: Pass the automatic check
+### Step 9: Pass the automatic check
 
 Every pull request runs the check **validar**.
 
@@ -289,16 +376,19 @@ Every pull request runs the check **validar**.
 | A PR into `main` must come from `HML` | Change the base to `HML` |
 | The title must follow `type(scope): description` | Edit the title; the check runs again |
 
-### Step 9: Merge
+### Step 10: Merge and finish the card
 
 - Into `HML`: when the check is green and review comments are answered, click **Squash and merge**. Your branch is deleted automatically.
-- If your change touched mod content, a new beta is published within a few minutes. Tell the testers.
+- If your change touched mod content, a new beta is published within a few minutes.
+- Comment on the issue with the beta version and ask the testers to check it. The card stays in **In review**.
+- When the test passes, move the card to **Done** (this closes the issue). If it fails, move it back to **In progress** and fix it in a new branch.
+- If there is nothing to test in game (for example, a documentation task), move the card to **Done** after the merge.
 
 ![Beta release runs](images/13-actions-beta.png)
 
 Progress is shown under **Actions → Beta release**. Developers can also click **Run workflow** there; nothing is published if the mod has not changed since the last beta or stable release.
 
-### Step 10: Release a stable version (`HML` → `main`)
+### Step 11: Release a stable version (`HML` → `main`)
 
 1. Open a pull request with **base** `main` and **compare** `HML`.
 2. Ask **another person** to review it: open **Files changed → Review changes → Approve**. One approval is required, and it must come after the latest push.
@@ -308,14 +398,17 @@ Progress is shown under **Actions → Beta release**. Developers can also click 
 
 ---
 
-## 5. Common problems
+## 7. Common problems
 
 | Problem | Solution |
 | :--- | :--- |
+| I cannot open an issue | Only project collaborators can. Accept your invitation or ask a maintainer |
+| I cannot move a card | Only developers can edit the board; testers and visitors can only view it |
+| A card jumped to **Done** | Its issue was closed. A developer reopens the issue and moves the card back |
 | `Filename too long` when cloning | `git config --global core.longpaths true`, then clone again |
 | Commit rejected with a message about the format | Rewrite it as `type(scope): description` |
 | `Push declined` or `protected branch` on `HML` or `main` | Do not push there directly. Create a branch and open a pull request |
-| `validar` failed | See [Step 8](#step-8-pass-the-automatic-check) |
+| `validar` failed | See [Step 9](#step-9-pass-the-automatic-check) |
 | The merge button is blocked on a PR into `main` | It needs an approval from another person and all conversations resolved |
 | The mod does not appear in the launcher | Check that `darkages.mod` is directly inside `mod/`, not in a subfolder |
 | No new beta after a merge | Only mod content creates a version. Check **Actions → Beta release** |

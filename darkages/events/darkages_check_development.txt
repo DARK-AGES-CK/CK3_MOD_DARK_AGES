@@ -27,7 +27,7 @@ darkages_check_development.01 = {
 			OR = {
 				AND = {
 					NOT = { has_county_modifier = darkages_development_10 }
-					prosperity_level < 19
+					prosperity_level <= 19 #DA_FIX8
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_20 }
@@ -87,7 +87,7 @@ darkages_check_development.01 = {
 				OR = {
 					AND = {
 						NOT = { has_county_modifier = darkages_development_10 }
-						prosperity_level < 19
+						prosperity_level <= 19 #DA_FIX8
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_20 }
@@ -527,7 +527,7 @@ darkages_check_development.04 = {
 			OR = {
 				AND = {
 					NOT = { has_county_modifier = darkages_development_10 }
-					prosperity_level < 19
+					prosperity_level <= 19 #DA_FIX8
 				}
 				AND = {
 					NOT = { has_county_modifier = darkages_development_20 }
@@ -590,7 +590,7 @@ darkages_check_development.04 = {
 				OR = {
 					AND = {
 						NOT = { has_county_modifier = darkages_development_10 }
-						prosperity_level < 19
+						prosperity_level <= 19 #DA_FIX8
 					}
 					AND = {
 						NOT = { has_county_modifier = darkages_development_20 }

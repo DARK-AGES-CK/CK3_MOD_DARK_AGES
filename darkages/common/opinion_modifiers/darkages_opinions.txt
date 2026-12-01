@@ -274,12 +274,7 @@ darkages_opinion_despondent = {
 	decaying = yes
 }
 
-darkages_opinion_relieved = {
-	opinion = 10
-	years = 5
-	
-	decaying = yes
-}
+#DA_FIX8: Removed shadowed duplicate darkages_opinion_relieved (+10); active +15 definition kept below
 
 darkages_opinion_utterly_loyal = {
 	opinion = 50

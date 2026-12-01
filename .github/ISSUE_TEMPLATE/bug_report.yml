@@ -2,6 +2,7 @@ name: Bug report
 description: Report an error, crash or unexpected behavior in the Dark Ages mod.
 title: "[BUG] Area: short description"
 labels: ["bug"]
+type: Bug
 body:
   - type: markdown
     attributes:

@@ -473,7 +473,7 @@ darkages_piety.02 = {
 		custom_tooltip = darkages_piety.02.tt4
 		
 		trigger_event = {
-			id = darkages_piety.6
+			id = darkages_piety.06 #DA_FIX8
 			days = { 53 105 }
 		}
 		

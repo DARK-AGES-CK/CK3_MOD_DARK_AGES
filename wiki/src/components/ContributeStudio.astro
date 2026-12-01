@@ -438,10 +438,10 @@ const safeJson = JSON.stringify({
           </div>
         </div>
 
-        <div class="da-cards-zoom-bar" role="group" aria-label="Preview zoom">
-          <button type="button" class="da-btn-chrome da-zoom-btn" id="da-cards-zoom-out" aria-label="Zoom out">−</button>
-          <button type="button" class="da-btn-chrome da-zoom-readout" id="da-cards-zoom-reset" aria-label="Reset zoom">75%</button>
-          <button type="button" class="da-btn-chrome da-zoom-btn" id="da-cards-zoom-in" aria-label="Zoom in">+</button>
+        <div class="da-cards-zoom-bar" role="group" aria-label={ui.cardsDlgPreviewZoom}>
+          <button type="button" class="da-btn-chrome da-zoom-btn" id="da-cards-zoom-out" aria-label={ui.cardsDlgZoomOut}>−</button>
+          <button type="button" class="da-btn-chrome da-zoom-readout" id="da-cards-zoom-reset" aria-label={ui.cardsDlgResetZoom}>75%</button>
+          <button type="button" class="da-btn-chrome da-zoom-btn" id="da-cards-zoom-in" aria-label={ui.cardsDlgZoomIn}>+</button>
           <button type="button" class="da-btn-chrome da-zoom-expand" id="da-cards-preview-expand" aria-pressed="false">
             {ui.cardsDlgExpandPreview}
           </button>

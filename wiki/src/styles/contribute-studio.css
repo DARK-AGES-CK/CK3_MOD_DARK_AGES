@@ -1,0 +1,1615 @@
+/* Dark Ages Contribute Studio — Layered Chrome & Unlayered Crepe Overrides */
+
+/* Guarantee HTML [hidden] always hides interactive controls even on flex/grid containers. */
+.da-contribute-shell [hidden],
+dialog.da-modal [hidden] {
+  display: none !important;
+}
+
+/* Override Starlight .sl-markdown-content sibling spacing inside the studio workspace shell. */
+.content-panel:has(.da-contribute-shell) .sl-markdown-content,
+.da-contribute-shell > *,
+.da-studio-stage > *,
+.da-editor-pane > *,
+.da-preview-pane > *,
+.da-mdx-pane > * {
+  margin-block: 0;
+}
+
+/* Expand splash workspace width and fit cleanly above the fold on /contribute */
+main:has(.da-contribute-shell) > .content-panel:has(#_top) {
+  padding-block: 0.45rem 0.5rem;
+}
+
+main:has(.da-contribute-shell) h1#_top {
+  font-size: clamp(1.25rem, 1rem + 0.7vw, 1.55rem);
+  margin: 0;
+}
+
+.content-panel:has(.da-contribute-shell) {
+  padding: 0.5rem clamp(0.75rem, 1.6vw, 1.5rem) 0.55rem;
+}
+
+.content-panel:has(.da-contribute-shell) > .sl-container {
+  max-inline-size: 1680px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@layer dark-ages-components {
+  .da-contribute-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0.65rem;
+    color: var(--da-text);
+    min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .da-contribute-shell {
+      height: calc(100dvh - var(--sl-nav-height, 4rem) - 5.15rem);
+      min-height: 500px;
+    }
+  }
+
+  /* Screen-reader live region utility */
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  /* =====================================================================
+     Pinned Two-Row Studio Header (Nav Bar + Fixed Single-Line Toolbar)
+     ===================================================================== */
+  .da-studio-chrome {
+    position: relative;
+    z-index: 30;
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .da-studio-chrome {
+      position: sticky;
+      top: calc(var(--sl-nav-height, 3.75rem) + 0.25rem);
+    }
+  }
+
+  .da-workspace-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.85rem;
+    padding: 0.48rem 0.78rem;
+    border: 1px solid var(--da-border-gold);
+    border-radius: var(--da-radius-md);
+    background: color-mix(in oklab, var(--da-surface) 95%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    min-width: 0;
+  }
+
+  .da-bar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+    position: relative;
+    min-width: 0;
+  }
+
+  .da-bar-group--right {
+    margin-inline-start: auto;
+  }
+
+  .da-btn-chrome {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.36rem 0.68rem;
+    border-radius: var(--da-radius-sm);
+    border: 1px solid var(--da-border);
+    background-color: var(--da-surface-elevated);
+    color: var(--da-heading);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .da-btn-chrome:hover {
+    border-color: var(--da-border-gold);
+    background-color: var(--da-surface-tint);
+    color: var(--da-gold-bright);
+  }
+
+  .da-btn-full {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .da-btn-danger-subtle {
+    margin-inline-end: auto;
+    border-color: var(--da-crimson-border);
+    color: var(--da-crimson-text);
+  }
+
+  .da-btn-danger-subtle:hover {
+    border-color: var(--da-crimson-border);
+    background-color: var(--da-crimson-bg);
+    color: var(--da-crimson-text);
+  }
+
+  .da-btn-breadcrumb {
+    max-width: min(310px, 46vw);
+    border-color: var(--da-border-gold);
+  }
+
+  .da-btn-breadcrumb > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .da-pill-group {
+    display: inline-flex;
+    padding: 0.16rem;
+    border-radius: var(--da-radius-sm);
+    border: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+    gap: 0.14rem;
+  }
+
+  .da-pill-btn {
+    padding: 0.28rem 0.58rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--da-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .da-pill-btn:hover {
+    color: var(--da-heading);
+  }
+
+  .da-pill-btn[aria-selected='true'],
+  .da-pill-btn[aria-pressed='true'] {
+    background-color: var(--da-surface-elevated);
+    border-color: var(--da-border-gold);
+    color: var(--da-gold-bright);
+  }
+
+  .da-bar-metrics {
+    padding: 0.22rem 0.55rem;
+    border-radius: var(--da-radius-pill);
+    border: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--da-text-muted);
+    white-space: nowrap;
+  }
+
+  .da-bar-metrics.is-warning {
+    border-color: var(--da-gold-bright);
+    background-color: var(--da-amber-bg);
+    color: var(--da-gold-bright);
+  }
+
+  .da-bar-metrics.is-danger {
+    border-color: var(--da-crimson-border);
+    background-color: var(--da-crimson-bg);
+    color: var(--da-crimson-text);
+  }
+
+  .da-btn-submit {
+    padding: 0.4rem 1rem;
+    border-radius: var(--da-radius-sm);
+    border: 1px solid var(--da-gold-bright);
+    background: linear-gradient(180deg, var(--da-gold), var(--da-border-gold));
+    color: #14110B;
+    font-family: var(--da-font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .da-btn-submit:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  .da-btn-submit:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    filter: grayscale(0.45);
+  }
+
+  /* Row 2: Strictly Single-Line Component Bar (Fixed above scrolling panes) */
+  .da-component-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.36rem 0.78rem;
+    border-radius: var(--da-radius-md);
+    border: 1px solid var(--da-border);
+    background-color: var(--da-surface-elevated);
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    min-width: 0;
+  }
+
+  .da-comp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    flex-shrink: 0;
+    padding: 0.26rem 0.62rem;
+    border-radius: 5px;
+    border: 1px solid var(--da-border);
+    background-color: var(--da-surface);
+    color: var(--da-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  }
+
+  .da-comp-btn:hover {
+    border-color: var(--da-border-gold);
+    color: var(--da-gold-bright);
+    background-color: var(--da-surface-tint);
+  }
+
+  .da-comp-btn--banner[aria-pressed='true'] {
+    border-color: var(--da-border-gold);
+    background-color: var(--da-amber-bg);
+    color: var(--da-gold-bright);
+  }
+
+  .da-bar-sep {
+    width: 1px;
+    height: 1.15rem;
+    flex-shrink: 0;
+    background-color: var(--da-border);
+    margin-inline: 0.15rem;
+  }
+
+  .da-dot {
+    width: 0.52rem;
+    height: 0.52rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .da-dot--veteran {
+    background-color: var(--da-gold);
+  }
+
+  .da-dot--trap {
+    background-color: var(--da-crimson-text);
+  }
+
+  .da-dot--survival {
+    background-color: var(--da-moss-text);
+  }
+
+  .da-dot--campaign {
+    background-color: var(--da-steel);
+  }
+
+  .da-slash-hint {
+    margin-inline-start: auto;
+    padding-inline-start: 0.6rem;
+    flex-shrink: 0;
+    font-size: 0.74rem;
+    color: var(--da-text-muted);
+  }
+
+  @media (max-width: 1180px) {
+    .da-slash-hint {
+      display: none;
+    }
+  }
+
+  /* Slide-Over Page Navigator Popover */
+  .da-nav-popover {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 0;
+    z-index: 45;
+    width: min(400px, 90vw);
+    max-height: 70vh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    border: 1px solid var(--da-border-gold);
+    border-radius: var(--da-radius-md);
+    background-color: var(--da-surface);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+  }
+
+  .da-nav-search-wrap {
+    padding: 0.6rem;
+    border-bottom: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+  }
+
+  .da-nav-list {
+    overflow-y: auto;
+    padding: 0.55rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .da-nav-group-label {
+    padding: 0.15rem 0.45rem;
+    font-family: var(--da-font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--da-gold);
+  }
+
+  .da-nav-item {
+    width: 100%;
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--da-text);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .da-nav-item:hover {
+    background-color: var(--da-surface-elevated);
+    color: var(--da-heading);
+  }
+
+  .da-nav-item[aria-current='true'] {
+    background-color: var(--da-amber-bg);
+    border-color: var(--da-border-gold);
+    color: var(--da-gold-bright);
+    font-weight: 600;
+  }
+
+  .da-nav-foot {
+    padding: 0.55rem;
+    border-top: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+  }
+
+  .da-notice-strip {
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--da-radius-sm);
+    border: 1px solid var(--da-border-gold);
+    background-color: var(--da-amber-bg);
+    color: var(--da-gold-bright);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .da-guard-alert {
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--da-radius-sm);
+    border: 1px solid var(--da-crimson-border);
+    background-color: var(--da-crimson-bg);
+    color: var(--da-crimson-text);
+    font-size: 0.82rem;
+  }
+
+  .da-guard-alert ul {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  /* =====================================================================
+     Fixed-Viewport Split Workspace Stage (Aligned Equal-Height Panes)
+     ===================================================================== */
+  .da-studio-stage {
+    display: grid;
+    gap: 0.9rem;
+    align-items: stretch;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .da-studio-stage[data-view='split'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .da-studio-stage[data-view='edit'] .da-editor-pane,
+  .da-studio-stage[data-view='preview'] .da-preview-pane,
+  .da-studio-stage[data-view='mdx'] .da-mdx-pane {
+    max-width: 960px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 1023px) {
+    .da-studio-stage[data-view='split'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .da-editor-pane,
+  .da-preview-pane,
+  .da-mdx-pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    border: 1px solid var(--da-border);
+    border-radius: var(--da-radius-md);
+    background-color: var(--da-surface);
+    overflow: hidden;
+  }
+
+  .da-preview-pane {
+    border-color: var(--da-border-gold);
+    background-color: var(--da-bg);
+  }
+
+  .da-mdx-pane {
+    background-color: var(--da-bg-deep);
+  }
+
+  .da-pane-bar {
+    flex-shrink: 0;
+    padding: 0.44rem 0.95rem;
+    border-bottom: 1px solid var(--da-border);
+    background-color: var(--da-surface-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--da-font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--da-gold-bright);
+    min-width: 0;
+  }
+
+  .da-pane-meta {
+    font-family: var(--sl-font);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--da-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .da-editor-scroll,
+  .da-preview-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .da-editor-scroll {
+    padding: 1rem 1.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .da-preview-scroll {
+    padding: 1.35rem clamp(1.1rem, 2.2vw, 1.85rem) 2.5rem;
+  }
+
+  .da-doc-header {
+    flex-shrink: 0;
+    display: grid;
+    gap: 0.35rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--da-border) 65%, transparent);
+    min-width: 0;
+  }
+
+  .da-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--da-gold-bright);
+    word-break: break-all;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .da-doc-title-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 1.5em;
+    padding: 0.25rem 0.45rem;
+    margin-inline: -0.45rem;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--da-heading);
+    font-family: var(--da-font-display);
+    font-size: clamp(1.35rem, 1.05rem + 0.85vw, 1.82rem);
+    font-weight: 700;
+    line-height: 1.25;
+    resize: none;
+    overflow: hidden;
+    field-sizing: content;
+  }
+
+  .da-doc-desc-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 1.5em;
+    padding: 0.28rem 0.45rem;
+    margin-inline: -0.45rem;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--da-text-muted);
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    resize: none;
+    overflow: hidden;
+    field-sizing: content;
+  }
+
+  .da-doc-title-input:hover,
+  .da-doc-desc-input:hover {
+    background-color: color-mix(in oklab, var(--da-bg-deep) 55%, transparent);
+  }
+
+  .da-doc-title-input:focus-visible,
+  .da-doc-desc-input:focus-visible {
+    outline: 2px solid var(--da-focus);
+    background-color: var(--da-bg-deep);
+  }
+
+  .da-doc-title-input:is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--da-crimson-border);
+    background-color: var(--da-crimson-bg);
+  }
+
+  .da-error-msg {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--da-crimson-text);
+  }
+
+  :is(.da-control, .da-doc-title-input):is(:user-invalid, .user-invalid-fallback) + .da-error-msg {
+    display: flex;
+  }
+
+  /* Inline Chapter Banner Strip inside Editor */
+  .da-editor-banner-box {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .da-editor-banner-box .da-banner {
+    min-block-size: 8.75rem;
+    margin-block: 0;
+  }
+
+  .da-banner-overlay-actions {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 3;
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .da-add-banner-ghost {
+    width: 100%;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--da-radius-sm);
+    border: 1px dashed var(--da-border-gold);
+    background: color-mix(in oklab, var(--da-bg-deep) 55%, transparent);
+    color: var(--da-gold-bright);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 140ms ease;
+  }
+
+  .da-add-banner-ghost:hover {
+    background-color: var(--da-amber-bg);
+  }
+
+  /* Milkdown Crepe Container Shell (Expands to full doc height inside scrollable pane) */
+  .da-crepe-host {
+    flex: 1 0 auto;
+    min-height: 360px;
+    border: 1px solid var(--da-border);
+    border-radius: var(--da-radius-md);
+    background-color: var(--da-bg);
+    overflow: visible;
+  }
+
+  .da-crepe-host:focus-within {
+    border-color: var(--da-border-gold);
+  }
+
+  /* =====================================================================
+     Real Dark Ages Wiki Preview Formatting (Zero Right-Edge Clipping)
+     ===================================================================== */
+  .da-preview-title-block {
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--da-border-gold) 45%, var(--da-border));
+    min-width: 0;
+  }
+
+  .da-preview-h1 {
+    margin: 0;
+    font-family: var(--da-font-display);
+    font-size: clamp(1.6rem, 1.15rem + 1.25vw, 2.2rem);
+    line-height: 1.22;
+    color: var(--da-heading);
+    overflow-wrap: break-word;
+  }
+
+  .da-preview-lead {
+    margin: 0.45rem 0 0;
+    overflow-wrap: break-word;
+  }
+
+  .da-preview-article {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .da-preview-article :where(p, li, h2, h3, h4, blockquote) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .da-preview-article ul:has(> li > input[type='checkbox']) {
+    list-style: none;
+    padding-inline-start: 0.2rem;
+  }
+
+  .da-preview-article li:has(> input[type='checkbox']) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .da-preview-article li > input[type='checkbox'] {
+    margin-top: 0.36rem;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    accent-color: var(--da-gold);
+    pointer-events: none;
+  }
+
+  .da-preview-article pre {
+    padding: 0.9rem 1rem;
+    border-radius: var(--da-radius-sm);
+    border: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+    overflow-x: auto;
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .da-preview-article blockquote {
+    border-inline-start: 4px solid var(--da-border-gold);
+    padding: 0.35rem 1rem;
+    margin-block: 1rem;
+    background-color: color-mix(in oklab, var(--da-surface-elevated) 55%, transparent);
+    border-radius: 0 var(--da-radius-sm) var(--da-radius-sm) 0;
+  }
+
+  .da-mdx-code {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1.15rem;
+    border: 0;
+    background: transparent;
+    resize: none;
+    outline: none;
+    tab-size: 2;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--da-text);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: auto;
+  }
+
+  .da-mdx-code:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--da-focus);
+  }
+
+  /* Subtle Toast Notification */
+  .da-toast {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 60;
+    padding: 0.55rem 0.95rem;
+    border-radius: var(--da-radius-pill);
+    border: 1px solid var(--da-border-gold);
+    background-color: var(--da-surface-elevated);
+    color: var(--da-gold-bright);
+    font-size: 0.82rem;
+    font-weight: 600;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  /* =====================================================================
+     Clean Aligned Modal Dialogs
+     ===================================================================== */
+  dialog.da-modal {
+    max-width: 580px;
+    width: calc(100% - 2rem);
+    max-height: min(90dvh, 780px);
+    overflow-y: auto;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--da-border-gold);
+    border-radius: var(--da-radius-md);
+    background-color: var(--da-surface);
+    color: var(--da-text);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  }
+
+  dialog.da-modal.da-modal--wide {
+    max-width: 680px;
+  }
+
+  dialog.da-modal::backdrop {
+    background: rgba(5, 6, 8, 0.76);
+    backdrop-filter: blur(4px);
+  }
+
+  .da-modal-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 0.82rem 1.1rem;
+    border-bottom: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .da-modal-head h2 {
+    margin: 0;
+    font-family: var(--da-font-display);
+    font-size: 1rem;
+    color: var(--da-gold-bright);
+  }
+
+  .da-modal-close {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--da-radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--da-text-muted);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .da-modal-close:hover {
+    background-color: var(--da-surface-elevated);
+    border-color: var(--da-border);
+    color: var(--da-heading);
+  }
+
+  .da-modal-body {
+    padding: 1.05rem 1.15rem;
+    display: grid;
+    gap: 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .da-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem 0.9rem;
+    align-items: start;
+  }
+
+  @media (max-width: 600px) {
+    .da-modal-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .da-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    min-width: 0;
+  }
+
+  .da-field--full {
+    grid-column: 1 / -1;
+  }
+
+  .da-label-row {
+    min-height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .da-field label {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--da-heading);
+  }
+
+  .da-opt-tag {
+    padding: 0.08rem 0.45rem;
+    border-radius: var(--da-radius-pill);
+    border: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+    color: var(--da-text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .da-mini-toggle {
+    display: inline-flex;
+    padding: 0.12rem;
+    border-radius: 5px;
+    border: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+    gap: 0.12rem;
+  }
+
+  .da-mini-toggle-btn {
+    padding: 0.16rem 0.45rem;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--da-text-muted);
+    font-size: 0.71rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .da-mini-toggle-btn[aria-pressed='true'] {
+    background-color: var(--da-surface-elevated);
+    border-color: var(--da-border-gold);
+    color: var(--da-gold-bright);
+  }
+
+  .da-control {
+    width: 100%;
+    min-height: 38px;
+    padding: 0.45rem 0.68rem;
+    border-radius: 5px;
+    border: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+    color: var(--da-text);
+    font: inherit;
+    font-size: 0.88rem;
+  }
+
+  .da-control:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .da-control:focus-visible {
+    outline: 2px solid var(--da-focus);
+    outline-offset: 1px;
+  }
+
+  .da-control:is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--da-crimson-border);
+    background-color: var(--da-crimson-bg);
+  }
+
+  .da-dest-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--da-radius-sm);
+    border: 1px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+    font-size: 0.78rem;
+    color: var(--da-text-muted);
+  }
+
+  /* Banner Dialog Live Preview + 4-Column Artwork Selector */
+  .da-banner-live-preview .da-banner {
+    min-block-size: 8.75rem;
+    margin-block: 0;
+  }
+
+  .da-banner-art-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .da-banner-art-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .da-banner-art-btn {
+    padding: 0;
+    border-radius: 6px;
+    border: 2px solid var(--da-border);
+    background-color: var(--da-bg-deep);
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 120ms ease;
+  }
+
+  .da-banner-art-btn[aria-pressed='true'] {
+    border-color: var(--da-gold-bright);
+  }
+
+  .da-banner-art-btn img {
+    display: block;
+    width: 100%;
+    height: 54px;
+    object-fit: cover;
+  }
+
+  .da-banner-art-btn span {
+    display: block;
+    padding: 0.28rem 0.45rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--da-heading);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .da-pill-badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.2rem 0.62rem;
+    border-radius: var(--da-radius-pill);
+    border: 1px solid var(--da-border-gold);
+    background-color: var(--da-amber-bg);
+    color: var(--da-gold-bright);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .da-modal-note {
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--da-radius-sm);
+    border: 1px solid var(--da-border-gold);
+    background-color: var(--da-amber-bg);
+    font-size: 0.82rem;
+  }
+
+  .da-modal-foot {
+    padding: 0.85rem 1.15rem;
+    border-top: 1px solid var(--da-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .da-modal-foot--inline {
+    padding: 0.85rem 0 0;
+  }
+
+  .da-copy-status {
+    font-size: 0.82rem;
+    color: var(--da-moss-text);
+    font-weight: 600;
+    margin-inline-end: auto;
+  }
+
+  /* Visual Card Grid Studio Modal & Responsive Grid Adaptation */
+  dialog.da-modal.da-modal--cards {
+    max-width: 780px;
+  }
+
+  .da-cards-kind-pills {
+    width: fit-content;
+    flex-wrap: wrap;
+  }
+
+  .da-cards-live-preview {
+    padding: 0.8rem;
+    border: 1px solid var(--da-border);
+    border-radius: var(--da-radius-sm);
+    background-color: var(--da-bg);
+    max-height: 195px;
+    overflow-y: auto;
+  }
+
+  .da-cards-live-preview .da-grid,
+  .da-cards-live-preview .da-compare,
+  .da-preview-article .da-grid,
+  .da-preview-article .da-compare {
+    margin-block: 0.35rem 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+
+  .da-cards-items-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .da-card-editor-item {
+    border: 1px solid var(--da-border);
+    border-radius: var(--da-radius-sm);
+    background-color: var(--da-bg-deep);
+    padding: 0.75rem 0.85rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .da-card-editor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--da-border) 60%, transparent);
+    padding-bottom: 0.45rem;
+  }
+
+  .da-card-editor-num {
+    font-family: var(--da-font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--da-gold-bright);
+    letter-spacing: 0.04em;
+  }
+
+  .da-card-editor-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .da-mini-icon-btn {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid var(--da-border);
+    background-color: var(--da-surface-elevated);
+    color: var(--da-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .da-mini-icon-btn:hover:not(:disabled) {
+    border-color: var(--da-border-gold);
+    color: var(--da-gold-bright);
+  }
+
+  .da-mini-icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .da-mini-icon-btn--danger {
+    border-color: var(--da-crimson-border);
+    color: var(--da-crimson-text);
+  }
+
+  .da-card-art-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .da-art-pill {
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+    border: 1px solid var(--da-border);
+    background-color: var(--da-surface);
+    color: var(--da-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .da-art-pill[aria-pressed='true'] {
+    border-color: var(--da-border-gold);
+    background-color: var(--da-amber-bg);
+    color: var(--da-gold-bright);
+  }
+
+  .da-textarea-sm {
+    min-height: 76px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  /* DA_wiki_templates: missing-translation marker on language buttons */
+  [data-da-lang][data-da-missing='true']::after {
+    content: '+';
+    margin-inline-start: 0.28rem;
+    color: var(--da-gold-bright);
+    font-weight: 800;
+  }
+
+  /* DA_wiki_templates: collapsible original text while translating */
+  .da-ref-box {
+    flex-shrink: 0;
+    border: 1px dashed var(--da-border-gold);
+    border-radius: var(--da-radius-sm);
+    background-color: var(--da-bg-deep);
+    font-size: 0.82rem;
+  }
+
+  .da-ref-box > summary {
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    font-weight: 700;
+    color: var(--da-gold-bright);
+  }
+
+  .da-ref-text {
+    margin: 0;
+    padding: 0.5rem 0.75rem 0.7rem;
+    max-height: 14rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: inherit;
+    color: var(--da-text-muted);
+    border-top: 1px solid var(--da-border);
+  }
+
+  .da-field-hint {
+    margin: 0.3rem 0 0;
+    font-size: 0.78rem;
+    color: var(--da-text-muted);
+  }
+
+  /* DA_wiki_batch: staged pages list inside the submit dialog */
+  .da-batch-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    max-height: 16rem;
+    overflow-y: auto;
+  }
+
+  .da-batch-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--da-border);
+    border-radius: var(--da-radius-sm);
+    background-color: var(--da-bg-deep);
+  }
+
+  .da-batch-info {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .da-batch-info .da-mono {
+    font-size: 0.74rem;
+  }
+
+  .da-batch-total {
+    font-size: 0.8rem;
+  }
+
+  .da-basket-chip {
+    border-color: var(--da-border-gold);
+    color: var(--da-gold-bright);
+  }
+
+  .da-btn-submit[aria-disabled] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
+
+/* =========================================================================
+   UNLAYERED MILKDOWN CREPE THEME OVERRIDES
+   Must stay outside @layer so it overrides Crepe's unlayered reset/common CSS.
+   ========================================================================= */
+:root:not([data-theme='light']) .da-crepe-host .milkdown,
+:root:not([data-theme='light']) .da-crepe-portal.milkdown {
+  --crepe-color-background: #0D0E11;
+  --crepe-color-on-background: #E6E0D4;
+  --crepe-color-surface: #15171C;
+  --crepe-color-surface-low: #1C1F26;
+  --crepe-color-on-surface: #F2ECE0;
+  --crepe-color-on-surface-variant: #B6AFA3;
+  --crepe-color-outline: #8D94A2;
+  --crepe-color-primary: #E2BE74;
+  --crepe-color-secondary: #2B2111;
+  --crepe-color-on-secondary: #E2BE74;
+  --crepe-color-inverse: #232730;
+  --crepe-color-on-inverse: #F2ECE0;
+  --crepe-color-inline-code: #E2BE74;
+  --crepe-color-error: #EC8F8C;
+  --crepe-color-hover: #232730;
+  --crepe-color-selected: rgba(198, 155, 75, 0.28);
+  --crepe-color-inline-area: #1C1F26;
+
+  --crepe-base-font-size: 16px;
+  --crepe-font-title: var(--da-font-display, 'Cinzel', Georgia, serif);
+  --crepe-font-default: var(--sl-font, 'Source Sans 3', system-ui, sans-serif);
+  --crepe-font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --crepe-shadow-1: 0 6px 20px rgba(0, 0, 0, 0.55);
+  --crepe-shadow-2: 0 12px 30px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-theme='light'] .da-crepe-host .milkdown,
+:root[data-theme='light'] .da-crepe-portal.milkdown {
+  --crepe-color-background: #F4EFE4;
+  --crepe-color-on-background: #1E1B16;
+  --crepe-color-surface: #EAE2D0;
+  --crepe-color-surface-low: #DFD5BF;
+  --crepe-color-on-surface: #17130E;
+  --crepe-color-on-surface-variant: #524B3E;
+  --crepe-color-outline: #6E624D;
+  --crepe-color-primary: #8A6118;
+  --crepe-color-secondary: #E6D6B4;
+  --crepe-color-on-secondary: #6F4B0C;
+  --crepe-color-inverse: #D5C9B0;
+  --crepe-color-on-inverse: #17130E;
+  --crepe-color-inline-code: #6F4B0C;
+  --crepe-color-error: #85181A;
+  --crepe-color-hover: #DFD5BF;
+  --crepe-color-selected: rgba(138, 97, 24, 0.2);
+  --crepe-color-inline-area: #DFD5BF;
+
+  --crepe-base-font-size: 16px;
+  --crepe-font-title: var(--da-font-display, 'Cinzel', Georgia, serif);
+  --crepe-font-default: var(--sl-font, 'Source Sans 3', system-ui, sans-serif);
+  --crepe-font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --crepe-shadow-1: 0 6px 20px rgba(23, 19, 14, 0.14);
+  --crepe-shadow-2: 0 12px 28px rgba(23, 19, 14, 0.2);
+}
+
+.da-crepe-host .milkdown {
+  background: var(--crepe-color-background);
+  color: var(--crepe-color-on-background);
+  font-family: var(--crepe-font-default);
+}
+
+.da-crepe-host .milkdown .ProseMirror {
+  min-height: 360px;
+  padding: 1rem 1.35rem 3.25rem 5.25rem;
+  color: var(--crepe-color-on-background);
+  background: var(--crepe-color-background);
+  line-height: 1.65;
+  outline: none;
+}
+
+.da-crepe-host .milkdown .ProseMirror h1,
+.da-crepe-host .milkdown .ProseMirror h2,
+.da-crepe-host .milkdown .ProseMirror h3,
+.da-crepe-host .milkdown .ProseMirror h4 {
+  font-family: var(--crepe-font-title);
+  font-weight: 700;
+  color: var(--crepe-color-on-surface);
+}
+
+.da-crepe-host .milkdown .ProseMirror h2 {
+  font-size: 1.45em;
+  margin-top: 1.35rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--da-border-gold) 70%, transparent);
+}
+
+.da-crepe-host .milkdown .ProseMirror h3 {
+  font-size: 1.18em;
+  margin-top: 1.1rem;
+  margin-bottom: 0.4rem;
+  color: var(--crepe-color-primary);
+}
+
+.da-crepe-host .milkdown .ProseMirror blockquote {
+  position: relative;
+  margin: 0.75rem 0;
+  padding: 0.65rem 1rem;
+  border-inline-start: 4px solid var(--da-gold);
+  border-radius: 0 var(--da-radius-sm) var(--da-radius-sm) 0;
+  background-color: var(--crepe-color-secondary);
+}
+
+.da-crepe-host .milkdown .ProseMirror blockquote::before {
+  display: none;
+}
+
+.da-crepe-host .milkdown .ProseMirror a {
+  color: var(--crepe-color-primary);
+  text-decoration: underline;
+}
+
+.da-crepe-host .milkdown .ProseMirror code {
+  color: var(--crepe-color-inline-code);
+  background-color: var(--crepe-color-inline-area);
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+}
+
+.da-crepe-host .milkdown .ProseMirror pre {
+  background-color: var(--crepe-color-surface);
+  border: 1px solid var(--da-border);
+  border-radius: var(--da-radius-sm);
+  padding: 0.8rem 1rem;
+}
+
+.da-crepe-host .milkdown .ProseMirror ul,
+.da-crepe-host .milkdown .ProseMirror ol {
+  padding-inline-start: 1.2rem;
+}
+
+.da-crepe-host .milkdown .milkdown-table-block th,
+.da-crepe-host .milkdown .milkdown-table-block td {
+  border: 1px solid var(--da-border);
+  padding: 0.45rem 0.75rem;
+}
+
+.da-crepe-host .milkdown .milkdown-table-block thead th,
+.da-crepe-host .milkdown .milkdown-table-block tr:first-child th {
+  background-color: var(--crepe-color-surface-low);
+  color: var(--crepe-color-primary);
+  font-weight: 700;
+}
+
+.da-crepe-host .milkdown .milkdown-block-handle {
+  z-index: 15;
+}
+
+.da-crepe-host .milkdown .milkdown-toolbar,
+.da-crepe-host .milkdown .milkdown-link-preview,
+.da-crepe-host .milkdown .milkdown-link-edit {
+  z-index: 40;
+}
+
+.da-crepe-host .milkdown .milkdown-toolbar,
+.da-crepe-host .milkdown .milkdown-slash-menu {
+  border: 1px solid var(--da-border-gold);
+  background-color: var(--crepe-color-surface);
+  color: var(--crepe-color-on-surface);
+}
+
+/* Viewport-level portal container for Crepe overlays (never clip under pane chrome) */
+.da-crepe-portal.milkdown {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  z-index: 95;
+  background: transparent;
+}
+
+.da-crepe-portal.milkdown .milkdown-slash-menu {
+  position: fixed;
+  z-index: 96;
+  border: 1px solid var(--da-border-gold);
+  background-color: var(--crepe-color-surface);
+  color: var(--crepe-color-on-surface);
+  box-shadow: var(--crepe-shadow-2);
+  max-height: min(390px, calc(100dvh - 24px));
+  overflow: hidden;
+}
+
+.da-crepe-portal.milkdown .milkdown-slash-menu[data-show='false'] {
+  display: none;
+}
+
+.da-crepe-portal.milkdown .milkdown-slash-menu > div {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.da-crepe-portal.milkdown .milkdown-slash-menu .tab-group {
+  flex-shrink: 0;
+}
+
+.da-crepe-portal.milkdown .milkdown-slash-menu .menu-groups {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: min(320px, calc(100dvh - 96px));
+  overflow-y: auto;
+}
+
+.da-crepe-host .milkdown .milkdown-toolbar .toolbar-item svg,
+.da-crepe-host .milkdown .milkdown-block-handle .operation-item svg {
+  fill: var(--crepe-color-outline);
+  color: var(--crepe-color-outline);
+}
+
+.da-crepe-host .milkdown .milkdown-toolbar .toolbar-item.active svg {
+  fill: var(--crepe-color-primary);
+  color: var(--crepe-color-primary);
+}
+
+/* Inline ProseMirror Visual Card Widget (Hides internal token cleanly inside Crepe) */
+.da-crepe-host .milkdown .ProseMirror p.da-pm-card-host {
+  position: relative;
+  padding: 0;
+  margin: 0.9rem 0;
+}
+
+.da-crepe-host .milkdown .ProseMirror .da-pm-card-raw {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 0;
+  line-height: 0;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget {
+  border: 1px solid var(--da-border-gold);
+  border-radius: var(--da-radius-md);
+  background-color: var(--da-surface-elevated);
+  padding: 0.7rem 0.85rem 0.85rem;
+  user-select: none;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--da-border);
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget__kind {
+  font-family: var(--da-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--da-gold-bright);
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget__actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget__actions button {
+  padding: 0.28rem 0.65rem;
+  border-radius: 5px;
+  border: 1px solid var(--da-border);
+  background-color: var(--da-surface);
+  color: var(--da-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget__actions button[data-da-card-edit] {
+  border-color: var(--da-border-gold);
+  background-color: var(--da-amber-bg);
+  color: var(--da-gold-bright);
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget__actions button:hover {
+  filter: brightness(1.1);
+}
+
+/* Neutralize Crepe reset.css `* { margin: 0; padding: 0; }` inside embedded Dark Ages cards */
+.da-crepe-host .milkdown .da-editor-card-widget .da-grid,
+.da-crepe-host .milkdown .da-editor-card-widget .da-compare {
+  margin-block: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget .da-card,
+.da-crepe-host .milkdown .da-editor-card-widget .da-compare__item {
+  padding: 0.85rem;
+  background-color: var(--da-surface);
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget .da-card--illustrated {
+  padding: 0;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget .da-card__content {
+  padding: 0.8rem 0.9rem 0.9rem;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget .da-badge {
+  padding: 0.2rem 0.55rem;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget .da-card ul {
+  margin-top: 0.3rem;
+  padding-inline-start: 1.1rem;
+  font-size: 0.84rem;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget .da-card__title,
+.da-crepe-host .milkdown .da-editor-card-widget .da-compare__topic {
+  font-size: 0.96rem;
+}
+
+.da-crepe-host .milkdown .da-editor-card-widget .da-card__text,
+.da-crepe-host .milkdown .da-editor-card-widget .da-compare__row {
+  font-size: 0.85rem;
+}

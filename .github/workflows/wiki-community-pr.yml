@@ -1,0 +1,339 @@
+name: Community Wiki Submission -> Auto PR
+
+# DA_wiki_batch: one issue may carry up to 5 pages. The job validates every page,
+# commits one file per commit and opens a single Pull Request into the wiki-only `Wiki` branch.
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  validate-and-open-pr:
+    if: startsWith(github.event.issue.title, '[Wiki Submission]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+
+    steps:
+      - name: Checkout Wiki branch
+        uses: actions/checkout@v4
+        with:
+          ref: Wiki # DA_wiki_branch: wiki-only integration branch, merged into main
+
+      - name: Validate submission and write MDX files
+        id: validate
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const zlib = require('zlib');
+            const crypto = require('crypto');
+
+            const PAYLOAD_KEY = 'DA-WIKI-CK3-121-V1';
+            const MAX_FILES = 5;
+            const MAX_TOTAL_BYTES = 61440;
+            const MAX_FILE_BYTES = 61440;
+            const MAX_INFLATE_BYTES = 131072; // Hard zip-bomb guard during deflate-raw decode
+
+            const issue = context.payload.issue;
+            // Assign the organization "Wiki" Issue Type automatically (non-fatal if unavailable).
+            try {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                type: 'Wiki',
+              });
+            } catch (err) {
+              core.warning(`Could not set Issue Type "Wiki": ${err.message}`);
+            }
+
+            // Issues created from the browser use CRLF line breaks: normalize before parsing.
+            const body = (issue.body || '').replace(/\r\n/g, '\n');
+
+            const failSubmission = async (reasons) => {
+              const reasonList = reasons.map((r) => `- ${r}`).join('\n');
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `### Submission Rejected Automatically\n\n${reasonList}\n\nPlease fix the flagged items in the Wiki \`/contribute\` editor and submit again.`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                state: 'closed',
+              });
+              core.setOutput('valid', 'false');
+            };
+
+            const submissions = [];
+            const gzMatch = body.match(/<!--\s*DA_WIKI_GZ\s+([A-Za-z0-9_-]+)\.([a-f0-9]{16})\s*-->/);
+            if (gzMatch) {
+              const [, encodedPayload, providedHash] = gzMatch;
+              const expectedHash = crypto
+                .createHash('sha256')
+                .update(`${PAYLOAD_KEY}:${encodedPayload}`)
+                .digest('hex')
+                .slice(0, 16);
+              if (expectedHash !== providedHash) {
+                await failSubmission(['Invalid or incomplete submission data. Please submit again from the Wiki editor.']);
+                return;
+              }
+              try {
+                const maskedBuf = Buffer.from(encodedPayload, 'base64url');
+                const keyBytes = Buffer.from(PAYLOAD_KEY, 'utf8');
+                const unmasked = Buffer.allocUnsafe(maskedBuf.length);
+                for (let i = 0; i < maskedBuf.length; i += 1) {
+                  unmasked[i] = maskedBuf[i] ^ keyBytes[i % keyBytes.length] ^ ((i * 31) & 0xff);
+                }
+                const inflated = zlib.inflateRawSync(unmasked, { maxOutputLength: MAX_INFLATE_BYTES });
+                const parsed = JSON.parse(inflated.toString('utf8'));
+                if (!parsed || !Array.isArray(parsed.pages)) {
+                  await failSubmission(['Invalid or incomplete submission data. Please submit again from the Wiki editor.']);
+                  return;
+                }
+                for (const item of parsed.pages) {
+                  if (!item || typeof item.mdx !== 'string' || !item.meta) continue;
+                  submissions.push({ meta: item.meta, mdxContent: `${item.mdx.replace(/\r\n/g, '\n').trimEnd()}\n` });
+                }
+              } catch {
+                await failSubmission(['Invalid or incomplete submission data. Please submit again from the Wiki editor.']);
+                return;
+              }
+            } else {
+              const blockRe = /<!--\s*DA_WIKI_META\s+(\{[\s\S]*?\})\s*-->\s*<!--\s*DA_WIKI_MDX_START\s*-->\s*````mdx\n([\s\S]*?)\n````\s*<!--\s*DA_WIKI_MDX_END\s*-->/g;
+              for (const match of body.matchAll(blockRe)) {
+                let meta;
+                try {
+                  meta = JSON.parse(match[1]);
+                } catch {
+                  await failSubmission(['Invalid submission metadata JSON.']);
+                  return;
+                }
+                submissions.push({ meta, mdxContent: `${match[2].trimEnd()}\n` });
+              }
+            }
+
+            if (!submissions.length) {
+              await failSubmission(['Missing submission metadata or MDX block delimiters.']);
+              return;
+            }
+
+            const errors = [];
+            if (submissions.length > MAX_FILES) {
+              errors.push(`Too many pages in one submission (${submissions.length}/${MAX_FILES}).`);
+            }
+            const totalBytes = submissions.reduce((sum, s) => sum + Buffer.byteLength(s.mdxContent, 'utf8'), 0);
+            if (totalBytes > MAX_TOTAL_BYTES) {
+              errors.push(`Submission exceeds ${MAX_TOTAL_BYTES / 1024} KB in total (${(totalBytes / 1024).toFixed(1)} KB).`);
+            }
+
+            const allowedDomains = [
+              'github.com/DARK-AGES-CK',
+              'dark-ages-ck.github.io',
+              'steamcommunity.com',
+              'ck3.paradoxwikis.com',
+              'forum.paradoxplaza.com',
+            ];
+            const blockedShorteners = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'is.gd', 'cutt.ly', 'rb.gy', 'shorturl.at'];
+            const nsfwTerms = [
+              'porn', 'porno', 'pornhub', 'xvideos', 'xnxx', 'hentai', 'nsfw', 'xxx',
+              'onlyfans', 'sexshop', 'putaria', 'sexo explicito', 'prostituicao',
+              'casino', 'tigrinho', 'fortune tiger', 'viagra', 'crypto scam',
+            ];
+            // Strictly lock target path inside docs/<locale?>/<category>/<slug>.mdx and block index/contribute pages.
+            const validPathRe = /^wiki\/src\/content\/docs\/(?:(?:pt-br|pl)\/)?[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.mdx$/;
+
+            const validateOne = (filePath, mdxContent) => {
+              const errs = [];
+              if (!validPathRe.test(filePath) || /(?:^|\/)(?:index|contribute)\.mdx$/i.test(filePath)) {
+                errs.push(`Disallowed target file path: \`${filePath}\``);
+              }
+
+              const byteSize = Buffer.byteLength(mdxContent, 'utf8');
+              if (byteSize > MAX_FILE_BYTES) {
+                errs.push(`File exceeds 60 KB ceiling (${(byteSize / 1024).toFixed(1)} KB).`);
+              }
+
+              if (!/^---\n[\s\S]*?\n---\n/.test(mdxContent)) {
+                errs.push('Missing YAML frontmatter block (`title` and `description`).');
+              }
+
+              // Allow only official Dark Ages Astro component imports; inspect all card/banner text and Markdown.
+              const bodyWithoutFrontmatter = mdxContent.replace(/^---\n[\s\S]*?\n---\n+/, '');
+              const officialImportRe = /^import\s+(?:SectionBanner|InsightBox|ProfileGrid|CompareGrid|PillarCards)\s+from\s+['"](?:\.\.\/){3,4}components\/(?:SectionBanner|InsightBox|ProfileGrid|CompareGrid|PillarCards)\.astro['"];?\s*$/gm;
+              const userSurface = bodyWithoutFrontmatter
+                .replace(officialImportRe, '')
+                .replace(/<\/?InsightBox\b[^>]*>/g, '');
+
+              const externalUrls = (userSurface.match(/https?:\/\/[^\s)\]<>"']+/gi) || []).map((u) =>
+                u.replace(/[.,;:!?]+$/, ''),
+              );
+              if (externalUrls.length > 3) {
+                errs.push(`Exceeded external link limit (${externalUrls.length}/3).`);
+              }
+
+              for (const rawUrl of externalUrls) {
+                try {
+                  const parsed = new URL(rawUrl);
+                  const host = parsed.hostname.toLowerCase();
+                  const pathLower = (parsed.pathname || '/').toLowerCase();
+                  if (blockedShorteners.some((s) => host === s || host.endsWith(`.${s}`))) {
+                    errs.push(`Blocked URL shortener: \`${host}\``);
+                    continue;
+                  }
+                  const okDomain = allowedDomains.some((entry) => {
+                    const lower = entry.toLowerCase();
+                    if (lower.includes('/')) {
+                      const [allowedHost, ...rest] = lower.split('/');
+                      const prefix = `/${rest.join('/')}/`;
+                      const normPath = pathLower.endsWith('/') ? pathLower : `${pathLower}/`;
+                      return (host === allowedHost || host === `www.${allowedHost}`) && normPath.startsWith(prefix);
+                    }
+                    return host === lower || host === `www.${lower}`;
+                  });
+                  if (!okDomain) {
+                    errs.push(`Unapproved external domain: \`${host}\``);
+                  }
+                } catch {
+                  errs.push(`Invalid URL: \`${rawUrl}\``);
+                }
+              }
+
+              if (/\]\(\s*\/\/[^\s)]+/g.test(userSurface)) {
+                errs.push('Protocol-relative links (`//...`) are not allowed.');
+              }
+
+              if (/!\[[^\]]*\]\(\s*(https?:|\/\/)|<img\b/i.test(userSurface)) {
+                errs.push('External image embeds are blocked on community pages.');
+              }
+
+              if (/<\s*(script|iframe|object|embed|svg|style|link|meta|form)\b|javascript\s*:|data\s*:\s*text\/html|\bon[a-z]{2,}\s*=|\bimport\s+[^;\n]+from\b/i.test(userSurface)) {
+                errs.push('Unsafe HTML/JS or unauthorized import detected.');
+              }
+
+              for (const term of nsfwTerms) {
+                const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                if (new RegExp(`\\b${escaped}\\b`, 'i').test(userSurface)) {
+                  errs.push(`Blocked explicit or spam keyword detected: \`${term}\``);
+                  break;
+                }
+              }
+              return errs;
+            };
+
+            const seenPaths = new Set();
+            for (const { meta, mdxContent } of submissions) {
+              const filePath = String(meta.filePath || '').trim();
+              if (seenPaths.has(filePath)) {
+                errors.push(`Duplicate page in the same submission: \`${filePath}\``);
+                continue;
+              }
+              seenPaths.add(filePath);
+              for (const message of validateOne(filePath, mdxContent)) {
+                errors.push(submissions.length > 1 ? `\`${filePath}\`: ${message}` : message);
+              }
+            }
+
+            if (errors.length) {
+              await failSubmission(errors);
+              return;
+            }
+
+            const docsRoot = path.resolve(process.env.GITHUB_WORKSPACE, 'wiki/src/content/docs');
+            const written = [];
+            const newTopics = new Map();
+            for (const { meta, mdxContent } of submissions) {
+              const filePath = String(meta.filePath || '').trim();
+              const absPath = path.resolve(process.env.GITHUB_WORKSPACE, filePath);
+              if (!absPath.startsWith(docsRoot + path.sep)) {
+                await failSubmission(['Path traversal check failed.']);
+                return;
+              }
+              fs.mkdirSync(path.dirname(absPath), { recursive: true });
+              fs.writeFileSync(absPath, mdxContent, 'utf8');
+              written.push(filePath);
+              if (meta.isNewTopic) {
+                newTopics.set(String(meta.topicSlug || ''), String(meta.topicLabel || meta.topicSlug || ''));
+              }
+            }
+
+            const newTopicsNote = newTopics.size
+              ? `**New topic(s) requested:** ${[...newTopics].map(([slug, label]) => `${label} (\`${slug}\`)`).join(', ')}\n\n*(New topic folders also need their sidebar label registered in \`wiki/astro.config.mjs\` before merging.)*`
+              : '';
+
+            core.setOutput('valid', 'true');
+            core.setOutput('count', String(written.length));
+            core.setOutput('file_paths', written.join('\n'));
+            core.setOutput('file_list_md', written.map((p) => `- \`${p}\``).join('\n'));
+            core.setOutput('new_topics_note', newTopicsNote);
+
+      - name: Commit one file per commit
+        if: steps.validate.outputs.valid == 'true'
+        env:
+          FILES: ${{ steps.validate.outputs.file_paths }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            git add -- "$f"
+            if ! git diff --cached --quiet; then
+              git commit -m "docs(wiki): ${f#wiki/src/content/docs/} (community #${ISSUE})"
+            fi
+          done <<< "$FILES"
+
+      - name: Create Pull Request targeting Wiki
+        if: steps.validate.outputs.valid == 'true'
+        id: create_pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: Wiki
+          branch: FEATURE_wiki-submission-${{ github.event.issue.number }}
+          delete-branch: true
+          title: "docs(wiki): community submission #${{ github.event.issue.number }}"
+          body: |
+            Automated Pull Request created from community submission #${{ github.event.issue.number }} by @${{ github.event.issue.user.login }}.
+
+            **Pages (${{ steps.validate.outputs.count }}), one commit each:**
+            ${{ steps.validate.outputs.file_list_md }}
+
+            ${{ steps.validate.outputs.new_topics_note }}
+
+            Closes #${{ github.event.issue.number }}
+
+      - name: Comment PR link on Issue
+        if: steps.validate.outputs.valid == 'true' && steps.create_pr.outputs.pull-request-url != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              body: `Pull Request opened for maintainer review: ${{ steps.create_pr.outputs.pull-request-url }}`,
+            });
+
+      - name: Close issue when nothing changed
+        if: steps.validate.outputs.valid == 'true' && steps.create_pr.outputs.pull-request-url == ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              body: 'No differences from the current `Wiki` branch were found, so no Pull Request was opened.',
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              state: 'closed',
+            });

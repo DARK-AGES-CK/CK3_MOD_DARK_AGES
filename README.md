@@ -3,7 +3,7 @@
 Technical repository documentation for the **Dark Ages** Crusader Kings III mod (**`3.62 + CK3 1.21 update v2.1`**, Workshop ID `2975514448`), targeting **Crusader Kings III `1.21.0.3 (Florin)`** (`supported_version="1.21.*"`).
 
 > **Primary Entry Points:**
-> - **Standalone Player Wiki:** [`wiki/`](wiki/package.json) ([Wiki Feature Overview](docs/features/FEATURE_dark-ages-wiki/HUMAN_OVERVIEW.md) — English, Portuguese (BR) & Polish for GitHub Pages)
+> - **Standalone Player Wiki:** [live site](https://dark-ages-ck.github.io/CK3_MOD_DARK_AGES/) — source in `wiki/` on the [`Wiki` branch](https://github.com/DARK-AGES-CK/CK3_MOD_DARK_AGES/tree/Wiki/wiki) ([Wiki Feature Overview](docs/features/FEATURE_dark-ages-wiki/HUMAN_OVERVIEW.md) — English, Portuguese (BR) & Polish for GitHub Pages)
 > - **Master Index:** [`docs/INDEX.md`](docs/INDEX.md) — start here for architecture, routing, and low-token file lookup.
 > - **AI Rules & Handbook:** [`AGENTS.md`](AGENTS.md) · [`GEMINI.md`](GEMINI.md) · [`docs/AI_GUIDE.md`](docs/AI_GUIDE.md) · [`docs/BASE_GAME_ACCESS.md`](docs/BASE_GAME_ACCESS.md)
 > - **Latest Feature Update (`1.21 v2.1`):** [Human Overview](docs/features/update-1.21/HUMAN_OVERVIEW.md) · [AI Guide](docs/features/update-1.21/AI_GUIDE.md) · [Upstream Changelog](docs/CHANGES_1.21_EN.md)

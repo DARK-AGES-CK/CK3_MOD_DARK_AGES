@@ -1,9 +1,17 @@
 name: PR rules
 
+# Branch flow:
+#   FEATURE_* / FIX_*  ->  HML   ->  main      (mod and everything else)
+#   FEATURE_* / FIX_*  ->  Wiki  ->  main      (wiki files only)
+# `Wiki` is a parallel branch created from `main`. It never carries HML work.
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
-    branches: [main, HML]
+    branches: [main, HML, Wiki]
+
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
   validar:
@@ -14,12 +22,18 @@ jobs:
           BASE: ${{ github.base_ref }}
           HEAD: ${{ github.head_ref }}
         run: |
-          if [ "$BASE" = "main" ] && [ "$HEAD" != "HML" ]; then
-            echo "::error::PRs into main must come from HML (this one comes from '$HEAD')."
+          NAME_OK=false
+          echo "$HEAD" | grep -Eq '^(FEATURE|FIX)_[A-Za-z0-9._-]+$' && NAME_OK=true
+          if [ "$BASE" = "main" ] && [ "$HEAD" != "HML" ] && [ "$HEAD" != "Wiki" ]; then
+            echo "::error::PRs into main must come from HML or Wiki (this one comes from '$HEAD')."
             exit 1
           fi
-          if [ "$BASE" = "HML" ] && ! echo "$HEAD" | grep -Eq '^(FEATURE|FIX)_[A-Za-z0-9._-]+$'; then
+          if [ "$BASE" = "HML" ] && [ "$NAME_OK" != "true" ]; then
             echo "::error::The branch must be named FEATURE_name or FIX_name (got '$HEAD')."
+            exit 1
+          fi
+          if [ "$BASE" = "Wiki" ] && [ "$NAME_OK" != "true" ] && [ "$HEAD" != "main" ]; then
+            echo "::error::PRs into Wiki must come from FEATURE_name, FIX_name or main (got '$HEAD')."
             exit 1
           fi
           echo "Source OK: $HEAD -> $BASE"
@@ -33,3 +47,61 @@ jobs:
             exit 1
           fi
           echo "Title OK: $TITLE"
+
+      - name: Check changed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          EXPECTED: ${{ github.event.pull_request.changed_files }}
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          # Wiki PRs (and the Wiki -> main PR) may only touch wiki files.
+          # HML PRs may not add or edit wiki/ (it lives only on the Wiki branch).
+          gh api --paginate "repos/$REPO/pulls/$PR/files" \
+            --jq '.[] | "\(.status)|\(.sha)|\(.filename)|\(.previous_filename // "")"' > files.psv
+          if [ "$(wc -l < files.psv)" -lt "$EXPECTED" ]; then
+            echo "::error::Could not list every changed file ($EXPECTED expected)."
+            exit 1
+          fi
+          HML_RULES_SHA=$(gh api "repos/$REPO/contents/.github/workflows/regras-pr.yml?ref=HML" --jq .sha)
+          scope=none
+          if [ "$BASE" = "main" ] && [ "$HEAD" = "Wiki" ]; then scope=wiki
+          elif [ "$BASE" = "Wiki" ] && [ "$HEAD" != "main" ]; then scope=wiki
+          elif [ "$BASE" = "HML" ]; then scope=hml
+          fi
+          if [ "$scope" = "none" ]; then
+            echo "No file restrictions for $HEAD -> $BASE."
+            exit 0
+          fi
+          bad=0
+          while IFS='|' read -r status sha file prev; do
+            [ -z "$file" ] && continue
+            if [ "$scope" = "hml" ]; then
+              case "$file" in
+                wiki/*)
+                  if [ "$status" != "removed" ]; then
+                    echo "::error file=$file::wiki/ is edited only through the Wiki branch (open a FEATURE_ or FIX_ branch into Wiki)."
+                    bad=1
+                  fi ;;
+              esac
+              continue
+            fi
+            for f in "$file" "$prev"; do
+              [ -z "$f" ] && continue
+              case "$f" in
+                wiki/*|.github/workflows/wiki-*.yml|docs/features/*) ;;
+                .github/workflows/regras-pr.yml)
+                  if [ "$status" = "removed" ] || [ "$sha" != "$HML_RULES_SHA" ]; then
+                    echo "::error file=$f::regras-pr.yml may only travel with the Wiki when it is identical to the HML version."
+                    bad=1
+                  fi ;;
+                *)
+                  echo "::error file=$f::Only wiki files may go through the Wiki branch (wiki/, wiki-*.yml workflows, docs/features/)."
+                  bad=1 ;;
+              esac
+            done
+          done < files.psv
+          [ "$bad" = "0" ] && echo "Files OK for $HEAD -> $BASE"
+          exit $bad

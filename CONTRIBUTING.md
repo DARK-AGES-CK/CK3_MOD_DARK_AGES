@@ -6,13 +6,17 @@ New to GitHub? Start with the [GitHub guide for testers and new developers](docs
 
 | Branch | Role |
 | :--- | :--- |
-| `main` | Stable, published version. Only receives merges from `HML`. |
+| `main` | Stable, published version. Only receives merges from `HML` (mod) and `Wiki` (wiki files only). |
 | `HML` | Testing (staging) version. Receives the `FEATURE_*` and `FIX_*` branches. |
+| `Wiki` | Player wiki (`wiki/`). Created from `main`, parallel to `HML`, never carries `HML` work. |
 | `FEATURE_name` | New feature. Created from `HML` and merged back into `HML`. |
 | `FIX_name` | Bug fix. Created from `HML` and merged back into `HML`. |
 
+`FEATURE_` and `FIX_` branches for the wiki are created from `Wiki` and merged back into `Wiki`.
+
 ```
-main  ←  HML  ←  FEATURE_name / FIX_name
+main  ←  HML   ←  FEATURE_name / FIX_name
+main  ←  Wiki  ←  FEATURE_name / FIX_name   (wiki files only)
 ```
 
 ## Step by step
@@ -78,3 +82,17 @@ Every merge into `HML` that changes the mod publishes a **Pre-release** (for exa
 
 - Only the **3 newest** betas are kept; older ones are deleted automatically. Stable releases are never deleted.
 - The beta shows up as **Dark Ages [BETA]** in the launcher and has no Steam Workshop id, so it cannot overwrite the published mod.
+
+## Wiki branch
+
+The player wiki lives in `wiki/` **only on the `Wiki` branch**. `HML` does not contain it.
+
+- Wiki work: create `FEATURE_name` or `FIX_name` from `Wiki` and open the PR into `Wiki` (**Squash**).
+- To publish: open a PR from `Wiki` into `main` (**Merge commit**, **1 approval from another person**). The site is rebuilt when `wiki/` changes on `main`.
+- The **validar** check rejects wiki PRs that touch anything outside `wiki/`, `wiki-*.yml` workflows and `docs/features/`, and rejects PRs into `HML` that edit `wiki/`.
+- To pick up the latest `main`, open a PR from `main` into `Wiki` (**Merge commit**).
+- `wiki-community-pr.yml` must stay identical on `HML` (the default branch, where issue events run) and on `Wiki`.
+
+### Community submissions
+
+The editor at `/contribute/` opens an issue titled `[Wiki Submission]`. The workflow only validates it. A developer or collaborator reads it and adds the label `wiki-approved`; only then a branch `FEATURE_wiki-submission-<issue>` is created, and a PR into `Wiki` is opened (or its link is posted when Actions may not open PRs).

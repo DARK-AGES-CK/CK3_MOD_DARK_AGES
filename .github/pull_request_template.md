@@ -7,6 +7,7 @@
 - [ ] FEATURE (new feature)
 - [ ] FIX (bug fix)
 - [ ] Release (HML → main)
+- [ ] Wiki release (Wiki → main, wiki files only)
 
 ## How to test in game
 

@@ -80,7 +80,7 @@ export default defineConfig({
               label: 'Wiki Overview',
               translations: {
                 'pt-BR': 'Visão Geral',
-                pl: 'Przegląd Wiki',
+                pl: 'Przegląd wiki',
               },
             },
             {
@@ -88,7 +88,7 @@ export default defineConfig({
               label: 'Survival Mindset',
               translations: {
                 'pt-BR': 'Mentalidade de Sobrevivência',
-                pl: 'Sztuka Przetrwania',
+                pl: 'Sztuka przetrwania',
               },
             },
             {
@@ -96,7 +96,7 @@ export default defineConfig({
               label: 'Installation & Game Rules',
               translations: {
                 'pt-BR': 'Instalação e Regras de Jogo',
-                pl: 'Instalacja i Zasady Gry',
+                pl: 'Instalacja i zasady gry',
               },
             },
           ],
@@ -105,7 +105,7 @@ export default defineConfig({
           label: 'Survival & Danger',
           translations: {
             'pt-BR': 'Sobrevivência e Perigos',
-            pl: 'Przetrwanie i Zagrożenia',
+            pl: 'Przetrwanie i zagrożenia',
           },
           items: [
             {
@@ -113,7 +113,7 @@ export default defineConfig({
               label: 'Murder System & Defense',
               translations: {
                 'pt-BR': 'Sistema de Assassinatos e Defesa',
-                pl: 'System Zamachów i Obrona',
+                pl: 'System zamachów i obrona',
               },
             },
             {
@@ -121,7 +121,7 @@ export default defineConfig({
               label: 'Illness, Stress & Fertility',
               translations: {
                 'pt-BR': 'Doenças, Estresse e Fertilidade',
-                pl: 'Choroby, Stres i Płodność',
+                pl: 'Choroby, stres i płodność',
               },
             },
           ],
@@ -130,7 +130,7 @@ export default defineConfig({
           label: 'Realm & Politics',
           translations: {
             'pt-BR': 'Reino e Política',
-            pl: 'Państwo i Polityka',
+            pl: 'Państwo i polityka',
           },
           items: [
             {
@@ -138,7 +138,7 @@ export default defineConfig({
               label: 'Vassals & Bureaucracy',
               translations: {
                 'pt-BR': 'Vassalos e Burocracia',
-                pl: 'Wasale i Biurokracja',
+                pl: 'Wasale i biurokracja',
               },
             },
             {
@@ -146,7 +146,7 @@ export default defineConfig({
               label: 'Dread, Harsh Rule & Council',
               translations: {
                 'pt-BR': 'Terror, Governo Severo e Conselho',
-                pl: 'Groza, Surowe Rządy i Rada',
+                pl: 'Postrach, surowe rządy i rada',
               },
             },
             {
@@ -154,7 +154,7 @@ export default defineConfig({
               label: 'Strategic Decisions Playbook',
               translations: {
                 'pt-BR': 'Guia de Decisões',
-                pl: 'Przewodnik Decyzji',
+                pl: 'Przewodnik po decyzjach',
               },
             },
           ],
@@ -163,7 +163,7 @@ export default defineConfig({
           label: 'Economy & Control',
           translations: {
             'pt-BR': 'Economia e Controle',
-            pl: 'Ekonomia i Kontrola',
+            pl: 'Ekonomia i kontrola',
           },
           items: [
             {
@@ -171,7 +171,7 @@ export default defineConfig({
               label: 'County Control & Prosperity',
               translations: {
                 'pt-BR': 'Controle de Condado e Prosperidade',
-                pl: 'Kontrola Hrabstwa i Dobrobyt',
+                pl: 'Kontrola nad hrabstwem i dobrobyt',
               },
             },
             {
@@ -179,7 +179,7 @@ export default defineConfig({
               label: 'Gold, Debt, Trade & Piracy',
               translations: {
                 'pt-BR': 'Ouro, Dívidas, Comércio e Pirataria',
-                pl: 'Złoto, Długi, Handel i Piractwo',
+                pl: 'Złoto, długi, handel i piractwo',
               },
             },
           ],
@@ -188,7 +188,7 @@ export default defineConfig({
           label: 'Warfare & Campaigns',
           translations: {
             'pt-BR': 'Guerra e Campanhas',
-            pl: 'Wojna i Kampanie',
+            pl: 'Wojna i kampanie',
           },
           items: [
             {
@@ -196,7 +196,7 @@ export default defineConfig({
               label: 'Combat, Fleets & Exhaustion',
               translations: {
                 'pt-BR': 'Combate, Frotas e Exaustão',
-                pl: 'Walka, Floty i Wyczerpanie',
+                pl: 'Walka, floty i zmęczenie wojną',
               },
             },
           ],
@@ -213,7 +213,7 @@ export default defineConfig({
               label: 'Genetics, Traits & Marriages',
               translations: {
                 'pt-BR': 'Genética, Traços e Casamentos',
-                pl: 'Genetyka, Cechy i Małżeństwa',
+                pl: 'Genetyka, cechy i małżeństwa',
               },
             },
             {
@@ -221,7 +221,7 @@ export default defineConfig({
               label: 'Landless & Steppe Nomads',
               translations: {
                 'pt-BR': 'Sem-Terra e Nômades',
-                pl: 'Bezziemni i Koczownicy',
+                pl: 'Poszukiwacze przygód i koczownicy',
               },
             },
             {
@@ -229,7 +229,7 @@ export default defineConfig({
               label: 'CK3 1.21 Florin & DLC Guide',
               translations: {
                 'pt-BR': 'Guia CK3 1.21 Florin e DLCs',
-                pl: 'Przewodnik CK3 1.21 Florin',
+                pl: 'Przewodnik po CK3 1.21 Florin',
               },
             },
           ],
@@ -246,7 +246,7 @@ export default defineConfig({
               label: 'Contribute to the Wiki',
               translations: {
                 'pt-BR': 'Contribuir com a Wiki',
-                pl: 'Współtwórz Wiki',
+                pl: 'Współtwórz wiki',
               },
             },
           ],

@@ -1,0 +1,232 @@
+---
+const hasToc = Boolean(Astro.locals.starlightRoute.toc);
+const locale = Astro.locals.starlightRoute.locale;
+
+const UI_STRINGS = {
+	en: {
+		resizeLabel: 'Resize right outline column',
+		resizeHint: 'Drag to resize right panel (double-click to reset)',
+	},
+	'pt-br': {
+		resizeLabel: 'Redimensionar coluna direita do índice',
+		resizeHint: 'Arraste para redimensionar o painel direito (duplo clique restaura)',
+	},
+	pl: {
+		resizeLabel: 'Zmień szerokość prawego panelu spisu treści',
+		resizeHint: 'Przeciągnij, aby zmienić szerokość (kliknij dwukrotnie, aby zresetować)',
+	},
+} as const;
+
+const ui = locale === 'pt-br' ? UI_STRINGS['pt-br'] : locale === 'pl' ? UI_STRINGS.pl : UI_STRINGS.en;
+---
+
+<div class="da-two-col" data-has-toc={hasToc ? '' : undefined}>
+	<div class="main-pane">
+		<slot />
+	</div>
+	{
+		hasToc && (
+			<aside class="right-sidebar-container print:hidden" data-da-right-sidebar>
+				<div
+					class="da-toc-resize-handle"
+					role="separator"
+					aria-orientation="vertical"
+					aria-label={ui.resizeLabel}
+					aria-valuemin={176}
+					aria-valuemax={352}
+					aria-valuenow={220}
+					tabindex="0"
+					title={ui.resizeHint}
+				>
+					<span class="da-toc-resize-grip" aria-hidden="true"></span>
+				</div>
+				<div class="right-sidebar">
+					<slot name="right-sidebar" />
+				</div>
+			</aside>
+		)
+	}
+</div>
+
+<style>
+	@layer starlight.core {
+		.main-pane {
+			isolation: isolate;
+			min-inline-size: 0;
+			inline-size: 100%;
+		}
+
+		.da-toc-resize-handle {
+			display: none;
+		}
+
+		@media (min-width: 72rem) {
+			.da-two-col[data-has-toc] {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) var(--da-active-toc-width, var(--da-toc-width, 13.75rem));
+				align-items: start;
+			}
+
+			.main-pane {
+				min-inline-size: 0;
+				inline-size: 100%;
+			}
+
+			.right-sidebar-container {
+				position: sticky;
+				inset-block-start: var(--sl-nav-height);
+				block-size: calc(100dvh - var(--sl-nav-height));
+				min-inline-size: 0;
+				border-inline-start: 1px solid var(--sl-color-hairline);
+				background-color: color-mix(in oklab, var(--da-bg) 80%, var(--da-surface));
+			}
+
+			.right-sidebar {
+				block-size: 100%;
+				overflow-y: auto;
+				overscroll-behavior: contain;
+				scrollbar-width: thin;
+			}
+
+			.da-toc-resize-handle {
+				position: absolute;
+				inset-block: 0;
+				inset-inline-start: -5px;
+				z-index: 4;
+				inline-size: 10px;
+				display: grid;
+				place-items: center;
+				cursor: col-resize;
+				touch-action: none;
+				background: transparent;
+			}
+
+			.da-toc-resize-grip {
+				inline-size: 2px;
+				block-size: 2.5rem;
+				border-radius: 999px;
+				background-color: color-mix(in oklab, var(--da-border-gold) 45%, transparent);
+				transition: background-color 140ms ease, block-size 140ms ease;
+			}
+
+			.da-toc-resize-handle:hover .da-toc-resize-grip,
+			.da-toc-resize-handle:focus-visible .da-toc-resize-grip,
+			.da-toc-resize-handle[data-dragging='true'] .da-toc-resize-grip {
+				inline-size: 3px;
+				block-size: 4rem;
+				background-color: var(--da-gold-bright);
+			}
+		}
+	}
+</style>
+
+<script>
+	(() => {
+		const MIN_WIDTH = 176;
+		const MAX_WIDTH = 352;
+		const DEFAULT_WIDTH = 220;
+		const STEP = 16;
+
+		const handle = document.querySelector<HTMLElement>('.da-toc-resize-handle');
+		if (!handle) return;
+
+		const root = document.documentElement;
+
+		const clampWidth = (value: number): number => Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, value));
+
+		const readStoredWidth = (): number => {
+			try {
+				const raw = localStorage.getItem('da-toc-width');
+				if (!raw) return DEFAULT_WIDTH;
+				const parsed = parseInt(raw, 10);
+				return Number.isFinite(parsed) ? clampWidth(parsed) : DEFAULT_WIDTH;
+			} catch {
+				return DEFAULT_WIDTH;
+			}
+		};
+
+		const applyWidth = (px: number, persist: boolean): void => {
+			const clamped = clampWidth(Math.round(px));
+			root.style.setProperty('--da-toc-width', `${clamped}px`);
+			handle.setAttribute('aria-valuenow', String(clamped));
+			if (persist) {
+				try {
+					localStorage.setItem('da-toc-width', String(clamped));
+				} catch {}
+			}
+		};
+
+		const expandIfCollapsed = (): void => {
+			if (root.dataset.daTocCollapsed === 'true') {
+				delete root.dataset.daTocCollapsed;
+				try {
+					localStorage.setItem('da-toc-collapsed', 'false');
+				} catch {}
+				window.dispatchEvent(new CustomEvent('da-toc-state-change'));
+			}
+		};
+
+		applyWidth(readStoredWidth(), false);
+
+		let isDragging = false;
+
+		handle.addEventListener('pointerdown', (event: PointerEvent) => {
+			if (event.button !== 0) return;
+			isDragging = true;
+			handle.dataset.dragging = 'true';
+			root.dataset.daResizing = 'true';
+			handle.setPointerCapture(event.pointerId);
+			event.preventDefault();
+		});
+
+		handle.addEventListener('pointermove', (event: PointerEvent) => {
+			if (!isDragging) return;
+			const proposedWidth = window.innerWidth - event.clientX;
+			if (proposedWidth >= MIN_WIDTH - 24) {
+				expandIfCollapsed();
+			}
+			applyWidth(proposedWidth, false);
+		});
+
+		const finishDrag = (event: PointerEvent): void => {
+			if (!isDragging) return;
+			isDragging = false;
+			delete handle.dataset.dragging;
+			delete root.dataset.daResizing;
+			if (handle.hasPointerCapture(event.pointerId)) {
+				handle.releasePointerCapture(event.pointerId);
+			}
+			const current = parseInt(root.style.getPropertyValue('--da-toc-width') || '', 10);
+			applyWidth(Number.isFinite(current) ? current : DEFAULT_WIDTH, true);
+		};
+
+		handle.addEventListener('pointerup', finishDrag);
+		handle.addEventListener('pointercancel', finishDrag);
+
+		handle.addEventListener('dblclick', () => {
+			expandIfCollapsed();
+			applyWidth(DEFAULT_WIDTH, true);
+		});
+
+		handle.addEventListener('keydown', (event: KeyboardEvent) => {
+			const current = readStoredWidth();
+			if (event.key === 'ArrowLeft') {
+				expandIfCollapsed();
+				applyWidth(current + STEP, true);
+				event.preventDefault();
+			} else if (event.key === 'ArrowRight') {
+				expandIfCollapsed();
+				applyWidth(current - STEP, true);
+				event.preventDefault();
+			} else if (event.key === 'Home') {
+				expandIfCollapsed();
+				applyWidth(MIN_WIDTH, true);
+				event.preventDefault();
+			} else if (event.key === 'End') {
+				expandIfCollapsed();
+				applyWidth(MAX_WIDTH, true);
+				event.preventDefault();
+			}
+		});
+	})();
+</script>

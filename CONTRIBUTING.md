@@ -1,5 +1,7 @@
 # Workflow
 
+New to GitHub? Start with the [GitHub guide for testers and new developers](docs/guides/github-guide.md).
+
 ## Branches
 
 | Branch | Role |
@@ -66,4 +68,13 @@ Every merge into `main` that changes the mod publishes a zip under **Releases**.
 | `feat` | minor (`2.1.0` → `2.2.0`) |
 | `!` or `BREAKING CHANGE` | major (`2.1.0` → `3.0.0`) |
 
-The zip contains only `darkages.mod` and `darkages/`. If only other files change (such as `docs/`), no release is published.
+The zip contains only `darkages.mod` and `darkages/`.
+
+**A version is created only when mod content changes** (`darkages.mod` or files in `darkages/`). Changes to `docs/`, `wiki/`, `.github/`, Markdown files and `*.info` files publish nothing, and their commits do not count toward the version number or the release notes. The same applies to betas, including manual runs. The list lives in `.github/scripts/mod-paths.sh`.
+
+### Beta releases (testers)
+
+Every merge into `HML` that changes the mod publishes a **Pre-release** (for example `2.2.0-beta.3`) under **Releases**. It can also be started by hand in **Actions → Beta release → Run workflow**.
+
+- Only the **3 newest** betas are kept; older ones are deleted automatically. Stable releases are never deleted.
+- The beta shows up as **Dark Ages [BETA]** in the launcher and has no Steam Workshop id, so it cannot overwrite the published mod.

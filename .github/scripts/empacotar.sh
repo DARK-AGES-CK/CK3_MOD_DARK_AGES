@@ -25,6 +25,13 @@ done
 sed -i -E '/^path=/d' "$BUILD/darkages.mod"
 printf '\npath="mod/darkages"\n' >> "$BUILD/darkages.mod"
 
+# Beta: aparece como mod separado no launcher e sem id da Workshop,
+# para um upload por engano não sobrescrever o item publicado.
+if [[ "$VER" == *-beta.* ]]; then
+  sed -i -E -e 's/^name="(.*)"/name="\1 [BETA]"/' -e '/^remote_file_id=/d' \
+    "$BUILD/darkages.mod" "$BUILD/darkages/descriptor.mod"
+fi
+
 mkdir -p "$OUT"
 ZIP="$(cd "$OUT" && pwd)/DarkAges-v${VER}.zip"
 rm -f "$ZIP"

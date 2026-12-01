@@ -1,0 +1,81 @@
+---
+title: Instalacja, Kolejność i Zasady Gry
+description: Jak poprawnie zainstalować Dark Ages, ustawić kolejność modów i dobrać odpowiedni profil Zasad Gry przed kampanią.
+---
+
+import ProfileGrid from '../../../../components/ProfileGrid.astro';
+import InsightBox from '../../../../components/InsightBox.astro';
+
+Dark Ages przebudowuje niemal każdy filar Crusader Kings III — śmiertelność, ekonomię, wojnę, politykę wasalną, edukację oraz tempo decyzji AI. Czysty zestaw modów i dobrze dobrane **Zasady Gry** zapewniają odpowiedni balans już od pierwszego dnia panowania.
+
+## Instalacja i Kolejność Ładowania
+
+1. **Zgodna wersja gry:** mod jest przygotowany dla **Crusader Kings III `1.21` (Florin)** i w pełni wspiera dodatki *Silk and Silver* oraz *By God Alone*.
+2. **Miejsce na liście modów:** umieść **Dark Ages blisko dołu listy ładowania**, za paczkami graficznymi i mniejszymi modami regionalnymi, chyba że korzystasz ze specjalnej łatki zgodności ładowanej po nim.
+3. **Unikaj nakładających się modów:** inne duże mody zmieniające jednocześnie dochody budynków, pułki zbrojne, śmiertelność albo mechanikę bitew będą powodować konflikty bez dedykowanego patcha.
+4. **Zawsze zaczynaj nową grę:** Dark Ages uruchamia systemy śledzenia od startu kampanii — nie dodawaj go do trwającego zapisu z podstawki.
+
+<InsightBox variant="campaign" title="Współpraca z Innymi Modami">
+  Dark Ages zawiera zabezpieczenia chroniące przed przypadkowym nadpisywaniem punktacji wojennej oraz kosztów tworzenia tytułów przez mody dyplomatyczne, a także hamuje inflację w późnej grze. Po dużej aktualizacji CK3 zawsze poczekaj na odpowiadającą jej wersję moda.
+</InsightBox>
+
+## Zalecane Profile Zasad Gry
+
+Mod wprowadza **33 Zasady Gry** regulujące śmiertelność, okres ochronny, ryzyko stresu, koszty dworu, podatki biurokratyczne i zachowanie AI. Wybierz profil dopasowany do oczekiwanego wyzwania:
+
+<ProfileGrid
+  profiles={[
+    {
+      name: 'Pierwsza Kampania',
+      tone: 'safe',
+      badge: 'Zalecane na Start',
+      summary: 'Poznaj mechaniki Dark Ages bez utraty całej dynastii w pierwszych latach.',
+      bullets: [
+        'Trudność: Normalna (standardowy balans)',
+        'Okres Ochronny: 10 lub 15 lat',
+        'System Zamachów: Połowa szansy',
+        'Niebezpieczne Progi Stresu: Włączone',
+        'Koszt Urzędów Dworskich: Obniżony (75%)',
+      ],
+    },
+    {
+      name: 'Klasyczne Dark Ages',
+      tone: 'gold',
+      badge: 'Docelowe Doświadczenie',
+      summary: 'Domyślne połączenie napięcia politycznego, skromnego złota i realnego zagrożenia.',
+      bullets: [
+        'Trudność: Normalna (standardowy balans)',
+        'Okres Ochronny: 10 lat',
+        'System Zamachów: Pełny',
+        'Opóźniona Genetyka i Limit 3 Cech: Włączone',
+        'Podatki Biurokratyczne Wasali: Wszyscy',
+      ],
+    },
+    {
+      name: 'Kronika Apokaliptyczna',
+      tone: 'danger',
+      badge: 'Wyzwanie dla Weteranów',
+      summary: 'Bezlitosna śmiertelność, ryzykowne porody, ostre kary finansowe i brak taryfy ulgowej.',
+      bullets: [
+        'Trudność: Apokaliptyczna',
+        'Okres Ochronny: Wyłączony lub 5 lat',
+        'Ostrzeżenia Szpiegmistrza: Wyłączone',
+        'Bezdzietność i Ryzykowne Ciąże: Włączone',
+        'Biurokracja Wasalna i Spójność: Włączone',
+      ],
+    },
+  ]}
+/>
+
+## Najważniejsze Zasady w Praktyce
+
+| Zasada Gry | Co Oznacza Podczas Rozgrywki | Praktyczna Wskazówka |
+| :--- | :--- | :--- |
+| **Okres Ochronny** | Chroni startowego władcę przed nagłymi testami zamachu w pierwszych latach kampanii. | Zostaw **10 lat** w typowej grze; wyłącz tylko, gdy szukasz zagrożenia od pierwszej minuty. |
+| **System Zamachów i Ostrzeżenia** | Uruchamia zamachy wynikające z niskiej kontroli, tyranii, rywali i fanatyków oraz alerty Szpiegmistrza. | Nawet przy mniejszej częstotliwości zostaw **Ostrzeżenia** włączone, aby móc reagować na kryzys. |
+| **Poziom Trudności** | *Łatwy* łagodzi problemy gracza; *Normalny* zachowuje napięty balans; *Apokaliptyczny* karze każdy błąd. | Wybierz *Normalny* — już on radykalnie podnosi stawkę względem podstawowego CK3. |
+| **Podatki Biurokratyczne** | Obcina dochód od wasali powyżej 9 bezpośrednich poddanych, wymuszając tworzenie księstw. | Ustawienie *Wszyscy* hamuje także niekontrolowane bogacenie się dużych państw AI. |
+| **Opóźniona Genetyka i Limit Cech** | Ukrywa wrodzone talenty niemowląt aż do lat dziecięcych i ogranicza charakter do trzech cech. | Utwardza wybór dziedzica i ogranicza powtarzalną hodowlę „idealnych super-władców”. |
+| **Złożona Groza** | Pozwala wymuszać złoto i posłuch zastraszaniem, ale budzi trwałą niechęć zastraszonych poddanych. | Odblokowuje akcję *Zastrasz* i sprawia, że strach bywa mieczem obosiecznym. |
+| **Utrzymanie Zapasów** | Pobiera kwartalnie prowiant od bezziemnych awanturników zależnie od liczby pułków. | Poziom *Niski* zapewnia dobry rytm wędrownej kampanii bez frustrującego mikrozarządzania. |
+| **Koszt Urzędów Dworskich** | Skaluje koszty pensji i rekrutacji dworzan od `50%` do `150%`. | Opcja *Obniżony* (`75%`) ułatwia hrabiom i książętom utrzymanie Medyka oraz Ochroniarzy. |

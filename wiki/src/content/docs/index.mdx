@@ -1,0 +1,123 @@
+---
+title: Dark Ages Wiki — Crusader Kings III Survival Guide
+description: Official player wiki for Dark Ages on CK3 1.21 Florin. Master lethal plots, scarce gold, vassal bureaucracy, unpredictable battles, and survival strategy.
+template: splash
+editUrl: false
+---
+
+import WikiHero from '../../components/WikiHero.astro';
+import PillarCards from '../../components/PillarCards.astro';
+import CompareGrid from '../../components/CompareGrid.astro';
+import InsightBox from '../../components/InsightBox.astro';
+
+<WikiHero
+  badge="Crusader Kings III 1.21 Florin · Player Compendium"
+  title="Survive an Unforgiving Medieval World"
+  subtitle="Dark Ages transforms Crusader Kings III into a taut, lethal struggle for survival where every plot, coin, battle, and dynastic match carries real weight."
+  primaryCta={{ label: 'Start Here: Survival Mindset', href: '/getting-started/survival-mindset/' }}
+  secondaryCta={{ label: 'Recommended Game Rules', href: '/getting-started/installation-and-rules/' }}
+/>
+
+<h2 class="da-section-heading">What Defines Dark Ages</h2>
+<p class="da-lead">
+  Rather than turning your dynasty into an unstoppable map-painting machine within two generations, Dark Ages restores genuine medieval fragility. Fortune favors rulers who balance fear, gold, council loyalty, and restraint.
+</p>
+
+<PillarCards
+  items={[
+    {
+      badge: 'Lethality',
+      title: 'Real Mortality & Consequences',
+      description: 'Tyranny, neglected illnesses, hostile courtiers, and reckless warfare carry serious odds of maiming or sudden death.',
+    },
+    {
+      badge: 'Scarcity',
+      title: 'Tight Gold & Fragile Control',
+      description: 'Holdings, trade, and cities build wealth slowly. Going bankrupt or ignoring restive provinces can unravel an entire reign.',
+    },
+    {
+      badge: 'Politics',
+      title: 'Vassals & Internal Fractures',
+      description: 'Too many direct vassals choke taxation, distant subjects grow resentful, and incompetent rulers face constant domestic crises.',
+    },
+    {
+      badge: 'Uncertainty',
+      title: 'Volatile Wars & Hidden Bloodlines',
+      description: 'Battlefield swings can overturn safe-looking odds, while inherited genius or beauty only reveals itself as children grow up.',
+    },
+  ]}
+/>
+
+<h2 class="da-section-heading">Explore the Guides</h2>
+
+<PillarCards
+  items={[
+    {
+      art: 'intrigue',
+      badge: 'Survival & Intrigue',
+      title: 'The Murder System & Health',
+      description: 'Learn why courtiers and peasants strike back, how Spymasters spot danger in time, and why Court Physicians save dynasties.',
+      href: '/survival/murder-and-intrigue/',
+    },
+    {
+      art: 'realm',
+      badge: 'Realm & Decisions',
+      title: 'Vassals, Dread & Governance',
+      description: 'Avoid bureaucratic tax collapse, manage Complex Dread without sparking rebellions, and master Dark Ages realm decisions.',
+      href: '/realm/vassals-and-bureaucracy/',
+    },
+    {
+      art: 'warfare',
+      badge: 'Warfare & Campaigns',
+      title: 'Unpredictable Combat & Fleets',
+      description: 'Adapt to high commander roll swings, smaller elite Men-at-Arms, slow coastal fleets, and bruising offensive war exhaustion.',
+      href: '/warfare/combat-and-armies/',
+    },
+    {
+      art: 'trade',
+      badge: 'Economy & CK3 1.21',
+      title: 'Control Baseline, Trade & Florin',
+      description: 'Navigate CK3 1.21 Prosperity and Control Baselines, manage big-city unrest, and build trade routes without going broke.',
+      href: '/economy/county-control-and-prosperity/',
+    },
+  ]}
+/>
+
+<h2 class="da-section-heading">Vanilla CK3 vs. Dark Ages at a Glance</h2>
+
+<CompareGrid
+  items={[
+    {
+      topic: 'Plots & Personal Safety',
+      vanillaLabel: 'Vanilla CK3',
+      vanilla: 'Most rulers easily shrug off tyranny and rule peacefully until old age.',
+      daLabel: 'Dark Ages',
+      darkAges: 'Abuse, low control, zealots, and unguarded enemies can trigger lethal attacks unless prevented.',
+    },
+    {
+      topic: 'Treasury & Conquest',
+      vanillaLabel: 'Vanilla CK3',
+      vanilla: 'Passive income scales quickly into thousands of spare gold.',
+      daLabel: 'Dark Ages',
+      darkAges: 'Building yields, trade returns, and city taxes are leaner; wars and bankruptcies hurt for years.',
+    },
+    {
+      topic: 'Battles & Warfare',
+      vanillaLabel: 'Vanilla CK3',
+      vanilla: 'Superior numbers and MaA stacks guarantee predictable curbstomps.',
+      daLabel: 'Dark Ages',
+      darkAges: 'Commander rolls swing wildly every combat phase, making terrain, commanders, and reserves decisive.',
+    },
+    {
+      topic: 'Bloodlines & Traits',
+      vanillaLabel: 'Vanilla CK3',
+      vanilla: 'Infants reveal all genetic traits at birth; stacking perks creates super-rulers.',
+      daLabel: 'Dark Ages',
+      darkAges: 'Genetics unlock gradually over childhood, personality traits cap at three, and low skills carry liabilities.',
+    },
+  ]}
+/>
+
+<InsightBox variant="survival" title="First Campaign Advice">
+  Do not treat Dark Ages like a speedrun. Keep a gold reserve for emergencies, employ a loyal Spymaster and skilled Court Physician from day one, keep direct vassals clean, and start with a 10-year Grace Period while learning the ropes.
+</InsightBox>

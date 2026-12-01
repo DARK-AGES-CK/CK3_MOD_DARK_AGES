@@ -1,0 +1,189 @@
+name: Bug report
+description: Report an error, crash or unexpected behavior in the Dark Ages mod.
+title: "[BUG] Area: short description"
+labels: ["bug"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please write in **English**.
+
+        **Title format:** `[BUG] Area: short description` (example: `[BUG] Events: plague event has no options`)
+
+        ⚠️ The game **overwrites its logs every time it starts**. Copy the log files right after the bug happens.
+
+        📁 Folder: `Documents/Paradox Interactive/Crusader Kings III/`
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the mod is affected?
+      options:
+        - "Events"
+        - "Decisions"
+        - "Character interactions"
+        - "Activities"
+        - "Buildings / Domiciles / Great projects"
+        - "Council / Court positions"
+        - "Culture / Religion / Traditions"
+        - "Governments / Laws / Taxes / Legitimacy"
+        - "Warfare / Men-at-arms / Raids"
+        - "Traits / Modifiers / Lifestyle / Dynasty perks"
+        - "Epidemics / Health / Death"
+        - "Game rules"
+        - "Interface (GUI) / Graphics"
+        - "Music"
+        - "Localization / Text"
+        - "Crash / Performance"
+        - "Other / Not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Where did it happen?
+      description: Event title, decision, window or button, plus the character, title or county involved.
+      placeholder: 'Event "Black Death" - playing as Count of Porto'
+    validations:
+      required: true
+
+  - type: input
+    id: object_id
+    attributes:
+      label: Event ID or file (if known)
+      description: With the game launched in debug mode (-debug_mode), event IDs and file names can be seen in game.
+      placeholder: "darkages_example.0001 or events/darkages_example.txt"
+
+  - type: input
+    id: game_date
+    attributes:
+      label: In-game date
+      placeholder: "15 March 872"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Describe the problem. Include the exact error text if there is one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start date 867, play as ...
+        2. Open ...
+        3. Click ...
+        4. See the error
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - "Every time"
+        - "Sometimes"
+        - "Only once"
+    validations:
+      required: true
+
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod version
+      description: Shown in the Paradox Launcher or in the release name.
+      placeholder: "v2.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you get the mod?
+      options:
+        - "Steam Workshop"
+        - "Paradox Mods"
+        - "GitHub Releases"
+        - "GitHub branch (HML / testing)"
+    validations:
+      required: true
+
+  - type: input
+    id: game_version
+    attributes:
+      label: CK3 version
+      description: Shown in the bottom corner of the Paradox Launcher or the game main menu.
+      placeholder: "1.21.0.3"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: save_type
+    attributes:
+      label: Save game
+      options:
+        - "New game started with this mod version"
+        - "Save from an older mod or game version"
+    validations:
+      required: true
+
+  - type: textarea
+    id: other_mods
+    attributes:
+      label: Other active mods (in load order)
+      description: Write "Dark Ages only" if no other mod is active. If possible, test with Dark Ages only.
+      placeholder: "Dark Ages only"
+    validations:
+      required: true
+
+  - type: textarea
+    id: dlcs_rules
+    attributes:
+      label: DLCs and changed game rules
+      description: List the active DLCs and any game rule you changed from the default.
+
+  - type: textarea
+    id: error_log
+    attributes:
+      label: Game log (error.log)
+      description: Drag and drop `logs/error.log` here. If it is too big, zip it first. You can also paste the relevant lines.
+      placeholder: "Drop error.log here"
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Other files and screenshots
+      description: |
+        Drag and drop anything that helps:
+        - `logs/game.log`
+        - For crashes: the newest folder inside `crashes/`, zipped
+        - The save from `save games/`, zipped
+        - Screenshots or a short video
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues and this bug has not been reported yet.
+          required: true
+        - label: The attached log is from the game session where the bug happened.
+          required: true

@@ -126,23 +126,23 @@ export const CONTRIBUTE_CONFIG: ContributeConfig = {
     },
     {
       slug: 'survival',
-      labels: { en: 'Survival & Danger', 'pt-br': 'Sobrevivência e Perigos', pl: 'Przetrwanie i Zagrożenia' },
+      labels: { en: 'Survival & Danger', 'pt-br': 'Sobrevivência e Perigos', pl: 'Przetrwanie i zagrożenia' },
     },
     {
       slug: 'realm',
-      labels: { en: 'Realm & Politics', 'pt-br': 'Reino e Política', pl: 'Państwo i Polityka' },
+      labels: { en: 'Realm & Politics', 'pt-br': 'Reino e Política', pl: 'Państwo i polityka' },
     },
     {
       slug: 'economy',
-      labels: { en: 'Economy & Control', 'pt-br': 'Economia e Controle', pl: 'Ekonomia i Kontrola' },
+      labels: { en: 'Economy & Control', 'pt-br': 'Economia e Controle', pl: 'Ekonomia i kontrola' },
     },
     {
       slug: 'warfare',
-      labels: { en: 'Warfare & Campaigns', 'pt-br': 'Guerra e Campanhas', pl: 'Wojna i Kampanie' },
+      labels: { en: 'Warfare & Campaigns', 'pt-br': 'Guerra e Campanhas', pl: 'Wojna i kampanie' },
     },
     {
       slug: 'characters',
-      labels: { en: 'Characters & Dynasty', 'pt-br': 'Personagens e Dinastia', pl: 'Postacie i Dynastia' },
+      labels: { en: 'Characters & Dynasty', 'pt-br': 'Personagens e Dinastia', pl: 'Postacie i dynastia' },
     },
     {
       slug: 'updates',

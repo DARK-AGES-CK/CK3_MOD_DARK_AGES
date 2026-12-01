@@ -1,5 +1,5 @@
 ---
-title: Nieprzewidywalna Walka, Floty i Wyczerpanie Wojną
+title: Nieprzewidywalna walka, floty i zmęczenie wojną
 description: Dlaczego bitwy w Dark Ages mają ogromne wahania rzutów dowódców, czemu floty są powolne oraz jak wygrywać wojny bez ruiny państwa.
 ---
 
@@ -8,41 +8,44 @@ import InsightBox from '../../../../components/InsightBox.astro';
 
 <SectionBanner
   art="warfare"
-  eyebrow="Wojna i Kampanie"
-  title="Żadna Bitwa Nie Jest Wygrana Przed Starciem"
+  eyebrow="Wojna i kampanie"
+  title="Żadna bitwa nie jest wygrana przed starciem"
   lead="Średniowieczne kampanie zależą od terenu, szczęścia taktycznego, zaopatrzenia i cierpliwych rezerw — nie od prostej przewagi liczebnej."
 />
 
-W podstawowym Crusader Kings III rozbudowane pułki zbrojne i łatwe desanty morskie dają niemal automatyczne zwycięstwa. **Dark Ages** przywraca wojnom koszt, ryzyko i niepewność od mobilizacji aż po pokój.
+W podstawowym Crusader Kings III rozbudowane oddziały zbrojnych i łatwe desanty morskie dają niemal automatyczne zwycięstwa. **Dark Ages** przywraca wojnom koszt, ryzyko i niepewność od mobilizacji aż po pokój.
 
-## Dlaczego Bitwy Potrafią Zaskoczyć
+## Dlaczego bitwy potrafią zaskoczyć
 
 Mod zmienia kluczowy rytm starć:
-- **Fazy co 15 Dni i Rzuty od 0 do 50:** zamiast szybkich, przewidywalnych cykli z podstawki (`3` dni i skala `0–10`), dowódcy rzucają kością co **15 dni** w zakresie **0–50** przy wyraźniejszej śmiertelności Przewagi. Dobre manewry na wzgórzach lub fatalny rzut potrafią odwrócić losy bitwy w jednej fazie!
-- **Mniejsze, Elitarne Oddziały:** pułki ciężkiej jazdy i elitarnych formacji liczą mniej żołnierzy na oddział, przez co każdy regiment jest cenniejszy.
-- **Delikatniejsi Rycerze i Wolniejsze Wzmocnienia:** rycerze mają o `30%` mniejszą wytrzymałość na punkt Waleczności, pospolite ruszenie zbiera się aż `8×` wolniej, marsz lądowy jest wolniejszy o `33%`, a odbudowa strat trwa miesiącami.
 
-<InsightBox variant="trap" title="Atakowanie w Ciemno Samą Masą Wojska">
+- **Fazy co 15 dni i rzuty od 0 do 50:** zamiast szybkich, przewidywalnych cykli z podstawki (`3` dni i skala `0–10`), dowódcy rzucają kością co **15 dni** w zakresie **0–50**, a przewaga mocniej przekłada się na straty (domyślnie `+8` w regule „Działania wojenne”). Udany atak z flanki lub fatalny rzut potrafią odwrócić losy bitwy w jednej fazie!
+- **Mniejsze, elitarne oddziały:** oddziały ciężkiej jazdy i elitarnych formacji liczą mniej żołnierzy, przez co każdy oddział jest cenniejszy.
+- **Delikatniejsi rycerze i wolniejsze wzmocnienia:** rycerze mają o `30%` mniejszą wytrzymałość na punkt waleczności, pospolite ruszenie zbiera się aż `8×` wolniej, marsz lądowy jest wolniejszy o `33%`, a odbudowa strat trwa miesiącami.
+
+<InsightBox variant="trap" title="Atakowanie w ciemno samą masą wojska">
   Przeprawa przez rzekę lub atak pod górę pod wodzą przeciętnego generała potrafi skończyć się rzezią większej armii w ciągu dwóch pechowych rzutów. Zawsze walcz na wybranym gruncie z wyszkolonymi dowódcami.
 </InsightBox>
 
-## Logistyka Morska i Punkty Wojenne
+## Logistyka morska i przewaga w wojnie
 
 Wyprawy zamorskie i bitwy mają inną wagę:
-- **Drogie i Powolne Floty:** zaokrętowanie kosztuje o `50%` więcej złota, a statki płyną **`2,5×` wolniej** (wyniszczenie na morzu zaczyna się później, po 75 dniach). Krótkie skoki brzegowe rzadko się opłacają.
-- **Wysoka Wartość Jeńców:** pojmanie **bezpośrednich wasali wroga (`+10` punktów wojny za każdego)** lub **małżonków (`+5` punktów)** błyskawicznie przybliża pokój po dobrze rozegranych bitwach.
 
-## Wyczerpanie Wojną, Ostrożne AI i Przygotowanie
+- **Drogie i powolne floty:** zaokrętowanie kosztuje o `50%` więcej złota, a statki płyną **`2,5×` wolniej** (wyniszczenie na morzu zaczyna się później, po 75 dniach). Krótkie skoki brzegowe rzadko się opłacają.
+- **Wysoka wartość jeńców:** pojmanie **bezpośrednich wasali wroga (`+10` przewagi w wojnie za każdego)** lub **małżonków (`+5`)** błyskawicznie przybliża pokój po dobrze rozegranych bitwach.
+
+## Zmęczenie wojną, ostrożne AI i przygotowanie
 
 Długie wojny zaczepne mszczą się na agresorze:
-- **Kary za Wojny Zaczepne:** przedłużające się najazdy nakładają dotkliwsze kary opinii i wydarzenia wyczerpania wojennego w domenie.
-- **Rozważniejsze AI:** władcy AI rzadziej rzucają się na wojny (`40%` mniejsza bazowa skłonność do ataku, wieloletnie przerwy i oczekiwana przewaga około `2,5×` siły) oraz budują więcej machin oblężniczych — gdy AI atakuje, naprawdę liczy na zwycięstwo.
-- **Szkolenie Przed Mobilizacją:** korzystaj z decyzji **Szkol Rycerzy**, **Ćwicz Szermierkę** i **Szkol Zdolności Dowódcze** w czasie pokoju, a biedniejsi hrabiowie we wczesnej erze mogą spróbować ryzykownych **Najazdów Granicznych**.
 
-<InsightBox variant="veteran" title="Żelazna Dyscyplina Kampanii">
+- **Kary za wojny zaczepne:** przedłużające się wojny zaczepne nakładają dotkliwsze kary opinii i wydarzenia zmęczenia wojną w domenie.
+- **Rozważniejsze AI:** władcy AI rzadziej rzucają się na wojny (`40%` mniejsza bazowa skłonność do ataku, wieloletnie przerwy i oczekiwana przewaga około `2,5×` siły) oraz budują więcej machin oblężniczych — gdy AI atakuje, naprawdę liczy na zwycięstwo.
+- **Szkolenie przed mobilizacją:** korzystaj z decyzji **Szkol rycerzy**, **Ćwicz walkę z mistrzem ostrzy** i **Ćwicz umiejętności dowódcze** w czasie pokoju, a biedniejsi hrabiowie we wczesnej erze mogą spróbować ryzykownych **najazdów przygranicznych**.
+
+<InsightBox variant="veteran" title="Żelazna dyscyplina kampanii">
   <ul>
     <li>Wyszkol rycerzy i dowódców poprzez <a href="/CK3_MOD_DARK_AGES/pl/realm/decisions-guide/">decyzje pokojowe</a> zanim podniesiesz chorągwie.</li>
-    <li>Zostaw zapas złota na długie oblężenia i późniejszą odbudowę <a href="/CK3_MOD_DARK_AGES/pl/economy/county-control-and-prosperity/">kontroli hrabstw po wojnie</a>.</li>
-    <li>Pozwól pułkom odpocząć i uzupełnić szeregi przez kilka spokojnych miesięcy po zakończeniu wojny.</li>
+    <li>Zostaw zapas złota na długie oblężenia i późniejszą odbudowę <a href="/CK3_MOD_DARK_AGES/pl/economy/county-control-and-prosperity/">kontroli nad hrabstwami po wojnie</a>.</li>
+    <li>Pozwól oddziałom odpocząć i uzupełnić szeregi przez kilka spokojnych miesięcy po zakończeniu wojny.</li>
   </ul>
 </InsightBox>

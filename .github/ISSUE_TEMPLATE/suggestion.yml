@@ -1,0 +1,77 @@
+name: Suggestion
+description: Suggest an improvement to something that already exists, such as balance or text.
+title: "[SUGGESTION] Area: short description"
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to **improve** something that is already in the mod. Please write in **English**.
+
+        For new content or mechanics, use **Feature request**. If something is broken, use **Bug report**.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the mod is it about?
+      options:
+        - "Events"
+        - "Decisions"
+        - "Character interactions"
+        - "Activities"
+        - "Buildings / Domiciles / Great projects"
+        - "Council / Court positions"
+        - "Culture / Religion / Traditions"
+        - "Governments / Laws / Taxes / Legitimacy"
+        - "Warfare / Men-at-arms / Raids"
+        - "Traits / Modifiers / Lifestyle / Dynasty perks"
+        - "Epidemics / Health / Death"
+        - "Game rules"
+        - "Interface (GUI) / Graphics"
+        - "Music"
+        - "Localization / Text"
+        - "Other / Not sure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: How does it work today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: change
+    attributes:
+      label: What would you change?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why is it better?
+      description: Explain what the player gains. Examples from your game help a lot.
+    validations:
+      required: true
+
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod version you played
+      placeholder: "v2.1.0"
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots and other files
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues and this has not been suggested yet.
+          required: true

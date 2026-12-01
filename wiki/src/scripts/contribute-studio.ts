@@ -1937,11 +1937,11 @@ async function initWikiContributeStudio(): Promise<void> {
   function syncCardsPreviewSizerHeight(): void {
     const scale = CARD_ZOOM_STEPS[cardZoomIdx] ?? 0.75;
     window.requestAnimationFrame(() => {
-      const h = els.cardsLivePreview.scrollHeight;
-      if (h > 0) {
-        els.cardsLivePreviewSizer.style.height = `${Math.ceil(h * scale)}px`;
-      }
-    });
+    els.cardsLivePreviewSizer.style.height = 'auto';
+    const h = els.cardsLivePreview.scrollHeight;
+    if (h > 0) {
+      els.cardsLivePreviewSizer.style.height = `${Math.ceil(h * scale)}px`;
+    }
   }
 
   function updateCardsModalLivePreview(): void {

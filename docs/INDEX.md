@@ -70,6 +70,7 @@ Every branch after `update-1.21` maintains an `AI_GUIDE.md` + `HUMAN_OVERVIEW.md
 
 | Branch Folder | Status | Author / Ref | AI Guide | Human Overview |
 | :--- | :---: | :--- | :--- | :--- |
+| **`FEATURE_wiki-community-contribute`** | `In Progress` | Visual Wiki Contribute Studio & Batch PR Workflow (from `Wiki`) | [Contribute Studio AI Guide](features/FEATURE_wiki-community-contribute/AI_GUIDE.md) | [Contribute Studio Human Overview](features/FEATURE_wiki-community-contribute/HUMAN_OVERVIEW.md) |
 | **`FEATURE_dark-ages-wiki`** | `In Progress` | Standalone Player Wiki (from `HML`) | [Wiki AI Guide](features/FEATURE_dark-ages-wiki/AI_GUIDE.md) (`66L`, `7.8 KB`) | [Wiki Human Overview](features/FEATURE_dark-ages-wiki/HUMAN_OVERVIEW.md) (`45L`, `3.2 KB`) |
 | **`FEATURE_issue-forms`** | `In Progress` | Issue forms (from `HML`) | [Issue Forms AI Guide](features/FEATURE_issue-forms/AI_GUIDE.md) | [Issue Forms Human Overview](features/FEATURE_issue-forms/HUMAN_OVERVIEW.md) |
 | **`FIX_guide-project-board`** | `In Progress` | GitHub guide corrections (from `HML`) | [Guide Fix AI Guide](features/FIX_guide-project-board/AI_GUIDE.md) | [Guide Fix Human Overview](features/FIX_guide-project-board/HUMAN_OVERVIEW.md) |

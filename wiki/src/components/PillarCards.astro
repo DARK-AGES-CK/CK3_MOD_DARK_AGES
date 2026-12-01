@@ -51,10 +51,22 @@ const { items } = Astro.props;
         </div>
       </a>
     ) : (
-      <article class="da-card">
-        {item.badge && <span class="da-badge">{item.badge}</span>}
-        <h3 class="da-card__title">{item.title}</h3>
-        <p class="da-card__text">{item.description}</p>
+      <article class={item.art ? 'da-card da-card--illustrated' : 'da-card'}>
+        {item.art && (
+          <Image
+            src={ART_MAP[item.art]}
+            alt=""
+            class="da-card__thumb"
+            loading="lazy"
+            widths={[480, 720]}
+            sizes="(max-width: 48rem) 100vw, 22rem"
+          />
+        )}
+        <div class={item.art ? 'da-card__content' : undefined}>
+          {item.badge && <span class="da-badge">{item.badge}</span>}
+          <h3 class="da-card__title">{item.title}</h3>
+          <p class="da-card__text">{item.description}</p>
+        </div>
       </article>
     )
   )}

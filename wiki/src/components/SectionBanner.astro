@@ -9,9 +9,9 @@ type ArtKey = 'intrigue' | 'realm' | 'warfare' | 'trade';
 
 interface Props {
   art: ArtKey;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  lead: string;
+  lead?: string;
 }
 
 const ART_MAP = {
@@ -21,7 +21,7 @@ const ART_MAP = {
   trade: bannerTrade,
 } as const;
 
-const { art, eyebrow, title, lead } = Astro.props;
+const { art, eyebrow = '', title, lead = '' } = Astro.props;
 const imageAsset = ART_MAP[art];
 ---
 
@@ -37,8 +37,8 @@ const imageAsset = ART_MAP[art];
   />
   <div class="da-banner__scrim" aria-hidden="true"></div>
   <div class="da-banner__body">
-    <span class="da-kicker">{eyebrow}</span>
+    {eyebrow && <span class="da-kicker">{eyebrow}</span>}
     <p class="da-banner__title">{title}</p>
-    <p class="da-banner__lead">{lead}</p>
+    {lead && <p class="da-banner__lead">{lead}</p>}
   </div>
 </aside>

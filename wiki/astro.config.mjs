@@ -21,6 +21,7 @@ export default defineConfig({
       components: {
         TwoColumnContent: './src/components/TwoColumnContent.astro',
         PageSidebar: './src/components/PageSidebar.astro',
+        EditLink: './src/components/EditLink.astro',
       },
       defaultLocale: 'root',
       locales: {
@@ -229,6 +230,23 @@ export default defineConfig({
               translations: {
                 'pt-BR': 'Guia CK3 1.21 Florin e DLCs',
                 pl: 'Przewodnik CK3 1.21 Florin',
+              },
+            },
+          ],
+        },
+        {
+          label: 'Community',
+          translations: {
+            'pt-BR': 'Comunidade',
+            pl: 'Społeczność',
+          },
+          items: [
+            {
+              slug: 'contribute',
+              label: 'Contribute to the Wiki',
+              translations: {
+                'pt-BR': 'Contribuir com a Wiki',
+                pl: 'Współtwórz Wiki',
               },
             },
           ],

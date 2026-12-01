@@ -1,0 +1,508 @@
+---
+import { getImage } from 'astro:assets';
+import '../styles/contribute-studio.css';
+import bannerIntrigue from '../assets/banner-intrigue.png';
+import bannerRealm from '../assets/banner-realm.png';
+import bannerTrade from '../assets/banner-trade.png';
+import bannerWarfare from '../assets/banner-warfare.png';
+import { CONTRIBUTE_CONFIG, type BannerArtKey, type WikiLocale } from '../config/contribute';
+import { CONTRIBUTE_I18N } from '../config/contribute-i18n';
+import { loadExistingWikiPages } from '../utils/contribute-pages';
+import { withBase } from '../utils/url';
+
+interface Props {
+  locale: WikiLocale;
+}
+
+const { locale } = Astro.props;
+const pages = loadExistingWikiPages();
+const backHomeHref = withBase(locale === 'en' ? '/' : `/${locale}/`);
+const ui = CONTRIBUTE_I18N[locale];
+
+const [imgRealm, imgIntrigue, imgWarfare, imgTrade] = await Promise.all([
+  getImage({ src: bannerRealm, width: 1100 }),
+  getImage({ src: bannerIntrigue, width: 1100 }),
+  getImage({ src: bannerWarfare, width: 1100 }),
+  getImage({ src: bannerTrade, width: 1100 }),
+]);
+
+const bannerUrls: Record<BannerArtKey, string> = {
+  realm: imgRealm.src,
+  intrigue: imgIntrigue.src,
+  warfare: imgWarfare.src,
+  trade: imgTrade.src,
+};
+
+// Escape `<` characters so injected JSON never prematurely closes its script tag.
+const safeJson = JSON.stringify({
+  locale,
+  config: CONTRIBUTE_CONFIG,
+  pages,
+  bannerUrls,
+}).replace(/</g, '\\u003c');
+---
+
+<div class="da-contribute-shell">
+  <!-- Pinned Two-Row Studio Header: Navigation + Fixed 1-Line Component Bar -->
+  <div class="da-studio-chrome not-content" id="da-studio-chrome">
+    <header class="da-workspace-bar" aria-label={ui.navAria}>
+      <div class="da-bar-group">
+        <a class="da-btn-chrome" href={backHomeHref}>{ui.backToWiki}</a>
+
+        <button
+          type="button"
+          class="da-btn-chrome da-btn-breadcrumb"
+          id="da-breadcrumb-btn"
+          aria-expanded="false"
+          aria-controls="da-nav-popover"
+          title={ui.selectGuideTooltip}
+        >
+          <span id="da-breadcrumb-label">...</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <button type="button" class="da-btn-chrome" id="da-open-new-btn">{ui.newPageBtn}</button>
+
+        <div class="da-pill-group" role="group" aria-label={ui.newDlgLangLabel}>
+          <button type="button" class="da-pill-btn" data-da-lang="en" aria-pressed={locale === 'en' ? 'true' : 'false'}>EN</button>
+          <button type="button" class="da-pill-btn" data-da-lang="pt-br" aria-pressed={locale === 'pt-br' ? 'true' : 'false'}>PT-BR</button>
+          <button type="button" class="da-pill-btn" data-da-lang="pl" aria-pressed={locale === 'pl' ? 'true' : 'false'}>PL</button>
+        </div>
+
+        <!-- Slide-Over Page Navigator Popover -->
+        <div class="da-nav-popover not-content" id="da-nav-popover" hidden>
+          <div class="da-nav-search-wrap">
+            <input
+              type="search"
+              class="da-control"
+              id="da-nav-search"
+              placeholder={ui.navSearchPlaceholder}
+              aria-label={ui.navSearchPlaceholder}
+            />
+          </div>
+          <div class="da-nav-list" id="da-nav-list"></div>
+          <div class="da-nav-foot">
+            <button type="button" class="da-btn-chrome da-btn-full" id="da-nav-new-btn">
+              {ui.navCreateAction}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="da-bar-group da-bar-group--right">
+        <div class="da-pill-group" role="tablist" aria-label={ui.viewModeAria}>
+          <button type="button" role="tab" class="da-pill-btn" data-da-view="edit" aria-selected="false">{ui.viewEdit}</button>
+          <button type="button" role="tab" class="da-pill-btn" data-da-view="split" aria-selected="true">{ui.viewSplit}</button>
+          <button type="button" role="tab" class="da-pill-btn" data-da-view="preview" aria-selected="false">{ui.viewPreview}</button>
+          <button type="button" role="tab" class="da-pill-btn" data-da-view="mdx" aria-selected="false">{ui.viewSource}</button>
+        </div>
+
+        <span class="da-bar-metrics" id="da-bar-metrics"></span>
+
+        <button type="button" class="da-btn-chrome da-basket-chip" id="da-basket-btn" title={ui.basketChipTip} hidden></button>
+
+        <button type="button" class="da-btn-submit" id="da-submit-btn">{ui.submitBtn}</button>
+      </div>
+    </header>
+
+    <!-- Fixed Strictly Single-Line Component Toolbar -->
+    <div class="da-component-bar" id="da-component-bar" role="toolbar" aria-label={ui.insertStripAria}>
+      <button type="button" class="da-comp-btn da-comp-btn--banner" id="da-btn-config-banner" aria-pressed="false">
+        <span id="da-banner-btn-label">{ui.insertBannerAdd}</span>
+      </button>
+      <button type="button" class="da-comp-btn" id="da-btn-insert-cards">{ui.insertCardsBtn}</button>
+
+      <span class="da-bar-sep" aria-hidden="true"></span>
+
+      <button type="button" class="da-comp-btn" data-da-insert="veteran">
+        <span class="da-dot da-dot--veteran" aria-hidden="true"></span>
+        <span>{ui.insertVeteranBtn}</span>
+      </button>
+      <button type="button" class="da-comp-btn" data-da-insert="trap">
+        <span class="da-dot da-dot--trap" aria-hidden="true"></span>
+        <span>{ui.insertTrapBtn}</span>
+      </button>
+      <button type="button" class="da-comp-btn" data-da-insert="survival">
+        <span class="da-dot da-dot--survival" aria-hidden="true"></span>
+        <span>{ui.insertSurvivalBtn}</span>
+      </button>
+      <button type="button" class="da-comp-btn" data-da-insert="campaign">
+        <span class="da-dot da-dot--campaign" aria-hidden="true"></span>
+        <span>{ui.insertCampaignBtn}</span>
+      </button>
+
+      <span class="da-bar-sep" aria-hidden="true"></span>
+
+      <button type="button" class="da-comp-btn" data-da-insert="table">{ui.insertTableBtn}</button>
+      <button type="button" class="da-comp-btn" data-da-insert="checklist">{ui.insertChecklistBtn}</button>
+      <button type="button" class="da-comp-btn" data-da-insert="divider">{ui.insertDividerBtn}</button>
+
+      <span class="da-slash-hint">{ui.slashHint}</span>
+    </div>
+
+    <div class="da-notice-strip" id="da-fallback-notice" hidden>{ui.navMissingTranslation}</div>
+    <div class="da-guard-alert" id="da-guard-alert" role="status" hidden></div>
+  </div>
+
+  <!-- Fixed-Height Split Workspace Stage -->
+  <div class="da-studio-stage" id="da-studio-stage" data-view="split">
+    <!-- Left Pane: Document Meta + Crepe WYSIWYG Editor -->
+    <section class="da-editor-pane not-content" id="da-editor-pane" aria-label={ui.editorPaneLabel}>
+      <div class="da-pane-bar">
+        <span>{ui.editorPaneLabel}</span>
+        <span class="da-pane-meta" id="da-editor-topic-badge"></span>
+      </div>
+
+      <div class="da-editor-scroll" id="da-editor-scroll">
+        <div class="da-doc-header" id="da-doc-form">
+          <label for="da-doc-title" class="visually-hidden">{ui.newDlgTitleLabel}</label>
+          <textarea
+            id="da-doc-title"
+            class="da-doc-title-input"
+            rows="1"
+            required
+            minlength="4"
+            maxlength="90"
+            aria-invalid="false"
+            data-error="da-doc-title-error"
+            placeholder={ui.docTitlePlaceholder}
+          ></textarea>
+          <div class="da-error-msg" id="da-doc-title-error">
+            <span role="img" aria-label={ui.errorIconAria}>⚠</span> {ui.docTitleError}
+          </div>
+
+          <label for="da-doc-desc" class="visually-hidden">{ui.newDlgDescLabel}</label>
+          <textarea
+            id="da-doc-desc"
+            class="da-doc-desc-input"
+            rows="1"
+            maxlength="180"
+            placeholder={ui.docDescPlaceholder}
+          ></textarea>
+        </div>
+
+        <!-- Inline Interactive Chapter Banner Strip -->
+        <div class="da-editor-banner-box" id="da-editor-banner-box"></div>
+
+        <!-- Collapsible original text shown while writing a translation draft -->
+        <details class="da-ref-box" id="da-ref-box" hidden>
+          <summary id="da-ref-summary"></summary>
+          <pre class="da-ref-text" id="da-ref-text"></pre>
+        </details>
+
+        <!-- Milkdown Crepe WYSIWYG Markdown Canvas -->
+        <div id="da-crepe-editor" class="da-crepe-host"></div>
+      </div>
+    </section>
+
+    <!-- Right Pane: Real Dark Ages Wiki Live Preview -->
+    <section class="da-preview-pane" id="da-preview-pane" aria-label={ui.previewPaneLabel}>
+      <div class="da-pane-bar not-content">
+        <span>{ui.previewPaneLabel}</span>
+      </div>
+      <div class="da-preview-scroll" id="da-preview-scroll">
+        <div class="da-preview-title-block not-content">
+          <h1 class="da-preview-h1" id="da-preview-h1"></h1>
+          <p class="da-lead da-preview-lead" id="da-preview-lead" hidden></p>
+        </div>
+        <!-- Direct children inside .sl-markdown-content inherit real dark-ages.css typography, tables, and grids -->
+        <article class="sl-markdown-content da-preview-article" id="da-preview-article"></article>
+      </div>
+    </section>
+
+    <!-- Optional Generated MDX Source View -->
+    <section class="da-mdx-pane not-content" id="da-mdx-pane" hidden aria-label={ui.sourcePaneLabel}>
+      <div class="da-pane-bar">
+        <span>{ui.sourcePaneLabel}</span>
+        <span class="da-mono" id="da-target-path"></span>
+      </div>
+      <textarea
+        class="da-mdx-code"
+        id="da-mdx-code"
+        spellcheck="false"
+        aria-label={ui.sourcePaneLabel}
+      ></textarea>
+    </section>
+  </div>
+
+  <!-- Subtle Floating Feedback Toast -->
+  <div class="da-toast not-content" id="da-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Clean Aligned Create New Page / Topic Modal -->
+  <dialog class="da-modal not-content" id="da-new-dialog" aria-labelledby="da-new-dlg-title">
+    <div class="da-modal-head">
+      <h2 id="da-new-dlg-title">{ui.newDlgTitle}</h2>
+      <button type="button" class="da-modal-close" id="da-new-cancel-top" aria-label={ui.closeAria}>✕</button>
+    </div>
+    <form class="da-modal-body" id="da-new-form" novalidate>
+      <div class="da-modal-grid">
+        <div class="da-field da-field--full">
+          <label for="da-new-title">{ui.newDlgTitleLabel}</label>
+          <input
+            id="da-new-title"
+            class="da-control"
+            type="text"
+            required
+            minlength="4"
+            maxlength="90"
+            aria-invalid="false"
+            data-error="da-new-title-err"
+            placeholder={ui.newDlgTitlePlaceholder}
+          />
+          <div class="da-error-msg" id="da-new-title-err">
+            <span role="img" aria-label={ui.errorIconAria}>⚠</span> {ui.docTitleError}
+          </div>
+        </div>
+
+        <div class="da-field">
+          <div class="da-label-row">
+            <label for="da-new-topic-select">{ui.newDlgTopicLabel}</label>
+            <div class="da-mini-toggle" role="group" aria-label={ui.newDlgTopicLabel}>
+              <button type="button" class="da-mini-toggle-btn" id="da-topic-mode-existing" aria-pressed="true">
+                {ui.newDlgTopicModeExisting}
+              </button>
+              <button type="button" class="da-mini-toggle-btn" id="da-topic-mode-new" aria-pressed="false">
+                {ui.newDlgTopicModeNew}
+              </button>
+            </div>
+          </div>
+          <select id="da-new-topic-select" class="da-control">
+            {
+              CONTRIBUTE_CONFIG.categories.map((cat) => (
+                <option value={cat.slug}>{cat.labels[locale]}</option>
+              ))
+            }
+          </select>
+        </div>
+
+        <div class="da-field">
+          <div class="da-label-row">
+            <label for="da-new-lang-select">{ui.newDlgLangLabel}</label>
+          </div>
+          <select id="da-new-lang-select" class="da-control">
+            <option value="en" selected={locale === 'en'}>English (en)</option>
+            <option value="pt-br" selected={locale === 'pt-br'}>Português (pt-br)</option>
+            <option value="pl" selected={locale === 'pl'}>Polski (pl)</option>
+          </select>
+        </div>
+
+        <div class="da-field da-field--full" id="da-new-topic-custom-wrap" hidden>
+          <label for="da-new-topic-name">{ui.newDlgNewTopicLabel}</label>
+          <input
+            id="da-new-topic-name"
+            class="da-control"
+            type="text"
+            minlength="3"
+            maxlength="50"
+            aria-invalid="false"
+            data-error="da-new-topic-err"
+            placeholder={ui.newDlgNewTopicPlaceholder}
+          />
+          <div class="da-error-msg" id="da-new-topic-err">
+            <span role="img" aria-label={ui.errorIconAria}>⚠</span> {ui.newDlgNewTopicError}
+          </div>
+        </div>
+
+        <div class="da-field da-field--full">
+          <div class="da-label-row">
+            <label for="da-new-template">{ui.newDlgTemplateLabel}</label>
+            <span class="da-opt-tag">{ui.optionalBadge}</span>
+          </div>
+          <select id="da-new-template" class="da-control"></select>
+          <p class="da-field-hint">{ui.newDlgTemplateHint}</p>
+        </div>
+
+        <div class="da-field da-field--full">
+          <div class="da-label-row">
+            <label for="da-new-desc">{ui.newDlgDescLabel}</label>
+            <span class="da-opt-tag">{ui.optionalBadge}</span>
+          </div>
+          <input
+            id="da-new-desc"
+            class="da-control"
+            type="text"
+            maxlength="180"
+            placeholder={ui.newDlgDescPlaceholder}
+          />
+        </div>
+      </div>
+
+      <div class="da-dest-preview">
+        <span>{ui.newDlgTargetPath}</span>
+        <span class="da-mono" id="da-new-preview-path"></span>
+      </div>
+
+      <div class="da-modal-foot da-modal-foot--inline">
+        <button type="button" class="da-btn-chrome" id="da-new-cancel">{ui.newDlgCancel}</button>
+        <button type="submit" class="da-btn-submit">{ui.newDlgStartBtn}</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Chapter Banner Visual Editor Dialog with Live Artwork Preview -->
+  <dialog class="da-modal da-modal--wide not-content" id="da-banner-dialog" aria-labelledby="da-banner-dlg-title">
+    <div class="da-modal-head">
+      <h2 id="da-banner-dlg-title">{ui.bannerDlgTitle}</h2>
+      <button type="button" class="da-modal-close" id="da-banner-cancel-top" aria-label={ui.closeAria}>✕</button>
+    </div>
+    <form class="da-modal-body" id="da-banner-form" novalidate>
+      <div class="da-banner-live-preview" id="da-banner-live-preview"></div>
+
+      <div class="da-field">
+        <label>{ui.bannerDlgArtLabel}</label>
+        <div class="da-banner-art-grid">
+          {
+            (['realm', 'intrigue', 'warfare', 'trade'] as const).map((art) => (
+              <button
+                type="button"
+                class="da-banner-art-btn"
+                data-da-banner-art={art}
+                aria-pressed={art === 'realm' ? 'true' : 'false'}
+              >
+                <img src={bannerUrls[art]} alt={ui.bannerArts[art]} />
+                <span>{ui.bannerArts[art]}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="da-field">
+        <label for="da-banner-title">{ui.bannerDlgTitleLabel}</label>
+        <input
+          id="da-banner-title"
+          class="da-control"
+          type="text"
+          required
+          minlength="3"
+          maxlength="90"
+          aria-invalid="false"
+          data-error="da-banner-title-err"
+          placeholder={ui.bannerDlgTitlePlaceholder}
+        />
+        <div class="da-error-msg" id="da-banner-title-err">
+          <span role="img" aria-label={ui.errorIconAria}>⚠</span> {ui.bannerDlgTitleError}
+        </div>
+      </div>
+
+      <div class="da-modal-grid">
+        <div class="da-field">
+          <div class="da-label-row">
+            <label for="da-banner-eyebrow">{ui.bannerDlgEyebrowLabel}</label>
+            <span class="da-opt-tag">{ui.optionalBadge}</span>
+          </div>
+          <input id="da-banner-eyebrow" class="da-control" type="text" maxlength="50" placeholder={ui.bannerDlgEyebrowPlaceholder} />
+        </div>
+
+        <div class="da-field">
+          <div class="da-label-row">
+            <label for="da-banner-lead">{ui.bannerDlgLeadLabel}</label>
+            <span class="da-opt-tag">{ui.optionalBadge}</span>
+          </div>
+          <input id="da-banner-lead" class="da-control" type="text" maxlength="180" placeholder={ui.bannerDlgLeadPlaceholder} />
+        </div>
+      </div>
+
+      <div class="da-modal-foot da-modal-foot--inline">
+        <button type="button" class="da-btn-chrome da-btn-danger-subtle" id="da-banner-remove" hidden>
+          {ui.bannerDlgRemove}
+        </button>
+        <button type="button" class="da-btn-chrome" id="da-banner-cancel">{ui.bannerDlgCancel}</button>
+        <button type="submit" class="da-btn-submit">{ui.bannerDlgSave}</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Visual Card Grid Editor Dialog (PillarCards / ProfileGrid / CompareGrid) -->
+  <dialog class="da-modal da-modal--cards not-content" id="da-cards-dialog" aria-labelledby="da-cards-dlg-title">
+    <div class="da-modal-head">
+      <h2 id="da-cards-dlg-title">{ui.cardsDlgTitle}</h2>
+      <button type="button" class="da-modal-close" id="da-cards-cancel-top" aria-label={ui.closeAria}>✕</button>
+    </div>
+    <form class="da-modal-body" id="da-cards-form" novalidate>
+      <div class="da-cards-toolbar-row">
+        <div class="da-field">
+          <div class="da-label-row">
+            <label>{ui.cardsDlgStyleLabel}</label>
+          </div>
+          <div class="da-pill-group da-cards-kind-pills" role="group" aria-label={ui.cardsDlgStyleLabel}>
+            <button type="button" class="da-pill-btn" data-da-card-kind="PillarCards" aria-pressed="true">
+              {ui.cardKindPillar}
+            </button>
+            <button type="button" class="da-pill-btn" data-da-card-kind="ProfileGrid" aria-pressed="false">
+              {ui.cardKindProfile}
+            </button>
+            <button type="button" class="da-pill-btn" data-da-card-kind="CompareGrid" aria-pressed="false">
+              {ui.cardKindCompare}
+            </button>
+          </div>
+        </div>
+
+        <div class="da-cards-zoom-bar" role="group" aria-label={ui.cardsDlgPreviewZoom}>
+          <button type="button" class="da-btn-chrome da-zoom-btn" id="da-cards-zoom-out" aria-label={ui.cardsDlgZoomOut}>−</button>
+          <button type="button" class="da-btn-chrome da-zoom-readout" id="da-cards-zoom-reset" aria-label={ui.cardsDlgResetZoom}>75%</button>
+          <button type="button" class="da-btn-chrome da-zoom-btn" id="da-cards-zoom-in" aria-label={ui.cardsDlgZoomIn}>+</button>
+          <button type="button" class="da-btn-chrome da-zoom-expand" id="da-cards-preview-expand" aria-pressed="false">
+            {ui.cardsDlgExpandPreview}
+          </button>
+        </div>
+      </div>
+
+      <div class="da-cards-live-preview" id="da-cards-live-preview-wrap" data-expanded="false">
+        <div class="da-cards-live-preview-sizer" id="da-cards-live-preview-sizer">
+          <div class="da-cards-live-preview-stage" id="da-cards-live-preview"></div>
+        </div>
+      </div>
+
+      <div class="da-cards-items-list" id="da-cards-items-list"></div>
+
+      <div>
+        <button type="button" class="da-btn-chrome" id="da-cards-add-item">{ui.cardsDlgAddCardBtn}</button>
+      </div>
+
+      <div class="da-error-msg" id="da-cards-error" hidden>
+        <span role="img" aria-label={ui.errorIconAria}>⚠</span> {ui.cardsDlgErrorEmpty}
+      </div>
+
+      <div class="da-modal-foot da-modal-foot--inline">
+        <button type="button" class="da-btn-chrome da-btn-danger-subtle" id="da-cards-remove-block" hidden>
+          {ui.cardsDlgRemoveBlock}
+        </button>
+        <button type="button" class="da-btn-chrome" id="da-cards-cancel">{ui.newDlgCancel}</button>
+        <button type="submit" class="da-btn-submit" id="da-cards-submit-btn">{ui.cardsDlgSaveInsert}</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Submit Confirmation Dialog -->
+  <dialog class="da-modal not-content" id="da-pr-modal" aria-labelledby="da-pr-dlg-title">
+    <div class="da-modal-head">
+      <h2 id="da-pr-dlg-title">{ui.prModalTitle}</h2>
+      <button type="button" class="da-modal-close" id="da-pr-close-x" aria-label={ui.closeAria}>✕</button>
+    </div>
+    <div class="da-modal-body">
+      <span class="da-pill-badge" id="da-pr-badge"></span>
+      <p style="margin: 0; line-height: 1.55;">{ui.prModalDesc}</p>
+      <p class="da-field-hint" style="margin: 0;">{ui.prBatchHint}</p>
+      <ul class="da-batch-list" id="da-batch-list"></ul>
+      <div class="da-batch-total da-mono" id="da-batch-total"></div>
+      <div class="da-modal-note" id="da-batch-limit" hidden></div>
+      <div class="da-modal-note" id="da-pr-clipboard-note" hidden>
+        {ui.prModalClipboardNote}
+      </div>
+    </div>
+    <div class="da-modal-foot">
+      <span class="da-copy-status" id="da-pr-copy-status" hidden>{ui.prModalCopied}</span>
+      <button type="button" class="da-btn-chrome" id="da-pr-add-more">{ui.prBatchAddMore}</button>
+      <button type="button" class="da-btn-chrome" id="da-pr-copy-btn">{ui.prModalCopyBtn}</button>
+      <a class="da-btn-submit" id="da-pr-github-link" href="#" target="_blank" rel="noopener noreferrer">
+        {ui.prModalOpenGithubBtn}
+      </a>
+    </div>
+  </dialog>
+</div>
+
+<script type="application/json" data-contribute-payload set:html={safeJson} />
+<script>
+  import '../scripts/contribute-studio';
+</script>

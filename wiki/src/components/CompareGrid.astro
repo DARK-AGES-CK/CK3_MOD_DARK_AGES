@@ -1,0 +1,31 @@
+---
+interface CompareItem {
+  topic: string;
+  vanillaLabel: string;
+  vanilla: string;
+  daLabel: string;
+  darkAges: string;
+}
+
+interface Props {
+  items: CompareItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="da-compare not-content">
+  {items.map((item) => (
+    <article class="da-compare__item">
+      <h3 class="da-compare__topic">{item.topic}</h3>
+      <div class="da-compare__row">
+        <span class="da-compare__label">{item.vanillaLabel}: </span>
+        <span>{item.vanilla}</span>
+      </div>
+      <div class="da-compare__row">
+        <span class="da-compare__label da-compare__label--da">{item.daLabel}: </span>
+        <span>{item.darkAges}</span>
+      </div>
+    </article>
+  ))}
+</div>

@@ -1,0 +1,79 @@
+name: Feature request
+description: Propose new content or a new mechanic for the Dark Ages mod.
+title: "[FEATURE] Area: short description"
+labels: ["enhancement"]
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for **new** content or mechanics. Please write in **English**.
+
+        To improve something that already exists, use **Suggestion**. If something is broken, use **Bug report**.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the mod would the feature belong to?
+      options:
+        - "Events"
+        - "Decisions"
+        - "Character interactions"
+        - "Activities"
+        - "Buildings / Domiciles / Great projects"
+        - "Council / Court positions"
+        - "Culture / Religion / Traditions"
+        - "Governments / Laws / Taxes / Legitimacy"
+        - "Warfare / Men-at-arms / Raids"
+        - "Traits / Modifiers / Lifestyle / Dynasty perks"
+        - "Epidemics / Health / Death"
+        - "Game rules"
+        - "Interface (GUI) / Graphics"
+        - "Music"
+        - "Localization / Text"
+        - "Other / Not sure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Why do we need it?
+      description: Which problem does it solve, or what does it add to the game?
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What should it do?
+      description: Describe how it works from the player's point of view.
+    validations:
+      required: true
+
+  - type: textarea
+    id: how_to_test
+    attributes:
+      label: How will we test it?
+      description: The steps and results that show the feature is working.
+      placeholder: |
+        1. Start date 867, play as ...
+        2. Do ...
+        3. Expected result: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References and screenshots
+      description: Historical sources, other examples, images or drafts.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues and this has not been proposed yet.
+          required: true

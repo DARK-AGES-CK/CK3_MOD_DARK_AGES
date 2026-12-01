@@ -963,7 +963,7 @@ darkages_piracy.06 = {
 			}
 			
 			trigger_event = {			
-				id = darkages_piracy.7
+				id = darkages_piracy.07 #DA_FIX8
 				days = { 7 20 }
 			}			
 			
@@ -975,7 +975,7 @@ darkages_piracy.06 = {
 			}
 			
 			trigger_event = {			
-				id = darkages_piracy.8
+				id = darkages_piracy.08 #DA_FIX8
 				days = { 7 20 }
 			}			
 			

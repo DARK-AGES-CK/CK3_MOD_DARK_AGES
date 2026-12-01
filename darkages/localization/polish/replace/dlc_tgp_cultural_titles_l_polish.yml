@@ -36,11 +36,11 @@
  kingdom_feudal_japanese: "Fu" # 府
 
  # Chrysanthemum
- king_tenno_male_japanese: "#tier3 Ten'nō#!" # 天皇
+ king_tenno_male_japanese: "#tier3 Ten’nō#!" # 天皇
  king_tenno_female_japanese: "#tier3 $king_tenno_male_japanese$#!"
  queen_kogo_female_japanese: "#tier3 Kōgō#!" # 皇后
- prince_tenno_male_japanese: "Shin'nō" # 親王
- princess_tenno_female_japanese: "Naishin'nō" # 内親王
+ prince_tenno_male_japanese: "Shin’nō" # 親王
+ princess_tenno_female_japanese: "Naishin’nō" # 内親王
  tenno_empress_dowager: "Kōtaigō" # 皇太后
  
  # Japan
@@ -50,7 +50,7 @@
  emperor_shogun_female_japanese: "#tier4 $emperor_shogun_male_japanese$#!"
  emperor_shogun_male_japanese_feudal: "#tier4 $emperor_shogun_male_japanese$#!"
  emperor_shogun_female_japanese_feudal: "#tier4 $emperor_shogun_female_japanese$#!"
- emperor_daijo_daijin_male_japanese_feudal: "#tier4 Daijō-daijin#!" # 太政大臣
+ emperor_daijo_daijin_male_japanese_feudal: "#tier4 Daijō-Daijin#!" # 太政大臣
  emperor_daijo_daijin_female_japanese_feudal: "#tier4 $emperor_daijo_daijin_male_japanese_feudal$#!"
  empire_administration_japanese: "Administracja" # 政権
  empire_shogunate_japanese: "Szogunat" # 幕府
@@ -62,14 +62,14 @@
  emperor_tenno_female_japanese: "#tier4 $king_tenno_female_japanese$#!"
  emperor_tenno_male_japanese_flag: "#tier4 $king_tenno_male_japanese$#!"
  emperor_tenno_female_japanese_flag: "#tier4 $king_tenno_female_japanese$#!"
- empire_tenno_japanese: "Cesarstwo"
+ empire_tenno_japanese: "Imperium"
  councillor_court_chaplain_japanese_buddhism_religion: "Oshō" # 和尚
  
  # Fallback
  count_male_japanese: "#tier1 Daimyō#!" # 大名
  count_female_japanese: "#tier1 $count_male_japanese$#!"
  duke_male_japanese: "#tier2 Wielki Daimyō#!" # 大大名
- duke_female_japanese: "#tier2 $duke_male_japanese$#!"
+ duke_female_japanese: "#tier2 Wielki Daimyō#!"
  king_male_japanese: "#tier3 Tandai#!" # 探題
  king_female_japanese: "#tier3 $king_male_japanese$#!"
 
@@ -191,7 +191,7 @@
  king_male_tangut: "#tier3 Nínglìng#!" # 寧令
  king_female_tangut: "#tier3 Królowa#!"
  prince_male_tangut: "Níng" # 寧
- prince_female_tangut: "Księżniczka"
+ prince_female_tangut: "Królewna"
 
  # HAN
  king_male_chinese: "#tier3 Wáng#!" # 王

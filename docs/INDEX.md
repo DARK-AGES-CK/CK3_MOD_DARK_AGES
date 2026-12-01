@@ -72,6 +72,7 @@ Every branch after `update-1.21` maintains an `AI_GUIDE.md` + `HUMAN_OVERVIEW.md
 | :--- | :---: | :--- | :--- | :--- |
 | **`FEATURE_dark-ages-wiki`** | `In Progress` | Standalone Player Wiki (from `HML`) | [Wiki AI Guide](features/FEATURE_dark-ages-wiki/AI_GUIDE.md) (`66L`, `7.8 KB`) | [Wiki Human Overview](features/FEATURE_dark-ages-wiki/HUMAN_OVERVIEW.md) (`45L`, `3.2 KB`) |
 | **`FEATURE_issue-forms`** | `In Progress` | Issue forms (from `HML`) | [Issue Forms AI Guide](features/FEATURE_issue-forms/AI_GUIDE.md) | [Issue Forms Human Overview](features/FEATURE_issue-forms/HUMAN_OVERVIEW.md) |
+| **`FIX_guide-project-board`** | `In Progress` | GitHub guide corrections (from `HML`) | [Guide Fix AI Guide](features/FIX_guide-project-board/AI_GUIDE.md) | [Guide Fix Human Overview](features/FIX_guide-project-board/HUMAN_OVERVIEW.md) |
 | **`update-1.21`** | Merged (`fb4e066`) | Mizyks (`26b6a80`, PR `#1`) | [update-1.21 AI Guide](features/update-1.21/AI_GUIDE.md) (`79L`, `9.1 KB`) | [update-1.21 Human Overview](features/update-1.21/HUMAN_OVERVIEW.md) (`49L`, `4.2 KB`) |
 | **`_template`** | Starter Template | Repo Standard | [`_template/AI_GUIDE.md`](features/_template/AI_GUIDE.md) (`49L`, `1.5 KB`) | [`_template/HUMAN_OVERVIEW.md`](features/_template/HUMAN_OVERVIEW.md) (`39L`, `1.1 KB`) |
 

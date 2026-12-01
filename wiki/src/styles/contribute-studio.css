@@ -1070,7 +1070,41 @@ main:has(.da-contribute-shell) h1#_top {
 
   /* Visual Card Grid Studio Modal & Responsive Grid Adaptation */
   dialog.da-modal.da-modal--cards {
-    max-width: 780px;
+    max-width: 860px;
+  }
+
+  .da-cards-toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+  }
+
+  .da-cards-zoom-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .da-zoom-btn {
+    min-width: 30px;
+    justify-content: center;
+    padding-inline: 0.45rem;
+    font-weight: 700;
+  }
+
+  .da-zoom-readout {
+    min-width: 52px;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--da-gold-bright);
+  }
+
+  .da-zoom-expand[aria-pressed='true'] {
+    border-color: var(--da-border-gold);
+    background-color: var(--da-amber-bg);
+    color: var(--da-gold-bright);
   }
 
   .da-cards-kind-pills {
@@ -1079,12 +1113,30 @@ main:has(.da-contribute-shell) h1#_top {
   }
 
   .da-cards-live-preview {
-    padding: 0.8rem;
+    padding: 0.85rem;
     border: 1px solid var(--da-border);
     border-radius: var(--da-radius-sm);
     background-color: var(--da-bg);
-    max-height: 195px;
-    overflow-y: auto;
+    min-height: 150px;
+    max-height: 280px;
+    overflow: auto;
+    resize: vertical;
+  }
+
+  .da-cards-live-preview[data-expanded='true'] {
+    max-height: 58dvh;
+  }
+
+  .da-cards-live-preview-sizer {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .da-cards-live-preview-stage {
+    width: 100%;
+    transform: scale(var(--da-cards-zoom, 0.75));
+    transform-origin: top center;
   }
 
   .da-cards-live-preview .da-grid,

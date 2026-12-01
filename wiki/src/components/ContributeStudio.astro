@@ -420,24 +420,39 @@ const safeJson = JSON.stringify({
       <button type="button" class="da-modal-close" id="da-cards-cancel-top" aria-label={ui.closeAria}>✕</button>
     </div>
     <form class="da-modal-body" id="da-cards-form" novalidate>
-      <div class="da-field">
-        <div class="da-label-row">
-          <label>{ui.cardsDlgStyleLabel}</label>
+      <div class="da-cards-toolbar-row">
+        <div class="da-field">
+          <div class="da-label-row">
+            <label>{ui.cardsDlgStyleLabel}</label>
+          </div>
+          <div class="da-pill-group da-cards-kind-pills" role="group" aria-label={ui.cardsDlgStyleLabel}>
+            <button type="button" class="da-pill-btn" data-da-card-kind="PillarCards" aria-pressed="true">
+              {ui.cardKindPillar}
+            </button>
+            <button type="button" class="da-pill-btn" data-da-card-kind="ProfileGrid" aria-pressed="false">
+              {ui.cardKindProfile}
+            </button>
+            <button type="button" class="da-pill-btn" data-da-card-kind="CompareGrid" aria-pressed="false">
+              {ui.cardKindCompare}
+            </button>
+          </div>
         </div>
-        <div class="da-pill-group da-cards-kind-pills" role="group" aria-label={ui.cardsDlgStyleLabel}>
-          <button type="button" class="da-pill-btn" data-da-card-kind="PillarCards" aria-pressed="true">
-            {ui.cardKindPillar}
-          </button>
-          <button type="button" class="da-pill-btn" data-da-card-kind="ProfileGrid" aria-pressed="false">
-            {ui.cardKindProfile}
-          </button>
-          <button type="button" class="da-pill-btn" data-da-card-kind="CompareGrid" aria-pressed="false">
-            {ui.cardKindCompare}
+
+        <div class="da-cards-zoom-bar" role="group" aria-label="Preview zoom">
+          <button type="button" class="da-btn-chrome da-zoom-btn" id="da-cards-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" class="da-btn-chrome da-zoom-readout" id="da-cards-zoom-reset" aria-label="Reset zoom">75%</button>
+          <button type="button" class="da-btn-chrome da-zoom-btn" id="da-cards-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="da-btn-chrome da-zoom-expand" id="da-cards-preview-expand" aria-pressed="false">
+            {ui.cardsDlgExpandPreview}
           </button>
         </div>
       </div>
 
-      <div class="da-cards-live-preview" id="da-cards-live-preview"></div>
+      <div class="da-cards-live-preview" id="da-cards-live-preview-wrap" data-expanded="false">
+        <div class="da-cards-live-preview-sizer" id="da-cards-live-preview-sizer">
+          <div class="da-cards-live-preview-stage" id="da-cards-live-preview"></div>
+        </div>
+      </div>
 
       <div class="da-cards-items-list" id="da-cards-items-list"></div>
 

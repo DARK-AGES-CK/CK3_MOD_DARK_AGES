@@ -373,7 +373,9 @@ Every pull request runs the check **validar**.
 | Rule | How to fix |
 | :--- | :--- |
 | A PR into `HML` must come from `FEATURE_*` or `FIX_*` | Create a correctly named branch and open a new PR |
-| A PR into `main` must come from `HML` | Change the base to `HML` |
+| A PR into `main` must come from `HML` or `Wiki` | Change the base to `HML` |
+| A PR into `Wiki` must come from `FEATURE_*`, `FIX_*` or `main`, and may only change wiki files | Move the non-wiki changes to a branch into `HML` |
+| A PR into `HML` must not edit `wiki/` | Make the wiki change on a branch created from `Wiki` |
 | The title must follow `type(scope): description` | Edit the title; the check runs again |
 
 ### Step 10: Merge and finish the card

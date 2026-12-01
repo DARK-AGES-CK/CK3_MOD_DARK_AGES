@@ -66,6 +66,12 @@ export interface ContributeStrings {
   cardsDlgTitle: string;
   cardsDlgStyleLabel: string;
   cardsDlgAddCardBtn: string;
+  cardsDlgPreviewZoom: string;
+  cardsDlgZoomOut: string;
+  cardsDlgResetZoom: string;
+  cardsDlgZoomIn: string;
+  cardsDlgExpandPreview: string;
+  cardsDlgCollapsePreview: string;
   cardsDlgSaveInsert: string;
   cardsDlgSaveApply: string;
   cardsDlgRemoveBlock: string;
@@ -246,6 +252,12 @@ export const CONTRIBUTE_I18N: Record<WikiLocale, ContributeStrings> = {
     cardsDlgTitle: 'Visual Card Grid Editor',
     cardsDlgStyleLabel: 'Card Layout',
     cardsDlgAddCardBtn: '+ Add Card',
+    cardsDlgPreviewZoom: 'Preview zoom',
+    cardsDlgZoomOut: 'Zoom out',
+    cardsDlgResetZoom: 'Reset zoom',
+    cardsDlgZoomIn: 'Zoom in',
+    cardsDlgExpandPreview: 'Expand',
+    cardsDlgCollapsePreview: 'Compact',
     cardsDlgSaveInsert: 'Insert Cards',
     cardsDlgSaveApply: 'Apply Changes',
     cardsDlgRemoveBlock: 'Remove Block',
@@ -426,6 +438,12 @@ export const CONTRIBUTE_I18N: Record<WikiLocale, ContributeStrings> = {
     cardsDlgTitle: 'Editor Visual de Cards',
     cardsDlgStyleLabel: 'Estilo do Bloco',
     cardsDlgAddCardBtn: '+ Adicionar Card',
+    cardsDlgPreviewZoom: 'Zoom da pré-visualização',
+    cardsDlgZoomOut: 'Diminuir zoom',
+    cardsDlgResetZoom: 'Redefinir zoom',
+    cardsDlgZoomIn: 'Aumentar zoom',
+    cardsDlgExpandPreview: 'Expandir',
+    cardsDlgCollapsePreview: 'Compactar',
     cardsDlgSaveInsert: 'Inserir Cards',
     cardsDlgSaveApply: 'Aplicar Alterações',
     cardsDlgRemoveBlock: 'Remover Bloco',
@@ -606,6 +624,12 @@ export const CONTRIBUTE_I18N: Record<WikiLocale, ContributeStrings> = {
     cardsDlgTitle: 'Edytor Siatki Kart',
     cardsDlgStyleLabel: 'Styl Kart',
     cardsDlgAddCardBtn: '+ Dodaj Kartę',
+    cardsDlgPreviewZoom: 'Powiększenie podglądu',
+    cardsDlgZoomOut: 'Pomniejsz',
+    cardsDlgResetZoom: 'Resetuj powiększenie',
+    cardsDlgZoomIn: 'Powiększ',
+    cardsDlgExpandPreview: 'Rozwiń',
+    cardsDlgCollapsePreview: 'Zwiń',
     cardsDlgSaveInsert: 'Wstaw Karty',
     cardsDlgSaveApply: 'Zastosuj Zmiany',
     cardsDlgRemoveBlock: 'Usuń Blok',

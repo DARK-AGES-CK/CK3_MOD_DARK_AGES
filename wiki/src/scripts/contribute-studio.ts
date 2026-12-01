@@ -638,7 +638,13 @@ async function initWikiContributeStudio(): Promise<void> {
     cardsDialog: getEl<HTMLDialogElement>('da-cards-dialog'),
     cardsForm: getEl<HTMLFormElement>('da-cards-form'),
     cardsKindBtns: [...shell.querySelectorAll<HTMLButtonElement>('[data-da-card-kind]')],
+    cardsLivePreviewWrap: getEl<HTMLElement>('da-cards-live-preview-wrap'),
+    cardsLivePreviewSizer: getEl<HTMLElement>('da-cards-live-preview-sizer'),
     cardsLivePreview: getEl<HTMLElement>('da-cards-live-preview'),
+    cardsZoomOutBtn: getEl<HTMLButtonElement>('da-cards-zoom-out'),
+    cardsZoomResetBtn: getEl<HTMLButtonElement>('da-cards-zoom-reset'),
+    cardsZoomInBtn: getEl<HTMLButtonElement>('da-cards-zoom-in'),
+    cardsPreviewExpandBtn: getEl<HTMLButtonElement>('da-cards-preview-expand'),
     cardsItemsList: getEl<HTMLElement>('da-cards-items-list'),
     cardsAddItemBtn: getEl<HTMLButtonElement>('da-cards-add-item'),
     cardsError: getEl<HTMLElement>('da-cards-error'),
@@ -1925,9 +1931,24 @@ async function initWikiContributeStudio(): Promise<void> {
     return comp;
   }
 
+  const CARD_ZOOM_STEPS = [0.5, 0.6, 0.75, 0.9, 1];
+  let cardZoomIdx = 2; // 75% default so full cards (art + title + bullets) fit cleanly
+
+  function syncCardsPreviewSizerHeight(): void {
+    const scale = CARD_ZOOM_STEPS[cardZoomIdx] ?? 0.75;
+    window.requestAnimationFrame(() => {
+      els.cardsLivePreviewSizer.style.height = 'auto';
+      const h = els.cardsLivePreview.scrollHeight;
+      if (h > 0) {
+        els.cardsLivePreviewSizer.style.height = `${Math.ceil(h * scale)}px`;
+      }
+    });
+  }
+
   function updateCardsModalLivePreview(): void {
     const comp = buildDraftComponent();
     els.cardsLivePreview.replaceChildren(buildPreservedComponentElement(comp, bannerUrls));
+    syncCardsPreviewSizerHeight();
   }
 
   function appendLabeledField(
@@ -2800,6 +2821,39 @@ async function initWikiContributeStudio(): Promise<void> {
   });
 
   // Visual Card Grid Studio dialog events
+  function applyCardsPreviewZoom(): void {
+    const scale = CARD_ZOOM_STEPS[cardZoomIdx] ?? 0.75;
+    els.cardsLivePreview.style.setProperty('--da-cards-zoom', String(scale));
+    els.cardsZoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
+    els.cardsZoomOutBtn.disabled = cardZoomIdx <= 0;
+    els.cardsZoomInBtn.disabled = cardZoomIdx >= CARD_ZOOM_STEPS.length - 1;
+    syncCardsPreviewSizerHeight();
+  }
+  applyCardsPreviewZoom();
+
+  els.cardsZoomOutBtn.addEventListener('click', () => {
+    if (cardZoomIdx > 0) {
+      cardZoomIdx -= 1;
+      applyCardsPreviewZoom();
+    }
+  });
+  els.cardsZoomInBtn.addEventListener('click', () => {
+    if (cardZoomIdx < CARD_ZOOM_STEPS.length - 1) {
+      cardZoomIdx += 1;
+      applyCardsPreviewZoom();
+    }
+  });
+  els.cardsZoomResetBtn.addEventListener('click', () => {
+    cardZoomIdx = 2;
+    applyCardsPreviewZoom();
+  });
+  els.cardsPreviewExpandBtn.addEventListener('click', () => {
+    const next = els.cardsLivePreviewWrap.dataset.expanded !== 'true';
+    els.cardsLivePreviewWrap.dataset.expanded = next ? 'true' : 'false';
+    els.cardsPreviewExpandBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+    els.cardsPreviewExpandBtn.textContent = next ? t.cardsDlgCollapsePreview : t.cardsDlgExpandPreview;
+  });
+
   els.cardsKindBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       draftCardKind = (btn.dataset.daCardKind as CardBlockKind) || 'PillarCards';

@@ -10,7 +10,7 @@ textformatting = {
 	
 	format = {
 		name = tier1 #count
-		format == "color:{0.4,0.61,0.3}" 
+		format = "color:{0.4,0.61,0.3}" #DA_FIX8
 	}
 	
 	format = {

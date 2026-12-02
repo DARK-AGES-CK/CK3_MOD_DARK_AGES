@@ -69,4 +69,9 @@ darkages_available_mercenary_trigger = {
 darkages_is_loaded = {
 	always = yes
 }
-	
+
+#DA_FIX8: Match vanilla Vassal Limit (landed Count+ vassals only; excludes all barons and landless noble families)
+darkages_bureaucracy_counted_vassal_trigger = {
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+}

@@ -1469,7 +1469,7 @@ darkages_finance_pirates_decision = {
 		
 		any_held_county = {
 			any_county_province = {
-				 is_coastal = yes		
+				 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 			}					
 		}
 	}
@@ -1482,7 +1482,7 @@ darkages_finance_pirates_decision = {
 		is_adult = yes
 		any_held_county = {
 			any_county_province = {
-				 is_coastal = yes		
+				 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 			}					
 		}
 		
@@ -2331,6 +2331,11 @@ darkages_loan_dec = {
 	}
 
 	is_valid_showing_failures_only = {
+		# DA_121 issue7: no Dark Ages loan while repaying a merchant loan (Silk and Silver story_cycle_loan)
+		custom_tooltip = {
+			text = darkages_121_loan_native_debt_tt
+			NOT = { any_owned_story = { story_type = story_cycle_loan } }
+		}
 		stewardship >= 8		
 	}
 

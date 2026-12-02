@@ -31,7 +31,7 @@ darkages_piracy.01 = {
 		NOT = {
 			any_held_county = {
 				any_county_province = {
-					 is_coastal = yes		
+					 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 				}					
 			}
 		}
@@ -1332,7 +1332,7 @@ darkages_piracy.10 = {
 			
 			any_held_county = {
 				any_county_province = {
-					 is_coastal = yes		
+					 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 				}					
 			}
 			
@@ -1360,7 +1360,7 @@ darkages_piracy.10 = {
 				
 				any_held_county = {
 					any_county_province = {
-						 is_coastal = yes		
+						 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 					}					
 				}
 			}
@@ -1732,7 +1732,7 @@ darkages_piracy.14 = {
 			
 			any_held_county = {
 				any_county_province = {
-					 is_coastal = yes		
+					 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 				}					
 			}
 			
@@ -1761,7 +1761,7 @@ darkages_piracy.14 = {
 				
 				any_held_county = {
 					any_county_province = {
-						 is_coastal = yes		
+						 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 					}					
 				}
 			}
@@ -2456,7 +2456,7 @@ darkages_piracy.19 = {
 			
 			any_held_county = {
 				any_county_province = {
-					 is_coastal = yes		
+					 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 				}					
 			}
 			
@@ -2489,7 +2489,7 @@ darkages_piracy.19 = {
 				
 				any_held_county = {
 					any_county_province = {
-						 is_coastal = yes		
+						 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 					}
 
 				}
@@ -4332,7 +4332,7 @@ darkages_piracy.28 = {
 			
 			any_held_county = {
 				any_county_province = {
-					 is_coastal = yes		
+					 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 				}					
 			}
 			
@@ -4357,7 +4357,7 @@ darkages_piracy.28 = {
 				
 				any_held_county = {
 					any_county_province = {
-						 is_coastal = yes		
+						 is_coastal = yes has_port_district = yes # DA_121 issue7: sea port district required (3.62 used common_tradeport_01)		
 					}					
 				}				
 			}

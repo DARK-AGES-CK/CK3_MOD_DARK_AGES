@@ -300,7 +300,7 @@ condottieri = {
 	high_maintenance_cost = { gold = condottieri_high_maint_cost }
 	provision_cost = @provisions_cost_cavalry_moderate
 
-	stack = 50
+	stack = 25 # DA_121 issue7: halved like the other Dark Ages heavy cavalry (vanilla 50)
 	ai_quality = { value = @cultural_maa_extra_ai_score }
 	icon = heavy_cavalry
 }

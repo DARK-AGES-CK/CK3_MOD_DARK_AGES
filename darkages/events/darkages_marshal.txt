@@ -1449,10 +1449,13 @@ darkages_marshal.11 = {
 		}
 		
 		scope:marshal = {
-			add_hook = {
-				target = root
-				type = favor_hook
-			}		
+			if = { #DA_eventfix: no duplicate hook
+				limit = { NOT = { has_hook = root } }
+				add_hook = {
+					target = root
+					type = favor_hook
+				}
+			}
 		}
 
 		add_courtier = scope:candidate

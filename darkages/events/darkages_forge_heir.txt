@@ -259,7 +259,7 @@ darkages_forge_heir.03 = {
 		
 		custom_tooltip = darkages_ctt1
 
-		dynasty = { add_dynasty_prestige = -250 }
+		if = { limit = { exists = dynasty } dynasty = { add_dynasty_prestige = -250 } } #DA_eventfix: skip characters without a dynasty
 
 		if = {
 			limit = {
@@ -338,7 +338,7 @@ darkages_forge_heir.03 = {
 	
 		custom_tooltip = darkages_ctt2
 	
-		dynasty = { add_dynasty_prestige = -250 }	
+		if = { limit = { exists = dynasty } dynasty = { add_dynasty_prestige = -250 } } #DA_eventfix: skip characters without a dynasty
 
 		if = {
 			limit = {
@@ -1377,7 +1377,7 @@ darkages_forge_heir.03 = {
 		}
 		custom_tooltip = darkages_ctt3	
 
-		dynasty = { add_dynasty_prestige = -250 }
+		if = { limit = { exists = dynasty } dynasty = { add_dynasty_prestige = -250 } } #DA_eventfix: skip characters without a dynasty
 
 		if = {
 			limit = {

@@ -133,7 +133,7 @@ conquerors_frequency = {
 		difficulty ai
 	}
 
-	default = default_conquerors_frequency
+	default = few_conquerors_frequency #DA_conqueror: fewer AI conquerors by default (x0.5 chance), was default_conquerors_frequency
 
 	default_conquerors_frequency = {
 

@@ -130,7 +130,6 @@ cluny_abbey_01 = {
 	}
 	cost_gold = 1000
 	county_holder_character_modifier = {
-		learning = 1
 		monthly_piety_gain_mult = 0.1
 		rite_creation_piety_cost_mult = -0.05
 	}
@@ -881,7 +880,6 @@ duomo_florence_02 = {
 	can_construct = { building_religious_early_medieval_trigger = yes }
 	cost_gold = 1000
 	character_modifier = {
-		stewardship = 1
 		monthly_piety_gain_mult = 0.05
 	}
 	county_modifier = {
@@ -962,8 +960,6 @@ duomo_florence_03 = {
 	can_construct = { scope:holder.culture = { has_innovation = innovation_guilds } }
 	cost_gold = 1000
 	character_modifier = {
-		stewardship = 1
-		diplomacy = 1
 		monthly_piety_gain_mult = 0.1
 		republic_government_tax_contribution_mult = 0.05
 	}

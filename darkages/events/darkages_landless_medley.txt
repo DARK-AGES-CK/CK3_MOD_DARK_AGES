@@ -1092,10 +1092,13 @@ darkages_landless_medley.04 = {
 			limit = { has_character_flag = darkages_mark }
 			
 			scope:darkages_ruler1 ?= {
-				add_opinion = {
-					target = root
-					modifier = darkages_opinion_outraged
-				}				
+				if = { #DA_eventfix: guard against invalid targets
+					limit = { NOT = { this = root } }
+					add_opinion = {
+						target = root
+						modifier = darkages_opinion_outraged
+					}				
+				}
 			}
 			
 			scope:darkages_ruler2 ?= {
@@ -5623,7 +5626,10 @@ darkages_landless_medley.19 = {
 			}
 		}		
 		
-		remove_courtier_or_guest = scope:darkages_murderer
+		if = { #DA_eventfix: guard against invalid targets
+			limit = { scope:darkages_murderer ?= { OR = { is_courtier_of = root is_foreign_court_or_pool_guest_of = root } } }
+			remove_courtier_or_guest = scope:darkages_murderer
+		}
 
 		every_courtier = {
 			limit = {
@@ -11231,11 +11237,14 @@ darkages_landless_medley.30 = {
 		}
 		
 		scope:darkages_special_ruler ?= {
-		
-			add_opinion = {
-				target = root
-				modifier = darkages_opinion_approval
-			}			
+
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { is_alive = yes }
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_approval
+				}
+			}
 		
 		}
 		
@@ -11395,7 +11404,7 @@ darkages_landless_medley.31 = {
 		custom_tooltip = darkages_landless_medley.31.tt1
 		
 		add_courtier = scope:darkages_lover
-		scope:darkages_lover ?= { marry = scope:darkages_follower_inlove }
+		scope:darkages_lover ?= { if = { limit = { can_marry_character_trigger = { CHARACTER = scope:darkages_follower_inlove } } marry = scope:darkages_follower_inlove } } #DA_eventfix: skip invalid marriages
 
 		add_prestige = { -25 -100 }
 		
@@ -11475,7 +11484,7 @@ darkages_landless_medley.31 = {
 				add = 10
 			}					
 			
-			scope:darkages_follower_inlove ?= { marry = scope:darkages_lover }
+			scope:darkages_follower_inlove ?= { if = { limit = { can_marry_character_trigger = { CHARACTER = scope:darkages_lover } } marry = scope:darkages_lover } } #DA_eventfix: skip invalid marriages
 			remove_courtier_or_guest = scope:darkages_follower_inlove
 			
 			hidden_effect = {
@@ -11644,9 +11653,12 @@ darkages_landless_medley.32 = {
 		add_prestige = { -25 -125 }
 		
 		scope:darkages_ruler ?= {
-			add_opinion = {
-				target = root
-				modifier = darkages_opinion_hate
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { NOT = { this = root } }
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_hate
+				}
 			}
 			
 			random = {
@@ -11720,11 +11732,14 @@ darkages_landless_medley.32 = {
 		custom_tooltip = darkages_landless_medley.32.tt1
 		
 		scope:darkages_ruler ?= {
-			add_opinion = {
-				target = root
-				modifier = darkages_opinion_grateful
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { NOT = { this = root } }
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_grateful
+				}
 			}
-		}		
+		}
 		
 		hidden_effect = {
 			random_list = {
@@ -11870,9 +11885,12 @@ darkages_landless_medley.32 = {
 
 		
 		scope:darkages_ruler ?= {
-			add_opinion = {
-				target = root
-				modifier = darkages_opinion_hate
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { NOT = { this = root } }
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_hate
+				}
 			}
 		}
 		
@@ -15313,12 +15331,15 @@ darkages_landless_medley.50 = {
 	}	
 	
 	after = {
-		remove_character_flag = darkages_kill_1
-		remove_character_flag = darkages_kill_2
-		remove_character_flag = darkages_kill_3
-		remove_character_flag = darkages_kill_4
-		remove_character_flag = darkages_kill_5
-		remove_character_flag = darkages_kill_6
+		if = { #DA_eventfix: the character may die from this event
+			limit = { is_alive = yes }
+			remove_character_flag = darkages_kill_1
+			remove_character_flag = darkages_kill_2
+			remove_character_flag = darkages_kill_3
+			remove_character_flag = darkages_kill_4
+			remove_character_flag = darkages_kill_5
+			remove_character_flag = darkages_kill_6
+		}
 	}
 	
 }

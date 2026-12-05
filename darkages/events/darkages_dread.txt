@@ -3581,16 +3581,19 @@ darkages_dread.08 = {
 						death_reason = death_murder
 						killer = scope:darkages_dread_traitor
 					} }
-					scope:darkages_dread_traitor ?= { 
-						banish = yes
+					scope:darkages_dread_traitor ?= {
+						if = { limit = { exists = liege } banish = yes } #DA_eventfix: banish needs a realm
 						add_secret = {
 							type = secret_murder
 							target = root
 						}
-						add_opinion = {
-							modifier = darkages_opinion_hate
-							target = root
-						}			
+						if = { #DA_eventfix: guard against invalid targets
+							limit = { root = { is_alive = yes } }
+							add_opinion = {
+								modifier = darkages_opinion_hate
+								target = root
+							}			
+						}
 					}				
 				}
 				
@@ -3624,8 +3627,8 @@ darkages_dread.08 = {
 				custom_tooltip = darkages_dread.08.tt1
 				
 				hidden_effect = {
-					scope:darkages_dread_traitor ?= { 
-						banish = yes
+					scope:darkages_dread_traitor ?= {
+						if = { limit = { exists = liege } banish = yes } #DA_eventfix: banish needs a realm
 						add_opinion = {
 							modifier = darkages_opinion_hate
 							target = root

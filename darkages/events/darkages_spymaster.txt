@@ -2184,10 +2184,13 @@ darkages_spymaster.13 = {
 		}
 		
 		scope:liege ?= {
-			remove_courtier_or_guest = {
-				character = scope:family
-				new_location = scope:province
-			}			
+			if = { #DA_eventfix: only if still in this court
+				limit = { scope:family ?= { OR = { is_courtier_of = scope:liege is_foreign_court_or_pool_guest_of = scope:liege } } }
+				remove_courtier_or_guest = {
+					character = scope:family
+					new_location = scope:province
+				}
+			}
 		}
 		################################################################################################################
 		trigger_event = {
@@ -2783,7 +2786,10 @@ darkages_spymaster.10 = {
 	}
 	
 	immediate = {
-		add_courtier = scope:family
+		if = { #DA_eventfix: guard against invalid targets
+			limit = { scope:family = { is_alive = yes is_ruler = no NOT = { is_courtier_of = root } } }
+			add_courtier = scope:family
+		}
 	}
 	
 	option = {
@@ -2794,11 +2800,14 @@ darkages_spymaster.10 = {
 		dynasty ?= { add_dynasty_prestige = 50 }
 		
 		scope:family ?= {
-			add_opinion = {
-				target = root
-				modifier = darkages_opinion_grateful
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { is_alive = yes }
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_grateful
+				}
 			}
-		}	
+		}
 
 	}
 	
@@ -3266,11 +3275,14 @@ darkages_spymaster.12 = {
 		dynasty ?= { add_dynasty_prestige = 200 }
 		
 		scope:family ?= {
-			add_opinion = {
-				target = root
-				modifier = darkages_opinion_grateful
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { is_alive = yes }
+				add_opinion = {
+					target = root
+					modifier = darkages_opinion_grateful
+				}
 			}
-		}	
+		}
 
 	}
 
@@ -3974,9 +3986,12 @@ darkages_spymaster.16 = {
 				}
 			}			
 			
-			set_relation_rival = {
-				target = scope:framed
-				reason = darkages_reason_rival_framed
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { exists = scope:framed scope:framed = { is_alive = yes } }
+				set_relation_rival = {
+					target = scope:framed
+					reason = darkages_reason_rival_framed
+				}
 			}
 			
 		}
@@ -4026,8 +4041,10 @@ darkages_spymaster.17 = {
 	option = {
 		name = darkages_spymaster.17.opta
 	
-		scope:framed ?= {
-		
+		if = { #DA_eventfix: the framed character may be dead
+		limit = { scope:framed ?= { is_alive = yes } }
+		scope:framed = {
+
 			add_prestige = { -850 -1150 }
 			add_prestige_level = -2
 		
@@ -4047,9 +4064,10 @@ darkages_spymaster.17 = {
 				}
 			}
 		}
+		} #DA_eventfix: end of guard
 
 	}
-	
+
 }
 
 

@@ -640,7 +640,7 @@ darkages_estates_of_the_realm.04 = {
 		}
 		
 		add_prestige_experience = -150
-		dynasty = { add_dynasty_prestige = -25 }
+		if = { limit = { exists = dynasty } dynasty = { add_dynasty_prestige = -25 } } #DA_eventfix: skip characters without a dynasty
 	}
 	
 	option = {
@@ -677,7 +677,7 @@ darkages_estates_of_the_realm.04 = {
 		}
 		add_dread = 20
 		add_prestige_experience = -150
-		dynasty = { add_dynasty_prestige = -25 }		
+		if = { limit = { exists = dynasty } dynasty = { add_dynasty_prestige = -25 } } #DA_eventfix: skip characters without a dynasty
 	}
 }
 

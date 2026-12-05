@@ -79,6 +79,7 @@ Every branch after `update-1.21` maintains an `AI_GUIDE.md` + `HUMAN_OVERVIEW.md
 | **`FIX_issue7-quick`** | In Progress | Mizyks | [FIX_issue7-quick AI Guide](features/FIX_issue7-quick/AI_GUIDE.md) | [FIX_issue7-quick Human Overview](features/FIX_issue7-quick/HUMAN_OVERVIEW.md) |
 | **`FIX_polish-count-titles`** | In Progress | Mizyks | [FIX_polish-count-titles AI Guide](features/FIX_polish-count-titles/AI_GUIDE.md) | [FIX_polish-count-titles Human Overview](features/FIX_polish-count-titles/HUMAN_OVERVIEW.md) |
 | **`FIX_polish-provisions-upkeep`** | In Progress | Mizyks | [FIX_polish-provisions-upkeep AI Guide](features/FIX_polish-provisions-upkeep/AI_GUIDE.md) | [FIX_polish-provisions-upkeep Human Overview](features/FIX_polish-provisions-upkeep/HUMAN_OVERVIEW.md) |
+| **`FIX_ck3-1211-port-balance`** | In Progress | Mizyks | [FIX_ck3-1211-port-balance AI Guide](features/FIX_ck3-1211-port-balance/AI_GUIDE.md) | [FIX_ck3-1211-port-balance Human Overview](features/FIX_ck3-1211-port-balance/HUMAN_OVERVIEW.md) |
 | **`_template`** | Starter Template | Repo Standard | [`_template/AI_GUIDE.md`](features/_template/AI_GUIDE.md) (`49L`, `1.5 KB`) | [`_template/HUMAN_OVERVIEW.md`](features/_template/HUMAN_OVERVIEW.md) (`39L`, `1.1 KB`) |
 
 ---

@@ -1132,9 +1132,12 @@ darkages_friends.03 = {
 			remove_short_term_gold = { 170 230 }
 		}		
 
-		add_hook = {
-			target = scope:friend_darkages
-			type = favor_hook
+		if = { #DA_eventfix: guard against invalid targets
+			limit = { NOT = { has_hook = scope:friend_darkages } }
+			add_hook = {
+				target = scope:friend_darkages
+				type = favor_hook
+			}
 		}
 
 		scope:friend_darkages ?= {
@@ -1868,10 +1871,13 @@ darkages_friends.05 = {
 		add_dread = 25
 		
 		
-		add_hook = {
-			target = scope:darkages_vassal_1
-			type = strong_blackmail_hook
-			secret = scope:darkages_secret
+		if = { #DA_eventfix: guard against invalid targets
+			limit = { exists = scope:darkages_secret }
+			add_hook = {
+				target = scope:darkages_vassal_1
+				type = strong_blackmail_hook
+				secret = scope:darkages_secret
+			}
 		}
 		
 		if = {
@@ -1881,11 +1887,14 @@ darkages_friends.05 = {
 				}
 			}
 			
-			add_hook = {
-				target = scope:darkages_vassal_2
-				type = strong_blackmail_hook
-				secret = scope:darkages_secret
-			}			
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { exists = scope:darkages_secret }
+				add_hook = {
+					target = scope:darkages_vassal_2
+					type = strong_blackmail_hook
+					secret = scope:darkages_secret
+				}			
+			}
 			
 		}
 		
@@ -1896,11 +1905,14 @@ darkages_friends.05 = {
 				}
 			}
 			
-			add_hook = {
-				target = scope:darkages_vassal_3
-				type = strong_blackmail_hook
-				secret = scope:darkages_secret
-			}			
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { exists = scope:darkages_secret }
+				add_hook = {
+					target = scope:darkages_vassal_3
+					type = strong_blackmail_hook
+					secret = scope:darkages_secret
+				}			
+			}
 			
 		}		
 		

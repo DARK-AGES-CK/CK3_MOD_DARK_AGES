@@ -40,10 +40,13 @@ darkages_byz_nerf.01 = {
 		
 		scope:darkages_rebel_1 = {
 		
-			add_truce_both_ways = {
-				character = root
-				days = 3650
-				name = TRUCE_GRANT_INDEPENDENCE
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { NOT = { this = root } }
+				add_truce_both_ways = {
+					character = root
+					days = 3650
+					name = TRUCE_GRANT_INDEPENDENCE
+				}
 			}
 
 			create_title_and_vassal_change = {

@@ -36,11 +36,11 @@
  kingdom_feudal_japanese: "Fu" # 府
 
  # Chrysanthemum
- king_tenno_male_japanese: "#tier3 Ten'nō#!" # 天皇
+ king_tenno_male_japanese: "#tier3 Ten’nō#!" # 天皇
  king_tenno_female_japanese: "#tier3 $king_tenno_male_japanese$#!"
  queen_kogo_female_japanese: "#tier3 Kōgō#!" # 皇后
- prince_tenno_male_japanese: "Shin'nō" # 親王
- princess_tenno_female_japanese: "Naishin'nō" # 内親王
+ prince_tenno_male_japanese: "Shin’nō" # 親王
+ princess_tenno_female_japanese: "Naishin’nō" # 内親王
  tenno_empress_dowager: "Kōtaigō" # 皇太后
  
  # Japan
@@ -50,7 +50,7 @@
  emperor_shogun_female_japanese: "#tier4 $emperor_shogun_male_japanese$#!"
  emperor_shogun_male_japanese_feudal: "#tier4 $emperor_shogun_male_japanese$#!"
  emperor_shogun_female_japanese_feudal: "#tier4 $emperor_shogun_female_japanese$#!"
- emperor_daijo_daijin_male_japanese_feudal: "#tier4 Daijō-daijin#!" # 太政大臣
+ emperor_daijo_daijin_male_japanese_feudal: "#tier4 Daijō-Daijin#!" # 太政大臣
  emperor_daijo_daijin_female_japanese_feudal: "#tier4 $emperor_daijo_daijin_male_japanese_feudal$#!"
  empire_administration_japanese: "Administracja" # 政権
  empire_shogunate_japanese: "Szogunat" # 幕府
@@ -62,14 +62,14 @@
  emperor_tenno_female_japanese: "#tier4 $king_tenno_female_japanese$#!"
  emperor_tenno_male_japanese_flag: "#tier4 $king_tenno_male_japanese$#!"
  emperor_tenno_female_japanese_flag: "#tier4 $king_tenno_female_japanese$#!"
- empire_tenno_japanese: "Cesarstwo"
+ empire_tenno_japanese: "Imperium"
  councillor_court_chaplain_japanese_buddhism_religion: "Oshō" # 和尚
  
  # Fallback
  count_male_japanese: "#tier1 Daimyō#!" # 大名
  count_female_japanese: "#tier1 $count_male_japanese$#!"
  duke_male_japanese: "#tier2 Wielki Daimyō#!" # 大大名
- duke_female_japanese: "#tier2 $duke_male_japanese$#!"
+ duke_female_japanese: "#tier2 Wielki Daimyō#!"
  king_male_japanese: "#tier3 Tandai#!" # 探題
  king_female_japanese: "#tier3 $king_male_japanese$#!"
 
@@ -191,7 +191,7 @@
  king_male_tangut: "#tier3 Nínglìng#!" # 寧令
  king_female_tangut: "#tier3 Królowa#!"
  prince_male_tangut: "Níng" # 寧
- prince_female_tangut: "Księżniczka"
+ prince_female_tangut: "Królewna"
 
  # HAN
  king_male_chinese: "#tier3 Wáng#!" # 王
@@ -211,3 +211,70 @@
  hegemon_female_japanese: "#tier5 Kōtei#!" # 黄帝
  
  councillor_court_chaplain_buddhist_viet: "Hoa Thuong" # 和尚
+
+#DA_FIX8: Synced missing CK3 1.21 title keys
+ king_administrative_female_japanese: "$king_administrative_male_japanese$"
+ spouse_king_tenno_male_japanese: "Kōhai"
+ spouse_emperor_tenno_male_japanese: "$spouse_king_tenno_male_japanese$"
+ spouse_emperor_tenno_female_japanese: "$queen_kogo_female_japanese$"
+ spouse_emperor_tenno_male_japanese_flag: "$spouse_king_tenno_male_japanese$"
+ spouse_emperor_tenno_female_japanese_flag: "$queen_kogo_female_japanese$"
+ spouse_king_female_balhae: "Gwibi"
+ emperor_female_viet_ceremonial: "$emperor_female_viet$"
+ duke_independent_male_feudal_chinese: "#tier2 Wáng#!"
+ spouse_duke_independent_female_feudal_chinese: "Wánghòu"
+ duke_independent_female_feudal_chinese: "#tier2 Wáng#!"
+ spouse_duke_independent_male_feudal_chinese: "Wángfū"
+ duke_male_feudal_chinese: "#tier2 Gōng#!"
+ spouse_duke_female_feudal_chinese: "Fūrén"
+ duke_female_feudal_chinese: "#tier2 Gōng#!"
+ spouse_duke_male_feudal_chinese: "Xiànggōng"
+ duchy_feudal_chinese_independent: "Zhèn"
+ count_independent_male_feudal_chinese: "#tier1 Jiāngjūn#!"
+ spouse_count_independent_female_feudal_chinese: "Fūrén"
+ count_independent_female_feudal_chinese: "#tier1 Jiāngjūn#!"
+ spouse_count_independent_male_feudal_chinese: "Xiànggōng"
+ count_male_feudal_chinese: "#tier1 Hóu#!"
+ spouse_count_female_feudal_chinese: "Fūrén"
+ count_female_feudal_chinese: "#tier1 Hóu#!"
+ spouse_count_male_feudal_chinese: "Xiànggōng"
+ county_feudal_chinese: "Jùn"
+ baron_male_feudal_chinese: "#tier0 Bó#!"
+ spouse_baron_female_feudal_chinese: "Fūrén"
+ baron_female_feudal_chinese: "#tier0 Bó#!"
+ spouse_baron_male_feudal_chinese: "Xiànggōng"
+ barony_feudal_chinese: "Xiàn"
+ prince_duchy_chinese: "Gōngzi"
+ princess_duchy_chinese: "Gōngnyu"
+ prince_kingdom_feudal_chinese: "Wángzi"
+ princess_kingdom_feudal_chinese: "Jùnzhu"
+ prince_empire_chinese: "Huángzi"
+ princess_empire_chinese: "Huángnyu"
+ prince_empire_celestial_chinese: "Gōngzi"
+ princess_empire_celestial_chinese: "Gōngnyu"
+ prince_kingdom_celestial_chinese: "Gōngzi"
+ princess_kingdom_celestial_chinese: "Gōngnyu"
+ prince_hegemony_chinese: "Huángzi"
+ princess_hegemony_chinese: "Huángnyu"
+ duke_male_chinese_independent: "#tier2 Jiédùshi#!"
+ spouse_duke_female_chinese_independent: "Fūrén"
+ duke_female_chinese_independent: "#tier2 Jiédùshi#!"
+ spouse_duke_male_chinese_independent: "Xiànggōng"
+ prince_kingdom_celestial_chinese_independent: "Wángzi"
+ princess_kingdom_celestial_chinese_independent: "Jùnzhu"
+ duchy_celestial_chinese_independent: "Jūn"
+ kingdom_celestial_chinese_independent: "Guó"
+ empire_celestial_chinese_independent: "Guó"
+ march_duke_male_feudal_chinese: "Biānjiāng"
+ march_duke_female_feudal_chinese: "Biānjiāng"
+ march_king_male_feudal_chinese: "Fānwáng"
+ march_king_female_feudal_chinese: "Fānwáng"
+ march_emperor_male_feudal_chinese: "Fāngbó"
+ march_emperor_female_feudal_chinese: "Fāngbó"
+ emperor_male_feudal_chinese: "#tier4 Guózhu#!"
+ emperor_female_feudal_chinese: "#tier4 Guózhu#!"
+ empire_feudal_chinese: "Guó"
+ march_duchy_feudal_chinese: "Jūn"
+ march_kingdom_feudal_chinese: "Fān"
+ spouse_emperor_female_feudal_chinese: "Fūrén"
+ spouse_emperor_male_feudal_chinese: "Xiànggōng"

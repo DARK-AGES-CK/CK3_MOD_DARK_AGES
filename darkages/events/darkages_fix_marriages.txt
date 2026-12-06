@@ -50,8 +50,8 @@ darkages_fix_marriages.01 = {
 				template = darkages_chargen_bland_titled_female
 				dynasty = generate
 				location = root.location
-				culture = root.location.culture
-				faith = root.location.faith
+				culture = root.culture #DA_eventfix: location can have no culture
+				faith = root.faith #DA_eventfix: location can have no faith
 				
 				save_scope_as = partner
 			}
@@ -64,8 +64,8 @@ darkages_fix_marriages.01 = {
 				template = darkages_chargen_bland_titled_male
 				dynasty = generate
 				location = root.location
-				culture = root.location.culture
-				faith = root.location.faith
+				culture = root.culture #DA_eventfix: location can have no culture
+				faith = root.faith #DA_eventfix: location can have no faith
 				
 				save_scope_as = partner
 			}
@@ -123,8 +123,8 @@ darkages_fix_marriages.02 = {
 			template = darkages_chargen_bland_titled_female
 			dynasty = generate
 			location = root.location
-			culture = root.location.culture
-			faith = root.location.faith
+			culture = root.culture #DA_eventfix: location can have no culture
+			faith = root.faith #DA_eventfix: location can have no faith
 			
 			save_scope_as = partner
 		}

@@ -93,7 +93,11 @@ darkages_vassal_bureaucracy.01 = {
 		remove_character_modifier = darkages_vassals_bureaucracy_23_celestial
 		remove_character_modifier = darkages_vassals_bureaucracy_24_celestial
 		
-		
+		#DA_FIX8: Compute direct landed Count+ vassals once (matches vanilla Vassal Limit)
+		save_scope_value_as = {
+			name = bureaucracy_vassal_count
+			value = darkages_bureaucracy_vassal_count
+		}
 		
 		if = {
 			limit = { 
@@ -102,400 +106,81 @@ darkages_vassal_bureaucracy.01 = {
 			}
 			
 			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 10
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 15
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_1
-				}
-			
+				limit = { scope:bureaucracy_vassal_count >= 105 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_19 }
 			}
-			
-			
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 15
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 20
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_2
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 100 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_18 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 20
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 25
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_3
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 95 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_17 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 25
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 30
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_4
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 90 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_16 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 30
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 35
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_5
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 85 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_15 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 35
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 40
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_6
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 80 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_14 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 40
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 45
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_7
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 70 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_13 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 45
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 50
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_8
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 65 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_12 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 50
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 55
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_9
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 60 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_11 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 55
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 60
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_10
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 55 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_10 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 60
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 65
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_11
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 50 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_9 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 65
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 70
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_12
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 45 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_8 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 70
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 80
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_13
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 40 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_7 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 80
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 85
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_14
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 35 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_6 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 85
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 90
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_15
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 30 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_5 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 90
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 95
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_16
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 25 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_4 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 95
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 100
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_17
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 20 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_3 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 100
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 105
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_18
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 15 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_2 }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 105
-						is_landed = yes
-					}
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_19
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 10 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_1 }
 			}
-		
 		}
 		
 		################################################
@@ -508,504 +193,101 @@ darkages_vassal_bureaucracy.01 = {
 			}
 
 			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 10
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 20
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_1_adm
-				}
-			
+				limit = { scope:bureaucracy_vassal_count >= 135 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_24_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 20
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 25
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_2_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 130 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_23_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 25
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 30
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_3_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 125 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_22_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 30
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 35
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_4_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 120 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_21_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 35
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 40
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_5_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 115 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_20_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 40
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 45
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_6_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 110 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_19_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 45
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 50
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_7_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 105 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_18_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 50
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 55
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_8_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 100 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_17_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 55
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 60
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_9_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 95 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_16_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 60
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 65
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_10_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 90 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_15_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 65
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 70
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_11_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 85 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_14_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 75
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 80
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_12_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 80 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_13_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 80
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 85
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_13_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 70 } #DA_FIX8: Closed 70-74 gap, mirroring standard _13
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_12_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 85
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 90
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_14_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 65 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_11_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 90
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 95
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_15_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 60 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_10_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 95
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 100
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_16_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 55 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_9_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 100
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 105
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_17_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 50 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_8_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 105
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 110
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_18_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 45 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_7_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 110
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 115
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_19_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 40 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_6_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 115
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 120
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_20_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 35 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_5_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 120
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 125
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_21_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 30 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_4_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 125
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 130
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_22_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 25 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_3_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 130
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 135
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_23_adm
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 20 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_2_adm }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 135
-						is_landed = yes
-					}
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_24_adm
-				}
-			
-			}			
-		
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 10 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_1_adm }
+			}
 		}
 		
 		################################################
@@ -1018,506 +300,102 @@ darkages_vassal_bureaucracy.01 = {
 			}
 
 			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 15
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 25
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_1_celestial
-				}
-			
+				limit = { scope:bureaucracy_vassal_count >= 185 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_24_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 25
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 35
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_2_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 180 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_23_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 35
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 45
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_3_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 175 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_22_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 45
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 55
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_4_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 170 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_21_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 55
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 65
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_5_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 165 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_20_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 65
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 75
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_6_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 160 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_19_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 75
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 85
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_7_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 155 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_18_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 85
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 95
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_8_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 150 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_17_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 95
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 105
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_9_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 145 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_16_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 105
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 115
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_10_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 140 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_15_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 115
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 125
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_11_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 135 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_14_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 125
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 130
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_12_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 130 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_13_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 130
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 135
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_13_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 125 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_12_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 135
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 140
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_14_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 115 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_11_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 140
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 145
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_15_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 105 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_10_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 145
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 150
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_16_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 95 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_9_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 150
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 155
-						is_landed = yes
-					}				
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_17_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 85 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_8_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 155
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 160
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_18_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 75 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_7_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 160
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 165
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_19_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 65 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_6_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 165
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 170
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_20_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 55 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_5_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 170
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 175
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_21_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 45 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_4_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 175
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 180
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_22_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 35 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_3_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 180
-						is_landed = yes
-					}
-					
-					any_vassal = {
-						count < 185
-						is_landed = yes
-					}					
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_23_celestial
-				}
-			
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 25 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_2_celestial }
 			}
-
-			if = {
-				limit = {
-			
-					any_vassal = {
-						count >= 185
-						is_landed = yes
-					}
-				
-				}
-			
-				add_character_modifier = {
-					modifier = darkages_vassals_bureaucracy_24_celestial
-				}
-			
-			}			
-		
-		}		
-		
+			else_if = {
+				limit = { scope:bureaucracy_vassal_count >= 15 }
+				add_character_modifier = { modifier = darkages_vassals_bureaucracy_1_celestial }
+			}
+		}
 		
 	}
 	

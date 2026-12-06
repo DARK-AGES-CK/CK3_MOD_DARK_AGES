@@ -52,3 +52,15 @@ darkages_funeral_omega_piety_gain = {
 	value = darkages_funeral_massive_piety_value
 	multiply = 2
 }
+
+#DA_FIX8: Count direct landed Count+ vassals for bureaucracy tax tiers
+darkages_bureaucracy_vassal_count = {
+	value = 0
+	every_vassal = {
+		limit = {
+			darkages_bureaucracy_counted_vassal_trigger = yes
+		}
+		add = 1
+	}
+}
+

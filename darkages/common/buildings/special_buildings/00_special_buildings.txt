@@ -3434,7 +3434,7 @@ stonehenge_01 = {
 	cost_gold = 3000
 
 	character_modifier = {
-		learning = 2
+		learning = 1 # DA: skill bonus capped at +1, only at max level (was 2)
 		monthly_learning_lifestyle_xp_gain_mult = 0.15
 		faith_conversion_piety_cost_mult = -0.2
 	}
@@ -4960,8 +4960,6 @@ hagia_sophia_01 = {
 
 	character_modifier = {
 		monthly_piety_gain_per_knight_add = 0.1
-		intrigue = 1 #Darkages
-		learning = 1 #Darkages
 		knight_limit = 2
 		#knight_effectiveness_mult = 0.2 #Darkages
 		monthly_dynasty_prestige_mult = 0.05
@@ -5406,7 +5404,6 @@ hall_of_heroes_01 = {
 
 	character_modifier = {
 		monthly_piety_gain_per_knight_add = 0.1
-		prowess = 1
 		knight_effectiveness_mult = 0.05
 	}
 
@@ -5444,7 +5441,6 @@ hall_of_heroes_02 = {
 
 	character_modifier = {
 		monthly_piety_gain_per_knight_add = 0.1
-		prowess = 1
 		knight_effectiveness_mult = 0.1
 	}
 
@@ -5486,7 +5482,6 @@ hall_of_heroes_03 = {
 
 	character_modifier = {
 		monthly_piety_gain_per_knight_add = 0.1
-		prowess = 2
 		knight_effectiveness_mult = 0.15
 	}
 
@@ -5528,7 +5523,6 @@ hall_of_heroes_04 = {
 
 	character_modifier = {
 		monthly_piety_gain_per_knight_add = 0.1
-		prowess = 2
 		knight_effectiveness_mult = 0.2
 	}
 
@@ -5570,7 +5564,7 @@ hall_of_heroes_05 = {
 
 	character_modifier = {
 		monthly_piety_gain_per_knight_add = 0.1
-		prowess = 3
+		prowess = 1 # DA: skill bonus capped at +1, only at max level (was 3)
 		knight_effectiveness_mult = 0.25
 	}
 
@@ -7488,7 +7482,6 @@ palace_of_ctesiphon_01 = {
 	}
 
 	county_holder_character_modifier = {
-		learning = 1
 	}
 	
 	county_modifier = {
@@ -7557,6 +7550,10 @@ palace_of_ctesiphon_02 = {
 		title_creation_cost_mult = -0.25
 		persian_opinion = 5
 		zoroastrianism_religion_opinion = 5
+	}
+
+	county_holder_character_modifier = {
+		learning = 1 # DA: skill bonus moved here from level 1 (only at max level)
 	}
 
 	county_modifier = {
@@ -8094,7 +8091,6 @@ shah_i_zinda_01 = {
 
 	character_modifier = {
 		monthly_piety = 0.1
-		learning = 1 #Darkages
 	}
 
 	county_modifier = {
@@ -11412,8 +11408,6 @@ forbidden_city_01 = {
 	is_enabled = {
 		scope:holder.capital_province = root
 	}
-	
-	cost_gold = 1000
 	
 	character_modifier = {
 		court_grandeur_baseline_add = 10
@@ -14811,7 +14805,7 @@ white_deer_grotto_academy_01 = {
 	}
 
 	county_holder_character_modifier = {
-		learning = 2
+		learning = 1 # DA: skill bonus capped at +1, only at max level (was 2)
 		monthly_lifestyle_xp_gain_mult = 0.1
 		cultural_head_fascination_mult = 0.05
 	}

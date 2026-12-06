@@ -1,0 +1,56 @@
+name: Task
+description: Register work for the team, such as cleanup, translation, documentation or a CK3 update.
+title: "[TASK] Area: short description"
+labels: ["task"]
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for work that is not a bug, a feature or a suggestion. Please write in **English**.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - "Mod content"
+        - "Localization / Translation"
+        - "CK3 version update"
+        - "Testing"
+        - "Documentation / Wiki"
+        - "Repository / Automation"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: work
+    attributes:
+      label: What needs to be done?
+    validations:
+      required: true
+
+  - type: textarea
+    id: done_when
+    attributes:
+      label: When is it done?
+      description: List the results that must be true to close this task.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: how_to_test
+    attributes:
+      label: How to test it
+      description: Write "No test needed" if there is nothing to test.
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Related issues, files and notes

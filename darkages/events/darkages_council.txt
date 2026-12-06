@@ -1781,7 +1781,7 @@ darkages_council.05 = {
 					}
 				}
 				#this should really be a part of the toast \/
-				dynasty = { add_dynasty_prestige = major_dynasty_prestige_gain }
+				if = { limit = { exists = dynasty } dynasty = { add_dynasty_prestige = major_dynasty_prestige_gain } } #DA_eventfix: skip characters without a dynasty
 			}
 			
 			65 = {
@@ -1898,7 +1898,7 @@ darkages_council.05 = {
 					}
 				}
 				#this should really be a part of the toast \/
-				dynasty = { add_dynasty_prestige = major_dynasty_prestige_gain }
+				if = { limit = { exists = dynasty } dynasty = { add_dynasty_prestige = major_dynasty_prestige_gain } } #DA_eventfix: skip characters without a dynasty
 				
 			}	
 
@@ -1949,7 +1949,7 @@ darkages_council.05 = {
 				}
 				#this should really be a part of the toast \/
 				add_prestige = { -100 -200 }
-				dynasty = { add_dynasty_prestige = -50 }					
+				if = { limit = { exists = dynasty } dynasty = { add_dynasty_prestige = -50 } } #DA_eventfix: skip characters without a dynasty
 			}
 		}
 		add_dread = 20		

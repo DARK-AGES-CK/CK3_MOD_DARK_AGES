@@ -172,31 +172,31 @@ darkages_lack_of_cohesive_strength = {
 darkages_tax_plan1 = {
 	icon = stewardship_positive
 	
-	all_tax_mult = 0.1
+	domain_tax_mult = 0.1 #DA_FIX8
 }
 
 darkages_tax_plan2 = {
 	icon = stewardship_positive
 	
-	all_tax_mult = 0.15
+	domain_tax_mult = 0.15 #DA_FIX8
 }
 
 darkages_tax_plan3 = {
 	icon = stewardship_positive
 	
-	all_tax_mult = 0.2
+	domain_tax_mult = 0.2 #DA_FIX8
 }
 
 darkages_tax_plan4 = {
 	icon = stewardship_positive
 	
-	all_tax_mult = 0.23
+	domain_tax_mult = 0.23 #DA_FIX8
 }
 
 darkages_tax_plan5 = {
 	icon = stewardship_positive
 	
-	all_tax_mult = 0.25
+	domain_tax_mult = 0.25 #DA_FIX8
 }
 
 darkages_spiritual_retreat_positive = {

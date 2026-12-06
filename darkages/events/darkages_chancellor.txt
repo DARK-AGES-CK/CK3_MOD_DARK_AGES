@@ -74,11 +74,14 @@ darkages_chancellor.01 = {
 		}		
 
 		cp:councillor_chancellor ?= {
-		
-			add_hook = {
-				type = favor_hook
-				target = root
-			}				
+
+			if = { #DA_eventfix: no duplicate hook
+				limit = { NOT = { has_hook = root } }
+				add_hook = {
+					type = favor_hook
+					target = root
+				}
+			}
 		
 		}
 		
@@ -1117,9 +1120,12 @@ darkages_chancellor.08 = {
 		add_prestige = { -85 -115 }
 		
 		scope:ruler ?= {
-			add_opinion = {
-				modifier = darkages_opinion_contempt
-				target = root
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { is_alive = yes }
+				add_opinion = {
+					modifier = darkages_opinion_contempt
+					target = root
+				}
 			}
 		}
 	}
@@ -1169,10 +1175,13 @@ darkages_chancellor.09 = {
 		add_prestige = { -220 -280 }
 	
 		scope:ruler ?= {
-			set_relation_nemesis = {
-				target = root
-				reason = darkages_rival_diplomatic_blunder
-			}		
+			if = { #DA_eventfix: guard against invalid targets
+				limit = { is_alive = yes }
+				set_relation_nemesis = {
+					target = root
+					reason = darkages_rival_diplomatic_blunder
+				}		
+			}
 		}
 
 	}

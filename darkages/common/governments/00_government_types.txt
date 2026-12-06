@@ -3,12 +3,20 @@
 # This is referenced in code
 #
 feudal_government = {
+	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
+	}
 	government_rules = {
 		create_cadet_branches = yes
 		rulers_should_have_dynasty = yes
 		dynasty_named_realms = yes
 		legitimacy = yes
 		allow_accolades = yes
+		distribution_trade_routes = yes
 	}
 
 	royal_court = any
@@ -28,6 +36,7 @@ feudal_government = {
 	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_feudal
+		government_has_regal_household_district
 		government_is_settled
 		government_is_settled_non_tribal
 		may_elevate_co_monarch
@@ -35,7 +44,6 @@ feudal_government = {
 		government_uses_domain_limit
 		government_uses_legitimacy
 		government_uses_royal_court
-		distribution_trade_routes = yes
 	}
 
 	mechanic_type = feudal
@@ -101,17 +109,20 @@ republic_government = {
 	min_appointment_tier = county
 
 	can_move_realm_capital = {
-		# Not allowed to move the capital if it's in the de jure capital
-		capital_county != primary_title.title_capital_county
 	}
 
 	vassal_contract_group = republic_vassal
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		men_at_arms_cap = -1
 		men_at_arms_limit = -2
 		mercenary_hire_limit = 2
-		monthly_popular_opinion_change = 0.1
+		monthly_popular_opinion_change_when_below_baseline_add = 0.1
 		prestige_standalone_gain_mult = -0.5
 		title_creation_cost_mult = 0.5
 
@@ -155,6 +166,13 @@ republic_government = {
 
 ### Brief: clan_government
 clan_government = {
+	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
+	}
 	government_rules = {
 		create_cadet_branches = yes
 		rulers_should_have_dynasty = yes
@@ -217,6 +235,7 @@ clan_government = {
 	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_clan
+		government_has_regal_household_district
 		government_has_tax_slot
 		may_appoint_viziers
 		government_is_settled
@@ -295,15 +314,15 @@ tribal_government = {
 		monthly_prestige = 0.2
 
 		generic_tax_mult = -0.5
-		agricultural_tax_mult = -0.5
-		mining_tax_mult = -0.5
+		agricultural_tax_mult = -0.69 #DA_tax_balance: was -0.5, plus -0.19
+		mining_tax_mult = -0.625 #DA_tax_balance: was -0.5, plus -0.125
 		religious_tax_mult = -0.5
 		urban_tax_mult = -0.5
-		artisan_tax_mult = -0.5
+		artisan_tax_mult = -0.69 #DA_tax_balance: was -0.5, plus -0.19
 		maritime_tax_mult = -0.5
 		civic_tax_mult = -0.5
-		woodland_tax_mult = -0.5
-		commerce_tax_mult = -0.5
+		woodland_tax_mult = -0.625 #DA_tax_balance: was -0.5, plus -0.125
+		commerce_tax_mult = -0.56 #DA_tax_balance: was -0.5, plus -0.06
 	}
 
 	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
@@ -389,15 +408,15 @@ wanua_government = { # "Wanua"
 		trade_route_length_mult = 0.15
 
 		generic_tax_mult = -0.5
-		agricultural_tax_mult = -0.5
-		mining_tax_mult = -0.5
+		agricultural_tax_mult = -0.69 #DA_tax_balance: was -0.5, plus -0.19
+		mining_tax_mult = -0.625 #DA_tax_balance: was -0.5, plus -0.125
 		religious_tax_mult = -0.5
 		urban_tax_mult = -0.5
-		artisan_tax_mult = -0.5
+		artisan_tax_mult = -0.69 #DA_tax_balance: was -0.5, plus -0.19
 		maritime_tax_mult = -0.5
 		civic_tax_mult = -0.5
-		woodland_tax_mult = -0.5
-		commerce_tax_mult = -0.5
+		woodland_tax_mult = -0.625 #DA_tax_balance: was -0.5, plus -0.125
+		commerce_tax_mult = -0.56 #DA_tax_balance: was -0.5, plus -0.06
 	}
 
 	can_get_government = {
@@ -434,6 +453,13 @@ wanua_government = { # "Wanua"
 # This is referenced in code
 #
 mercenary_government = {
+	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
+	}
 	government_rules = {
 		court_generate_spouses = no
 		council = no
@@ -476,6 +502,13 @@ mercenary_government = {
 # This is referenced in code
 #
 holy_order_government = {
+	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
+	}
 	government_rules = {
 		council = no
 		court_generate_spouses = no
@@ -526,6 +559,11 @@ monastic_holy_order_government = {
 	}
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		monthly_learning_lifestyle_xp_gain_add = 25
 		knight_limit = -100
 		men_at_arms_cap = -100
@@ -614,6 +652,11 @@ administrative_government = {
 	vassal_contract_group = admin_vassal
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		build_gold_cost = 0.5
 		district_build_gold_cost = 0.5
 		holding_build_gold_cost = 0.5
@@ -646,6 +689,8 @@ administrative_government = {
 	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_administrative
+		government_has_regal_household_district
+		government_regal_household_district_independent_rulers_only
 		government_has_influence
 		government_has_treasury
 		government_has_powerful_families
@@ -718,6 +763,11 @@ landless_adventurer_government = {
 	valid_holdings = { tribal_holding church_holding castle_holding city_holding temple_citadel_holding }
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		knight_limit = 2
 		men_at_arms_cap = -3
 		men_at_arms_limit = -2
@@ -800,6 +850,11 @@ nomad_government = {
 	}
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		steppe_travel_danger = steppe_high_danger_reduction
 		plains_travel_danger = steppe_high_danger_reduction
 		drylands_travel_danger = drylands_medium_danger_reduction
@@ -889,6 +944,11 @@ herder_government = {
 	}
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		knight_limit = -100
 		accolades = -100
 		popular_opinion_add = 100
@@ -982,6 +1042,11 @@ celestial_government = {
 	vassal_contract_group = celestial_vassal
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		build_gold_cost = 0.5
 		district_build_gold_cost = 0.5
 		holding_build_gold_cost = 0.5
@@ -1028,6 +1093,8 @@ celestial_government = {
 	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_celestial
+		government_has_regal_household_district
+		government_regal_household_district_independent_rulers_only
 
 		government_has_merit
 		government_has_influence
@@ -1199,6 +1266,11 @@ mandala_government = {
 	opinion_of_suzerain_desc = { desc = suzerain_piety_level_desc }
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		clergy_opinion = 5
 		zealot_opinion = 5
 		domain_limit_max = 2
@@ -1306,6 +1378,11 @@ steppe_admin_government = {
 	max_dread = 150
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		build_gold_cost = 0.5
 		district_build_gold_cost = 0.5
 		holding_build_gold_cost = 0.5
@@ -1454,6 +1531,11 @@ meritocratic_government = { # e.g. Korea, Dai Viet
 	vassal_contract_group = meritocratic_vassal
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		build_gold_cost = 0.5
 		district_build_gold_cost = 0.5
 		holding_build_gold_cost = 0.5
@@ -1506,6 +1588,8 @@ meritocratic_government = { # e.g. Korea, Dai Viet
 	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
 	flags = {
 		government_is_meritocratic
+		government_has_regal_household_district
+		government_regal_household_district_independent_rulers_only
 		government_has_merit
 		government_has_influence
 		government_has_treasury
@@ -1583,6 +1667,11 @@ merchant_government = {
 	valid_holdings = { tribal_holding church_holding castle_holding city_holding temple_citadel_holding }
 
 	character_modifier = {
+		agricultural_tax_mult = -0.19 #DA_tax_balance: agricultural x0.65 of vanilla
+		artisan_tax_mult = -0.19 #DA_tax_balance: artisan x0.65 of vanilla
+		mining_tax_mult = -0.125 #DA_tax_balance: mining x0.7 of vanilla
+		woodland_tax_mult = -0.125 #DA_tax_balance: woodland x0.7 of vanilla
+		commerce_tax_mult = -0.06 #DA_tax_balance: commerce x0.75 of vanilla
 		men_at_arms_cap = -99
 		men_at_arms_limit = -99
 		character_travel_speed = 20

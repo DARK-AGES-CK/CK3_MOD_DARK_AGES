@@ -65,7 +65,7 @@ darkages_add_deviant.01 = {
 	option = {
 		name = darkages_add_deviant.01.opta
 	
-		if = { limit = { NOT = { any_secret = { secret_type = secret_deviant } } } add_secret = { type = secret_deviant } }
+		if = { limit = { NOT = { any_secret = { secret_type = secret_deviant } } secret_deviant_is_valid_trigger = { OWNER = this } } add_secret = { type = secret_deviant } }
 		
 	}
 	
@@ -134,6 +134,7 @@ darkages_add_deviant.02 = {
 			limit = { 
 				is_ai = yes 
 			
+				exists = capital_province #DA_eventfix: some rulers have no capital
 				capital_province = {
 					squared_distance = {
 						target = root.location
@@ -601,8 +602,9 @@ darkages_add_deviant.03 = {
 	
 		#part of the trigger is in the on_action (DA_121 2.1: translated from Portuguese)
 
-		is_ai = yes	
-		
+		is_ai = yes
+		exists = liege #DA_eventfix: liege can be null
+
 		OR = {
 			opinion = {
 				target = liege
